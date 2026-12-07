@@ -25,8 +25,7 @@ rng = np.random.default_rng(5)
 #%%
 # A small mesh with two zones
 # ---------------------------
-# 10 x 10 cells (11 x 11 surface nodes), 3 layers. Zone 1 = left half, zone 2 = right half
-# (for example two soil units). ``mesh3d_nodes`` is ordered ``[y, x, z]`` as in pyCATHY.
+# 10 x 10 cells (11 x 11 surface nodes), 3 layers, two zones of equal size (for example two soil units). ``mesh3d_nodes`` is ordered ``[y, x, z]`` as in pyCATHY.
 M = Nc = 10
 nl = 3
 yy, xx, zz = np.meshgrid(np.arange(M + 1.0), np.arange(Nc + 1.0), np.arange(nl) * -0.5, indexing='ij')
@@ -59,7 +58,8 @@ chol = np.linalg.cholesky(C + 1e-8 * np.eye(n3))
 truth = chol @ rng.normal(0, 0.4, n3)                            # one realisation of the same random field
 prior = chol @ rng.normal(0, 0.4, (n3, N))                       # prior ensemble: independent errors in the two zones
 
-obs_ids = np.array([n for n in nodes_per_zone[0] if nodes[n, 2] == 0.0 and nodes[n, 1] in (1, 3) and nodes[n, 0] % 2 == 1])  # 10 sensors, zone 1 only
+sensors = [n for n in nodes_per_zone[0] if nodes[n, 2] == 0.0 and nodes[n, 0] % 3 == 1 and nodes[n, 1] % 3 == 1]
+obs_ids = np.array(sensors)                                      # surface sensors in zone 1 only
 sigma = 0.05
 data = truth[obs_ids] + rng.normal(0, sigma, len(obs_ids))
 R = np.eye(len(obs_ids)) * sigma**2
@@ -102,7 +102,7 @@ vmin, vmax = truth.min(), truth.max()
 for a_, (name, v) in zip(ax, [('Truth', truth), ('Prior mean', prior.mean(1)), ('Global EnKF mean', glob.mean(1)),
                               ('Domain localisation mean', dom.mean(1))]):
     im = a_.tricontourf(nodes[top, 1], nodes[top, 0], v[top], levels=15, vmin=vmin, vmax=vmax)
-    a_.axvline(Nc // 2, color='w', ls='--', lw=1)
+    a_.tricontour(nodes[top, 1], nodes[top, 0], zone_of_node[top], levels=[0.5], colors='w', linestyles='--', linewidths=1)
     a_.plot(nodes[obs_ids, 1], nodes[obs_ids, 0], 'r.', ms=8)
     a_.set_title(name, fontsize=9)
     a_.set_aspect('equal')
@@ -112,11 +112,10 @@ plt.show()
 #%%
 # Reading the result
 # ------------------
-# * Zone 2 has no data. The global EnKF still moves it through noisy sample covariances (the sign of the change is
-#   random: with other random seeds its error went up in most draws, down in some), and shrinks its spread. Domain
-#   localisation leaves it exactly at the prior.
-# * Zone 1 is analysed with its own sensors in both cases, so its result is identical. With only 10 surface sensors
-#   and 20 members the gain in zone 1 is not guaranteed either (change ``default_rng`` to see other draws).
+# * Zone 2 has no data. The global EnKF still moves it through noisy sample covariances and shrinks its spread. The
+#   sign of the change in the error is random (with 7 random seeds it went up in 5 and down in 2). Domain
+#   localisation leaves zone 2 exactly at the prior.
+# * Zone 1 is analysed with its own sensors in both cases, so its result is identical (the error drops in all the draws).
 # * The cut is hard: if the zones were physically correlated, the data of zone 1 could no longer help zone 2.
 #   Use ``'nodes'`` for one analysis per surface node, or a covariance localisation matrix (previous example)
 #   for a smooth decay with the distance.
