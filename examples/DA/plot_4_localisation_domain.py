@@ -20,16 +20,17 @@ import numpy as np
 
 from pyCATHY.DA import enkf, localisation
 
-rng = np.random.default_rng(5)
+rng = np.random.default_rng(1)
 
 #%%
 # A small mesh with two zones
 # ---------------------------
-# 10 x 10 cells (11 x 11 surface nodes), 3 layers, two zones of equal size (for example two soil units). ``mesh3d_nodes`` is ordered ``[y, x, z]`` as in pyCATHY.
+# 10 x 10 cells (11 x 11 surface nodes), 3 layers, two zones of equal size (for example two soil units).
+# ``mesh3d_nodes`` follows the CATHY order: columns ``[x, y, z]``, x varying fastest and y decreasing from the north.
 M = Nc = 10
 nl = 3
-yy, xx, zz = np.meshgrid(np.arange(M + 1.0), np.arange(Nc + 1.0), np.arange(nl) * -0.5, indexing='ij')
-nodes = np.c_[yy.ravel(), xx.ravel(), zz.ravel()]
+yy, xx, zz = np.meshgrid(np.arange(M, -1, -1.0), np.arange(Nc + 1.0), np.arange(nl) * -0.5, indexing='ij')
+nodes = np.c_[xx.ravel(), yy.ravel(), zz.ravel()]
 grid3d = {'mesh3d_nodes': nodes, 'nnod': (M + 1) * (Nc + 1), 'nnod3': len(nodes)}
 hapin = {'M': M, 'N': Nc}
 zones = np.ones((M, Nc), dtype=int)
@@ -101,9 +102,9 @@ top = nodes[:, 2] == 0.0
 vmin, vmax = truth.min(), truth.max()
 for a_, (name, v) in zip(ax, [('Truth', truth), ('Prior mean', prior.mean(1)), ('Global EnKF mean', glob.mean(1)),
                               ('Domain localisation mean', dom.mean(1))]):
-    im = a_.tricontourf(nodes[top, 1], nodes[top, 0], v[top], levels=15, vmin=vmin, vmax=vmax)
-    a_.tricontour(nodes[top, 1], nodes[top, 0], zone_of_node[top], levels=[0.5], colors='w', linestyles='--', linewidths=1)
-    a_.plot(nodes[obs_ids, 1], nodes[obs_ids, 0], 'r.', ms=8)
+    im = a_.tricontourf(nodes[top, 0], nodes[top, 1], v[top], levels=15, vmin=vmin, vmax=vmax)
+    a_.tricontour(nodes[top, 0], nodes[top, 1], zone_of_node[top], levels=[0.5], colors='w', linestyles='--', linewidths=1)
+    a_.plot(nodes[obs_ids, 0], nodes[obs_ids, 1], 'r.', ms=8)
     a_.set_title(name, fontsize=9)
     a_.set_aspect('equal')
 fig.colorbar(im, ax=ax, shrink=0.8, label='state (surface layer)')
@@ -115,7 +116,7 @@ plt.show()
 # * Zone 2 has no data. The global EnKF still moves it through noisy sample covariances and shrinks its spread. The
 #   sign of the change in the error is random (with 7 random seeds it went up in 5 and down in 2). Domain
 #   localisation leaves zone 2 exactly at the prior.
-# * Zone 1 is analysed with its own sensors in both cases, so its result is identical (the error drops in all the draws).
+# * Zone 1 is analysed with its own sensors in both cases, so its result is identical (the error dropped in 6 of the 7 random draws I tried).
 # * The cut is hard: if the zones were physically correlated, the data of zone 1 could no longer help zone 2.
 #   Use ``'nodes'`` for one analysis per surface node, or a covariance localisation matrix (previous example)
 #   for a smooth decay with the distance.
