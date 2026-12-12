@@ -2500,7 +2500,7 @@ class DA(CATHY):
             raise ValueError(f"Unknown parameter '{param_name}'.")
 
         if len(df_SPP_2fill) == 0:
-            df_SPP_2fill.extend(self._soil_tables_to_fill(update_cols))
+            df_SPP_2fill.extend(self._soil_tables_to_fill(update_cols, dict_parm_pert, param_name))
             logger.info(
                 "\nAssuming that the dictionary of perturbed parameters is built "
                 "using 'pert_control_name', i.e. per layer or per zone like ks0, ks1, etc...\n"
@@ -2524,8 +2524,41 @@ class DA(CATHY):
 
         return df_SPP_2fill
 
-    def _soil_tables_to_fill(self, update_cols: List[str]) -> List[pd.DataFrame]:
-        """Soil table of every member, with the columns to update emptied (NaN)."""
+    def _untargeted_soil_rows(self, df, dict_parm_pert, param_name):
+        """Boolean array: rows of the soil table that NO updated key of this parameter writes to.
+
+        With ``zone_material`` (or ``zone`` / ``layers``) a group covers only some rows (e.g. the
+        layers of a compacted band). Those rows must keep their current value: left empty (NaN)
+        they would block the write of the soil file for ever (`isna().any().any()`), and the
+        update would never reach the model.
+        """
+        keys = getattr(self, "_soil_keys_to_update", None)
+        mask = pd.DataFrame(False, index=df.index, columns=["_m"])
+        for k, v in dict_parm_pert.items():
+            if keys is not None and k not in keys:
+                continue
+            if not isinstance(v, dict) or "pert_control_name" not in v:
+                continue
+            root = re.split(r"(\d+)", k)
+            if root[0] != param_name:
+                continue
+            if len(root) == 1:
+                root.append("0")
+            _assign_soil_value(
+                mask, v["pert_control_name"], int(root[1]), ["_m"], True,
+                self.veg_map if v["pert_control_name"] == "root_map" else None,
+                self.zone if v["pert_control_name"] == "root_map" else None,
+                v.get("layer_groups"),
+            )
+        return ~mask["_m"].to_numpy(dtype=bool)
+
+    def _soil_tables_to_fill(
+        self, update_cols: List[str], dict_parm_pert=None, param_name=None
+    ) -> List[pd.DataFrame]:
+        """Soil table of every member, with the columns to update emptied (NaN).
+
+        Rows that no updated key controls (see `_untargeted_soil_rows`) keep their current value.
+        """
         tables = []
         for i in range(self.NENS):
             df_SPP, _ = in_CT.read_soil(
@@ -2546,6 +2579,10 @@ class DA(CATHY):
                 with np.errstate(divide="ignore", invalid="ignore"):
                     df.attrs["kz_ratio"] = np.where(kx > 0, kz / kx, 1.0)
             df[update_cols] = np.nan
+            if dict_parm_pert is not None and param_name is not None:
+                keep = self._untargeted_soil_rows(df, dict_parm_pert, param_name)
+                if keep.any():
+                    df.loc[keep, update_cols] = df_SPP.loc[keep, update_cols].to_numpy()
             tables.append(df)
         return tables
 
@@ -2763,14 +2800,18 @@ class DA(CATHY):
 
         # loop over dict of perturbated variables, then over the ensemble members
         # ----------------------------------------------------------------------
-        for key in list_parm2update:
-            key_root = re.split(r"(\d+)", key)
-            if len(key_root) == 1:
-                key_root.append("0")
+        self._soil_keys_to_update = list(list_parm2update)  # read by _soil_tables_to_fill
+        try:
+            for key in list_parm2update:
+                key_root = re.split(r"(\d+)", key)
+                if len(key_root) == 1:
+                    key_root.append("0")
 
-            for ens_nb in range(self.NENS):
-                with _working_directory(self._member_dir(ens_nb)):
-                    self._update_parameter_member(ctx, key, key_root, ens_nb)
+                for ens_nb in range(self.NENS):
+                    with _working_directory(self._member_dir(ens_nb)):
+                        self._update_parameter_member(ctx, key, key_root, ens_nb)
+        finally:
+            self._soil_keys_to_update = None
 
     def _member_dir(self, ens_nb: int) -> str:
         """Directory of the CATHY run of ensemble member ``ens_nb`` (0-based)."""
