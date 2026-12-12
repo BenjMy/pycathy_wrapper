@@ -1106,7 +1106,8 @@ def perturbate(simu_DA, scenario, NENS,
             if zgroups is None:
                 raise ValueError("pert_control_name 'zone_material' needs the scenario key "
                                  "'zone_material_layers' (list of [zone, [layers]], zone 1-based, layers 0-based)")
-            entry["layer_groups"] = [[int(z), [int(l) for l in ls]] for z, ls in zgroups]
+            entry["layer_groups"] = [[[int(i) for i in z] if isinstance(z, (list, tuple)) else int(z), [int(l) for l in ls]]
+                                     for z, ls in zgroups]
             entry["nlayers"] = len(zgroups)  # one sampled value per (zone, material)
     _apply_scenario_bounds(list_pert, scenario)
     _apply_lognormal_center(list_pert, scenario)

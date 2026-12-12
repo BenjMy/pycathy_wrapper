@@ -2524,15 +2524,12 @@ class DA(CATHY):
 
         return df_SPP_2fill
 
-    def _untargeted_soil_rows(self, df, dict_parm_pert, param_name):
-        """Boolean array: rows of the soil table that NO updated key of this parameter writes to.
+    def _soil_rows_of_family(self, df, dict_parm_pert, param_name, only_updated):
+        """Boolean array: rows of the soil table written by the keys of one parameter (e.g. ``Ks0..Ks3``).
 
-        With ``zone_material`` (or ``zone`` / ``layers``) a group covers only some rows (e.g. the
-        layers of a compacted band). Those rows must keep their current value: left empty (NaN)
-        they would block the write of the soil file for ever (`isna().any().any()`), and the
-        update would never reach the model.
+        ``only_updated``: only the keys listed for this update (``_soil_keys_to_update``); else every perturbed key.
         """
-        keys = getattr(self, "_soil_keys_to_update", None)
+        keys = getattr(self, "_soil_keys_to_update", None) if only_updated else None
         mask = pd.DataFrame(False, index=df.index, columns=["_m"])
         for k, v in dict_parm_pert.items():
             if keys is not None and k not in keys:
@@ -2550,14 +2547,15 @@ class DA(CATHY):
                 self.zone if v["pert_control_name"] == "root_map" else None,
                 v.get("layer_groups"),
             )
-        return ~mask["_m"].to_numpy(dtype=bool)
+        return mask["_m"].to_numpy(dtype=bool)
 
     def _soil_tables_to_fill(
         self, update_cols: List[str], dict_parm_pert=None, param_name=None
     ) -> List[pd.DataFrame]:
         """Soil table of every member, with the columns to update emptied (NaN).
 
-        Rows that no updated key controls (see `_untargeted_soil_rows`) keep their current value.
+        Every row must belong to a group of the scenario (else ValueError); rows of a perturbed key that
+        is not updated this time keep their current value.
         """
         tables = []
         for i in range(self.NENS):
@@ -2580,7 +2578,16 @@ class DA(CATHY):
                     df.attrs["kz_ratio"] = np.where(kx > 0, kz / kx, 1.0)
             df[update_cols] = np.nan
             if dict_parm_pert is not None and param_name is not None:
-                keep = self._untargeted_soil_rows(df, dict_parm_pert, param_name)
+                in_scenario = self._soil_rows_of_family(df, dict_parm_pert, param_name, only_updated=False)
+                if not in_scenario.all():  # a hole of the layout: no group says what these rows are
+                    holes = [tuple(int(i) for i in ix) for ix in df.index[~in_scenario]]
+                    raise ValueError(
+                        f"{param_name}: the (zone, layer) soil rows {holes[:12]}{' ...' if len(holes) > 12 else ''} "
+                        "belong to no group of the scenario, so their value is undefined. Add them to a group "
+                        "(a group may span zones: [[1, 2], [layers]]) instead of leaving them out."
+                    )
+                # rows of a perturbed key that is not updated this time keep their current value
+                keep = ~self._soil_rows_of_family(df, dict_parm_pert, param_name, only_updated=True)
                 if keep.any():
                     df.loc[keep, update_cols] = df_SPP.loc[keep, update_cols].to_numpy()
             tables.append(df)

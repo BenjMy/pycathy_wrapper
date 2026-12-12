@@ -141,6 +141,27 @@ def make_console(verbose):
 
 
 # -----------------------------------------------------------------------------
+
+def _check_soil_table_complete(SPP_map):
+    """Raise if a soil table (DataFrame indexed by (zone, layer)) has a missing value.
+
+    A missing value would otherwise be written as 'nan' in the soil file (or silently skipped by the
+    caller): every (zone, layer) row needs the 8 soil properties.
+    """
+    if not isinstance(SPP_map, pd.DataFrame):
+        return
+    bad = SPP_map.isna()
+    if bad.any().any():
+        rows = bad.any(axis=1)
+        cols = list(SPP_map.columns[bad.any(axis=0)])
+        where = [tuple(int(i) for i in ix) if isinstance(ix, tuple) else ix for ix in SPP_map.index[rows]]
+        raise ValueError(
+            f"update_soil: the soil table has missing values in {cols} for (zone, layer) rows {where[:12]}"
+            f"{' ...' if len(where) > 12 else ''}. Every row needs a value: give it explicitly (a group of the "
+            "scenario, or the base table) instead of leaving it empty."
+        )
+
+
 class CATHY:
     """
     Main CATHY object.
@@ -3176,6 +3197,7 @@ class CATHY:
         if len(FP_map) == 0:
             FP_map = self.set_SOIL_defaults(FP_map_default=True)
 
+        _check_soil_table_complete(SPP_map)
 
         # check size of the heteregeneity
         # -----------------------------------

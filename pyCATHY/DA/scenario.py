@@ -177,12 +177,12 @@ def validate_scenario(
                 errors.append(f"{name}: pert_control_name 'zone_material' is only supported for {MATERIAL_PARAMETERS}")
             if zgroups is None:
                 errors.append(f"{name}: 'zone_material' needs the scenario key 'zone_material_layers' "
-                              "(list of [zone, [layers]]: zone 1-based, layers 0-based)")
+                              "(list of [zone, [layers]] or [[zones], [layers]]: zone 1-based, layers 0-based)")
             elif any(not (isinstance(g, (list, tuple)) and len(g) == 2 and isinstance(g[1], (list, tuple)))
                      for g in zgroups):
                 errors.append("zone_material_layers: every entry must be [zone, [layers]]")
             else:
-                pairs = [(int(z), int(l)) for z, ls in zgroups for l in ls]
+                pairs = [(zz, int(l)) for z, ls in zgroups for zz in (([int(i) for i in z] if isinstance(z, (list, tuple)) else [int(z)])) for l in ls]
                 if listed and len(zgroups) != len(nom):
                     errors.append(f"{name}: {len(nom)} entries but 'zone_material_layers' has {len(zgroups)} groups")
                 if len(pairs) != len(set(pairs)):
@@ -194,8 +194,9 @@ def validate_scenario(
                 if nlayers is not None and n_zone_classes is not None:
                     n_free = n_zone_classes * nlayers - len(set(pairs))
                     if n_free > 0:
-                        warnings.append(f"zone_material_layers: {n_free} (zone, layer) soil rows belong to no group "
-                                        "and keep the base value of the model")
+                        errors.append(f"zone_material_layers: {n_free} (zone, layer) soil rows belong to no group, "
+                                      "so their value is undefined: add them to a group (a group may span zones: "
+                                      "[[1, 2], [layers]])")
         feddes = name in FEDDES_LIST + FEDDES_SCALAR
 
         if feddes:
