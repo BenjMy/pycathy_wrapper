@@ -1249,3 +1249,13 @@ def test_validation_period_end_to_end(monkeypatch):
     # without n_assimilate nothing is held out
     sim2, d2, p2, _, _ = _ert_problem(monkeypatch, n_ens=24)
     assert run_esmda_on_cathy(sim2, d2, ["Ks", "porosity"], p2, ["ERT"], config=cfg).holdout is None
+
+
+def test_state_rows_early_print_tolerance():
+    df = pd.DataFrame(np.zeros((3, 1)), index=[0.0, 14159.9646, 21238.0835])
+    with pytest.raises(ESMDATimeError):
+        state_rows_at_times(df, [14159.999])                       # printed 0.035 s early: refused by default
+    assert state_rows_at_times(df, [14159.999], early_tol=1.0) == [1]
+    with pytest.raises(ESMDATimeError):
+        state_rows_at_times(df, [14170.0], early_tol=1.0)           # 10 s early: still refused
+    assert state_rows_at_times(df, [14159.9646], early_tol=1.0) == [1]

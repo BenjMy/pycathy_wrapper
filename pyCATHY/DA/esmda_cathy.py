@@ -60,9 +60,13 @@ class ESMDATimeError(ValueError):
 # PRINT_LAG_TOL [s] accepts a printed time in [t, t + PRINT_LAG_TOL] as the state at t. 0 (default) = exact match,
 # the historical behaviour. Set it to a few DTMAX when the time steps are small (e.g. DTMAX = 60 s -> 120 s).
 PRINT_LAG_TOL = 0.0
+# PRINT_EARLY_TOL [s]: also accept the CLOSEST printed time in [t - PRINT_EARLY_TOL, t) when nothing is printed at/after t within
+# PRINT_LAG_TOL. CATHY can land a few hundredths of a second BEFORE the requested time (seen with perturbed van Genuchten
+# parameters: 14159.9646 for 14159.999), which is physically irrelevant. 0 (default) = off.
+PRINT_EARLY_TOL = 0.0
 
 
-def state_rows_at_times(df, times, atol=1e-6, lag_tol=None):
+def state_rows_at_times(df, times, atol=1e-6, lag_tol=None, early_tol=None):
     """Positions of the rows of ``df`` (index = output time) matching ``times``.
 
     A row matches if its time is within ``atol`` (relative to 1 + |t|) of ``t`` or, when ``lag_tol`` (default
@@ -70,6 +74,7 @@ def state_rows_at_times(df, times, atol=1e-6, lag_tol=None):
     first time step >= the requested time). Raises ``ESMDATimeError`` if a time has no such row.
     """
     lag_tol = PRINT_LAG_TOL if lag_tol is None else float(lag_tol)
+    early_tol = PRINT_EARLY_TOL if early_tol is None else float(early_tol)
     index = np.asarray(df.index, dtype=float)
     rows = []
     for t in times:
@@ -77,10 +82,13 @@ def state_rows_at_times(df, times, atol=1e-6, lag_tol=None):
         if hits.size == 0 and lag_tol > 0:
             late = np.flatnonzero((index >= float(t)) & (index <= float(t) + lag_tol))
             hits = late[:1]
+        if hits.size == 0 and early_tol > 0:
+            near = np.flatnonzero((index < float(t)) & (index >= float(t) - early_tol))
+            hits = near[-1:]                       # the latest one before t
         if hits.size == 0:
             raise ESMDATimeError(
                 f"No output at t={t}: printed times are {index.tolist()}. "
-                "Observation times must be CATHY printing times (or set esmda_cathy.PRINT_LAG_TOL)."
+                "Observation times must be CATHY printing times (or set esmda_cathy.PRINT_LAG_TOL / PRINT_EARLY_TOL)."
             )
         rows.append(int(hits[0]))
     return rows
