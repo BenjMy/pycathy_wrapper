@@ -675,6 +675,10 @@ def esmda_params_dataset(result, to_physical, names):
     if result.prediction_history:
         data["prediction"] = (("run", "obs", "member"), np.stack(result.prediction_history).astype(np.float32))
         data["misfit"] = (("run",), np.asarray(result.misfit_history, dtype=float))
+    hold = getattr(result, "holdout", None)
+    if hold:
+        data["holdout_misfit"] = (("heldout",), np.asarray(hold["misfit"], dtype=float))
+        data["holdout_time"] = (("heldout",), np.asarray(hold["times"], dtype=float))
     data["alpha"] = (("update",), np.asarray(result.alphas, dtype=float))
     data["valid"] = (("member",), np.asarray(result.valid, dtype=bool))
     ds = xr.Dataset(data)
@@ -725,6 +729,45 @@ def record_esmda_outputs(sim, result, names, to_physical, times, t0, atm_times, 
         guarded(label, fn)
 
 
+def split_plan(plan, n_assimilate):
+    """(assimilated, held out) = first ``n_assimilate`` observation times of ``plan`` and the rest."""
+    n = int(n_assimilate)
+    if not 0 < n < len(plan):
+        raise ValueError(f"n_assimilate={n_assimilate}: need 0 < n < {len(plan)} (number of observation times).")
+    held = plan[n:]
+    if any("ERT" not in key for _, keys, _ in held for key in keys):
+        raise NotImplementedError("held-out (validation) observations: ERT only.")
+    return plan[:n], held
+
+
+def holdout_scores(sim, plan_h, times_h, t0, ok_members, predict=None):
+    """Score the posterior ensemble on observations it was NOT conditioned on.
+
+    Per held-out survey: reduced chi-square ``mean_j r_j^T R^-1 r_j / n_data`` (the same definition and the same masks /
+    log transform as ``ESMDAResult.misfit_history``, so it is comparable with the final training misfit) and the number
+    of data. Needs the member folders to hold the posterior forward run. Returns a dict (lists, one entry per survey).
+    """
+    predict = predict_ert_blocks if predict is None else predict
+    ok_members = [int(j) for j in ok_members]
+    blocks = predict(sim, plan_h, times_h, ok_members, time_offset=t0)
+    times, misfit, n_data = [], [], []
+    for i, item in enumerate(plan_h):
+        one = [item]
+        obs = stack_data(sim, one)
+        rows = []
+        for _, key, n in obs.layout:
+            got = np.asarray(blocks[(i, key)], dtype=float)
+            if got.shape[0] != n:
+                raise ValueError(f"{key} at t={item[0]}: the forward gives {got.shape[0]} data, the observations hold {n}.")
+            rows.append(got)
+        pred = obs.transform_prediction(np.vstack(rows))
+        times.append(float(item[0]))
+        misfit.append(esmda.weighted_misfit(obs.data, obs.cov, pred))
+        n_data.append(int(obs.data.size))
+    w = np.asarray(n_data, float)
+    return dict(times=times, misfit=misfit, n_data=n_data, misfit_all=float(np.sum(np.asarray(misfit) * w) / w.sum()))
+
+
 def run_esmda_on_cathy(
     sim,
     dict_obs,
@@ -735,6 +778,7 @@ def run_esmda_on_cathy(
     parallel: bool = True,
     da_config=None,
     dry_run: bool = False,
+    n_assimilate: Optional[int] = None,
     **kwargs,
 ):
     """Run ES-MDA on the CATHY ensemble of ``sim`` (a ``DA`` object). See the module docstring.
@@ -749,6 +793,10 @@ def run_esmda_on_cathy(
     (``apply_ensemble_updates``) put it in the member folders; at the end it is restored,
     and the posterior is stored under ``dict_parm_pert[name]["update_nb1"]``. The
     ``ESMDAResult`` is returned and kept as ``sim.esmda_result``.
+
+    ``n_assimilate`` (validation period): assimilate only the first ``n_assimilate`` observation times of ``dict_obs``;
+    the model still runs through all of them and the later ones are HELD OUT: after the last update the posterior run is
+    scored on them (``result.holdout``, see ``holdout_scores``). ERT observations only.
     """
     config = esmda.ESMDAConfig() if config is None else config
     if config.update_initial_conditions:
@@ -757,6 +805,9 @@ def run_esmda_on_cathy(
         raise NotImplementedError("cleanup_between_iterations=True is not supported yet.")
 
     plan = observation_plan(dict_obs, list_assimilated_obs)  # validates the sensor types
+    plan_h = []
+    if n_assimilate:
+        plan, plan_h = split_plan(plan, n_assimilate)
     if uses_ert(plan) and not parallel:
         raise NotImplementedError("ERT observations are only mapped with parallel=True.")
 
@@ -789,8 +840,9 @@ def run_esmda_on_cathy(
 
     t0 = float(all_atmbc_times[0])
     t_end = float(all_atmbc_times[-1]) - t0
-    times = state_times(plan, all_atmbc_times, config.obs_time_convention)
-    print_times = sorted({0.0, *[t - t0 for t in times]})
+    times_all = state_times(plan + plan_h, all_atmbc_times, config.obs_time_convention)
+    times, times_h = times_all[: len(plan)], times_all[len(plan):]
+    print_times = sorted({0.0, *[t - t0 for t in times_all]})            # held-out times are printed too
     set_member_outputs(sim, print_times, t_end)
 
     obs = stack_data(sim, plan, list_assimilated_obs)
@@ -885,7 +937,9 @@ def run_esmda_on_cathy(
         sim.dict_parm_pert[n][posterior_key] = values
     sim.ens_valid = [int(i) for i in np.flatnonzero(result.valid)]
     result.param_names = list(names)
+    if plan_h:                                       # the member folders still hold the posterior forward run
+        result.holdout = holdout_scores(sim, plan_h, times_h, t0, sim.ens_valid)
     sim.esmda_result = result
-    record_esmda_outputs(sim, result, names, to_physical, times, t0, all_atmbc_times, list_assimilated_obs,
+    record_esmda_outputs(sim, result, names, to_physical, times_all, t0, all_atmbc_times, list_assimilated_obs,
                          da_config if da_config is not None else getattr(sim, "config", None))
     return result

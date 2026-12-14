@@ -706,6 +706,7 @@ class DA(CATHY):
         parallel=True,
         da_config=None,
         dry_run=False,
+        n_assimilate=None,
         **kwargs,
     ):
         """Run ES-MDA (ensemble smoother with multiple data assimilation).
@@ -728,6 +729,9 @@ class DA(CATHY):
             Prepare and check everything (ensemble folders, printing times, observations,
             parameters) and return a ``dict`` summary of the run and its cost, without
             simulating anything.
+        n_assimilate : int, optional
+            Validation period: assimilate only the first ``n_assimilate`` observation times, run the model through all of
+            them and score the posterior on the others (``ESMDAResult.holdout``; ERT only).
         **kwargs
             Passed to the CATHY processor (IPRT1, TRAFLAG, VTKF, ...).
 
@@ -754,6 +758,7 @@ class DA(CATHY):
                 parallel=parallel,
                 da_config=da_config,
                 dry_run=dry_run,
+                n_assimilate=n_assimilate,
                 **kwargs,
             )
 

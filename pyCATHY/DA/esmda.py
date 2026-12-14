@@ -266,6 +266,7 @@ class ESMDAResult:
     misfit_history: np.ndarray
     valid_history: list
     param_names: Optional[list] = None
+    holdout: Optional[dict] = None   # validation period: scores on held-out observations (set by the CATHY adapter)
 
 
 def weighted_misfit(data, data_cov, prediction):
