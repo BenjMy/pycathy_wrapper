@@ -787,6 +787,7 @@ def run_esmda_on_cathy(
     da_config=None,
     dry_run: bool = False,
     n_assimilate: Optional[int] = None,
+    checkpoint: Optional[str] = None,
     **kwargs,
 ):
     """Run ES-MDA on the CATHY ensemble of ``sim`` (a ``DA`` object). See the module docstring.
@@ -805,6 +806,9 @@ def run_esmda_on_cathy(
     ``n_assimilate`` (validation period): assimilate only the first ``n_assimilate`` observation times of ``dict_obs``;
     the model still runs through all of them and the later ones are HELD OUT: after the last update the posterior run is
     scored on them (``result.holdout``, see ``holdout_scores``). ERT observations only.
+
+    ``checkpoint`` (path, ``.npz``): written after every update; if it exists for the same problem the run resumes after
+    the last completed update (see ``esmda.run_esmda``). The member folders are rebuilt by every forward run.
     """
     config = esmda.ESMDAConfig() if config is None else config
     if config.update_initial_conditions:
@@ -935,7 +939,7 @@ def run_esmda_on_cathy(
         return out
 
     try:
-        result = esmda.run_esmda(param0, forward, obs.data, obs.cov, config, project=project)
+        result = esmda.run_esmda(param0, forward, obs.data, obs.cov, config, project=project, checkpoint=checkpoint)
     finally:
         # keep dict_parm_pert meaningful whatever happens: prior under its own key
         for n in names:

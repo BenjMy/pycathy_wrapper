@@ -707,6 +707,7 @@ class DA(CATHY):
         da_config=None,
         dry_run=False,
         n_assimilate=None,
+        checkpoint=None,
         **kwargs,
     ):
         """Run ES-MDA (ensemble smoother with multiple data assimilation).
@@ -729,6 +730,9 @@ class DA(CATHY):
             Prepare and check everything (ensemble folders, printing times, observations,
             parameters) and return a ``dict`` summary of the run and its cost, without
             simulating anything.
+        checkpoint : str, optional
+            ``.npz`` written after every update; an existing one of the same problem is resumed (a killed run loses
+            at most one pass).
         n_assimilate : int, optional
             Validation period: assimilate only the first ``n_assimilate`` observation times, run the model through all of
             them and score the posterior on the others (``ESMDAResult.holdout``; ERT only).
@@ -759,6 +763,7 @@ class DA(CATHY):
                 da_config=da_config,
                 dry_run=dry_run,
                 n_assimilate=n_assimilate,
+                checkpoint=checkpoint,
                 **kwargs,
             )
 
