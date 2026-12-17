@@ -33,7 +33,8 @@ jobs:
 
       - name: Install gfortran (CATHY is compiled at run time)
         run: |
-          sudo apt-get update
+          # a third-party apt source of the runner image can fail (e.g. packages.microsoft.com 403): do not stop on it
+          sudo apt-get update || echo "apt-get update reported errors, continuing"
           sudo apt-get install -y gfortran liblapack-dev libblas-dev
 
       - name: Install pyCATHY and test requirements
