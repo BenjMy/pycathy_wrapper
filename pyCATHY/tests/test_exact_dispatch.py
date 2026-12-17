@@ -28,7 +28,7 @@ def test_ks_and_porosity_case_insensitive():
     hit = []
     d._update_soil_params_from_perturbations = lambda *a, **k: hit.append(1)
     d.update_archie_parameter = lambda *a, **k: None
-    ctx = type("C", (), {"dict_parm_pert": {}, "update_key": "u", "cycle_nb": 1, "ks": None, "porosity": None})()
+    ctx = type("C", (), {"dict_parm_pert": {}, "update_key": "u", "cycle_nb": 1, "soil": None})()
     for n in ("Ks", "ks", "Porosity"):
         d._update_parameter_member(ctx, n, [n, "0", ""], 0)
     assert len(hit) == 3

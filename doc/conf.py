@@ -73,8 +73,12 @@ project = 'pyCATHY'
 copyright = '2022, B. Mary'
 author = 'B. Mary'
 
-# The full version, including alpha/beta/rc tags
-release = 'v0.1.1'
+# The full version, including alpha/beta/rc tags (read from the installed package)
+try:
+    from importlib.metadata import version as _pkg_version
+    release = _pkg_version("pycathy_wrapper").split("+")[0]
+except Exception:
+    release = "dev"
 
 
 
@@ -205,6 +209,10 @@ sphinx_gallery_conf = {
     "image_scrapers": (DynamicScraper(), "matplotlib"),
     #"image_scrapers": ("pyvista", "matplotlib"),
     'pypandoc': True,
+    # A failing example is reported as a warning instead of stopping the whole
+    # build, so one broken example does not block publishing the docs.
+    # The Examples workflow reports each example's status separately.
+    "only_warn_on_example_error": True,
     "first_notebook_cell": "%matplotlib inline\n"
     "from pyvista import set_plot_theme\n"
     'set_plot_theme("document")\n',
@@ -254,7 +262,7 @@ html_css_files = ["custom.css"]
 
 html_theme_options = {
     "repository_url": "https://github.com/BenjMy/pycathy_wrapper",
-    "repository_branch": "master",
+    "repository_branch": "main",
     "path_to_docs": "doc",
     "launch_buttons": {
         "binderhub_url": "https://mybinder.org",

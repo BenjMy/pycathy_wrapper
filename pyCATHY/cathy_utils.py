@@ -725,9 +725,12 @@ def read_scenario_file(filename, filetype=None):
 
     if filetype.lower() == "toml":
         try:
-            import tomllib
+            import tomllib  # Python >= 3.11
         except ImportError:
-            raise ImportError("Module 'toml' not installed. Use JSON instead.")
+            try:
+                import tomli as tomllib  # Python < 3.11
+            except ImportError:
+                raise ImportError("Reading TOML needs Python >= 3.11 or the 'tomli' package. Use JSON instead.")
         with open(filename, "rb") as f:
             data = tomllib.load(f)
     else:

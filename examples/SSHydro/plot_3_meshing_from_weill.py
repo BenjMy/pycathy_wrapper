@@ -85,7 +85,7 @@ maxdepth = 10
 # -------------------------------------------------------------
 zb = np.linspace(0, maxdepth, 3)
 nstr = len(zb) - 1
-zr = list((np.ones(len(zb))) / (nstr))
+zr = list(np.ones(nstr) / nstr)  # one ratio per layer, summing to 1
 
 
 simu.update_prepo_inputs(

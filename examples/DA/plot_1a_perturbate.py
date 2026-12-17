@@ -93,10 +93,12 @@ print(scenario_df)
 # This step generates ensembles of perturbed parameters according to the scenario.
 from pyCATHY.DA import perturbate
 
+# The project has a single zone, so we apply the scenario without control
+# (the zone scenario above needs a zone map with 2 zones).
 simu.MAXVEG = 1  # Example configuration
 list_pert = perturbate.perturbate(
     simu,
-    scenario_multipleZones['scenario_zone'],
+    scenario['scenario'],
     256  # Ensemble size
 )
 

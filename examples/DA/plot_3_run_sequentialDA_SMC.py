@@ -71,7 +71,7 @@ scenario = {'per_type': [None],
                             ],
              'sampling_type': ['normal'],
              'transf_type':[None],
-             'listUpdateParm': ['St. var.', 'ZROOT'],
+             'listUpdateParm': ['St. var.', 'ZROOT0'],  # Feddes keys are indexed by row: ZROOT0
              'listObAss': ['SMC'],
              }
 

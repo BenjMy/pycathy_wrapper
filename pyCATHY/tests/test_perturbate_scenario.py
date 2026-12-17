@@ -1,6 +1,9 @@
 """perturbate() end to end on a stub simulation (no CATHY run, no mesh)."""
 import pathlib
-import tomllib
+try:
+    import tomllib  # Python >= 3.11
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 
 import numpy as np
 import pandas as pd

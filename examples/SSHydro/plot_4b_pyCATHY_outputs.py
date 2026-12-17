@@ -33,6 +33,8 @@ simu = cathy_tools.CATHY(dirName=path2prj,
 			)
 
 simu.run_preprocessor()
+# build the 3D mesh (output/grid3d), needed to read atmbc and set boundary conditions
+simu.create_mesh_vtk()
 
 
 #%%
