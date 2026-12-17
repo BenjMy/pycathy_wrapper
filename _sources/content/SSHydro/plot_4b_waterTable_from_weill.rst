@@ -144,14 +144,14 @@ if you add True to verbose, the processor log will be printed in the window shel
     👟 Run preprocessor
     🔄 Update parm file 
     🛠  Recompile src files [5s]
-    🍳 gfortran compilation [12s]
+    🍳 gfortran compilation [13s]
     ✅ Compilation successful!
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:111: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x70421f9c6830>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x74b3cc2323b0>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [33s]
-    🍳 gfortran compilation [41s]
+    🛠  Recompile src files [32s]
+    🍳 gfortran compilation [40s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -288,7 +288,7 @@ if you add True to verbose, the processor log will be printed in the window shel
 
  .. code-block:: none
 
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:556: UserWarning: Input line 3 contained no data and will not be counted towards `max_rows=964`.  This differs from the behaviour in NumPy <=1.22 which counted lines rather than rows.  If desired, the previous behaviour can be achieved by using `itertools.islice`.
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:614: UserWarning: Input line 3 contained no data and will not be counted towards `max_rows=964`.  This differs from the behaviour in NumPy <=1.22 which counted lines rather than rows.  If desired, the previous behaviour can be achieved by using `itertools.islice`.
     Please see the 1.23 release notes for an example on how to do this.  If you wish to ignore this warning, use `warnings.filterwarnings`.  This warning is expected to be removed in the future and is given only once per `loadtxt` call.
       dtcoupling = np.loadtxt(dtcoupling_file, skiprows=2, max_rows=2 + nstep)
 
@@ -369,7 +369,7 @@ simu.show_input(prop="root_map")
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 41.572 seconds)
+   **Total running time of the script:** (0 minutes 40.706 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_waterTable_from_weill.py:

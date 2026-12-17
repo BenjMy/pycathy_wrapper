@@ -244,8 +244,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -520,8 +520,30 @@
 <h1>plotters.cathy_plots.DA_plot_time_dynamic<a class="headerlink" href="#plotters-cathy-plots-da-plot-time-dynamic" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="plotters.cathy_plots.DA_plot_time_dynamic">
-<span class="sig-prename descclassname"><span class="pre">plotters.cathy_plots.</span></span><span class="sig-name descname"><span class="pre">DA_plot_time_dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">DA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'psi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes_of_interest</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">savefig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/plotters/cathy_plots.html#DA_plot_time_dynamic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#plotters.cathy_plots.DA_plot_time_dynamic" title="Link to this definition">#</a></dt>
-<dd><p>Plot result of Data Assimilation: state estimation evolution over the time</p>
+<span class="sig-prename descclassname"><span class="pre">plotters.cathy_plots.</span></span><span class="sig-name descname"><span class="pre">DA_plot_time_dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">DA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'psi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes_of_interest</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">savefig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pyCATHY/plotters/cathyDA_plots.html#DA_plot_time_dynamic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#plotters.cathy_plots.DA_plot_time_dynamic" title="Link to this definition">#</a></dt>
+<dd><p>Plot result of Data Assimilation: state estimation evolution over the time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>DA</strong> (<em>pd.DataFrame</em>) – DA dataframe (<code class="docutils literal notranslate"><span class="pre">results['df_DA']</span></code>).</p></li>
+<li><p><strong>state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <code class="docutils literal notranslate"><span class="pre">&quot;psi&quot;</span></code> (pressure head) or <code class="docutils literal notranslate"><span class="pre">&quot;sw&quot;</span></code> (water saturation).</p></li>
+<li><p><strong>nodes_of_interest</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>) – Node ids to plot.</p></li>
+<li><p><strong>savefig</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Save the figure to <code class="docutils literal notranslate"><span class="pre">kwargs['savename']</span> <span class="pre">+</span> <span class="pre">'.png'</span></code>.</p></li>
+<li><p><strong>legend</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Draw the legend (as <code class="docutils literal notranslate"><span class="pre">DataFrame.plot</span></code> did).</p></li>
+<li><p><strong>**kwargs</strong> – <p><code class="docutils literal notranslate"><span class="pre">ax</span></code>, <code class="docutils literal notranslate"><span class="pre">start_date</span></code> (+ <code class="docutils literal notranslate"><span class="pre">atmbc_times</span></code>) to plot against dates, <code class="docutils literal notranslate"><span class="pre">keytime</span></code>,
+<code class="docutils literal notranslate"><span class="pre">colors_minmax</span></code>, <code class="docutils literal notranslate"><span class="pre">savename</span></code>; the rest goes to <code class="docutils literal notranslate"><span class="pre">prepare_DA_plot_time_dynamic</span></code>.
+Extra options (not forwarded):</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">solution</span></code>: reference curve drawn in red and labelled, either a
+<code class="docutils literal notranslate"><span class="pre">pd.Series</span></code> indexed by date or an <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> tuple.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solution_label</span></code>: its legend label (default <code class="docutils literal notranslate"><span class="pre">&quot;solution&quot;</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">date_format</span></code>: apply <code class="xref py py-func docutils literal notranslate"><span class="pre">format_date_axis</span></code> when plotting against
+dates (default <code class="docutils literal notranslate"><span class="pre">True</span></code>; <code class="docutils literal notranslate"><span class="pre">False</span></code> to keep matplotlib’s default).</p></li>
+</ul>
+</p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 </section>

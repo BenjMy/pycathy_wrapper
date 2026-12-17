@@ -829,7 +829,7 @@ Mapping atmbc from Earth Observation xarray dataset
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
     🛠  Recompile src files [26s]
-    🍳 gfortran compilation [33s]
+    🍳 gfortran compilation [34s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -81025,7 +81025,7 @@ Mapping atmbc from Earth Observation xarray dataset
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (7 minutes 15.781 seconds)
+   **Total running time of the script:** (6 minutes 25.779 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4_map_from_ET_EO.py:

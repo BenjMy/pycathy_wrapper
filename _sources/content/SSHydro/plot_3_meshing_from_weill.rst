@@ -475,7 +475,7 @@ the dimension of the mesh is squared (20,20)
 
     🔄 Update parm file 
     🛠  Recompile src files [5s]
-    🍳 gfortran compilation [12s]
+    🍳 gfortran compilation [13s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -523,7 +523,7 @@ the dimension of the mesh is squared (20,20)
     # -------------------------------------------------------------
     zb = np.linspace(0, maxdepth, 3)
     nstr = len(zb) - 1
-    zr = list((np.ones(len(zb))) / (nstr))
+    zr = list(np.ones(nstr) / nstr)  # one ratio per layer, summing to 1
 
 
     simu.update_prepo_inputs(
@@ -540,20 +540,31 @@ the dimension of the mesh is squared (20,20)
     simu.create_mesh_vtk(verbose=False)
 
 
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_005.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_005.png
+   :class: sphx-glr-single-img
+
+
 .. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
+ .. code-block:: none
 
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_3_meshing_from_weill.py", line 102, in <module>
-        simu.create_mesh_vtk(verbose=False)
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 4689, in create_mesh_vtk
-        self.run_processor(IPRT1=3, verbose=verbose)
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 848, in run_processor
-        self.run_processor(IPRT1=3)
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 839, in run_processor
-        raise RuntimeError(
-    RuntimeError: Failed to read output/grid3d after retrying run_processor(IPRT1=3) once. Not retrying again to avoid an infinite recompile/run loop - see the CATHY stdout/stderr above, and confirm output/grid3d is actually produced by this run configuration.
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+    🍳 gfortran compilation
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [18s]
+    🍳 gfortran compilation [26s]
+    ✅ Compilation successful!
+    👟 Run processor
 
 
 
@@ -567,6 +578,20 @@ the dimension of the mesh is squared (20,20)
 
     mesh2plot = pv.read(meshfile)
     mesh2plot.plot(show_edges=True, show_axes=True, show_bounds=True)
+
+
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_006.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_006.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 
@@ -596,6 +621,341 @@ the dimension of the mesh is squared (20,20)
     simu.update_parm(TRAFLAG=0)
     simu.create_mesh_vtk(verbose=True)
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    [0.1        0.11787686 0.13894955 0.16378937 0.19306977 0.22758459
+     0.26826958 0.31622777 0.37275937 0.43939706 0.51794747 0.61054023
+     0.71968567 0.8483429  1.        ]
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🍳 gfortran compilation
+    👟 Run preprocessor
+
+     wbb...
+
+     searching the dtm_13.val input file...
+     assigned nodata value =  -9999.0000000000000     
+
+     number of processed cells =         400
+
+     ...wbb completed
+
+     rn...
+     csort I...
+     ...completed
+
+     depit...
+     dem modifications =            0
+     dem modifications =            0 (total)
+     ...completed
+
+     csort II...
+     ...completed
+
+     cca...
+
+     contour curvature threshold value =    9.99999996E+11
+     ...completed
+
+     smean...
+     mean (min,max) facet slope =  0.052056253 ( 0.020000000, 0.053851648)
+     ...completed
+
+     dsf...
+     the drainage direction of the outlet cell (           8 ) is used
+     ...completed
+
+     hg...
+     ...completed
+
+     saving the data in the basin_b/basin_i files...
+
+     ...rn completed
+
+     mrbb...
+
+
+     Select the header type:
+     0) None
+     1) ESRI ascii file
+     2) GRASS ascii file
+     (Ctrl C to exit)
+
+     -> 
+     Select the nodata value:
+     (Ctrl C to exit)
+
+     -> 
+     Select the pointer system:
+     1) HAP system
+     2) Arc/Gis system
+     (Ctrl C to exit)
+
+     ->  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dem file
+
+     min value = 0.335000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.667500E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     lakes_map file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     zone file
+
+     min value =     1
+     max value =     1
+     number of cells =   400
+     mean value =     1.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_1 file
+
+     min value = 0.515524E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.607575E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_2 file
+
+     min value = 0.000000E+00
+     max value = 0.484476E+00
+     number of cells =   400
+     mean value = 0.392425E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_1 file
+
+     min value =     4
+     max value =     8
+     number of cells =   400
+     mean value =     4.200000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_2 file
+
+     min value =     0
+     max value =     9
+     number of cells =   400
+     mean value =     6.792500
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     A_inflow file
+
+     min value = 0.000000000000E+00
+     max value = 0.997499787031E+02
+     number of cells =   400
+     mean value = 0.388447785378E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_1 file
+
+     min value = 0.200000E-01
+     max value = 0.500000E-01
+     number of cells =   400
+     mean value = 0.485000E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_2 file
+
+     min value = 0.000000E+00
+     max value = 0.494975E-01
+     number of cells =   400
+     mean value = 0.400930E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_1 file
+
+     min value = 0.500000E+00
+     max value = 0.500000E+00
+     number of cells =   400
+     mean value = 0.500000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_2 file
+
+     min value = 0.000000E+00
+     max value = 0.707107E+00
+     number of cells =   400
+     mean value = 0.572757E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_1 file
+
+     min value = 0.240040E+02
+     max value = 0.240040E+02
+     number of cells =   400
+     mean value = 0.240040E+02
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.240040E+02
+     number of cells =   400
+     mean value = 0.194432E+02
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf file
+
+     min value = 0.100000E+01
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.100000E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.810000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_b1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   400
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_y1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   400
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_hcID file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_q_output file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_nrc file
+
+     min value = 0.100000E+01
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.100000E+01
+
+     writing the output file...
+
+     ...mrbb completed
+
+     bb2shp...
+
+     writing file river_net.shp
+
+    Note: The following floating-point exceptions are signalling: 
+    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+    🔄 Update parm file 
+    🛠  Recompile src files [31s]
+    🍳 gfortran compilation [39s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 134-142
 
 .. code-block:: Python
@@ -605,6 +965,20 @@ the dimension of the mesh is squared (20,20)
 
     mesh2plot = pv.read(meshfile)
     mesh2plot.plot(show_edges=True, show_axes=True, show_bounds=True)
+
+
+
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_007.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_007.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 
@@ -619,6 +993,24 @@ the dimension of the mesh is squared (20,20)
     )
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 149-153
 
 .. code-block:: Python
@@ -626,6 +1018,18 @@ the dimension of the mesh is squared (20,20)
     simu.update_dem_parameters(
                                 delta_x=2,
                                 )
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update dem_parameters file 
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 154-162
@@ -641,6 +1045,338 @@ the dimension of the mesh is squared (20,20)
     simu.create_mesh_vtk(verbose=True)
 
 
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_008.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_008.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🍳 gfortran compilation
+    👟 Run preprocessor
+
+     wbb...
+
+     searching the dtm_13.val input file...
+     assigned nodata value =  -9999.0000000000000     
+
+     number of processed cells =         400
+
+     ...wbb completed
+
+     rn...
+     csort I...
+     ...completed
+
+     depit...
+     dem modifications =            0
+     dem modifications =            0 (total)
+     ...completed
+
+     csort II...
+     ...completed
+
+     cca...
+
+     contour curvature threshold value =    9.99999996E+11
+     ...completed
+
+     smean...
+     mean (min,max) facet slope =  0.052056253 ( 0.020000000, 0.053851648)
+     ...completed
+
+     dsf...
+     the drainage direction of the outlet cell (           8 ) is used
+     ...completed
+
+     hg...
+     ...completed
+
+     saving the data in the basin_b/basin_i files...
+
+     ...rn completed
+
+     mrbb...
+
+
+     Select the header type:
+     0) None
+     1) ESRI ascii file
+     2) GRASS ascii file
+     (Ctrl C to exit)
+
+     -> 
+     Select the nodata value:
+     (Ctrl C to exit)
+
+     -> 
+     Select the pointer system:
+     1) HAP system
+     2) Arc/Gis system
+     (Ctrl C to exit)
+
+     ->  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dem file
+
+     min value = 0.335000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.667500E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     lakes_map file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     zone file
+
+     min value =     1
+     max value =     1
+     number of cells =   400
+     mean value =     1.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_1 file
+
+     min value = 0.515524E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.607575E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_2 file
+
+     min value = 0.000000E+00
+     max value = 0.484476E+00
+     number of cells =   400
+     mean value = 0.392425E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_1 file
+
+     min value =     4
+     max value =     8
+     number of cells =   400
+     mean value =     4.200000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_2 file
+
+     min value =     0
+     max value =     9
+     number of cells =   400
+     mean value =     6.792500
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     A_inflow file
+
+     min value = 0.000000000000E+00
+     max value = 0.997499787031E+02
+     number of cells =   400
+     mean value = 0.388447785378E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_1 file
+
+     min value = 0.200000E-01
+     max value = 0.500000E-01
+     number of cells =   400
+     mean value = 0.485000E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_2 file
+
+     min value = 0.000000E+00
+     max value = 0.494975E-01
+     number of cells =   400
+     mean value = 0.400930E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_1 file
+
+     min value = 0.500000E+00
+     max value = 0.500000E+00
+     number of cells =   400
+     mean value = 0.500000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_2 file
+
+     min value = 0.000000E+00
+     max value = 0.707107E+00
+     number of cells =   400
+     mean value = 0.572757E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_1 file
+
+     min value = 0.240040E+02
+     max value = 0.240040E+02
+     number of cells =   400
+     mean value = 0.240040E+02
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.240040E+02
+     number of cells =   400
+     mean value = 0.194432E+02
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf file
+
+     min value = 0.100000E+01
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.100000E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.810000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_b1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   400
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_y1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   400
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_hcID file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_q_output file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_nrc file
+
+     min value = 0.100000E+01
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.100000E+01
+
+     writing the output file...
+
+     ...mrbb completed
+
+     bb2shp...
+
+     writing file river_net.shp
+
+    Note: The following floating-point exceptions are signalling: 
+    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+    🔄 Update parm file 
+    🛠  Recompile src files [45s]
+    🍳 gfortran compilation [52s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 163-172
 
 .. code-block:: Python
@@ -650,6 +1386,20 @@ the dimension of the mesh is squared (20,20)
 
     mesh2plot = pv.read(meshfile)
     mesh2plot.plot(show_edges=True, show_axes=True, show_bounds=True)
+
+
+
+
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_009.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_009.png
+   :class: sphx-glr-single-img
+
+
 
 
 
@@ -679,6 +1429,346 @@ the new dimension of the mesh is rectangle (10,20)
     simu.show_input(prop="dem", ax=ax)
     simu.create_mesh_vtk(verbose=True)
 
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_010.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_010.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    DEM shape is (10, 20)
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🍳 gfortran compilation
+    👟 Run preprocessor
+
+     wbb...
+
+     searching the dtm_13.val input file...
+     assigned nodata value =  -9999.0000000000000     
+
+     number of processed cells =         200
+
+     ...wbb completed
+
+     rn...
+     csort I...
+     ...completed
+
+     depit...
+     dem modifications =            0
+     dem modifications =            0 (total)
+     ...completed
+
+     csort II...
+     ...completed
+
+     cca...
+
+     contour curvature threshold value =    9.99999996E+11
+     ...completed
+
+     smean...
+     mean (min,max) facet slope =  0.050445386 ( 0.020000000, 0.053851648)
+     ...completed
+
+     dsf...
+     the drainage direction of the outlet cell (           8 ) is used
+     ...completed
+
+     hg...
+     ...completed
+
+     saving the data in the basin_b/basin_i files...
+
+     ...rn completed
+
+     mrbb...
+
+
+     Select the header type:
+     0) None
+     1) ESRI ascii file
+     2) GRASS ascii file
+     (Ctrl C to exit)
+
+     -> 
+     Select the nodata value:
+     (Ctrl C to exit)
+
+     -> 
+     Select the pointer system:
+     1) HAP system
+     2) Arc/Gis system
+     (Ctrl C to exit)
+
+     ->  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dem file
+
+     min value = 0.585000E+00
+     max value = 0.100000E+01
+     number of cells =   200
+     mean value = 0.792500E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     lakes_map file
+
+     min value =     0
+     max value =     0
+     number of cells =   200
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     zone file
+
+     min value =     1
+     max value =     1
+     number of cells =   200
+     mean value =     1.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_1 file
+
+     min value = 0.515524E+00
+     max value = 0.100000E+01
+     number of cells =   200
+     mean value = 0.651177E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_2 file
+
+     min value = 0.000000E+00
+     max value = 0.484476E+00
+     number of cells =   200
+     mean value = 0.348823E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_1 file
+
+     min value =     4
+     max value =     8
+     number of cells =   200
+     mean value =     4.400000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_2 file
+
+     min value =     0
+     max value =     9
+     number of cells =   200
+     mean value =     6.885000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     A_inflow file
+
+     min value = 0.000000000000E+00
+     max value = 0.497499945034E+02
+     number of cells =   200
+     mean value = 0.305322909355E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_1 file
+
+     min value = 0.200000E-01
+     max value = 0.500000E-01
+     number of cells =   200
+     mean value = 0.470000E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_2 file
+
+     min value = 0.000000E+00
+     max value = 0.494975E-01
+     number of cells =   200
+     mean value = 0.356382E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_1 file
+
+     min value = 0.500000E+00
+     max value = 0.500000E+00
+     number of cells =   200
+     mean value = 0.500000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_2 file
+
+     min value = 0.000000E+00
+     max value = 0.707107E+00
+     number of cells =   200
+     mean value = 0.509117E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_1 file
+
+     min value = 0.240040E+02
+     max value = 0.240040E+02
+     number of cells =   200
+     mean value = 0.240040E+02
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.240040E+02
+     number of cells =   200
+     mean value = 0.172829E+02
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf file
+
+     min value = 0.100000E+01
+     max value = 0.100000E+01
+     number of cells =   200
+     mean value = 0.100000E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.100000E+01
+     number of cells =   200
+     mean value = 0.720000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_b1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   200
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_y1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   200
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_hcID file
+
+     min value =     0
+     max value =     0
+     number of cells =   200
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_q_output file
+
+     min value =     0
+     max value =     0
+     number of cells =   200
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_nrc file
+
+     min value = 0.100000E+01
+     max value = 0.100000E+01
+     number of cells =   200
+     mean value = 0.100000E+01
+
+     writing the output file...
+
+     ...mrbb completed
+
+     bb2shp...
+
+     writing file river_net.shp
+
+    Note: The following floating-point exceptions are signalling: 
+    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+    🔄 Update parm file 
+    🛠  Recompile src files [58s]
+    🍳 gfortran compilation [65s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 190-200
 
 .. code-block:: Python
@@ -694,6 +1784,20 @@ the new dimension of the mesh is rectangle (10,20)
 
 
 
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_011.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_011.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 201-207
 
 .. code-block:: Python
@@ -703,6 +1807,20 @@ the new dimension of the mesh is rectangle (10,20)
 
     mesh2plot = pv.read(meshfile)
     mesh2plot.plot(show_edges=True, show_axes=True, show_bounds=True)
+
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_012.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_012.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 208-222
@@ -724,6 +1842,39 @@ the new dimension of the mesh is rectangle (10,20)
     simu.show_input(prop="dem", ax=ax)
     simu.create_mesh_vtk(verbose=False)
 
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_013.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_013.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🍳 gfortran compilation
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [71s]
+    🍳 gfortran compilation [79s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 223-229
 
 .. code-block:: Python
@@ -733,6 +1884,20 @@ the new dimension of the mesh is rectangle (10,20)
 
     mesh2plot = pv.read(meshfile)
     mesh2plot.plot(show_edges=True, show_axes=True, show_bounds=True)
+
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_014.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_014.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 230-245
@@ -755,6 +1920,39 @@ the new dimension of the mesh is rectangle (10,20)
     simu.show_input(prop="dem", ax=ax)
     simu.create_mesh_vtk(verbose=False)
 
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_015.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_015.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🍳 gfortran compilation
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [84s]
+    🍳 gfortran compilation [91s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 246-255
 
 .. code-block:: Python
@@ -769,6 +1967,20 @@ the new dimension of the mesh is rectangle (10,20)
 
 
 
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_016.png
+   :alt: plot 3 meshing from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3_meshing_from_weill_016.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 256-258
 
 .. code-block:: Python
@@ -777,9 +1989,15 @@ the new dimension of the mesh is rectangle (10,20)
     #simu.run_processor(IPRT1=2, verbose=True)
 
 
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 33.163 seconds)
+   **Total running time of the script:** (1 minutes 32.448 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_weill.py:

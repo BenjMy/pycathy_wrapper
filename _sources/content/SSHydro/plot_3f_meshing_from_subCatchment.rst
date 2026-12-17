@@ -671,7 +671,7 @@ meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.480 seconds)
+   **Total running time of the script:** (0 minutes 19.864 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3f_meshing_from_subCatchment.py:

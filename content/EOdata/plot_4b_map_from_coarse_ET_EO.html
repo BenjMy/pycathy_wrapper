@@ -240,8 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -922,7 +922,7 @@ IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
 🔄 Update parm file
 🛠  Recompile src files [5s]
-🍳 gfortran compilation [12s]
+🍳 gfortran compilation [11s]
 ✅ Compilation successful!
 👟 Run processor
 
@@ -1100,8 +1100,8 @@ Single value detected for ic ==&gt; assumming it homogeneous
 ['Adjusting NPRT with respect to time of interests requested\n']
 ────────────────────────────────────────────────────────────────────────────────
 🔄 Update parm file
-🛠  Recompile src files [26s]
-🍳 gfortran compilation [33s]
+🛠  Recompile src files [24s]
+🍳 gfortran compilation [30s]
 ✅ Compilation successful!
 👟 Run processor
 
@@ -73941,33 +73941,33 @@ At line 60 of file sfvnxt.f (unit = 16, file = './input/sfbc')
 Fortran runtime error: End of file
 
 Error termination. Backtrace:
-#0  0x79bc22c2a454 in ???
-#1  0x79bc22c2b1f1 in ???
-#2  0x79bc22f47a2b in ???
-#3  0x79bc22f3f382 in ???
-#4  0x79bc22f402a8 in ???
-#5  0x5640576088d8 in sfvnxt_
-#6  0x56405760f647 in MAIN__
-#7  0x564057618c5b in main
+#0  0x7a98a062a454 in ???
+#1  0x7a98a062b1f1 in ???
+#2  0x7a98a0947a2b in ???
+#3  0x7a98a093f382 in ???
+#4  0x7a98a09402a8 in ???
+#5  0x5c946aee98d8 in sfvnxt_
+#6  0x5c946aef0647 in MAIN__
+#7  0x5c946aef9c5b in main
 
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py:814: UserWarning: CATHY processor exited with code 2:
+/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py:834: UserWarning: CATHY processor exited with code 2:
 At line 60 of file sfvnxt.f (unit = 16, file = './input/sfbc')
 Fortran runtime error: End of file
 
 Error termination. Backtrace:
-#0  0x79bc22c2a454 in ???
-#1  0x79bc22c2b1f1 in ???
-#2  0x79bc22f47a2b in ???
-#3  0x79bc22f3f382 in ???
-#4  0x79bc22f402a8 in ???
-#5  0x5640576088d8 in sfvnxt_
-#6  0x56405760f647 in MAIN__
-#7  0x564057618c5b in main
+#0  0x7a98a062a454 in ???
+#1  0x7a98a062b1f1 in ???
+#2  0x7a98a0947a2b in ???
+#3  0x7a98a093f382 in ???
+#4  0x7a98a09402a8 in ???
+#5  0x5c946aee98d8 in sfvnxt_
+#6  0x5c946aef0647 in MAIN__
+#7  0x5c946aef9c5b in main
 
   warnings.warn(
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (4 minutes 2.590 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (3 minutes 21.436 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-eodata-plot-4b-map-from-coarse-et-eo-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/20d3a2b8fd18c9b45a003fa7aa385499/plot_4b_map_from_coarse_ET_EO.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_4b_map_from_coarse_ET_EO.ipynb</span></code></a></p>

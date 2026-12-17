@@ -173,23 +173,17 @@ Add a new zone
 
     veg_map = simu.veg_map
     veg_map[2:6, 5:14] = 2
-    simu.update_veg_map(veg_map)
+    simu.update_veg_map(veg_map, maxveg=2)  # two vegetation classes now
     simu.show_input(prop="root_map")
 
 
 
-.. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_002.png
+   :alt: view from top (before extruding)
+   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_002.png
+   :class: sphx-glr-single-img
 
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_2_pyCATHY_inputs.py", line 63, in <module>
-        simu.update_veg_map(veg_map)
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 3848, in update_veg_map
-        self.update_cathyH(MAXVEG=self.MAXVEG)
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 1181, in update_cathyH
-        raise ValueError(
-    ValueError: MAXVEG mismatch: CATHY.H is about to be written with MAXVEG=1, but root_map on disk (/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/weill_exemple_input_plots/input/root_map) requires NVEG=2 (max vegetation class id inside the valid DEM domain). Writing CATHY.H now would desync it from the SOIL table and crash the Fortran run at the IVGHU read. Call update_veg_map(..., maxveg=2) (or pass MAXVEG=2 explicitly here) before regenerating CATHY.H.
 
 
 
@@ -221,6 +215,12 @@ Feddes is a dictionnary with 6 entries, and for each a list
     # simu.show_input(prop='soil', yprop='ZROOT', layer_nb=12)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 87-96
 
 .. code-block:: Python
@@ -235,12 +235,57 @@ Feddes is a dictionnary with 6 entries, and for each a list
     # Here we can imaging to get a more complexe vegetation map from remote sensing data instead
 
 
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_003.png
+         :alt: plot 2 pyCATHY inputs
+         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_003.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_004.png
+         :alt: view from top (before extruding), layer nb4
+         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_004.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update soil
+    homogeneous soil
+
+    <matplotlib.collections.QuadMesh object at 0x74b3c982ba90>
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 97-100
 
 .. code-block:: Python
 
 
     simu.update_prepo_inputs()
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dem_parameters file 
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 101-103
@@ -255,6 +300,20 @@ error --> number of tretra in grid3d < n of tretra in the mesh (mission one elem
     simu.update_zone()
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 106-110
 
 .. code-block:: Python
@@ -262,6 +321,35 @@ error --> number of tretra in grid3d < n of tretra in the mesh (mission one elem
 
     simu.show_input(prop="soil", yprop="PERMX", layer_nb=1)
     simu.show_input(prop="soil", yprop="POROS", layer_nb=2)
+
+
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_005.png
+         :alt: view from top (before extruding), layer nb1
+         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_005.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_006.png
+         :alt: view from top (before extruding), layer nb2
+         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_006.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <matplotlib.collections.QuadMesh object at 0x74b3c981d310>
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 111-112
@@ -276,6 +364,23 @@ Show layer number 10
     simu.show_input(prop="soil", yprop="VGNCELL", layer_nb=10)
 
 
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_007.png
+   :alt: view from top (before extruding), layer nb10
+   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_007.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <matplotlib.collections.QuadMesh object at 0x74b3c9639190>
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 116-120
 
 .. code-block:: Python
@@ -283,6 +388,18 @@ Show layer number 10
     simu.update_soil()
     df_soil, _ = simu.read_inputs("soil")
     df = simu.read_inputs("soil")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update soil
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 121-127
@@ -294,6 +411,23 @@ Show layer number 10
     zones[5:14, 5:14] = 2
     simu.update_zone(zones)
     simu.show_input(prop="zone")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dem_parameters file 
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 128-130
@@ -314,11 +448,47 @@ or a panda dataframe
     simu.update_soil(SPP_map=SPP_map_2zones)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_2_pyCATHY_inputs.py:134: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment.
+    Such chained assignment never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+    Try using '.loc[row_indexer, col_indexer] = value' instead, to perform the assignment in a single step.
+
+    See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#chained-assignment
+      SPP_map_2zones.xs(2).loc[:,'PERMX'] = 0.000188/5
+    🔄 Update soil
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 139-141
 
 .. code-block:: Python
 
     simu.show_input(prop="soil", yprop="PERMX", layer_nb=2)
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_008.png
+   :alt: view from top (before extruding), layer nb2
+   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_008.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <matplotlib.collections.QuadMesh object at 0x74b3c97c6050>
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 142-143
@@ -328,9 +498,26 @@ or a panda dataframe
     simu.show_input(prop="soil", yprop="PERMX", layer_nb=12)
 
 
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_009.png
+   :alt: view from top (before extruding), layer nb12
+   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_009.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <matplotlib.collections.QuadMesh object at 0x74b3c9553a90>
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.966 seconds)
+   **Total running time of the script:** (0 minutes 1.767 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_2_pyCATHY_inputs.py:

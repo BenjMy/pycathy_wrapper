@@ -239,8 +239,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -592,6 +592,26 @@
 
 
 <span class="c1"># -----------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_soil_table_complete</span><span class="p">(</span><span class="n">SPP_map</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raise if a soil table (DataFrame indexed by (zone, layer)) has a missing value.</span>
+
+<span class="sd">    A missing value would otherwise be written as 'nan' in the soil file (or silently skipped by the</span>
+<span class="sd">    caller): every (zone, layer) row needs the 8 soil properties.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">SPP_map</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="n">SPP_map</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">bad</span><span class="o">.</span><span class="n">any</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">bad</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">SPP_map</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">bad</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)])</span>
+        <span class="n">where</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ix</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="k">else</span> <span class="n">ix</span> <span class="k">for</span> <span class="n">ix</span> <span class="ow">in</span> <span class="n">SPP_map</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">rows</span><span class="p">]]</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"update_soil: the soil table has missing values in </span><span class="si">{</span><span class="n">cols</span><span class="si">}</span><span class="s2"> for (zone, layer) rows </span><span class="si">{</span><span class="n">where</span><span class="p">[:</span><span class="mi">12</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">' ...'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">where</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">. Every row needs a value: give it explicitly (a group of the "</span>
+            <span class="s2">"scenario, or the base table) instead of leaving it empty."</span>
+        <span class="p">)</span>
+
 
 <div class="viewcode-block" id="CATHY">
 <a class="viewcode-back" href="../content/api/generated/cathy_tools.CATHY.html#cathy_tools.CATHY">[docs]</a>
@@ -2819,6 +2839,56 @@
                     <span class="n">plt_CT</span><span class="o">.</span><span class="n">show_atmbc</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">VALUE</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">pass</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_atmbc_components</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">rain</span><span class="p">,</span> <span class="n">etp</span><span class="p">,</span> <span class="n">HSPATM</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">IETO</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Homogeneous atmospheric forcing given as its two components, rain and ETp.</span>
+
+<span class="sd">        CATHY imposes the NET flux at the surface, ``rain - ETp``, so that is what is</span>
+<span class="sd">        written in ``input/atmbc`` (through :meth:`update_atmbc`). Declaring the two parts</span>
+<span class="sd">        as well keeps what the net flux hides, and two things need it:</span>
+
+<span class="sd">        - the ensemble perturbation of rain and ETp *separately*</span>
+<span class="sd">          (``scenario["atmbc_components"]`` of ``pyCATHY.DA.perturbate``): perturbing the</span>
+<span class="sd">          net flux multiplicatively is wrong as soon as it changes sign;</span>
+<span class="sd">        - the ETa operator of the DA (``DA.eta_patch_mode = "mass_balance"``): ``ACT. ETRA``</span>
+<span class="sd">          of ``fort.777`` is the extraction in excess of the rain, so the total actual</span>
+<span class="sd">          evapotranspiration needs the rain and ETp of the window.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        time : array_like</span>
+<span class="sd">            Atmbc times [s] (same convention as :meth:`update_atmbc`).</span>
+<span class="sd">        rain, etp : array_like</span>
+<span class="sd">            Rain and potential evapotranspiration [m/s], one value per time, both &gt;= 0</span>
+<span class="sd">            (``abs`` is taken of ``etp``). ``rain - etp`` is the net flux written.</span>
+<span class="sd">        HSPATM : int</span>
+<span class="sd">            Only 1 (homogeneous in space) is supported.</span>
+<span class="sd">        IETO : int</span>
+<span class="sd">            1 = piecewise constant (default), 0 = linear interpolation.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Passed to :meth:`update_atmbc`.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">HSPATM</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"set_atmbc_components: only homogeneous atmbc (HSPATM=1)"</span><span class="p">)</span>
+        <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="n">rain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="n">etp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">etp</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="n">rain</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="n">etp</span><span class="o">.</span><span class="n">size</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"set_atmbc_components: time (</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">), rain (</span><span class="si">{</span><span class="n">rain</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">) and etp (</span><span class="si">{</span><span class="n">etp</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">) "</span>
+                <span class="s2">"must have the same length"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">rain</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_atmbc_components: rain must be &gt;= 0 [m/s]"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">atmbc_components</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="n">time</span><span class="p">,</span> <span class="s2">"rain"</span><span class="p">:</span> <span class="n">rain</span><span class="p">,</span> <span class="s2">"etp"</span><span class="p">:</span> <span class="n">etp</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update_atmbc</span><span class="p">(</span>
+            <span class="n">HSPATM</span><span class="o">=</span><span class="n">HSPATM</span><span class="p">,</span>
+            <span class="n">IETO</span><span class="o">=</span><span class="n">IETO</span><span class="p">,</span>
+            <span class="n">time</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">time</span><span class="p">),</span>
+            <span class="n">netValue</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">rain</span> <span class="o">-</span> <span class="n">etp</span><span class="p">),</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_record_bc_in_mesh_bounds_df</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">BCtypName</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">no_flow</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Keep self.mesh_bound_cond_df (consumed by show_bc()/plot_mesh_bounds)</span>
@@ -3583,6 +3653,7 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">FP_map</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">FP_map</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_SOIL_defaults</span><span class="p">(</span><span class="n">FP_map_default</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
+        <span class="n">_check_soil_table_complete</span><span class="p">(</span><span class="n">SPP_map</span><span class="p">)</span>
 
         <span class="c1"># check size of the heteregeneity</span>
         <span class="c1"># -----------------------------------</span>
@@ -3599,7 +3670,11 @@
 
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">zone3d</span><span class="o">=</span><span class="n">zone3d</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s1">'nzone'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">SPP_map</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_level_values</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">SPP_map</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s1">'nzone'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">SPP_map</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_level_values</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># dict of lists (one entry per zone): count the zones of the 3D zone map</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s1">'nzone'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">zone3d</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">update_dem_parameters</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">update_cathyH</span><span class="p">(</span><span class="n">MAXZON</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s1">'nzone'</span><span class="p">])</span>
 
@@ -3855,6 +3930,9 @@
             <span class="k">if</span> <span class="n">scf_per_veg</span><span class="p">:</span>
                 <span class="n">values</span><span class="p">[</span><span class="s2">"SCF"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
             <span class="k">if</span> <span class="n">nveg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"veg_map"</span><span class="p">):</span>
+                    <span class="c1"># no vegetation map set yet in this session: read root_map from disk</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">update_veg_map</span><span class="p">()</span>
                 <span class="n">nveg</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">veg_map</span><span class="p">))</span>
 
 
@@ -5231,9 +5309,29 @@
             <span class="n">zones_markers_3d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">zone3d</span>
 
         <span class="k">if</span> <span class="n">zones_markers_3d</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">zones_markers_3d</span> <span class="o">=</span> <span class="p">[]</span>
-            <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s1">'nstr'</span><span class="p">]):</span>
-                <span class="n">zones_markers_3d</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">hapin</span><span class="p">[</span><span class="s2">"M"</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">hapin</span><span class="p">[</span><span class="s2">"N"</span><span class="p">]])</span><span class="o">*</span><span class="n">l</span><span class="p">)</span>
+            <span class="n">nstr</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s1">'nstr'</span><span class="p">])</span>
+            <span class="n">nzone</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'nzone'</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="n">zone2d</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'zone'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="c1"># zone x layer markers: only when the property map has one value</span>
+            <span class="c1"># per (zone, layer) row, ordered zone first then layer (as</span>
+            <span class="c1"># init_soil_SPP_map_df / fill_soil_df). Any other length keeps the</span>
+            <span class="c1"># layer-only markers (e.g. 'ic' with nstr values).</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">nzone</span> <span class="o">&gt;</span> <span class="mi">1</span>
+                <span class="ow">and</span> <span class="n">zone2d</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">zone2d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+                <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">prop_map</span><span class="p">)</span> <span class="o">==</span> <span class="n">nzone</span> <span class="o">*</span> <span class="n">nstr</span>
+            <span class="p">):</span>
+                <span class="n">zone2d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">zone2d</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+                <span class="n">zones_markers_3d</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="p">(</span><span class="n">zone2d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">nstr</span> <span class="o">+</span> <span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstr</span><span class="p">)</span>
+                <span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">zones_markers_3d</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstr</span><span class="p">):</span>
+                    <span class="n">zones_markers_3d</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">hapin</span><span class="p">[</span><span class="s2">"M"</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">hapin</span><span class="p">[</span><span class="s2">"N"</span><span class="p">]])</span><span class="o">*</span><span class="n">l</span>
+                    <span class="p">)</span>
 
         <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">zones_markers_3d</span><span class="p">)</span>
 
@@ -5251,6 +5349,17 @@
 
         <span class="c1"># Get unique markers in the mesh</span>
         <span class="n">unique_markers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mesh_pv_attributes</span><span class="p">[</span><span class="s2">"cell_markers_zone3d"</span><span class="p">])</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">_finite</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">prop_map</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">_finite</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">_finite</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">_finite</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"prop_map for '</span><span class="si">{</span><span class="n">prop_name</span><span class="si">}</span><span class="s2">' contains NaN/inf at positions "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">_finite</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">: some (zone, layer) rows "</span>
+                <span class="s2">"are not defined in the soil table"</span>
+            <span class="p">)</span>
 
         <span class="c1"># Check that the number of properties matches the number of unique markers</span>
         <span class="c1"># print('Skip Error Temporary!')</span>

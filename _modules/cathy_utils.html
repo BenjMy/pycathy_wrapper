@@ -239,8 +239,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../content/DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -1185,9 +1185,12 @@
 
     <span class="k">if</span> <span class="n">filetype</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"toml"</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="kn">import</span><span class="w"> </span><span class="nn">tomllib</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">tomllib</span>  <span class="c1"># Python &gt;= 3.11</span>
         <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"Module 'toml' not installed. Use JSON instead."</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="kn">import</span><span class="w"> </span><span class="nn">tomli</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tomllib</span>  <span class="c1"># Python &lt; 3.11</span>
+            <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"Reading TOML needs Python &gt;= 3.11 or the 'tomli' package. Use JSON instead."</span><span class="p">)</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">tomllib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>

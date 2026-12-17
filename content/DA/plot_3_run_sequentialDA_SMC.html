@@ -66,7 +66,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Read EM dataset observations &amp; assimilate" href="plot_4_EM_DA.html" />
+    <link rel="next" title="Covariance localisation in the EnKF: with and without" href="plot_4_localisation.html" />
     <link rel="prev" title="Read SMC sensors observations to assimilate" href="plot_2_prepare_SMC_obs4DA.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -240,8 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -554,7 +554,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">stacked_data_cov</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">stacked_data_cov</span></a><span class="w">
 </span><span class="c1"># print(np.shape(simuWithDA.stacked_data_cov))</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>(10, 5, 5)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>(13, 3, 3)
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">DEM</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">_</span></a> <span class="o">=</span> <span class="n">simuWithDA</span><span class="o">.</span><span class="n">read_inputs</span><span class="p">(</span><span class="s1">'</span><span class="s1">dem</span><span class="s1">'</span><span class="p">)</span><span class="w">
@@ -582,57 +582,69 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 </span>                            <span class="p">]</span><span class="p">,</span><span class="w">
 </span>             <span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">normal</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>             <span class="s1">'</span><span class="s1">transf_type</span><span class="s1">'</span><span class="p">:</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>             <span class="s1">'</span><span class="s1">listUpdateParm</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">St. var.</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">ZROOT</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">listUpdateParm</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">St. var.</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">ZROOT0</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span>  <span class="c1"># Feddes keys are indexed by row: ZROOT0</span><span class="w">
 </span>             <span class="s1">'</span><span class="s1">listObAss</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">SMC</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>             <span class="p">}</span><span class="w">
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">scenario</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">per_name</span><span class="s1">'</span><span class="p">]</span><span class="w">
 </span><span class="w">
-</span><span class="n">list_pert</span> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate</span><span class="p">(</span><span class="n">simuWithDA</span><span class="p">,</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">list_pert</span></a> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate</span><span class="p">(</span><span class="n">simuWithDA</span><span class="p">,</span><span class="w">
 </span>                                  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">scenario</span></a><span class="p">,</span><span class="w">
 </span>                                  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a><span class="w">
 </span>                                  <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-pytb notranslate"><div class="highlight"><pre><span></span><span class="gt">Traceback (most recent call last):</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_3_run_sequentialDA_SMC.py"</span>, line <span class="m">80</span>, in <span class="n">&lt;module&gt;</span>
-<span class="w">    </span><span class="n">list_pert</span> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate</span><span class="p">(</span><span class="n">simuWithDA</span><span class="p">,</span>
-<span class="w">                </span><span class="pm">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py"</span>, line <span class="m">1067</span>, in <span class="n">perturbate</span>
-<span class="w">    </span><span class="n">check_update_parameters</span><span class="p">(</span><span class="n">list_pert</span><span class="p">,</span> <span class="n">scenario</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"listUpdateParm"</span><span class="p">,</span> <span class="p">[]))</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py"</span>, line <span class="m">345</span>, in <span class="n">check_update_parameters</span>
-<span class="w">    </span><span class="k">raise</span> <span class="n">ScenarioError</span><span class="p">(</span>
-<span class="gr">pyCATHY.DA.scenario.ScenarioError</span>: <span class="n">listUpdateParm names that were not built: 'ZROOT' (did you mean 'ZROOT0'?). Perturbed keys: ['ZROOT0']</span>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update dem_parameters file
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dem_parameters file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+
+                            The parm dictionnary is empty
+                            Falling back to defaults to update CATHYH
+                            This can have consequences !!
+
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting TMAX with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update soil
+homogeneous soil
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">var_per_dict_stacked</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
-</span><span class="k">for</span> <span class="n">dp</span> <span class="ow">in</span> <span class="n">list_pert</span><span class="p">:</span><span class="w">
-</span>    <span class="n">savefig</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">list_pert</span></a><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">savefig</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="w">
 </span>                            <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span><span class="w">
 </span>                            <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">,</span><span class="w">
-</span>                            <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">savefig</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span>                            <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">savefig</span><span class="s1">'</span><span class="p">]</span><span class="w">
 </span>                            <span class="p">)</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.seed.html#numpy.random.seed" title="numpy.random.seed"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span></a><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
 </span>    <span class="c1"># need to call perturbate_var as many times as variable to perturbate</span><span class="w">
 </span>    <span class="c1"># return a dict merging all variable perturbate to parse into prepare_DA</span><span class="w">
-</span>    <span class="n">var_per_dict_stacked</span> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate_parm</span><span class="p">(</span><span class="w">
-</span>                                                    <span class="n">var_per_dict_stacked</span><span class="p">,</span><span class="w">
-</span>                                                    <span class="n">parm</span><span class="o">=</span><span class="n">dp</span><span class="p">,</span><span class="w">
-</span>                                                    <span class="n">type_parm</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">type_parm</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># can also be VAN GENUCHTEN PARAMETERS</span><span class="w">
-</span>                                                    <span class="n">mean</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                                    <span class="n">sd</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">sd</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                                    <span class="n">sampling_type</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                                    <span class="n">ensemble_size</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">ensemble_size</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># size of the ensemble</span><span class="w">
-</span>                                                    <span class="n">per_type</span><span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">per_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                                    <span class="n">savefig</span><span class="o">=</span><span class="n">savefig</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate_parm</span><span class="p">(</span><span class="w">
+</span>                                                    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="p">,</span><span class="w">
+</span>                                                    <span class="n">parm</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">,</span><span class="w">
+</span>                                                    <span class="n">type_parm</span> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">type_parm</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># can also be VAN GENUCHTEN PARAMETERS</span><span class="w">
+</span>                                                    <span class="n">mean</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                                    <span class="n">sd</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">sd</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                                    <span class="n">sampling_type</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                                    <span class="n">ensemble_size</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">ensemble_size</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># size of the ensemble</span><span class="w">
+</span>                                                    <span class="n">per_type</span><span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">per_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                                    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">savefig</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">savefig</span></a><span class="w">
 </span>                                                    <span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="w">
-</span><span class="n">atmbc_times</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-method reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.MultiIndex.get_level_values.html#pandas.MultiIndex.get_level_values" title="pandas.MultiIndex.get_level_values"><span class="n">data_measure_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_level_values</span></a><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to_list</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">atmbc_times</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-method reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.MultiIndex.get_level_values.html#pandas.MultiIndex.get_level_values" title="pandas.MultiIndex.get_level_values"><span class="n">data_measure_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_level_values</span></a><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to_list</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">simuWithDA</span><span class="o">.</span><span class="n">update_atmbc</span><span class="p">(</span><span class="n">HSPATM</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">IETO</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
-</span>                        <span class="n">time</span><span class="o">=</span><span class="n">atmbc_times</span><span class="p">,</span><span class="w">
-</span>                        <span class="n">netValue</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">atmbc_times</span><span class="p">)</span><span class="w">
+</span>                        <span class="n">time</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">atmbc_times</span></a><span class="p">,</span><span class="w">
+</span>                        <span class="n">netValue</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">atmbc_times</span></a><span class="p">)</span><span class="w">
 </span>                        <span class="p">)</span><span class="w">
 </span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_3_run_sequentialDA_SMC_001.png" srcset="../../_images/sphx_glr_plot_3_run_sequentialDA_SMC_001.png" alt="Histogram of ZROOT0" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update atmbc
+🔄 Update parm file
+</pre></div>
+</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">simuWithDA</span><span class="o">.</span><span class="n">run_DA_sequential</span><span class="p">(</span><span class="w">
 </span>                              <span class="n">VTKF</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
 </span>                              <span class="n">TRAFLAG</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
@@ -640,10 +652,120 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 </span>                              <span class="n">list_assimilated_obs</span><span class="o">=</span><span class="s1">'</span><span class="s1">all</span><span class="s1">'</span><span class="p">,</span> <span class="c1"># default</span><span class="w">
 </span>                              <span class="n">list_parm2update</span><span class="o">=</span> <span class="p">[</span><span class="s1">'</span><span class="s1">St. var.</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">ZROOT0</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>                              <span class="n">DA_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">enkf_Evensen2009</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                              <span class="n">dict_parm_pert</span><span class="o">=</span><span class="n">var_per_dict_stacked</span><span class="p">,</span><span class="w">
+</span>                              <span class="n">dict_parm_pert</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="p">,</span><span class="w">
 </span>                            <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.857 seconds)</p>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update parm file
+🛠  Recompile src files [1s]
+🍳 gfortran compilation [9s]
+✅ Compilation successful!
+╭─ [DA-PARAM] parameter update settings ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ out-of-bounds handling after analysis : CLIP                                                                                             │
+│ parameters updated per cycle          : 1   (ensemble size 5)                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+🔄 Update parm file
+🛠  Recompile src files [9s]
+🍳 gfortran compilation [17s]
+✅ Compilation successful!
+👟 Run processor
+
+
+ IPRT1=3: Program terminating after output of X, Y, Z coordinate values
+
+
+🍳 gfortran compilation
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [73s]
+🍳 gfortran compilation [81s]
+✅ Compilation successful!
+👟 Run processor
+[DA-PARAM] cycle 1: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 2: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 3: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 4: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 5: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 6: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 7: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 8: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 9: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 10: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 11: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+🔄 Update ic
+[DA-PARAM] cycle 12: parameter update
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+└───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (6 minutes 35.714 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-da-plot-3-run-sequentialda-smc-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/81632c37edd68a2a51d124e454b1b5c6/plot_3_run_sequentialDA_SMC.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_3_run_sequentialDA_SMC.ipynb</span></code></a></p>
@@ -698,11 +820,11 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
       </div>
     </a>
     <a class="right-next"
-       href="plot_4_EM_DA.html"
+       href="plot_4_localisation.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Read EM dataset observations &amp; assimilate</p>
+        <p class="prev-next-title">Covariance localisation in the EnKF: with and without</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

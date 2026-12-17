@@ -244,8 +244,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -720,7 +720,13 @@ with <code class="docutils literal notranslate"><span class="pre">Unknown</span>
 <td><p>ignored</p></td>
 <td><p><strong>scalar only</strong>: one nominal for every row, sampled independently per row (a list fails)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VGP</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rFluid_Archie</span></code>, <code class="docutils literal notranslate"><span class="pre">a_Archie</span></code>, <code class="docutils literal notranslate"><span class="pre">m_Archie</span></code>, <code class="docutils literal notranslate"><span class="pre">n_Archie</span></code></p></td>
+<td><p>Archie law parameters used by the ERT observation operator (not written to CATHY files)</p></td>
+<td><p>none, layers</p></td>
+<td><p>scalar without control; a list with one entry per layer with <code class="docutils literal notranslate"><span class="pre">layers</span></code>. Updated by
+<code class="docutils literal notranslate"><span class="pre">DA.update_archie_parameter</span></code> when named in <code class="docutils literal notranslate"><span class="pre">listUpdateParm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VGP</span></code></p></td>
 <td><p>nothing</p></td>
 <td><ul class="simple">
 <li></li>

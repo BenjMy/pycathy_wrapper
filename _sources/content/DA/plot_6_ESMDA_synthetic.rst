@@ -40,18 +40,11 @@ iterations.
     import numpy as np
 
     from pyCATHY.DA.esmda import ESMDAConfig, compute_alphas, run_esmda
-    from pyCATHY.DA.esmda_plots import plot_esmda_diagnostics
+    from pyCATHY.plotters.esmda_plots import plot_esmda_diagnostics
 
 
 
-.. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
-
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_6_ESMDA_synthetic.py", line 20, in <module>
-        from pyCATHY.DA.esmda_plots import plot_esmda_diagnostics
-    ModuleNotFoundError: No module named 'pyCATHY.DA.esmda_plots'
 
 
 
@@ -81,6 +74,12 @@ A decaying signal ``amplitude * exp(-rate * t)`` observed at 12 times: non-linea
     data = g(np.array([[truth["amplitude"]], [truth["rate"]]]))[:, 0] + sigma * rng.normal(size=t_obs.size)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 41-42
 
 ----------------
@@ -91,6 +90,12 @@ A decaying signal ``amplitude * exp(-rate * t)`` observed at 12 times: non-linea
 
     n_ens = 100
     prior = np.vstack([rng.normal(1.4, 0.6, n_ens), rng.normal(1.1, 0.4, n_ens)])
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 46-49
@@ -106,6 +111,19 @@ then smaller ones. Both satisfy sum(1/alpha) = 1.
     for schedule in ("constant", "geometric"):
         alphas = compute_alphas(4, schedule)
         print(f"{schedule:10s} alphas = {np.round(alphas, 2)}   sum(1/alpha) = {np.sum(1 / alphas):.3f}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    constant   alphas = [4. 4. 4. 4.]   sum(1/alpha) = 1.000
+    geometric  alphas = [7.38 5.17 3.62 2.53]   sum(1/alpha) = 1.000
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 54-58
@@ -145,6 +163,20 @@ With CATHY this is a full simulation of every member; here it is a formula.
         print(f"{name:10s} posterior {row.mean():.3f} +/- {row.std():.3f}   (truth {truth[name]})")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    misfit (reduced chi-square) per forward run: [187.05  15.09   2.17   1.18   1.01]
+    amplitude  posterior 2.010 +/- 0.034   (truth 2.0)
+    rate       posterior 0.815 +/- 0.018   (truth 0.8)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 84-87
 
 -------------
@@ -157,6 +189,17 @@ ensemble of every parameter after each update.
 
     plot_esmda_diagnostics(result, names=list(truth), truth=truth)
     plt.show()
+
+
+
+
+.. image-sg:: /content/DA/images/sphx_glr_plot_6_ESMDA_synthetic_001.png
+   :alt: Data misfit
+   :srcset: /content/DA/images/sphx_glr_plot_6_ESMDA_synthetic_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 91-92
@@ -179,9 +222,20 @@ ensemble of every parameter after each update.
     plt.show()
 
 
+
+.. image-sg:: /content/DA/images/sphx_glr_plot_6_ESMDA_synthetic_002.png
+   :alt: plot 6 ESMDA synthetic
+   :srcset: /content/DA/images/sphx_glr_plot_6_ESMDA_synthetic_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.001 seconds)
+   **Total running time of the script:** (0 minutes 0.242 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_6_ESMDA_synthetic.py:

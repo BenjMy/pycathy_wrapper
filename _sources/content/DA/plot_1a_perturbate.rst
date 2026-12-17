@@ -241,16 +241,18 @@ Apply perturbations to the DA simulation
 ----------------------------------------
 This step generates ensembles of perturbed parameters according to the scenario.
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-116
+.. GENERATED FROM PYTHON SOURCE LINES 94-118
 
 .. code-block:: Python
 
     from pyCATHY.DA import perturbate
 
+    # The project has a single zone, so we apply the scenario without control
+    # (the zone scenario above needs a zone map with 2 zones).
     simu.MAXVEG = 1  # Example configuration
     list_pert = perturbate.perturbate(
         simu,
-        scenario_multipleZones['scenario_zone'],
+        scenario['scenario'],
         256  # Ensemble size
     )
 
@@ -269,25 +271,30 @@ This step generates ensembles of perturbed parameters according to the scenario.
         )
 
 
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
+         :alt: Histogram of ic
+         :srcset: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1a_perturbate_002.png
+         :alt: Histogram of Ks
+         :srcset: /content/DA/images/sphx_glr_plot_1a_perturbate_002.png
+         :class: sphx-glr-multi-img
+
+
 .. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
+ .. code-block:: none
 
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_1a_perturbate.py", line 97, in <module>
-        list_pert = perturbate.perturbate(
-                    ^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py", line 431, in perturbate
-        _, scenario_warnings = _validate(
-                               ^^^^^^^^^^
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 325, in validate_scenario
-        return _finish(errors, warnings, raise_on_error)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 330, in _finish
-        raise ScenarioError("invalid scenario:\n  - " + "\n  - ".join(errors))
-    pyCATHY.DA.scenario.ScenarioError: invalid scenario:
-      - ic: 2 entries in the lists but the model has 1 zones
-      - Ks: 2 entries in the lists but the model has 1 zones
+    scenario: Ks: per_type 'multiplicative' with per_bounds: the bounds limit the sampled FACTOR at sampling time but the PHYSICAL value when the analysed values are clipped; use per_type 'None' (bounds on the physical value) or 'additive'
 
 
 
@@ -295,7 +302,7 @@ This step generates ensembles of perturbed parameters according to the scenario.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.863 seconds)
+   **Total running time of the script:** (0 minutes 1.471 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1a_perturbate.py:

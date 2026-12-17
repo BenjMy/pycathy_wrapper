@@ -113,7 +113,7 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
     dem[-1,-1] = 1-1e-3
 
     simu.update_prepo_inputs(
-        DEM=np.ones(np.shape(dem_mat)),
+        DEM=dem,  # flat DEM with a slightly lower corner, so the preprocessor finds an outlet
         nstr=nstr,
         zratio=zr,
         base=max(zb),
@@ -122,20 +122,352 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
 
 
 
+
+
 .. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
+ .. code-block:: none
 
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_5a_infiltration_withBC.py", line 66, in <module>
-        simu.create_mesh_vtk(verbose=True)
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 4689, in create_mesh_vtk
-        self.run_processor(IPRT1=3, verbose=verbose)
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 851, in run_processor
-        self._check_grid3d_vs_dem(strict=(kwargs.get("IPRT1") == 3))
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 904, in _check_grid3d_vs_dem
-        raise RuntimeError(msg)
-    RuntimeError: grid3d does not match the DEM: found nnod=440, nnod3=7040 but a 20x20 DEM with nstr=15 needs nnod=441, nnod3=7056. output/grid3d is stale, or the preprocessor / processor used different inputs (root_map, hap.in, CATHY.H).
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update dem_parameters file 
+    🍳 gfortran compilation
+    👟 Run preprocessor
+
+     wbb...
+
+     searching the dtm_13.val input file...
+     assigned nodata value =  -9999.0000000000000     
+
+     number of processed cells =         400
+
+     ...wbb completed
+
+     rn...
+     csort I...
+     ...completed
+
+     depit...
+     dem modifications =          396
+     dem modifications =          391
+     dem modifications =          383
+     dem modifications =          372
+     dem modifications =          360
+     dem modifications =          340
+     dem modifications =          326
+     dem modifications =          302
+     dem modifications =          279
+     dem modifications =          258
+     dem modifications =          231
+     dem modifications =          202
+     dem modifications =          163
+     dem modifications =          131
+     dem modifications =           87
+     dem modifications =           43
+     dem modifications =            2
+     dem modifications =            0
+     dem modifications =         4266 (total)
+     ...completed
+
+     csort II...
+     ...completed
+
+     cca...
+
+     contour curvature threshold value =    9.99999996E+11
+     ...completed
+
+     smean...
+     mean (min,max) facet slope =  0.000013697 ( 0.000000092, 0.002000000)
+     ...completed
+
+     dsf...
+     the drainage direction of the outlet cell (           7 ) is used
+     ...completed
+
+     hg...
+     ...completed
+
+     saving the data in the basin_b/basin_i files...
+
+     ...rn completed
+
+     mrbb...
+
+
+     Select the header type:
+     0) None
+     1) ESRI ascii file
+     2) GRASS ascii file
+     (Ctrl C to exit)
+
+     -> 
+     Select the nodata value:
+     (Ctrl C to exit)
+
+     -> 
+     Select the pointer system:
+     1) HAP system
+     2) Arc/Gis system
+     (Ctrl C to exit)
+
+     ->  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dem file
+
+     min value = 0.999000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.999998E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     lakes_map file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     zone file
+
+     min value =     1
+     max value =     1
+     number of cells =   400
+     mean value =     1.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_1 file
+
+     min value = 0.000000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.950000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_w_2 file
+
+     min value = 0.000000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.500000E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_1 file
+
+     min value =     0
+     max value =     8
+     number of cells =   400
+     mean value =     6.080000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_p_outflow_2 file
+
+     min value =     1
+     max value =     9
+     number of cells =   400
+     mean value =     7.665000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     A_inflow file
+
+     min value = 0.000000000000E+00
+     max value = 0.997500000000E+02
+     number of cells =   400
+     mean value = 0.320624995232E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_1 file
+
+     min value = 0.000000E+00
+     max value = 0.200000E-02
+     number of cells =   400
+     mean value = 0.101228E-04
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_local_slope_2 file
+
+     min value = 0.000000E+00
+     max value = 0.141421E-02
+     number of cells =   400
+     mean value = 0.714162E-05
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_1 file
+
+     min value = 0.000000E+00
+     max value = 0.500000E+00
+     number of cells =   400
+     mean value = 0.497500E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_epl_2 file
+
+     min value = 0.000000E+00
+     max value = 0.707107E+00
+     number of cells =   400
+     mean value = 0.576292E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_1 file
+
+     min value = 0.000000E+00
+     max value = 0.240040E+02
+     number of cells =   400
+     mean value = 0.228038E+02
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_kSs1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.240040E+02
+     number of cells =   400
+     mean value = 0.120020E+01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.950000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_Ws1_sf_2 file
+
+     min value = 0.000000E+00
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.500000E-01
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_b1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   400
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_y1_sf file
+
+     min value = 0.000000E+00
+     max value = 0.000000E+00
+     number of cells =   400
+     mean value = 0.000000E+00
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_hcID file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_q_output file
+
+     min value =     0
+     max value =     0
+     number of cells =   400
+     mean value =     0.000000
+
+     writing the output file...
+
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+     dtm_nrc file
+
+     min value = 0.100000E+01
+     max value = 0.100000E+01
+     number of cells =   400
+     mean value = 0.100000E+01
+
+     writing the output file...
+
+     ...mrbb completed
+
+     bb2shp...
+
+     writing file river_net.shp
+
+    Note: The following floating-point exceptions are signalling: 
+    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+    🔄 Update parm file 
+    🛠  Recompile src files [5s]
+    🍳 gfortran compilation [12s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
+
+
 
 
 
@@ -179,6 +511,20 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
 
 
 
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_001.png
+   :alt: plot 5a infiltration withBC
+   :srcset: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 104-115
 
 .. code-block:: Python
@@ -193,6 +539,24 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
                         netValue=[5.5e-06, 0, 0]
                         )
     simu.show_input('atmbc')
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_002.png
+   :alt: atmbc inputs
+   :srcset: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update atmbc
+    🔄 Update parm file 
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 116-117
@@ -211,6 +575,25 @@ This mesh is automatically created when updating with update_nansfneubc()
     print(simu.mesh_bound_cond_df.head())
  
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+       id_node    x     y  ...  xmax_bound  ymax_bound  all_sides
+    0        0  0.0  10.0  ...       False        True       True
+    1        1  0.5  10.0  ...       False        True       True
+    2        2  1.0  10.0  ...       False        True       True
+    3        3  1.5  10.0  ...       False        True       True
+    4        4  2.0  10.0  ...       False        True       True
+
+    [5 rows x 13 columns]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 125-129
 
 .. code-block:: Python
@@ -218,6 +601,12 @@ This mesh is automatically created when updating with update_nansfneubc()
     simu.update_nansfneubc(no_flow=True)
     simu.update_nansfdirbc(no_flow=True)
     simu.update_sfbc(no_flow=True)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 130-134
@@ -229,6 +618,35 @@ This mesh is automatically created when updating with update_nansfneubc()
     cplt.plot_mesh_bounds('nansfdirbc',meshbc, time=0)
 
 
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_003.png
+         :alt: nansfdirbc Time 0, nansfneubc Time 0, sfbc Time 0
+         :srcset: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_003.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_004.png
+         :alt: nansfdirbc Time 0
+         :srcset: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_004.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x74b3cc30a810>
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 135-140
 
 .. code-block:: Python
@@ -237,6 +655,19 @@ This mesh is automatically created when updating with update_nansfneubc()
                    IPOND=0,
                    pressure_head_ini=-15
                    )
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update ic
+    Single value detected for ic ==> assumming it homogeneous
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 141-147
@@ -250,11 +681,4853 @@ This mesh is automatically created when updating with update_nansfneubc()
                         )
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting DTMAX == 2*DELTAT\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update parm file 
+    🛠  Recompile src files [13s]
+    🍳 gfortran compilation [21s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+         nsf  (# of seepage faces)               =      0
+
+
+          TIME STEP:        1    DELTAT:   1.0000E+03    TIME:   1.0000E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8273E+02  5.7386E+01     1   5.24E+01  -5.00E+00  2.306E-05  1.183E-06
+         2  7.9167E+02  6.6869E+01   442   5.19E+01  -1.50E+01  1.719E-01  8.608E-03
+         3  8.2396E+02 -5.1835E+01     1   5.51E-01   5.24E+01  6.418E-01  3.215E-02
+         4  2.5693E+02  2.6486E+01    91   2.15E+01  -4.99E+00  6.192E-02  5.897E-03
+         5  3.0394E+02  3.0042E+01   532   2.09E+01  -9.18E+00  5.767E-02  7.235E-03
+         6  3.0959E+02  2.0980E+01  1998   5.98E+00  -1.50E+01  2.277E-01  2.432E-02
+         7  3.1227E+02  2.3990E+01   243   1.93E+01  -4.70E+00  1.464E-01  1.359E-02
+         8  3.3277E+02  2.8145E+01   684   1.93E+01  -8.81E+00  1.013E-01  8.842E-03
+         9  3.2462E+02 -2.1714E+01   243  -2.43E+00   1.93E+01  1.908E-01  1.952E-02
+        10  2.7202E+02  1.5685E+01  2391   1.02E+00  -1.47E+01  5.528E-02  6.634E-03
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        1    DELTAT:   5.0000E+02    TIME:   5.0000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4700E+02  2.6536E+01     1   2.15E+01  -5.00E+00  1.932E-05  9.901E-07
+         2  4.5607E+02  3.6330E+01   442   2.13E+01  -1.50E+01  9.918E-02  4.984E-03
+         3  5.7331E+02 -3.0892E+01   243  -2.48E+01   6.11E+00  3.652E-01  1.569E-02
+         4  2.1044E+02  1.4637E+01  1659  -3.63E-01  -1.50E+01  4.550E-02  5.581E-03
+         5  2.5610E+02  1.5105E+01   337   1.07E+01  -4.40E+00  5.135E-02  3.549E-03
+         6  4.4824E+02 -2.6395E+01   243  -2.64E+01   1.98E-03  2.047E-01  1.097E-02
+         7  2.5330E+02  1.6785E+01   684  -9.51E+00  -2.63E+01  1.063E-01  1.147E-02
+         8  2.7189E+02  1.5099E+01   832   1.00E-01  -1.50E+01  5.988E-02  4.459E-03
+         9  5.6543E+02 -3.1892E+01   199  -3.19E+01   1.98E-03  1.948E-01  9.712E-03
+        10  3.4461E+02  2.8371E+01   640  -3.42E+00  -3.18E+01  3.349E-02  8.950E-03
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        1    DELTAT:   2.5000E+02    TIME:   2.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.9937E+01  1.1109E+01     1   6.11E+00  -5.00E+00  1.186E-05  6.052E-07
+         2  1.1143E+02  2.1127E+01   442   6.13E+00  -1.50E+01  8.447E-03  1.661E-03
+         3  1.4304E+02  1.6566E+01   464   1.60E+00  -1.50E+01  3.988E-02  5.476E-03
+         4  1.5839E+02  1.5837E+01   486   8.46E-01  -1.50E+01  9.143E-02  1.181E-02
+         5  1.3196E+02  1.5339E+01   508   3.44E-01  -1.50E+01  5.842E-02  8.019E-03
+         6  1.2113E+02  1.4868E+01   530  -1.27E-01  -1.50E+01  5.194E-02  7.764E-03
+         7  8.5710E+01  1.2528E+01   971  -2.47E+00  -1.50E+01  1.882E-03  1.281E-03
+         8  1.2361E+02  1.1919E+01   485  -4.47E-01  -1.24E+01  1.744E-02  2.502E-03
+         9  1.3478E+02  1.5379E+01   442   6.14E+00  -9.24E+00  8.559E-02  8.518E-03
+        10  7.1179E+01  1.2696E+01   883  -4.41E-01  -1.31E+01  3.146E-03  2.042E-03
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        1    DELTAT:   1.2500E+02    TIME:   1.2500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5842E+01  3.3953E+00     1  -1.60E+00  -5.00E+00  3.929E-06  3.389E-07
+         2  1.7268E+00 -7.7552E-01     1  -2.38E+00  -1.60E+00  3.881E-07  2.412E-07
+         3  1.2563E+01 -1.7474E+00   441  -6.75E+00  -5.00E+00  3.774E-06  3.389E-07
+         4  4.0102E-02 -4.0097E-02     1  -2.77E+00  -2.73E+00  5.761E-09  5.761E-09
+         5  1.2558E+01 -1.7474E+00   441  -6.75E+00  -5.00E+00  3.774E-06  3.389E-07
+         6  3.1109E-04  3.2549E-05   882  -1.50E+01  -1.50E+01  2.545E-11  1.343E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:        2    DELTAT:   1.2500E+02    TIME:   2.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.9413E+01  3.8738E+00     2   7.68E-02  -3.80E+00  2.681E-05  1.375E-06
+         2  9.5908E+01  1.5572E+01   442   5.75E-01  -1.50E+01  7.345E-03  1.221E-03
+         3  1.5635E+02 -2.0014E+01   442  -1.94E+01   5.75E-01  2.894E-02  3.163E-03
+         4  2.1560E+01  5.3484E+00   442  -1.41E+01  -1.94E+01  3.426E-06  5.440E-07
+         5  1.3239E+02  1.5094E+01   459   9.52E-02  -1.50E+01  2.026E-02  2.932E-03
+         6  4.4050E+02 -4.1833E+01   442  -4.17E+01   9.53E-02  7.641E-02  7.657E-03
+         7  3.6543E+02  5.4007E+01   442   1.23E+01  -4.17E+01  7.967E-06  1.178E-06
+         8  1.2494E+02  1.5113E+01   928   1.13E-01  -1.50E+01  3.002E-02  8.423E-03
+         9  6.8332E+02 -5.1537E+01   459  -5.15E+01   8.43E-02  7.988E-02  1.073E-02
+        10  8.4673E+02  8.4066E+01   459   3.26E+01  -5.15E+01  5.551E-05  1.879E-05
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        2    DELTAT:   6.2500E+01    TIME:   1.8750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.9707E+01  1.9369E+00     2  -1.86E+00  -3.80E+00  2.681E-05  1.375E-06
+         2  8.1469E+00 -4.4821E-01     2  -2.31E+00  -1.86E+00  1.127E-05  5.711E-07
+         3  9.4681E-01 -1.1303E-01     1  -1.64E+00  -1.52E+00  1.007E-06  7.573E-08
+         4  1.8265E-02 -6.2731E-03     1  -1.64E+00  -1.64E+00  1.387E-08  3.788E-09
+         5  4.1419E-05 -3.1920E-05   442  -1.50E+01  -1.50E+01  1.061E-11  7.890E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        3    DELTAT:   6.2500E+01    TIME:   2.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3543E+01  1.1492E+00   419  -2.36E+00  -3.51E+00  2.681E-05  1.375E-06
+         2  4.3461E+00 -2.1190E-01   397  -2.57E+00  -2.36E+00  8.874E-06  4.522E-07
+         3  3.2147E-01 -2.6350E-02     1  -1.08E+00  -1.05E+00  5.575E-07  3.058E-08
+         4  2.5095E-03 -9.0169E-04   442  -1.50E+01  -1.50E+01  2.878E-09  4.636E-10
+         5  1.6987E-05 -1.2856E-05   442  -1.50E+01  -1.50E+01  2.197E-12  1.049E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        4    DELTAT:   6.2500E+01    TIME:   3.1250E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5088E+01  7.3632E-01   419  -1.85E+00  -2.58E+00  2.681E-05  1.375E-06
+         2  2.5168E+00 -1.2306E-01   397  -1.97E+00  -1.85E+00  7.331E-06  3.745E-07
+         3  1.3415E-01 -1.6643E-02   442  -1.49E+01  -1.49E+01  3.412E-07  1.711E-08
+         4  1.9732E-03 -1.1307E-03   442  -1.49E+01  -1.49E+01  7.465E-10  9.274E-11
+         5  5.3255E-06 -1.6311E-06   442  -1.49E+01  -1.49E+01  8.796E-13  1.338E-13
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        5    DELTAT:   6.2500E+01    TIME:   3.7500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.0235E+01  4.9860E-01   420  -1.91E+00  -2.41E+00  2.680E-05  1.375E-06
+         2  1.5640E+00  8.6747E-02   442  -1.48E+01  -1.49E+01  6.252E-06  3.198E-07
+         3  8.1496E-02 -2.8809E-02   442  -1.48E+01  -1.48E+01  2.223E-07  1.130E-08
+         4  2.3737E-03 -1.2736E-03   442  -1.49E+01  -1.48E+01  3.288E-10  1.059E-10
+         5  1.1715E-05  1.1598E-05   442  -1.49E+01  -1.49E+01  1.401E-12  9.744E-13
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        6    DELTAT:   6.2500E+01    TIME:   4.3750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2555E+00  3.7642E-01   441  -1.78E+00  -2.15E+00  2.678E-05  1.374E-06
+         2  1.0697E+00  1.6082E-01   442  -1.46E+01  -1.48E+01  5.459E-06  2.794E-07
+         3  9.5515E-02 -4.7323E-02   442  -1.46E+01  -1.46E+01  1.506E-07  7.769E-09
+         4  2.5499E-03 -1.0273E-03   442  -1.46E+01  -1.46E+01  3.939E-10  8.786E-11
+         5  2.4782E-05  2.2187E-05   442  -1.46E+01  -1.46E+01  3.250E-12  1.906E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        7    DELTAT:   6.2500E+01    TIME:   5.0000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3421E+00  2.9463E-01   441  -1.52E+00  -1.82E+00  2.675E-05  1.373E-06
+         2  9.1478E-01  2.6448E-01   442  -1.42E+01  -1.44E+01  4.857E-06  2.485E-07
+         3  1.4140E-01 -7.2692E-02   442  -1.42E+01  -1.42E+01  1.042E-07  6.601E-09
+         4  2.3459E-03 -3.4524E-04   460  -1.48E+01  -1.48E+01  4.364E-10  4.085E-11
+         5  2.7558E-05 -1.6298E-05   442  -1.42E+01  -1.42E+01  4.287E-12  1.470E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        8    DELTAT:   6.2500E+01    TIME:   5.6250E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.1245E+00  3.7930E-01   442  -1.39E+01  -1.42E+01  2.670E-05  1.371E-06
+         2  1.0701E+00  3.7662E-01   442  -1.35E+01  -1.39E+01  4.390E-06  2.245E-07
+         3  2.0577E-01 -1.0186E-01   442  -1.36E+01  -1.35E+01  7.440E-08  1.013E-08
+         4  3.3532E-03  2.9087E-03   442  -1.36E+01  -1.36E+01  5.903E-10  3.476E-10
+         5  2.3391E-04 -2.3315E-04   442  -1.36E+01  -1.36E+01  3.260E-11  2.296E-11
+         6  1.5278E-05  1.5273E-05   442  -1.36E+01  -1.36E+01  2.129E-12  1.505E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:        9    DELTAT:   6.2500E+01    TIME:   6.2500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.5205E+00  6.0815E-01   442  -1.30E+01  -1.36E+01  2.662E-05  1.369E-06
+         2  1.4316E+00  4.5542E-01   442  -1.25E+01  -1.30E+01  4.029E-06  2.057E-07
+         3  2.8276E-01 -1.2633E-01   442  -1.27E+01  -1.25E+01  6.051E-08  1.431E-08
+         4  7.3656E-03  7.1002E-03   442  -1.26E+01  -1.27E+01  1.300E-09  9.151E-10
+         5  7.8000E-04 -7.7770E-04   442  -1.26E+01  -1.26E+01  1.232E-10  8.705E-11
+         6  7.2278E-05  7.2251E-05   442  -1.26E+01  -1.26E+01  1.145E-11  8.096E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       10    DELTAT:   6.2500E+01    TIME:   6.8750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6281E+00  8.3784E-01   442  -1.18E+01  -1.26E+01  2.648E-05  1.365E-06
+         2  1.8863E+00  4.6699E-01   442  -1.13E+01  -1.18E+01  3.751E-06  1.910E-07
+         3  3.6527E-01 -1.3664E-01   442  -1.15E+01  -1.13E+01  6.549E-08  1.829E-08
+         4  1.3203E-02  1.1475E-02   442  -1.15E+01  -1.15E+01  2.654E-09  1.702E-09
+         5  1.6262E-03 -1.5927E-03   442  -1.15E+01  -1.15E+01  3.032E-10  2.104E-10
+         6  1.9094E-04  1.9037E-04   442  -1.15E+01  -1.15E+01  3.571E-11  2.519E-11
+         7  2.2931E-05 -2.2920E-05   442  -1.15E+01  -1.15E+01  4.285E-12  3.029E-12
+     CONVERGENCE ACHIEVED IN    7 ITERATIONS
+
+
+          TIME STEP:       11    DELTAT:   3.1250E+01    TIME:   7.1875E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2441E+00  5.2376E-01   442  -1.09E+01  -1.15E+01  2.629E-05  1.358E-06
+         2  5.1669E-01  1.0107E-01   442  -1.08E+01  -1.09E+01  1.640E-06  8.328E-08
+         3  4.5543E-02 -1.5697E-02   442  -1.09E+01  -1.08E+01  1.728E-08  4.322E-09
+         4  1.3078E-03  1.0135E-03   442  -1.09E+01  -1.09E+01  5.167E-10  2.849E-10
+         5  7.7518E-05 -7.4085E-05   442  -1.09E+01  -1.09E+01  3.016E-11  2.037E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       12    DELTAT:   3.1250E+01    TIME:   7.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5702E+00  5.5642E-01   442  -1.03E+01  -1.09E+01  2.616E-05  1.354E-06
+         2  5.7413E-01  9.3440E-02   442  -1.02E+01  -1.03E+01  1.605E-06  8.128E-08
+         3  5.0559E-02 -1.5471E-02   442  -1.02E+01  -1.02E+01  2.046E-08  4.675E-09
+         4  1.5745E-03  1.1148E-03   442  -1.02E+01  -1.02E+01  6.675E-10  3.436E-10
+         5  9.6089E-05 -8.9183E-05   442  -1.02E+01  -1.02E+01  4.079E-11  2.691E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       13    DELTAT:   3.1250E+01    TIME:   7.8125E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9467E+00  5.7408E-01   442  -9.65E+00  -1.02E+01  2.601E-05  1.349E-06
+         2  6.2829E-01  8.3904E-02   442  -9.57E+00  -9.65E+00  1.576E-06  7.957E-08
+         3  5.5239E-02 -1.4835E-02   442  -9.58E+00  -9.57E+00  2.388E-08  4.951E-09
+         4  1.8472E-03  1.1718E-03   442  -9.58E+00  -9.58E+00  8.390E-10  3.985E-10
+         5  1.1385E-04 -1.0093E-04   442  -9.58E+00  -9.58E+00  5.275E-11  3.363E-11
+         6  8.5618E-06  8.3458E-06   442  -9.58E+00  -9.58E+00  4.021E-12  2.783E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       14    DELTAT:   3.1250E+01    TIME:   8.1250E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.3586E+00  5.7739E-01   442  -9.00E+00  -9.58E+00  2.584E-05  1.343E-06
+         2  6.7836E-01  7.6616E-02   460  -1.21E+01  -1.22E+01  1.553E-06  7.814E-08
+         3  5.9420E-02 -1.3905E-02   442  -8.94E+00  -8.93E+00  2.748E-08  5.149E-09
+         4  2.1185E-03  1.1856E-03   442  -8.94E+00  -8.94E+00  1.030E-09  4.469E-10
+         5  1.3076E-04 -1.0842E-04   442  -8.94E+00  -8.94E+00  6.591E-11  4.009E-11
+         6  9.9684E-06  9.5074E-06   442  -8.94E+00  -8.94E+00  5.161E-12  3.518E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       15    DELTAT:   3.1250E+01    TIME:   8.4375E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7940E+00  5.6832E-01   442  -8.37E+00  -8.94E+00  2.565E-05  1.336E-06
+         2  7.2431E-01  7.6148E-02   820  -1.16E+01  -1.16E+01  1.536E-06  7.697E-08
+         3  6.2991E-02 -1.2795E-02   442  -8.32E+00  -8.31E+00  3.121E-08  5.274E-09
+         4  2.3764E-03  1.1623E-03   442  -8.32E+00  -8.32E+00  1.237E-09  4.874E-10
+         5  1.4711E-04 -1.1157E-04   442  -8.32E+00  -8.32E+00  8.025E-11  4.593E-11
+         6  1.1151E-05  1.0255E-05   442  -8.32E+00  -8.32E+00  6.350E-12  4.226E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       16    DELTAT:   3.1250E+01    TIME:   8.7500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2437E+00  5.4950E-01   442  -7.77E+00  -8.32E+00  2.542E-05  1.328E-06
+         2  7.6657E-01  7.3723E-02   460  -1.10E+01  -1.11E+01  1.524E-06  7.602E-08
+         3  6.5920E-02 -1.1606E-02   442  -7.73E+00  -7.72E+00  3.501E-08  5.338E-09
+         4  2.6060E-03  1.1110E-03   442  -7.73E+00  -7.73E+00  1.457E-09  5.194E-10
+         5  1.6294E-04 -1.1089E-04   442  -7.73E+00  -7.73E+00  9.577E-11  5.094E-11
+         6  1.2158E-05  1.0583E-05   442  -7.73E+00  -7.73E+00  7.572E-12  4.867E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       17    DELTAT:   3.1250E+01    TIME:   9.0625E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7018E+00  5.2371E-01   442  -7.20E+00  -7.73E+00  2.518E-05  1.319E-06
+         2  8.0548E-01  6.9692E-02   820  -1.05E+01  -1.05E+01  1.516E-06  7.529E-08
+         3  6.8253E-02 -1.0415E-02   442  -7.17E+00  -7.16E+00  3.887E-08  5.351E-09
+         4  2.7934E-03  1.0408E-03   442  -7.17E+00  -7.17E+00  1.682E-09  5.432E-10
+         5  1.7766E-04 -1.0719E-04   442  -7.17E+00  -7.17E+00  1.123E-10  5.501E-11
+         6  1.3054E-05  1.0542E-05   442  -7.17E+00  -7.17E+00  8.832E-12  5.417E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       18    DELTAT:   3.1250E+01    TIME:   9.3750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1638E+00  5.1021E-01   460  -9.97E+00  -1.05E+01  2.491E-05  1.309E-06
+         2  8.4077E-01  6.5948E-02   841  -1.06E+01  -1.06E+01  1.511E-06  7.473E-08
+         3  7.0090E-02 -9.2738E-03   442  -6.65E+00  -6.64E+00  4.275E-08  5.324E-09
+         4  2.9300E-03  9.5994E-04   442  -6.64E+00  -6.65E+00  1.908E-09  5.596E-10
+         5  1.9031E-04 -1.0138E-04   442  -6.64E+00  -6.64E+00  1.295E-10  5.816E-11
+         6  1.3862E-05  1.0210E-05   442  -6.64E+00  -6.64E+00  1.013E-11  5.864E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       19    DELTAT:   3.1250E+01    TIME:   9.6875E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6255E+00  5.1612E-01   460  -9.40E+00  -9.92E+00  2.462E-05  1.297E-06
+         2  8.7142E-01  6.1460E-02   841  -1.00E+01  -1.01E+01  1.510E-06  7.432E-08
+         3  7.1538E-02 -8.2128E-03   442  -6.16E+00  -6.15E+00  4.665E-08  5.266E-09
+         4  3.0142E-03  8.7495E-04   442  -6.16E+00  -6.16E+00  2.128E-09  5.695E-10
+         5  1.9989E-04 -9.4269E-05   442  -6.16E+00  -6.16E+00  1.470E-10  6.043E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       20    DELTAT:   3.1250E+01    TIME:   1.0000E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0814E+00  5.1362E-01   460  -8.84E+00  -9.35E+00  2.430E-05  1.284E-06
+         2  8.9578E-01  5.6315E-02   841  -9.47E+00  -9.53E+00  1.511E-06  7.403E-08
+         3  7.2673E-02 -7.4833E-03   820  -8.79E+00  -8.78E+00  5.054E-08  5.187E-09
+         4  3.0514E-03  7.9050E-04   442  -5.71E+00  -5.71E+00  2.341E-09  5.740E-10
+         5  2.0579E-04 -8.6534E-05   442  -5.71E+00  -5.71E+00  1.640E-10  6.193E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       21    DELTAT:   3.1250E+01    TIME:   1.0312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5238E+00  5.0391E-01   820  -8.29E+00  -8.79E+00  2.398E-05  1.269E-06
+         2  9.1200E-01  5.0881E-02   841  -8.93E+00  -8.98E+00  1.513E-06  7.382E-08
+         3  7.3521E-02 -6.9895E-03   820  -8.25E+00  -8.24E+00  5.443E-08  5.093E-09
+         4  3.0515E-03  7.0970E-04   442  -5.30E+00  -5.30E+00  2.543E-09  5.742E-10
+         5  2.0787E-04 -7.8665E-05   442  -5.30E+00  -5.30E+00  1.802E-10  6.278E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       22    DELTAT:   3.1250E+01    TIME:   1.0625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9423E+00  4.9400E-01   841  -8.44E+00  -8.93E+00  2.363E-05  1.253E-06
+         2  9.1850E-01  4.7555E-02   838  -1.21E+01  -1.21E+01  1.516E-06  7.365E-08
+         3  7.4056E-02 -6.4621E-03   460  -7.72E+00  -7.72E+00  5.828E-08  4.989E-09
+         4  3.0265E-03  6.3438E-04   442  -4.92E+00  -4.92E+00  2.737E-09  5.711E-10
+         5  2.0647E-04 -7.1005E-05   442  -4.92E+00  -4.92E+00  1.952E-10  6.309E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       23    DELTAT:   3.1250E+01    TIME:   1.0938E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3250E+00  4.8081E-01   841  -7.92E+00  -8.40E+00  2.329E-05  1.235E-06
+         2  9.1435E-01  4.7681E-02   838  -1.17E+01  -1.17E+01  1.518E-06  7.349E-08
+         3  7.4217E-02 -5.9661E-03   841  -7.89E+00  -7.88E+00  6.205E-08  4.879E-09
+         4  2.9872E-03  5.6546E-04   442  -4.57E+00  -4.57E+00  2.922E-09  5.654E-10
+         5  2.0224E-04 -6.3766E-05   442  -4.57E+00  -4.57E+00  2.088E-10  6.296E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       24    DELTAT:   3.1250E+01    TIME:   1.1250E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.6601E+00  4.6327E-01   841  -7.42E+00  -7.89E+00  2.294E-05  1.217E-06
+         2  8.9940E-01  4.7075E-02   838  -1.13E+01  -1.13E+01  1.519E-06  7.331E-08
+         3  7.3938E-02 -5.5034E-03   461  -7.39E+00  -7.39E+00  6.572E-08  4.767E-09
+         4  2.9417E-03  5.0322E-04   442  -4.26E+00  -4.26E+00  3.102E-09  5.578E-10
+         5  1.9598E-04 -5.7068E-05   442  -4.26E+00  -4.26E+00  2.210E-10  6.250E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       25    DELTAT:   3.1250E+01    TIME:   1.1562E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.9367E+00  4.4260E-01   841  -6.95E+00  -7.39E+00  2.259E-05  1.197E-06
+         2  8.7435E-01  4.5802E-02   838  -1.08E+01  -1.09E+01  1.518E-06  7.310E-08
+         3  7.3168E-02 -5.0436E-03   461  -6.92E+00  -6.92E+00  6.923E-08  4.655E-09
+         4  2.8941E-03  4.4754E-04   442  -3.97E+00  -3.97E+00  3.276E-09  5.489E-10
+         5  1.8847E-04 -5.0963E-05   442  -3.97E+00  -3.97E+00  2.318E-10  6.179E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       26    DELTAT:   3.1250E+01    TIME:   1.1875E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.1469E+00  4.1990E-01   841  -6.50E+00  -6.92E+00  2.226E-05  1.177E-06
+         2  8.4055E-01  4.3960E-02   838  -1.04E+01  -1.04E+01  1.515E-06  7.282E-08
+         3  7.1885E-02 -4.5987E-03   841  -6.48E+00  -6.48E+00  7.254E-08  4.544E-09
+         4  2.8453E-03  3.9805E-04   442  -3.70E+00  -3.70E+00  3.447E-09  5.391E-10
+         5  1.8038E-04 -4.5457E-05   442  -3.70E+00  -3.70E+00  2.414E-10  6.089E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       27    DELTAT:   3.1250E+01    TIME:   1.2188E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.2860E+00  4.2141E-01   838  -9.95E+00  -1.04E+01  2.193E-05  1.155E-06
+         2  7.9980E-01  4.1866E-02   859  -1.06E+01  -1.07E+01  1.509E-06  7.247E-08
+         3  7.0100E-02 -4.1766E-03   841  -6.06E+00  -6.06E+00  7.560E-08  4.436E-09
+         4  2.7936E-03  3.5424E-04   442  -3.46E+00  -3.46E+00  3.615E-09  5.287E-10
+         5  1.7221E-04 -4.0530E-05   442  -3.46E+00  -3.46E+00  2.501E-10  5.985E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       28    DELTAT:   3.1250E+01    TIME:   1.2500E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.3530E+00  4.2574E-01   838  -9.49E+00  -9.91E+00  2.162E-05  1.134E-06
+         2  7.5411E-01  4.0403E-02   862  -1.06E+01  -1.07E+01  1.501E-06  7.205E-08
+         3  6.7859E-02 -3.7824E-03   841  -5.68E+00  -5.67E+00  7.840E-08  4.330E-09
+         4  2.7363E-03  3.1557E-04   442  -3.24E+00  -3.24E+00  3.778E-09  5.180E-10
+         5  1.6424E-04 -3.6144E-05   442  -3.24E+00  -3.24E+00  2.579E-10  5.873E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       29    DELTAT:   3.1250E+01    TIME:   1.2812E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.3503E+00  4.2572E-01   838  -9.02E+00  -9.45E+00  2.134E-05  1.111E-06
+         2  7.0549E-01  3.8802E-02   462  -1.02E+01  -1.02E+01  1.491E-06  7.155E-08
+         3  6.5230E-02 -3.4183E-03   841  -5.31E+00  -5.31E+00  8.091E-08  4.228E-09
+         4  2.6710E-03  2.8149E-04   442  -3.04E+00  -3.04E+00  3.935E-09  5.071E-10
+         5  1.5662E-04 -3.2254E-05   442  -3.04E+00  -3.04E+00  2.651E-10  5.754E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       30    DELTAT:   3.1250E+01    TIME:   1.3125E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.2832E+00  4.2174E-01   838  -8.57E+00  -8.99E+00  2.107E-05  1.089E-06
+         2  6.5573E-01  3.6874E-02   462  -9.75E+00  -9.79E+00  1.478E-06  7.098E-08
+         3  6.2296E-02 -3.1368E-03   817  -8.58E+00  -8.57E+00  8.311E-08  4.130E-09
+         4  2.5960E-03  2.5148E-04   442  -2.85E+00  -2.85E+00  4.085E-09  4.963E-10
+         5  1.4934E-04 -2.8811E-05   442  -2.85E+00  -2.85E+00  2.717E-10  5.633E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       31    DELTAT:   3.1250E+01    TIME:   1.3438E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.1590E+00  4.1428E-01   838  -8.12E+00  -8.54E+00  2.082E-05  1.067E-06
+         2  6.0634E-01  3.4737E-02   860  -9.45E+00  -9.49E+00  1.464E-06  7.034E-08
+         3  5.9143E-02 -2.9827E-03   837  -8.14E+00  -8.13E+00  8.501E-08  4.036E-09
+         4  2.5107E-03  2.2505E-04   442  -2.68E+00  -2.68E+00  4.225E-09  4.856E-10
+         5  1.4236E-04 -2.5768E-05   442  -2.68E+00  -2.68E+00  2.778E-10  5.510E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       32    DELTAT:   3.1250E+01    TIME:   1.3750E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.9862E+00  4.0679E-01   859  -8.48E+00  -8.88E+00  2.060E-05  1.045E-06
+         2  5.5848E-01  3.2522E-02   860  -9.02E+00  -9.05E+00  1.448E-06  6.964E-08
+         3  5.5857E-02 -2.8176E-03   837  -7.71E+00  -7.71E+00  8.661E-08  3.973E-09
+         4  2.4158E-03  2.0176E-04   442  -2.52E+00  -2.52E+00  4.355E-09  4.751E-10
+         5  1.3558E-04 -2.3080E-05   442  -2.52E+00  -2.52E+00  2.835E-10  5.388E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       33    DELTAT:   3.1250E+01    TIME:   1.4062E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.7738E+00  4.0217E-01   862  -8.48E+00  -8.88E+00  2.040E-05  1.024E-06
+         2  5.1294E-01  3.0222E-02   860  -8.60E+00  -8.63E+00  1.431E-06  6.890E-08
+         3  5.2515E-02 -2.6466E-03   817  -7.30E+00  -7.30E+00  8.794E-08  3.915E-09
+         4  2.3127E-03  1.8121E-04   442  -2.37E+00  -2.37E+00  4.474E-09  4.649E-10
+         5  1.2894E-04 -2.0705E-05   442  -2.37E+00  -2.37E+00  2.888E-10  5.267E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       34    DELTAT:   3.1250E+01    TIME:   1.4375E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.5307E+00  3.9524E-01   462  -8.06E+00  -8.45E+00  2.022E-05  1.003E-06
+         2  4.7023E-01  2.9088E-02   840  -1.13E+01  -1.14E+01  1.413E-06  6.811E-08
+         3  4.9182E-02 -2.4741E-03   837  -6.90E+00  -6.90E+00  8.900E-08  3.857E-09
+         4  2.2031E-03  1.6307E-04   442  -2.24E+00  -2.24E+00  4.580E-09  4.549E-10
+         5  1.2239E-04 -1.8605E-05   442  -2.24E+00  -2.24E+00  2.936E-10  5.148E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       35    DELTAT:   3.1250E+01    TIME:   1.4688E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2649E+00  3.8582E-01   462  -7.64E+00  -8.03E+00  2.006E-05  9.829E-07
+         2  4.3058E-01  2.8718E-02   840  -1.10E+01  -1.10E+01  1.395E-06  6.730E-08
+         3  4.5911E-02 -2.3034E-03   837  -6.53E+00  -6.52E+00  8.983E-08  3.798E-09
+         4  2.0893E-03  1.4702E-04   442  -2.11E+00  -2.11E+00  4.674E-09  4.452E-10
+         5  1.1592E-04 -1.6748E-05   442  -2.11E+00  -2.11E+00  2.979E-10  5.032E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       36    DELTAT:   3.1250E+01    TIME:   1.5000E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9839E+00  3.7445E-01   860  -7.40E+00  -7.77E+00  1.992E-05  9.635E-07
+         2  3.9403E-01  2.8120E-02   880  -1.06E+01  -1.07E+01  1.376E-06  6.647E-08
+         3  4.2744E-02 -2.1558E-03   859  -6.83E+00  -6.83E+00  9.043E-08  3.740E-09
+         4  1.9734E-03  1.3280E-04   442  -2.00E+00  -2.00E+00  4.755E-09  4.359E-10
+         5  1.0953E-04 -1.5102E-05   442  -2.00E+00  -2.00E+00  3.018E-10  4.919E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       37    DELTAT:   3.1250E+01    TIME:   1.5312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6939E+00  3.6228E-01   860  -7.01E+00  -7.37E+00  1.980E-05  9.448E-07
+         2  3.6049E-01  2.7322E-02   880  -1.03E+01  -1.03E+01  1.357E-06  6.563E-08
+         3  3.9710E-02 -2.0170E-03   860  -6.99E+00  -6.99E+00  9.085E-08  3.681E-09
+         4  1.8572E-03  1.2048E-04   459  -2.95E+00  -2.95E+00  4.825E-09  4.268E-10
+         5  1.0324E-04 -1.3643E-05   442  -1.89E+00  -1.89E+00  3.052E-10  4.809E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       38    DELTAT:   3.1250E+01    TIME:   1.5625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3999E+00  3.4884E-01   860  -6.64E+00  -6.99E+00  1.969E-05  9.269E-07
+         2  3.2980E-01  2.6534E-02   881  -1.02E+01  -1.02E+01  1.339E-06  6.478E-08
+         3  3.6827E-02 -1.8909E-03   860  -6.63E+00  -6.62E+00  9.109E-08  3.624E-09
+         4  1.7425E-03  1.0951E-04   459  -2.79E+00  -2.79E+00  4.883E-09  4.181E-10
+         5  9.7096E-05 -1.2347E-05   442  -1.79E+00  -1.79E+00  3.081E-10  4.703E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       39    DELTAT:   3.1250E+01    TIME:   1.5938E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.1061E+00  3.4367E-01   483  -9.57E+00  -9.91E+00  1.959E-05  9.098E-07
+         2  3.0176E-01  2.5608E-02   881  -9.86E+00  -9.89E+00  1.320E-06  6.393E-08
+         3  3.4109E-02 -1.7668E-03   860  -6.28E+00  -6.27E+00  9.118E-08  3.567E-09
+         4  1.6306E-03  9.9636E-05   799  -2.63E+00  -2.63E+00  4.931E-09  4.097E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:       40    DELTAT:   3.4375E+01    TIME:   1.6281E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3652E+00  3.7797E-01   483  -9.17E+00  -9.55E+00  1.950E-05  8.935E-07
+         2  3.3355E-01  2.9639E-02   881  -9.46E+00  -9.49E+00  1.441E-06  6.974E-08
+         3  4.1676E-02 -2.1743E-03   860  -5.91E+00  -5.91E+00  1.107E-07  4.273E-09
+         4  2.1902E-03  1.3063E-04   459  -2.47E+00  -2.47E+00  6.591E-09  5.342E-10
+         5  1.3462E-04 -1.6067E-05   442  -1.60E+00  -1.60E+00  4.541E-10  6.548E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       41    DELTAT:   3.4375E+01    TIME:   1.6625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0217E+00  3.7660E-01   483  -8.76E+00  -9.14E+00  1.942E-05  8.765E-07
+         2  3.0263E-01  2.8091E-02   881  -9.06E+00  -9.09E+00  1.419E-06  6.874E-08
+         3  3.8220E-02 -2.0048E-03   860  -5.56E+00  -5.56E+00  1.104E-07  4.200E-09
+         4  2.0267E-03  1.1807E-04   459  -2.33E+00  -2.33E+00  6.631E-09  5.228E-10
+         5  1.2501E-04 -1.4488E-05   442  -1.52E+00  -1.52E+00  4.564E-10  6.396E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       42    DELTAT:   3.4375E+01    TIME:   1.6969E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6886E+00  3.7275E-01   483  -8.37E+00  -8.74E+00  1.935E-05  8.605E-07
+         2  2.7465E-01  2.7232E-02   882  -1.06E+01  -1.06E+01  1.398E-06  6.775E-08
+         3  3.5033E-02 -1.8446E-03   860  -5.24E+00  -5.23E+00  1.101E-07  4.130E-09
+         4  1.8726E-03  1.0688E-04   459  -2.19E+00  -2.19E+00  6.660E-09  5.119E-10
+         5  1.1592E-04 -1.3090E-05   442  -1.43E+00  -1.43E+00  4.581E-10  6.250E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       43    DELTAT:   3.4375E+01    TIME:   1.7312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3677E+00  3.6735E-01   881  -8.30E+00  -8.67E+00  1.929E-05  8.453E-07
+         2  2.4930E-01  2.6521E-02   882  -1.02E+01  -1.03E+01  1.377E-06  6.678E-08
+         3  3.2102E-02 -1.6943E-03   860  -4.93E+00  -4.93E+00  1.096E-07  4.067E-09
+         4  1.7282E-03  9.6892E-05   799  -2.07E+00  -2.07E+00  6.678E-09  5.014E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:       44    DELTAT:   3.7812E+01    TIME:   1.7691E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.5362E+00  3.9570E-01   881  -7.88E+00  -8.28E+00  1.924E-05  8.308E-07
+         2  2.7350E-01  3.0978E-02   882  -9.83E+00  -9.86E+00  1.503E-06  7.280E-08
+         3  3.8800E-02 -2.1233E-03   819  -7.55E+00  -7.55E+00  1.324E-07  4.917E-09
+         4  2.2897E-03  1.2673E-04   442  -1.28E+00  -1.28E+00  8.866E-09  6.539E-10
+         5  1.5649E-04 -1.6994E-05   442  -1.28E+00  -1.28E+00  6.678E-10  8.703E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       45    DELTAT:   3.7812E+01    TIME:   1.8069E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1826E+00  3.8596E-01   881  -7.47E+00  -7.86E+00  1.920E-05  8.159E-07
+         2  2.4609E-01  2.9628E-02   882  -9.43E+00  -9.46E+00  1.480E-06  7.168E-08
+         3  3.5239E-02 -2.0021E-03   819  -7.15E+00  -7.14E+00  1.316E-07  4.882E-09
+         4  2.0938E-03  1.1441E-04   442  -1.21E+00  -1.21E+00  8.865E-09  6.397E-10
+         5  1.4368E-04 -1.5308E-05   442  -1.21E+00  -1.21E+00  6.679E-10  8.505E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       46    DELTAT:   3.7812E+01    TIME:   1.8447E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8480E+00  3.7430E-01   881  -7.07E+00  -7.45E+00  1.916E-05  8.017E-07
+         2  2.2158E-01  2.8141E-02   882  -9.03E+00  -9.06E+00  1.457E-06  7.059E-08
+         3  3.2015E-02 -1.8795E-03   879  -6.76E+00  -6.76E+00  1.306E-07  4.845E-09
+         4  1.9148E-03  1.0353E-04   442  -1.15E+00  -1.15E+00  8.855E-09  6.262E-10
+         5  1.3194E-04 -1.3821E-05   442  -1.15E+00  -1.15E+00  6.673E-10  8.316E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       47    DELTAT:   3.7812E+01    TIME:   1.8825E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.5323E+00  3.7110E-01   882  -8.66E+00  -9.03E+00  1.912E-05  7.883E-07
+         2  1.9969E-01  2.6563E-02   882  -8.63E+00  -8.66E+00  1.435E-06  6.953E-08
+         3  2.9098E-02 -1.7577E-03   879  -6.39E+00  -6.38E+00  1.296E-07  4.805E-09
+         4  1.7519E-03  9.3878E-05   442  -1.09E+00  -1.09E+00  8.836E-09  6.131E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:       48    DELTAT:   4.1594E+01    TIME:   1.9241E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6326E+00  4.0227E-01   882  -8.23E+00  -8.64E+00  1.910E-05  7.756E-07
+         2  2.1787E-01  3.0057E-02   882  -8.20E+00  -8.23E+00  1.566E-06  7.580E-08
+         3  3.4880E-02 -2.1648E-03   819  -6.00E+00  -5.99E+00  1.561E-07  5.791E-09
+         4  2.3038E-03  1.2324E-04   442  -1.02E+00  -1.02E+00  1.168E-08  7.998E-10
+         5  1.7580E-04 -1.7928E-05   442  -1.02E+00  -1.02E+00  9.648E-10  1.160E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       49    DELTAT:   4.1594E+01    TIME:   1.9657E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2979E+00  3.9484E-01   882  -7.81E+00  -8.21E+00  1.907E-05  7.623E-07
+         2  1.9512E-01  2.7871E-02   882  -7.78E+00  -7.81E+00  1.541E-06  7.459E-08
+         3  3.1443E-02 -1.9998E-03   881  -5.89E+00  -5.89E+00  1.547E-07  5.733E-09
+         4  2.0959E-03 -1.3068E-04   883  -1.47E+01  -1.47E+01  1.163E-08  7.823E-10
+         5  1.6113E-04  1.8815E-05   883  -1.47E+01  -1.47E+01  9.616E-10  1.134E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       50    DELTAT:   4.1594E+01    TIME:   2.0073E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.9870E+00  3.8510E-01   882  -7.40E+00  -7.79E+00  1.906E-05  7.497E-07
+         2  1.7538E-01  2.5718E-02   882  -7.37E+00  -7.40E+00  1.517E-06  7.347E-08
+         3  2.8374E-02 -1.8639E-03   882  -7.38E+00  -7.37E+00  1.532E-07  5.675E-09
+         4  1.9124E-03 -1.4843E-04   883  -1.46E+01  -1.46E+01  1.158E-08  7.657E-10
+         5  1.4847E-04  2.1369E-05   883  -1.46E+01  -1.46E+01  9.579E-10  1.109E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       51    DELTAT:   4.1594E+01    TIME:   2.0489E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6989E+00  3.7348E-01   882  -7.00E+00  -7.38E+00  1.904E-05  7.376E-07
+         2  1.5851E-01  2.3637E-02   882  -6.98E+00  -7.00E+00  1.494E-06  7.240E-08
+         3  2.5634E-02 -1.7579E-03   882  -6.98E+00  -6.98E+00  1.517E-07  5.616E-09
+         4  1.7524E-03 -1.6765E-04   883  -1.45E+01  -1.45E+01  1.152E-08  7.512E-10
+         5  1.3784E-04  2.4141E-05   883  -1.45E+01  -1.45E+01  9.539E-10  1.086E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       52    DELTAT:   4.1594E+01    TIME:   2.0905E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4328E+00  3.6037E-01   882  -6.62E+00  -6.98E+00  1.903E-05  7.260E-07
+         2  1.4446E-01  2.1653E-02   882  -6.60E+00  -6.62E+00  1.471E-06  7.139E-08
+         3  2.3189E-02 -1.6511E-03   882  -6.60E+00  -6.60E+00  1.502E-07  5.557E-09
+         4  1.6155E-03 -1.8828E-04   883  -1.44E+01  -1.44E+01  1.146E-08  7.375E-10
+         5  1.2931E-04  2.7122E-05   883  -1.44E+01  -1.44E+01  9.496E-10  1.064E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       53    DELTAT:   4.1594E+01    TIME:   2.1321E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.1879E+00  3.4617E-01   882  -6.25E+00  -6.60E+00  1.903E-05  7.149E-07
+         2  1.3330E-01  1.9785E-02   882  -6.23E+00  -6.25E+00  1.449E-06  7.043E-08
+         3  2.1009E-02 -1.5451E-03   882  -6.24E+00  -6.23E+00  1.487E-07  5.499E-09
+         4  1.5018E-03 -2.1018E-04   883  -1.43E+01  -1.43E+01  1.140E-08  7.244E-10
+         5  1.2299E-04  3.0295E-05   883  -1.43E+01  -1.43E+01  9.452E-10  1.043E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       54    DELTAT:   4.1594E+01    TIME:   2.1737E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9635E+00  3.3121E-01   882  -5.90E+00  -6.24E+00  1.902E-05  7.094E-07
+         2  1.2517E-01  1.8845E-02   883  -1.42E+01  -1.42E+01  1.427E-06  6.949E-08
+         3  1.9068E-02 -1.4414E-03   882  -5.89E+00  -5.89E+00  1.472E-07  5.442E-09
+         4  1.4119E-03 -2.3315E-04   883  -1.42E+01  -1.42E+01  1.133E-08  7.120E-10
+         5  1.1900E-04  3.3633E-05   883  -1.42E+01  -1.42E+01  9.407E-10  1.024E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       55    DELTAT:   4.1594E+01    TIME:   2.2152E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7593E+00  3.1582E-01   882  -5.57E+00  -5.89E+00  1.902E-05  7.179E-07
+         2  1.2028E-01  2.1126E-02   883  -1.40E+01  -1.41E+01  1.406E-06  6.857E-08
+         3  1.7342E-02 -1.3412E-03   882  -5.56E+00  -5.56E+00  1.457E-07  5.386E-09
+         4  1.3465E-03 -2.5690E-04   883  -1.40E+01  -1.40E+01  1.127E-08  7.002E-10
+         5  1.1741E-04  3.7101E-05   883  -1.40E+01  -1.40E+01  9.361E-10  1.005E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       56    DELTAT:   4.1594E+01    TIME:   2.2568E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5752E+00  3.0024E-01   882  -5.26E+00  -5.56E+00  1.902E-05  7.261E-07
+         2  1.1883E-01  2.3477E-02   883  -1.39E+01  -1.39E+01  1.386E-06  6.768E-08
+         3  1.5813E-02 -1.2452E-03   882  -5.24E+00  -5.24E+00  1.442E-07  5.331E-09
+         4  1.3066E-03 -2.8109E-04   883  -1.39E+01  -1.39E+01  1.120E-08  6.890E-10
+         5  1.1826E-04  4.0651E-05   883  -1.39E+01  -1.39E+01  9.317E-10  9.872E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       57    DELTAT:   4.1594E+01    TIME:   2.2984E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4118E+00  2.8470E-01   882  -4.96E+00  -5.24E+00  1.903E-05  7.340E-07
+         2  1.2091E-01  2.5853E-02   883  -1.37E+01  -1.37E+01  1.366E-06  6.680E-08
+         3  1.4464E-02 -1.1539E-03   882  -4.95E+00  -4.94E+00  1.428E-07  5.278E-09
+         4  1.2925E-03 -3.0528E-04   883  -1.37E+01  -1.37E+01  1.114E-08  6.784E-10
+         5  1.2147E-04  4.4224E-05   883  -1.37E+01  -1.37E+01  9.273E-10  9.705E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       58    DELTAT:   4.1594E+01    TIME:   2.3400E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2700E+00  2.6937E-01   882  -4.68E+00  -4.95E+00  1.903E-05  7.417E-07
+         2  1.2646E-01  2.8195E-02   883  -1.35E+01  -1.35E+01  1.347E-06  6.596E-08
+         3  1.3281E-02 -1.0678E-03   882  -4.67E+00  -4.66E+00  1.414E-07  5.226E-09
+         4  1.3042E-03 -3.2898E-04   883  -1.35E+01  -1.35E+01  1.107E-08  6.683E-10
+         5  1.2691E-04  4.7752E-05   883  -1.35E+01  -1.35E+01  9.231E-10  9.547E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       59    DELTAT:   4.1594E+01    TIME:   2.3816E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1515E+00  2.5441E-01   882  -4.41E+00  -4.67E+00  1.904E-05  7.492E-07
+         2  1.3528E-01  3.0442E-02   883  -1.32E+01  -1.33E+01  1.328E-06  6.513E-08
+         3  1.2254E-02 -9.8692E-04   882  -4.40E+00  -4.40E+00  1.400E-07  5.175E-09
+         4  1.3405E-03 -3.5164E-04   883  -1.32E+01  -1.32E+01  1.101E-08  6.586E-10
+         5  1.3436E-04  5.1158E-05   883  -1.32E+01  -1.32E+01  9.192E-10  9.398E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       60    DELTAT:   4.1594E+01    TIME:   2.4232E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0585E+00  2.3991E-01   882  -4.16E+00  -4.40E+00  1.904E-05  7.564E-07
+         2  1.4707E-01  3.2525E-02   883  -1.30E+01  -1.30E+01  1.309E-06  6.432E-08
+         3  1.1373E-02 -9.1137E-04   882  -4.15E+00  -4.15E+00  1.387E-07  5.126E-09
+         4  1.3993E-03 -3.7267E-04   883  -1.30E+01  -1.30E+01  1.095E-08  6.494E-10
+         5  1.4357E-04  5.4360E-05   883  -1.30E+01  -1.30E+01  9.154E-10  9.255E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       61    DELTAT:   4.1594E+01    TIME:   2.4648E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9940E+00  2.6011E-01   883  -1.27E+01  -1.30E+01  1.905E-05  7.634E-07
+         2  1.6151E-01  3.4377E-02   883  -1.27E+01  -1.27E+01  1.291E-06  6.354E-08
+         3  1.0630E-02 -8.4104E-04   882  -3.92E+00  -3.92E+00  1.374E-07  5.078E-09
+         4  1.4783E-03 -3.9149E-04   883  -1.27E+01  -1.27E+01  1.090E-08  6.406E-10
+         5  1.5428E-04  5.7273E-05   883  -1.27E+01  -1.27E+01  9.120E-10  9.120E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       62    DELTAT:   4.1594E+01    TIME:   2.5064E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9606E+00  2.8366E-01   883  -1.24E+01  -1.27E+01  1.906E-05  7.701E-07
+         2  1.7829E-01  3.5933E-02   883  -1.23E+01  -1.24E+01  1.273E-06  6.277E-08
+         3  1.0020E-02 -7.7581E-04   882  -3.70E+00  -3.70E+00  1.361E-07  5.032E-09
+         4  1.5745E-03 -4.0755E-04   883  -1.23E+01  -1.23E+01  1.084E-08  6.321E-10
+         5  1.6622E-04  5.9817E-05   883  -1.23E+01  -1.23E+01  9.089E-10  8.991E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       63    DELTAT:   4.1594E+01    TIME:   2.5480E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9611E+00  3.0641E-01   883  -1.20E+01  -1.23E+01  1.906E-05  7.766E-07
+         2  1.9714E-01  3.7141E-02   883  -1.20E+01  -1.20E+01  1.255E-06  6.202E-08
+         3  9.5340E-03 -7.1545E-04   882  -3.49E+00  -3.49E+00  1.348E-07  4.988E-09
+         4  1.6851E-03 -4.2036E-04   883  -1.20E+01  -1.20E+01  1.079E-08  6.239E-10
+         5  1.7915E-04  6.1916E-05   883  -1.20E+01  -1.20E+01  9.061E-10  8.868E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       64    DELTAT:   4.1594E+01    TIME:   2.5896E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9971E+00  3.2780E-01   883  -1.17E+01  -1.20E+01  1.907E-05  7.828E-07
+         2  2.1782E-01  3.7959E-02   883  -1.16E+01  -1.17E+01  1.237E-06  6.129E-08
+         3  9.1657E-03 -6.5973E-04   882  -3.30E+00  -3.29E+00  1.336E-07  4.946E-09
+         4  1.8075E-03 -4.2952E-04   883  -1.16E+01  -1.16E+01  1.075E-08  6.160E-10
+         5  1.9281E-04  6.3510E-05   883  -1.16E+01  -1.16E+01  9.037E-10  8.749E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       65    DELTAT:   4.1594E+01    TIME:   2.6312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0689E+00  3.4730E-01   883  -1.13E+01  -1.16E+01  1.907E-05  7.888E-07
+         2  2.4013E-01  3.8363E-02   883  -1.12E+01  -1.13E+01  1.220E-06  6.057E-08
+         3  8.9057E-03 -6.0838E-04   882  -3.11E+00  -3.11E+00  1.324E-07  4.905E-09
+         4  1.9391E-03 -4.3477E-04   883  -1.12E+01  -1.12E+01  1.070E-08  6.082E-10
+         5  2.0696E-04  6.4554E-05   883  -1.12E+01  -1.12E+01  9.016E-10  8.634E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       66    DELTAT:   4.1594E+01    TIME:   2.6728E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1758E+00  3.6439E-01   883  -1.09E+01  -1.12E+01  1.907E-05  7.945E-07
+         2  2.6388E-01  3.8347E-02   883  -1.08E+01  -1.09E+01  1.203E-06  5.987E-08
+         3  8.7437E-03  5.7110E-04   901  -1.30E+01  -1.30E+01  1.313E-07  4.866E-09
+         4  2.0776E-03 -4.3599E-04   883  -1.08E+01  -1.08E+01  1.067E-08  6.005E-10
+         5  2.2139E-04  6.5021E-05   883  -1.08E+01  -1.08E+01  9.000E-10  8.522E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       67    DELTAT:   4.1594E+01    TIME:   2.7144E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3158E+00  3.7868E-01   883  -1.05E+01  -1.08E+01  1.907E-05  7.998E-07
+         2  2.8891E-01  3.7926E-02   883  -1.04E+01  -1.05E+01  1.186E-06  5.918E-08
+         3  8.6674E-03  5.7349E-04  1261  -1.28E+01  -1.28E+01  1.302E-07  4.828E-09
+         4  2.2212E-03 -4.3323E-04   883  -1.04E+01  -1.04E+01  1.063E-08  5.930E-10
+         5  2.3589E-04  6.4909E-05   883  -1.04E+01  -1.04E+01  8.989E-10  8.413E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       68    DELTAT:   4.1594E+01    TIME:   2.7560E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4865E+00  3.8985E-01   883  -1.00E+01  -1.04E+01  1.906E-05  8.048E-07
+         2  3.1510E-01  3.7129E-02   883  -9.99E+00  -1.00E+01  1.169E-06  5.850E-08
+         3  8.6632E-03  5.6797E-04  1261  -1.25E+01  -1.25E+01  1.291E-07  4.792E-09
+         4  2.3679E-03 -4.2664E-04   883  -9.99E+00  -9.99E+00  1.060E-08  5.854E-10
+         5  2.5026E-04  6.4233E-05   883  -9.99E+00  -9.99E+00  8.982E-10  8.305E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       69    DELTAT:   4.1594E+01    TIME:   2.7976E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6849E+00  3.9771E-01   883  -9.60E+00  -9.99E+00  1.906E-05  8.095E-07
+         2  3.4229E-01  3.6000E-02   883  -9.56E+00  -9.60E+00  1.152E-06  5.784E-08
+         3  8.7158E-03  5.5436E-04   901  -1.21E+01  -1.21E+01  1.280E-07  4.758E-09
+         4  2.5165E-03 -4.1654E-04   883  -9.56E+00  -9.56E+00  1.058E-08  5.779E-10
+         5  2.6435E-04  6.3031E-05   883  -9.56E+00  -9.56E+00  8.979E-10  8.198E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       70    DELTAT:   4.1594E+01    TIME:   2.8392E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9083E+00  4.0219E-01   883  -9.16E+00  -9.56E+00  1.904E-05  8.138E-07
+         2  3.7033E-01  3.5857E-02   904  -1.17E+01  -1.18E+01  1.136E-06  5.719E-08
+         3  8.8090E-03  5.3283E-04   901  -1.18E+01  -1.18E+01  1.269E-07  4.725E-09
+         4  2.6658E-03 -4.0335E-04   883  -9.12E+00  -9.12E+00  1.056E-08  5.703E-10
+         5  2.7803E-04  6.1353E-05   883  -9.12E+00  -9.12E+00  8.982E-10  8.091E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       71    DELTAT:   4.1594E+01    TIME:   2.8808E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.1542E+00  4.0334E-01   883  -8.72E+00  -9.12E+00  1.903E-05  8.177E-07
+         2  3.9905E-01  3.6428E-02  1261  -1.14E+01  -1.15E+01  1.119E-06  5.655E-08
+         3  8.9251E-03  5.1926E-04   902  -1.24E+01  -1.24E+01  1.259E-07  4.693E-09
+         4  2.8147E-03 -3.8754E-04   883  -8.69E+00  -8.69E+00  1.055E-08  5.627E-10
+         5  2.9124E-04  5.9265E-05   883  -8.69E+00  -8.69E+00  8.990E-10  7.984E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       72    DELTAT:   4.1594E+01    TIME:   2.9223E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4202E+00  4.0132E-01   883  -8.29E+00  -8.69E+00  1.901E-05  8.212E-07
+         2  4.2820E-01  3.6638E-02   901  -1.10E+01  -1.11E+01  1.103E-06  5.592E-08
+         3  9.0454E-03  5.0603E-04   902  -1.21E+01  -1.21E+01  1.249E-07  4.663E-09
+         4  2.9623E-03 -3.6964E-04   883  -8.26E+00  -8.26E+00  1.054E-08  5.550E-10
+         5  3.0392E-04  5.6837E-05   883  -8.26E+00  -8.26E+00  9.003E-10  7.876E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       73    DELTAT:   4.1594E+01    TIME:   2.9639E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7039E+00  3.9640E-01   883  -7.86E+00  -8.26E+00  1.898E-05  8.242E-07
+         2  4.5746E-01  3.6473E-02  1261  -1.06E+01  -1.07E+01  1.087E-06  5.531E-08
+         3  9.1508E-03  4.8595E-04   902  -1.17E+01  -1.17E+01  1.239E-07  4.633E-09
+         4  3.1077E-03 -3.5019E-04   883  -7.83E+00  -7.83E+00  1.053E-08  5.472E-10
+         5  3.1609E-04  5.4146E-05   883  -7.83E+00  -7.83E+00  9.021E-10  7.767E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       74    DELTAT:   4.1594E+01    TIME:   3.0055E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0030E+00  3.8887E-01   883  -7.44E+00  -7.83E+00  1.895E-05  8.268E-07
+         2  4.8639E-01  3.5950E-02  1261  -1.02E+01  -1.03E+01  1.071E-06  5.470E-08
+         3  9.2219E-03  4.5949E-04  1282  -1.14E+01  -1.14E+01  1.230E-07  4.604E-09
+         4  3.2497E-03 -3.2969E-04   883  -7.41E+00  -7.41E+00  1.053E-08  5.392E-10
+         5  3.2774E-04  5.1265E-05   883  -7.41E+00  -7.41E+00  9.045E-10  7.657E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       75    DELTAT:   4.1594E+01    TIME:   3.0471E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.3146E+00  3.8560E-01   904  -9.76E+00  -1.01E+01  1.891E-05  8.309E-07
+         2  5.1448E-01  3.5320E-02   902  -1.10E+01  -1.10E+01  1.056E-06  5.409E-08
+         3  9.2405E-03  4.6986E-04  1279  -1.34E+01  -1.34E+01  1.220E-07  4.576E-09
+         4  3.3869E-03 -3.1366E-04  1261  -9.80E+00  -9.80E+00  1.054E-08  5.312E-10
+         5  3.3892E-04  4.8263E-05   883  -7.01E+00  -7.01E+00  9.074E-10  7.545E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       76    DELTAT:   4.1594E+01    TIME:   3.0887E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6353E+00  3.9114E-01   904  -9.33E+00  -9.73E+00  1.887E-05  8.346E-07
+         2  5.4109E-01  3.5175E-02  1282  -1.06E+01  -1.06E+01  1.040E-06  5.350E-08
+         3  9.1903E-03  4.7927E-04  1279  -1.32E+01  -1.32E+01  1.210E-07  4.548E-09
+         4  3.5172E-03 -3.0657E-04  1261  -9.38E+00  -9.38E+00  1.055E-08  5.230E-10
+         5  3.4960E-04  4.5205E-05   883  -6.62E+00  -6.62E+00  9.108E-10  7.432E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       77    DELTAT:   4.1594E+01    TIME:   3.1303E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9613E+00  3.9417E-01   901  -8.98E+00  -9.38E+00  1.882E-05  8.379E-07
+         2  5.6554E-01  3.4703E-02  1282  -1.02E+01  -1.02E+01  1.025E-06  5.291E-08
+         3  9.0581E-03  4.8268E-04  1279  -1.29E+01  -1.29E+01  1.201E-07  4.519E-09
+         4  3.6382E-03 -2.9732E-04  1261  -8.95E+00  -8.95E+00  1.056E-08  5.148E-10
+         5  3.5976E-04  4.2146E-05   883  -6.24E+00  -6.24E+00  9.147E-10  7.318E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       78    DELTAT:   4.1594E+01    TIME:   3.1719E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.2876E+00  3.9421E-01  1261  -8.55E+00  -8.95E+00  1.877E-05  8.408E-07
+         2  5.8710E-01  3.3931E-02  1282  -9.79E+00  -9.82E+00  1.010E-06  5.233E-08
+         3  8.8350E-03  4.7953E-04  1279  -1.26E+01  -1.26E+01  1.191E-07  4.491E-09
+         4  3.7473E-03 -2.8624E-04  1261  -8.52E+00  -8.52E+00  1.057E-08  5.065E-10
+         5  3.6929E-04  3.9132E-05   883  -5.88E+00  -5.88E+00  9.191E-10  7.202E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       79    DELTAT:   4.1594E+01    TIME:   3.2135E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6089E+00  3.9138E-01  1261  -8.13E+00  -8.52E+00  1.871E-05  8.446E-07
+         2  6.0510E-01  3.2897E-02  1282  -9.37E+00  -9.40E+00  9.959E-07  5.176E-08
+         3  8.5170E-03  4.6953E-04  1279  -1.23E+01  -1.23E+01  1.181E-07  4.461E-09
+         4  3.8414E-03 -2.7368E-04   901  -8.10E+00  -8.10E+00  1.059E-08  4.980E-10
+         5  3.7803E-04  3.6202E-05   883  -5.54E+00  -5.54E+00  9.240E-10  7.085E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       80    DELTAT:   4.1594E+01    TIME:   3.2551E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9188E+00  3.8737E-01   902  -8.98E+00  -9.37E+00  1.864E-05  8.481E-07
+         2  6.1894E-01  3.2165E-02  1262  -1.19E+01  -1.19E+01  9.817E-07  5.119E-08
+         3  8.1060E-03  4.5475E-04  1280  -1.30E+01  -1.30E+01  1.171E-07  4.431E-09
+         4  3.9174E-03 -2.6435E-04   902  -8.95E+00  -8.95E+00  1.061E-08  4.896E-10
+         5  3.8579E-04  3.3817E-05  1219  -7.67E+00  -7.67E+00  9.294E-10  6.968E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       81    DELTAT:   4.1594E+01    TIME:   3.2967E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2111E+00  3.8761E-01  1282  -8.56E+00  -8.95E+00  1.857E-05  8.513E-07
+         2  6.2816E-01  3.2865E-02  1279  -1.17E+01  -1.17E+01  9.677E-07  5.062E-08
+         3  7.6092E-03  4.6297E-04   903  -1.31E+01  -1.31E+01  1.161E-07  4.399E-09
+         4  3.9727E-03 -2.5497E-04  1282  -8.53E+00  -8.53E+00  1.064E-08  4.810E-10
+         5  3.9230E-04  3.2185E-05   899  -7.27E+00  -7.27E+00  9.351E-10  6.849E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       82    DELTAT:   4.1594E+01    TIME:   3.3383E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4793E+00  3.8513E-01  1282  -8.15E+00  -8.53E+00  1.850E-05  8.540E-07
+         2  6.3248E-01  3.3303E-02  1279  -1.13E+01  -1.14E+01  9.541E-07  5.006E-08
+         3  7.0395E-03  4.6841E-04   903  -1.29E+01  -1.29E+01  1.151E-07  4.366E-09
+         4  4.0048E-03 -2.4430E-04  1282  -8.12E+00  -8.12E+00  1.066E-08  4.725E-10
+         5  3.9731E-04  3.0468E-05   899  -6.88E+00  -6.88E+00  9.411E-10  6.730E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       83    DELTAT:   4.1594E+01    TIME:   3.3799E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7175E+00  3.8014E-01  1282  -7.74E+00  -8.12E+00  1.843E-05  8.562E-07
+         2  6.3183E-01  3.3423E-02  1279  -1.10E+01  -1.10E+01  9.408E-07  4.950E-08
+         3  6.4150E-03  4.6811E-04  1303  -1.26E+01  -1.26E+01  1.140E-07  4.330E-09
+         4  4.0122E-03 -2.3264E-04   902  -7.71E+00  -7.71E+00  1.068E-08  4.649E-10
+         5  4.0059E-04  2.8704E-05   899  -6.50E+00  -6.50E+00  9.474E-10  6.610E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       84    DELTAT:   4.1594E+01    TIME:   3.4215E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9204E+00  3.7292E-01  1282  -7.34E+00  -7.71E+00  1.835E-05  8.580E-07
+         2  6.2632E-01  3.3230E-02  1279  -1.06E+01  -1.06E+01  9.278E-07  4.894E-08
+         3  5.7583E-03  4.6177E-04  1303  -1.23E+01  -1.23E+01  1.129E-07  4.293E-09
+         4  3.9940E-03 -2.2028E-04  1282  -7.31E+00  -7.31E+00  1.070E-08  4.603E-10
+         5  4.0192E-04  2.6923E-05   899  -6.14E+00  -6.14E+00  9.539E-10  6.490E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       85    DELTAT:   4.1594E+01    TIME:   3.4631E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0838E+00  3.6377E-01  1282  -6.95E+00  -7.31E+00  1.827E-05  8.594E-07
+         2  6.1627E-01  3.2741E-02  1279  -1.02E+01  -1.02E+01  9.150E-07  4.838E-08
+         3  5.0964E-03  4.4928E-04   903  -1.20E+01  -1.20E+01  1.118E-07  4.252E-09
+         4  3.9505E-03 -2.0749E-04  1282  -6.93E+00  -6.93E+00  1.072E-08  4.554E-10
+         5  4.0115E-04  2.5153E-05  1219  -5.79E+00  -5.79E+00  9.604E-10  6.371E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       86    DELTAT:   4.1594E+01    TIME:   3.5047E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2049E+00  3.6949E-01   922  -9.70E+00  -1.01E+01  1.820E-05  8.603E-07
+         2  6.0217E-01  3.2468E-02  1280  -1.11E+01  -1.11E+01  9.026E-07  4.783E-08
+         3  4.4609E-03  4.3078E-04   903  -1.17E+01  -1.17E+01  1.106E-07  4.210E-09
+         4  3.8826E-03 -2.0236E-04  1279  -9.78E+00  -9.78E+00  1.073E-08  4.507E-10
+         5  3.9822E-04  2.3499E-05  1282  -6.55E+00  -6.55E+00  9.670E-10  6.251E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       87    DELTAT:   4.1594E+01    TIME:   3.5462E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2822E+00  3.7437E-01  1279  -9.40E+00  -9.78E+00  1.812E-05  8.609E-07
+         2  5.8461E-01  3.2525E-02  1303  -1.13E+01  -1.14E+01  8.904E-07  4.727E-08
+         3  3.8879E-03  4.0664E-04   903  -1.13E+01  -1.13E+01  1.094E-07  4.165E-09
+         4  3.7921E-03 -1.9892E-04  1279  -9.37E+00  -9.37E+00  1.075E-08  4.458E-10
+         5  3.9314E-04  2.2095E-05  1282  -6.19E+00  -6.19E+00  9.735E-10  6.132E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       88    DELTAT:   4.1594E+01    TIME:   3.5878E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3158E+00  3.7717E-01  1279  -9.00E+00  -9.37E+00  1.804E-05  8.610E-07
+         2  5.6428E-01  3.2730E-02  1303  -1.10E+01  -1.10E+01  8.785E-07  4.672E-08
+         3  3.4170E-03  3.7912E-04  1301  -1.14E+01  -1.14E+01  1.082E-07  4.117E-09
+         4  3.6816E-03 -1.9409E-04  1279  -8.97E+00  -8.97E+00  1.075E-08  4.408E-10
+         5  3.8597E-04  2.0693E-05   902  -5.84E+00  -5.84E+00  9.798E-10  6.014E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       89    DELTAT:   4.1594E+01    TIME:   3.6294E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3071E+00  3.7731E-01  1279  -8.59E+00  -8.97E+00  1.797E-05  8.607E-07
+         2  5.4190E-01  3.2641E-02  1303  -1.06E+01  -1.06E+01  8.668E-07  4.616E-08
+         3  3.0858E-03  3.5181E-04  1301  -1.10E+01  -1.10E+01  1.070E-07  4.066E-09
+         4  3.5539E-03 -1.8806E-04  1279  -8.56E+00  -8.56E+00  1.076E-08  4.356E-10
+         5  3.7689E-04  1.9401E-05  1257  -8.41E+00  -8.41E+00  9.858E-10  5.897E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       90    DELTAT:   4.1594E+01    TIME:   3.6710E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2584E+00  3.7492E-01  1279  -8.19E+00  -8.56E+00  1.790E-05  8.601E-07
+         2  5.1815E-01  3.2270E-02  1303  -1.02E+01  -1.02E+01  8.555E-07  4.561E-08
+         3  2.9170E-03  3.4845E-04  1304  -1.35E+01  -1.35E+01  1.057E-07  4.014E-09
+         4  3.4124E-03 -1.8101E-04  1279  -8.16E+00  -8.16E+00  1.075E-08  4.302E-10
+         5  3.6608E-04  1.8898E-05  1257  -8.02E+00  -8.02E+00  9.915E-10  5.782E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       91    DELTAT:   4.1594E+01    TIME:   3.7126E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1735E+00  3.7117E-01   923  -9.09E+00  -9.46E+00  1.783E-05  8.593E-07
+         2  4.9372E-01  3.1638E-02   903  -9.80E+00  -9.84E+00  8.443E-07  4.506E-08
+         3  2.9034E-03  3.5752E-04  1304  -1.34E+01  -1.34E+01  1.044E-07  3.958E-09
+         4  3.2604E-03 -1.7425E-04  1280  -9.16E+00  -9.16E+00  1.074E-08  4.298E-10
+         5  3.5380E-04  1.8297E-05  1257  -7.63E+00  -7.63E+00  9.968E-10  5.667E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       92    DELTAT:   4.1594E+01    TIME:   3.7542E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0566E+00  3.7274E-01  1280  -8.79E+00  -9.16E+00  1.777E-05  8.581E-07
+         2  4.6916E-01  3.0946E-02  1301  -9.86E+00  -9.89E+00  8.335E-07  4.450E-08
+         3  3.0079E-03  3.6291E-04   924  -1.31E+01  -1.31E+01  1.031E-07  3.901E-09
+         4  3.1013E-03 -1.6976E-04  1300  -8.76E+00  -8.76E+00  1.073E-08  4.315E-10
+         5  3.4031E-04  1.7617E-05  1257  -7.25E+00  -7.25E+00  1.002E-09  5.554E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       93    DELTAT:   4.1594E+01    TIME:   3.7958E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9123E+00  3.7351E-01  1303  -9.03E+00  -9.40E+00  1.771E-05  8.568E-07
+         2  4.4498E-01  3.0159E-02  1301  -9.47E+00  -9.50E+00  8.230E-07  4.394E-08
+         3  3.1817E-03  3.6417E-04  1304  -1.29E+01  -1.29E+01  1.017E-07  3.841E-09
+         4  2.9383E-03 -1.6476E-04   903  -9.00E+00  -9.00E+00  1.071E-08  4.329E-10
+         5  3.2590E-04  1.6874E-05  1257  -6.89E+00  -6.89E+00  1.006E-09  5.443E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       94    DELTAT:   4.1594E+01    TIME:   3.8374E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7456E+00  3.7429E-01  1303  -8.63E+00  -9.00E+00  1.765E-05  8.553E-07
+         2  4.2155E-01  2.9179E-02  1301  -9.07E+00  -9.10E+00  8.128E-07  4.339E-08
+         3  3.3813E-03  3.6241E-04  1302  -1.32E+01  -1.32E+01  1.004E-07  3.783E-09
+         4  2.7742E-03 -1.6032E-04  1303  -8.60E+00  -8.60E+00  1.068E-08  4.339E-10
+         5  3.1083E-04  1.6087E-05  1257  -6.53E+00  -6.53E+00  1.010E-09  5.333E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       95    DELTAT:   4.1594E+01    TIME:   3.8790E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5613E+00  3.7259E-01   903  -8.23E+00  -8.60E+00  1.760E-05  8.536E-07
+         2  3.9911E-01  2.8043E-02  1301  -8.67E+00  -8.70E+00  8.028E-07  4.283E-08
+         3  3.5762E-03  3.6605E-04  1322  -1.29E+01  -1.29E+01  9.904E-08  3.745E-09
+         4  2.6115E-03 -1.5499E-04  1303  -8.20E+00  -8.20E+00  1.065E-08  4.345E-10
+         5  2.9538E-04  1.5269E-05  1257  -6.19E+00  -6.19E+00  1.013E-09  5.225E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       96    DELTAT:   4.1594E+01    TIME:   3.9206E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3640E+00  3.6860E-01   903  -7.83E+00  -8.20E+00  1.755E-05  8.519E-07
+         2  3.7783E-01  2.6843E-02  1304  -1.21E+01  -1.21E+01  7.933E-07  4.227E-08
+         3  3.7476E-03  3.6554E-04  1302  -1.27E+01  -1.27E+01  9.768E-08  3.707E-09
+         4  2.4523E-03 -1.4996E-04  1301  -8.28E+00  -8.28E+00  1.061E-08  4.347E-10
+         5  2.7977E-04  1.4436E-05  1257  -5.86E+00  -5.86E+00  1.016E-09  5.120E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       97    DELTAT:   4.1594E+01    TIME:   3.9622E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.1579E+00  3.6493E-01  1301  -7.91E+00  -8.28E+00  1.750E-05  8.500E-07
+         2  3.5775E-01  2.7540E-02   924  -1.18E+01  -1.18E+01  7.840E-07  4.171E-08
+         3  3.8854E-03  3.6061E-04  1302  -1.24E+01  -1.24E+01  9.631E-08  3.667E-09
+         4  2.2982E-03 -1.4438E-04  1301  -7.89E+00  -7.89E+00  1.056E-08  4.345E-10
+         5  2.6422E-04  1.3601E-05  1257  -5.55E+00  -5.55E+00  1.017E-09  5.016E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       98    DELTAT:   4.1594E+01    TIME:   4.0038E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9466E+00  3.5948E-01  1301  -7.53E+00  -7.89E+00  1.746E-05  8.482E-07
+         2  3.3884E-01  2.8027E-02   924  -1.15E+01  -1.15E+01  7.751E-07  4.116E-08
+         3  3.9856E-03  3.5114E-04  1322  -1.22E+01  -1.22E+01  9.494E-08  3.627E-09
+         4  2.1505E-03 -1.3823E-04  1301  -7.50E+00  -7.50E+00  1.051E-08  4.339E-10
+         5  2.4892E-04  1.2773E-05  1257  -5.25E+00  -5.25E+00  1.019E-09  4.914E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       99    DELTAT:   4.1594E+01    TIME:   4.0454E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.7332E+00  3.5223E-01  1301  -7.15E+00  -7.50E+00  1.743E-05  8.463E-07
+         2  3.2102E-01  2.8294E-02   924  -1.12E+01  -1.12E+01  7.666E-07  4.060E-08
+         3  4.0483E-03  3.3716E-04  1302  -1.19E+01  -1.19E+01  9.357E-08  3.586E-09
+         4  2.0099E-03 -1.3166E-04  1301  -7.13E+00  -7.13E+00  1.046E-08  4.330E-10
+         5  2.3399E-04  1.1961E-05  1257  -4.96E+00  -4.96E+00  1.020E-09  4.814E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      100    DELTAT:   4.1594E+01    TIME:   4.0870E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.5201E+00  3.4341E-01  1301  -6.79E+00  -7.13E+00  1.739E-05  8.445E-07
+         2  3.0416E-01  2.8339E-02  1304  -1.08E+01  -1.09E+01  7.584E-07  4.004E-08
+         3  4.0761E-03  3.1885E-04  1322  -1.16E+01  -1.16E+01  9.220E-08  3.545E-09
+         4  1.8769E-03 -1.2480E-04  1301  -6.76E+00  -6.76E+00  1.040E-08  4.317E-10
+         5  2.1957E-04  1.1286E-05  1299  -5.77E+00  -5.77E+00  1.020E-09  4.717E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      101    DELTAT:   4.1594E+01    TIME:   4.1286E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3092E+00  3.3330E-01  1301  -6.43E+00  -6.76E+00  1.736E-05  8.426E-07
+         2  2.8815E-01  2.8201E-02  1281  -1.06E+01  -1.06E+01  7.505E-07  3.948E-08
+         3  4.0731E-03  2.9813E-04  1323  -1.35E+01  -1.35E+01  9.084E-08  3.503E-09
+         4  1.7517E-03 -1.1778E-04  1301  -6.41E+00  -6.41E+00  1.034E-08  4.301E-10
+         5  2.0574E-04  1.0662E-05  1299  -5.46E+00  -5.46E+00  1.019E-09  4.621E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      102    DELTAT:   4.1594E+01    TIME:   4.1702E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1016E+00  3.3470E-01   924  -1.01E+01  -1.05E+01  1.734E-05  8.408E-07
+         2  2.7285E-01  2.8282E-02  1322  -1.09E+01  -1.09E+01  7.430E-07  3.893E-08
+         3  4.0444E-03  3.0458E-04  1323  -1.33E+01  -1.33E+01  8.948E-08  3.461E-09
+         4  1.6340E-03 -1.1355E-04  1304  -1.01E+01  -1.01E+01  1.027E-08  4.282E-10
+         5  1.9254E-04  1.0066E-05  1301  -6.07E+00  -6.07E+00  1.018E-09  4.528E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      103    DELTAT:   4.1594E+01    TIME:   4.2118E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8982E+00  3.4151E-01   924  -9.77E+00  -1.01E+01  1.731E-05  8.390E-07
+         2  2.5816E-01  2.8187E-02  1322  -1.05E+01  -1.06E+01  7.358E-07  3.837E-08
+         3  3.9951E-03  3.0811E-04  1323  -1.31E+01  -1.31E+01  8.814E-08  3.419E-09
+         4  1.5237E-03 -1.1294E-04  1304  -9.74E+00  -9.74E+00  1.019E-08  4.260E-10
+         5  1.8003E-04  9.5665E-06  1301  -5.74E+00  -5.74E+00  1.017E-09  4.436E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      104    DELTAT:   4.1594E+01    TIME:   4.2533E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6995E+00  3.4621E-01   924  -9.39E+00  -9.74E+00  1.729E-05  8.372E-07
+         2  2.4401E-01  2.7884E-02  1322  -1.02E+01  -1.02E+01  7.290E-07  3.782E-08
+         3  3.9302E-03  3.0839E-04  1323  -1.28E+01  -1.28E+01  8.681E-08  3.381E-09
+         4  1.4204E-03 -1.1183E-04  1321  -9.46E+00  -9.46E+00  1.012E-08  4.235E-10
+         5  1.6820E-04  9.0606E-06  1301  -5.43E+00  -5.43E+00  1.014E-09  4.347E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      105    DELTAT:   4.1594E+01    TIME:   4.2949E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.5056E+00  3.4879E-01   924  -9.02E+00  -9.37E+00  1.728E-05  8.355E-07
+         2  2.3035E-01  2.7389E-02  1322  -9.81E+00  -9.83E+00  7.225E-07  3.727E-08
+         3  3.8544E-03  3.0518E-04  1323  -1.26E+01  -1.26E+01  8.549E-08  3.349E-09
+         4  1.3236E-03 -1.1002E-04  1281  -9.09E+00  -9.09E+00  1.004E-08  4.208E-10
+         5  1.5705E-04  8.5548E-06  1301  -5.13E+00  -5.13E+00  1.012E-09  4.260E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      106    DELTAT:   4.1594E+01    TIME:   4.3365E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.3165E+00  3.4930E-01   924  -8.64E+00  -8.99E+00  1.726E-05  8.338E-07
+         2  2.1715E-01  2.6723E-02  1302  -9.44E+00  -9.46E+00  7.163E-07  3.672E-08
+         3  3.7715E-03  2.9834E-04  1323  -1.23E+01  -1.23E+01  8.419E-08  3.317E-09
+         4  1.2328E-03 -1.0756E-04  1321  -8.71E+00  -8.71E+00  9.959E-09  4.178E-10
+         5  1.4659E-04  8.0547E-06  1301  -4.85E+00  -4.85E+00  1.009E-09  4.191E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      107    DELTAT:   4.1594E+01    TIME:   4.3781E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.1323E+00  3.4807E-01  1281  -8.37E+00  -8.71E+00  1.725E-05  8.321E-07
+         2  2.0442E-01  2.5909E-02  1322  -9.06E+00  -9.09E+00  7.105E-07  3.617E-08
+         3  3.6849E-03  2.8784E-04  1323  -1.21E+01  -1.21E+01  8.290E-08  3.292E-09
+         4  1.1477E-03 -1.0533E-04  1322  -9.06E+00  -9.06E+00  9.875E-09  4.146E-10
+         5  1.3677E-04  7.8291E-06  1320  -8.32E+00  -8.32E+00  1.005E-09  4.181E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      108    DELTAT:   4.1594E+01    TIME:   4.4197E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.9528E+00  3.4892E-01  1302  -8.71E+00  -9.06E+00  1.724E-05  8.305E-07
+         2  1.9217E-01  2.4973E-02  1322  -8.69E+00  -8.71E+00  7.049E-07  3.563E-08
+         3  3.5972E-03  2.7375E-04  1323  -1.18E+01  -1.18E+01  8.164E-08  3.267E-09
+         4  1.0678E-03 -1.0317E-04  1302  -8.69E+00  -8.69E+00  9.788E-09  4.113E-10
+         5  1.2757E-04  7.7277E-06  1260  -7.95E+00  -7.95E+00  1.001E-09  4.170E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      109    DELTAT:   4.1594E+01    TIME:   4.4613E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7780E+00  3.4800E-01  1302  -8.34E+00  -8.69E+00  1.723E-05  8.288E-07
+         2  1.8041E-01  2.5331E-02  1323  -1.15E+01  -1.15E+01  6.996E-07  3.509E-08
+         3  3.5102E-03  2.5626E-04  1323  -1.15E+01  -1.15E+01  8.038E-08  3.241E-09
+         4  9.9272E-04 -1.0047E-04  1302  -8.32E+00  -8.32E+00  9.700E-09  4.077E-10
+         5  1.1896E-04  7.5852E-06  1320  -7.59E+00  -7.59E+00  9.969E-10  4.155E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      110    DELTAT:   4.1594E+01    TIME:   4.5029E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6078E+00  3.4519E-01  1302  -7.97E+00  -8.32E+00  1.722E-05  8.272E-07
+         2  1.6920E-01  2.5600E-02  1323  -1.12E+01  -1.12E+01  6.946E-07  3.455E-08
+         3  3.4255E-03  2.3569E-04  1323  -1.12E+01  -1.12E+01  7.915E-08  3.215E-09
+         4  9.2223E-04 -9.7283E-05  1322  -7.95E+00  -7.95E+00  9.610E-09  4.040E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      111    DELTAT:   4.5753E+01    TIME:   4.5487E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7675E+00  3.7312E-01  1302  -7.57E+00  -7.95E+00  1.721E-05  8.255E-07
+         2  1.9028E-01  3.0948E-02  1323  -1.08E+01  -1.09E+01  7.619E-07  3.767E-08
+         3  4.3207E-03  2.8476E-04  1323  -1.08E+01  -1.08E+01  9.517E-08  3.878E-09
+         4  1.2476E-03 -1.3639E-04  1322  -7.55E+00  -7.55E+00  1.273E-08  5.350E-10
+         5  1.6445E-04  1.1451E-05  1320  -6.86E+00  -6.86E+00  1.445E-09  6.035E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      112    DELTAT:   4.5753E+01    TIME:   4.5944E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.5736E+00  3.6555E-01  1302  -7.18E+00  -7.55E+00  1.721E-05  8.237E-07
+         2  1.7706E-01  3.0801E-02  1323  -1.04E+01  -1.05E+01  7.563E-07  3.703E-08
+         3  4.2142E-03  2.5320E-04  1324  -1.47E+01  -1.47E+01  9.359E-08  3.842E-09
+         4  1.1484E-03 -1.3006E-04  1302  -7.16E+00  -7.16E+00  1.260E-08  5.292E-10
+         5  1.5219E-04  1.1029E-05  1320  -6.49E+00  -6.49E+00  1.437E-09  6.004E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      113    DELTAT:   4.5753E+01    TIME:   4.6402E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.3863E+00  3.5624E-01  1302  -6.80E+00  -7.16E+00  1.721E-05  8.218E-07
+         2  1.6480E-01  3.0412E-02  1323  -1.01E+01  -1.01E+01  7.510E-07  3.640E-08
+         3  4.1169E-03  2.8626E-04  1324  -1.46E+01  -1.46E+01  9.203E-08  3.806E-09
+         4  1.0561E-03 -1.2335E-04  1302  -6.78E+00  -6.78E+00  1.246E-08  5.233E-10
+         5  1.4084E-04  1.0571E-05  1260  -6.14E+00  -6.14E+00  1.428E-09  5.969E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      114    DELTAT:   4.5753E+01    TIME:   4.6859E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2061E+00  3.5655E-01  1323  -9.71E+00  -1.01E+01  1.720E-05  8.199E-07
+         2  1.5359E-01  2.9804E-02  1323  -9.68E+00  -9.71E+00  7.460E-07  3.577E-08
+         3  4.0306E-03  3.2174E-04  1324  -1.46E+01  -1.46E+01  9.051E-08  3.769E-09
+         4  9.7033E-04 -1.2238E-04  1323  -9.68E+00  -9.68E+00  1.233E-08  5.172E-10
+         5  1.3033E-04  1.0086E-05  1260  -5.80E+00  -5.80E+00  1.418E-09  5.932E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      115    DELTAT:   4.5753E+01    TIME:   4.7317E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0332E+00  3.6156E-01  1323  -9.32E+00  -9.68E+00  1.720E-05  8.179E-07
+         2  1.4354E-01  2.9002E-02  1323  -9.29E+00  -9.32E+00  7.413E-07  3.516E-08
+         3  3.9578E-03  3.5931E-04  1324  -1.45E+01  -1.45E+01  8.902E-08  3.732E-09
+         4  8.9096E-04 -1.2126E-04  1323  -9.29E+00  -9.29E+00  1.219E-08  5.109E-10
+         5  1.2063E-04  9.5847E-06  1260  -5.48E+00  -5.48E+00  1.408E-09  5.893E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      116    DELTAT:   4.5753E+01    TIME:   4.7774E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8680E+00  3.6419E-01  1323  -8.93E+00  -9.29E+00  1.720E-05  8.159E-07
+         2  1.3478E-01  2.8038E-02  1323  -8.90E+00  -8.93E+00  7.368E-07  3.455E-08
+         3  3.9015E-03  3.9852E-04  1324  -1.44E+01  -1.44E+01  8.755E-08  3.695E-09
+         4  8.1779E-04 -1.1931E-04  1323  -8.90E+00  -8.90E+00  1.205E-08  5.046E-10
+         5  1.1168E-04  9.0745E-06  1260  -5.17E+00  -5.17E+00  1.398E-09  5.852E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      117    DELTAT:   4.5753E+01    TIME:   4.8232E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7110E+00  3.6448E-01  1323  -8.54E+00  -8.90E+00  1.720E-05  8.138E-07
+         2  1.2751E-01  2.6942E-02  1323  -8.51E+00  -8.54E+00  7.326E-07  3.395E-08
+         3  3.8652E-03  4.3871E-04  1324  -1.43E+01  -1.43E+01  8.613E-08  3.657E-09
+         4  7.5071E-04 -1.1661E-04  1323  -8.51E+00  -8.51E+00  1.191E-08  4.982E-10
+         5  1.0346E-04  8.6393E-06  1322  -5.40E+00  -5.40E+00  1.387E-09  5.808E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      118    DELTAT:   4.5753E+01    TIME:   4.8689E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5628E+00  3.6255E-01  1323  -8.15E+00  -8.51E+00  1.721E-05  8.116E-07
+         2  1.2193E-01  2.5749E-02  1323  -8.12E+00  -8.15E+00  7.285E-07  3.336E-08
+         3  3.8531E-03  4.7906E-04  1324  -1.41E+01  -1.41E+01  8.473E-08  3.619E-09
+         4  6.8970E-04 -1.1325E-04  1323  -8.12E+00  -8.12E+00  1.177E-08  4.918E-10
+         5  9.5941E-05  8.2041E-06  1302  -5.09E+00  -5.09E+00  1.376E-09  5.763E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      119    DELTAT:   4.5753E+01    TIME:   4.9147E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4242E+00  3.5857E-01  1323  -7.76E+00  -8.12E+00  1.721E-05  8.093E-07
+         2  1.1829E-01  2.4489E-02  1323  -7.74E+00  -7.76E+00  7.247E-07  3.277E-08
+         3  3.8697E-03  5.1858E-04  1324  -1.40E+01  -1.40E+01  8.337E-08  3.581E-09
+         4  6.3487E-04 -1.0932E-04  1323  -7.74E+00  -7.74E+00  1.163E-08  4.852E-10
+         5  8.9095E-05  7.9401E-06  1323  -7.74E+00  -7.74E+00  1.364E-09  5.717E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      120    DELTAT:   4.5753E+01    TIME:   4.9604E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2962E+00  3.5272E-01  1323  -7.39E+00  -7.74E+00  1.721E-05  8.069E-07
+         2  1.1686E-01  2.3189E-02  1323  -7.36E+00  -7.39E+00  7.209E-07  3.220E-08
+         3  3.9190E-03  5.5614E-04  1324  -1.38E+01  -1.38E+01  8.204E-08  3.543E-09
+         4  5.8648E-04 -1.0495E-04  1323  -7.36E+00  -7.36E+00  1.148E-08  4.787E-10
+         5  8.2908E-05  7.8235E-06  1323  -7.36E+00  -7.36E+00  1.353E-09  5.669E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      121    DELTAT:   4.5753E+01    TIME:   5.0062E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1799E+00  3.4524E-01  1323  -7.02E+00  -7.36E+00  1.721E-05  8.045E-07
+         2  1.1785E-01  2.2665E-02  1324  -1.37E+01  -1.37E+01  7.174E-07  3.163E-08
+         3  4.0050E-03  5.9048E-04  1324  -1.37E+01  -1.37E+01  8.075E-08  3.506E-09
+         4  5.4499E-04 -1.0023E-04  1323  -7.00E+00  -7.00E+00  1.134E-08  4.722E-10
+         5  7.7370E-05  7.6645E-06  1323  -7.00E+00  -7.00E+00  1.341E-09  5.620E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      122    DELTAT:   4.5753E+01    TIME:   5.0519E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0771E+00  3.3637E-01  1323  -6.66E+00  -7.00E+00  1.722E-05  8.019E-07
+         2  1.2137E-01  2.4665E-02  1324  -1.35E+01  -1.35E+01  7.139E-07  3.108E-08
+         3  4.1304E-03  6.2028E-04  1324  -1.35E+01  -1.35E+01  7.948E-08  3.468E-09
+         4  5.1107E-04 -9.5258E-05  1323  -6.64E+00  -6.64E+00  1.120E-08  4.656E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      123    DELTAT:   5.0328E+01    TIME:   5.1023E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1781E+00  3.5720E-01  1323  -6.28E+00  -6.64E+00  1.722E-05  7.992E-07
+         2  1.5418E-01  3.2164E-02  1324  -1.32E+01  -1.32E+01  7.843E-07  3.385E-08
+         3  5.6924E-03  8.6054E-04  1324  -1.32E+01  -1.32E+01  9.569E-08  4.175E-09
+         4  7.0885E-04 -1.3111E-04  1323  -6.26E+00  -6.26E+00  1.483E-08  6.150E-10
+         5  1.0896E-04  1.1499E-05  1323  -6.26E+00  -6.26E+00  1.930E-09  8.092E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      124    DELTAT:   5.0328E+01    TIME:   5.1526E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0959E+00  3.4382E-01  1323  -5.91E+00  -6.26E+00  1.722E-05  7.962E-07
+         2  1.6588E-01  3.4535E-02  1324  -1.29E+01  -1.30E+01  7.803E-07  3.320E-08
+         3  6.0132E-03  8.8373E-04  1324  -1.29E+01  -1.29E+01  9.410E-08  4.126E-09
+         4  6.8382E-04 -1.2277E-04  1323  -5.89E+00  -5.89E+00  1.462E-08  6.055E-10
+         5  1.0280E-04  1.1051E-05  1323  -5.89E+00  -5.89E+00  1.910E-09  8.010E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      125    DELTAT:   5.0328E+01    TIME:   5.2029E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0415E+00  3.2957E-01  1323  -5.56E+00  -5.89E+00  1.722E-05  7.930E-07
+         2  1.8095E-01  3.6643E-02  1324  -1.26E+01  -1.27E+01  7.763E-07  3.256E-08
+         3  6.3966E-03  8.9390E-04  1324  -1.26E+01  -1.26E+01  9.256E-08  4.076E-09
+         4  6.7691E-04 -1.1490E-04  1324  -1.26E+01  -1.26E+01  1.442E-08  5.961E-10
+         5  9.7847E-05 -1.0649E-05  1324  -1.26E+01  -1.26E+01  1.890E-09  7.926E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      126    DELTAT:   5.0328E+01    TIME:   5.2533E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0189E+00  3.1474E-01  1323  -5.23E+00  -5.54E+00  1.722E-05  7.897E-07
+         2  1.9907E-01  3.8405E-02  1324  -1.23E+01  -1.23E+01  7.725E-07  3.194E-08
+         3  6.8378E-03  8.9000E-04  1324  -1.23E+01  -1.23E+01  9.107E-08  4.027E-09
+         4  6.8908E-04 -1.2498E-04  1324  -1.23E+01  -1.23E+01  1.422E-08  5.868E-10
+         5  9.4053E-05 -1.0711E-05  1324  -1.23E+01  -1.23E+01  1.869E-09  7.842E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      127    DELTAT:   5.0328E+01    TIME:   5.3036E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0318E+00  3.1852E-01  1324  -1.20E+01  -1.23E+01  1.722E-05  7.863E-07
+         2  2.1992E-01  3.9755E-02  1324  -1.19E+01  -1.20E+01  7.687E-07  3.133E-08
+         3  7.3311E-03  8.7163E-04  1324  -1.19E+01  -1.19E+01  8.963E-08  3.978E-09
+         4  7.2032E-04 -1.3440E-04  1324  -1.19E+01  -1.19E+01  1.402E-08  5.775E-10
+         5  9.1340E-05 -1.0618E-05  1324  -1.19E+01  -1.19E+01  1.849E-09  7.757E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      128    DELTAT:   5.0328E+01    TIME:   5.3539E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0825E+00  3.4147E-01  1324  -1.16E+01  -1.19E+01  1.722E-05  7.827E-07
+         2  2.4321E-01  4.0641E-02  1324  -1.15E+01  -1.16E+01  7.649E-07  3.073E-08
+         3  7.8701E-03  8.3916E-04  1324  -1.15E+01  -1.15E+01  8.824E-08  3.930E-09
+         4  7.6961E-04 -1.4286E-04  1324  -1.15E+01  -1.15E+01  1.383E-08  5.684E-10
+         5  8.9596E-05 -1.0369E-05  1324  -1.15E+01  -1.15E+01  1.828E-09  7.671E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      129    DELTAT:   5.0328E+01    TIME:   5.4042E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1719E+00  3.6224E-01  1324  -1.12E+01  -1.15E+01  1.721E-05  7.789E-07
+         2  2.6868E-01  4.1037E-02  1324  -1.11E+01  -1.12E+01  7.611E-07  3.015E-08
+         3  8.4484E-03  8.4715E-04  1342  -1.32E+01  -1.32E+01  8.691E-08  3.882E-09
+         4  8.3530E-04 -1.5008E-04  1324  -1.11E+01  -1.11E+01  1.363E-08  5.593E-10
+         5  8.8684E-05 -9.9677E-06  1324  -1.11E+01  -1.11E+01  1.808E-09  7.585E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      130    DELTAT:   5.0328E+01    TIME:   5.4546E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2994E+00  3.8026E-01  1324  -1.08E+01  -1.11E+01  1.720E-05  7.751E-07
+         2  2.9610E-01  4.0941E-02  1324  -1.07E+01  -1.08E+01  7.574E-07  2.957E-08
+         3  9.0596E-03  8.7289E-04  1342  -1.30E+01  -1.30E+01  8.562E-08  3.836E-09
+         4  9.1552E-04 -1.5582E-04  1324  -1.07E+01  -1.07E+01  1.344E-08  5.504E-10
+         5  8.8450E-05 -9.4278E-06  1324  -1.07E+01  -1.07E+01  1.787E-09  7.499E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      131    DELTAT:   5.0328E+01    TIME:   5.5049E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4631E+00  3.9505E-01  1324  -1.03E+01  -1.07E+01  1.719E-05  7.711E-07
+         2  3.2529E-01  4.0375E-02  1324  -1.03E+01  -1.03E+01  7.537E-07  2.902E-08
+         3  9.6966E-03  8.8629E-04  1342  -1.27E+01  -1.27E+01  8.439E-08  3.789E-09
+         4  1.0085E-03 -1.5992E-04  1324  -1.03E+01  -1.03E+01  1.325E-08  5.416E-10
+         5  8.8730E-05 -8.7691E-06  1324  -1.03E+01  -1.03E+01  1.766E-09  7.413E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      132    DELTAT:   5.0328E+01    TIME:   5.5552E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6604E+00  4.0626E-01  1324  -9.88E+00  -1.03E+01  1.717E-05  7.669E-07
+         2  3.5610E-01  3.9385E-02  1324  -9.84E+00  -9.88E+00  7.500E-07  2.847E-08
+         3  1.0351E-02  8.8619E-04  1342  -1.23E+01  -1.23E+01  8.321E-08  3.744E-09
+         4  1.1128E-03 -1.6229E-04  1324  -9.84E+00  -9.84E+00  1.306E-08  5.330E-10
+         5  8.9367E-05 -8.0158E-06  1324  -9.84E+00  -9.84E+00  1.746E-09  7.327E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      133    DELTAT:   5.0328E+01    TIME:   5.6056E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8885E+00  4.1372E-01  1324  -9.43E+00  -9.84E+00  1.715E-05  7.626E-07
+         2  3.8837E-01  3.9056E-02  1342  -1.20E+01  -1.20E+01  7.464E-07  2.793E-08
+         3  1.1013E-02  8.7398E-04  1723  -1.31E+01  -1.31E+01  8.208E-08  3.699E-09
+         4  1.2271E-03 -1.6291E-04  1324  -9.39E+00  -9.39E+00  1.287E-08  5.245E-10
+         5  9.0203E-05 -7.6879E-06  1702  -1.20E+01  -1.20E+01  1.725E-09  7.241E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      134    DELTAT:   5.0328E+01    TIME:   5.6559E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.1447E+00  4.1739E-01  1324  -8.97E+00  -9.39E+00  1.713E-05  7.582E-07
+         2  4.2192E-01  4.0047E-02  1342  -1.16E+01  -1.17E+01  7.429E-07  2.741E-08
+         3  1.1666E-02  8.9581E-04  1343  -1.28E+01  -1.28E+01  8.100E-08  3.655E-09
+         4  1.3506E-03 -1.6186E-04  1324  -8.93E+00  -8.93E+00  1.268E-08  5.161E-10
+         5  9.1085E-05 -7.3726E-06  1342  -1.16E+01  -1.16E+01  1.704E-09  7.156E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      135    DELTAT:   5.0328E+01    TIME:   5.7062E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4264E+00  4.1738E-01  1324  -8.52E+00  -8.93E+00  1.709E-05  7.536E-07
+         2  4.5649E-01  4.0566E-02  1342  -1.12E+01  -1.13E+01  7.395E-07  2.728E-08
+         3  1.2294E-02  9.0485E-04  1343  -1.25E+01  -1.25E+01  7.996E-08  3.612E-09
+         4  1.4825E-03 -1.5924E-04  1324  -8.48E+00  -8.48E+00  1.250E-08  5.079E-10
+         5  9.1852E-05 -6.9793E-06  1343  -1.25E+01  -1.25E+01  1.684E-09  7.071E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      136    DELTAT:   5.0328E+01    TIME:   5.7565E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7312E+00  4.1392E-01  1324  -8.07E+00  -8.48E+00  1.705E-05  7.488E-07
+         2  4.9170E-01  4.0605E-02  1702  -1.08E+01  -1.08E+01  7.363E-07  2.768E-08
+         3  1.2873E-02  9.0022E-04  1723  -1.22E+01  -1.22E+01  7.897E-08  3.570E-09
+         4  1.6220E-03 -1.6371E-04  1342  -1.08E+01  -1.08E+01  1.232E-08  4.998E-10
+         5  9.2333E-05 -6.8117E-06  1723  -1.22E+01  -1.22E+01  1.663E-09  6.987E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      137    DELTAT:   5.0328E+01    TIME:   5.8069E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0566E+00  4.0736E-01  1324  -7.63E+00  -8.03E+00  1.701E-05  7.438E-07
+         2  5.2699E-01  4.0180E-02  1342  -1.04E+01  -1.04E+01  7.333E-07  2.807E-08
+         3  1.3377E-02  8.8164E-04  1723  -1.18E+01  -1.18E+01  7.803E-08  3.529E-09
+         4  1.7679E-03 -1.6855E-04  1702  -1.04E+01  -1.04E+01  1.214E-08  4.918E-10
+         5  9.2339E-05 -6.5164E-06  1343  -1.18E+01  -1.18E+01  1.643E-09  6.903E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      138    DELTAT:   5.0328E+01    TIME:   5.8572E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.3996E+00  4.0215E-01  1345  -9.78E+00  -1.02E+01  1.696E-05  7.387E-07
+         2  5.6165E-01  4.0697E-02  1343  -1.14E+01  -1.15E+01  7.307E-07  2.845E-08
+         3  1.3778E-02  8.4954E-04  1723  -1.14E+01  -1.14E+01  7.712E-08  3.489E-09
+         4  1.9189E-03 -1.7163E-04  1702  -9.94E+00  -9.94E+00  1.196E-08  4.840E-10
+         5  9.1672E-05 -6.0979E-06  1723  -1.14E+01  -1.14E+01  1.622E-09  6.820E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      139    DELTAT:   5.0328E+01    TIME:   5.9075E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7565E+00  4.1007E-01  1342  -9.53E+00  -9.94E+00  1.690E-05  7.334E-07
+         2  5.9479E-01  4.1027E-02  1343  -1.10E+01  -1.10E+01  7.283E-07  2.881E-08
+         3  1.4050E-02  8.0496E-04  1723  -1.10E+01  -1.10E+01  7.625E-08  3.449E-09
+         4  2.0727E-03 -1.7291E-04  1342  -9.49E+00  -9.49E+00  1.178E-08  4.764E-10
+         5  9.0134E-05 -5.5668E-06  1723  -1.10E+01  -1.10E+01  1.602E-09  6.738E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      140    DELTAT:   5.0328E+01    TIME:   5.9579E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1224E+00  4.1469E-01  1342  -9.07E+00  -9.49E+00  1.684E-05  7.278E-07
+         2  6.2542E-01  4.0881E-02  1723  -1.06E+01  -1.06E+01  7.264E-07  2.916E-08
+         3  1.4170E-02  8.2405E-04  1720  -1.31E+01  -1.31E+01  7.540E-08  3.411E-09
+         4  2.2268E-03 -1.7416E-04  1723  -1.06E+01  -1.06E+01  1.161E-08  4.689E-10
+         5  8.7548E-05 -4.9398E-06  1723  -1.06E+01  -1.06E+01  1.581E-09  6.656E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      141    DELTAT:   5.0328E+01    TIME:   6.0082E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.4913E+00  4.1565E-01  1342  -8.62E+00  -9.04E+00  1.677E-05  7.221E-07
+         2  6.5249E-01  4.0284E-02  1343  -1.01E+01  -1.02E+01  7.248E-07  2.950E-08
+         3  1.4120E-02  8.3879E-04  1720  -1.28E+01  -1.28E+01  7.458E-08  3.374E-09
+         4  2.3775E-03 -1.7870E-04  1343  -1.01E+01  -1.01E+01  1.144E-08  4.614E-10
+         5  8.3783E-05 -4.5971E-06  1720  -1.28E+01  -1.28E+01  1.561E-09  6.575E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      142    DELTAT:   5.0328E+01    TIME:   6.0585E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8563E+00  4.1315E-01  1702  -8.17E+00  -8.58E+00  1.669E-05  7.161E-07
+         2  6.7501E-01  3.9282E-02  1723  -9.69E+00  -9.73E+00  7.236E-07  2.982E-08
+         3  1.3892E-02  8.4073E-04  1720  -1.25E+01  -1.25E+01  7.377E-08  3.337E-09
+         4  2.5211E-03 -1.8140E-04  1343  -9.69E+00  -9.69E+00  1.127E-08  4.541E-10
+         5  7.8771E-05 -4.4157E-06  1720  -1.25E+01  -1.25E+01  1.540E-09  6.494E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      143    DELTAT:   5.0328E+01    TIME:   6.1088E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2092E+00  4.1487E-01  1343  -9.27E+00  -9.69E+00  1.661E-05  7.099E-07
+         2  6.9213E-01  3.7934E-02  1723  -9.24E+00  -9.27E+00  7.228E-07  3.014E-08
+         3  1.3486E-02  8.2909E-04  1720  -1.21E+01  -1.21E+01  7.298E-08  3.301E-09
+         4  2.6533E-03 -1.8224E-04  1723  -9.24E+00  -9.24E+00  1.111E-08  4.469E-10
+         5  7.2529E-05 -4.1508E-06  1721  -1.32E+01  -1.32E+01  1.520E-09  6.413E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      144    DELTAT:   5.0328E+01    TIME:   6.1592E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5416E+00  4.1778E-01  1723  -8.82E+00  -9.24E+00  1.653E-05  7.034E-07
+         2  7.0323E-01  3.8105E-02  1720  -1.18E+01  -1.18E+01  7.223E-07  3.045E-08
+         3  1.2911E-02  8.5874E-04  1344  -1.34E+01  -1.34E+01  7.219E-08  3.267E-09
+         4  2.7701E-03 -1.8131E-04  1343  -8.78E+00  -8.78E+00  1.094E-08  4.398E-10
+         5  6.5174E-05 -4.1493E-06  1344  -1.34E+01  -1.34E+01  1.499E-09  6.333E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      145    DELTAT:   5.0328E+01    TIME:   6.2095E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.8451E+00  4.1709E-01  1723  -8.36E+00  -8.78E+00  1.644E-05  6.967E-07
+         2  7.0797E-01  3.8758E-02  1720  -1.14E+01  -1.14E+01  7.221E-07  3.075E-08
+         3  1.2188E-02  8.9346E-04  1744  -1.31E+01  -1.31E+01  7.141E-08  3.233E-09
+         4  2.8679E-03 -1.7872E-04  1343  -8.33E+00  -8.33E+00  1.078E-08  4.327E-10
+         5  5.6924E-05 -4.1345E-06  1744  -1.31E+01  -1.31E+01  1.478E-09  6.254E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      146    DELTAT:   5.0328E+01    TIME:   6.2598E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1119E+00  4.1304E-01  1723  -7.92E+00  -8.33E+00  1.635E-05  6.896E-07
+         2  7.0630E-01  3.8961E-02  1720  -1.10E+01  -1.10E+01  7.220E-07  3.104E-08
+         3  1.1343E-02  9.1659E-04  1744  -1.28E+01  -1.28E+01  7.062E-08  3.200E-09
+         4  2.9435E-03 -1.7465E-04  1723  -7.88E+00  -7.88E+00  1.063E-08  4.256E-10
+         5  4.8120E-05 -4.0233E-06  1744  -1.28E+01  -1.28E+01  1.457E-09  6.174E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      147    DELTAT:   5.0328E+01    TIME:   6.3102E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3354E+00  4.0597E-01  1723  -7.48E+00  -7.88E+00  1.626E-05  6.823E-07
+         2  6.9849E-01  3.8720E-02  1720  -1.06E+01  -1.06E+01  7.221E-07  3.133E-08
+         3  1.0410E-02  9.2656E-04  1744  -1.25E+01  -1.25E+01  6.982E-08  3.167E-09
+         4  2.9950E-03 -1.7399E-04  1720  -1.06E+01  -1.06E+01  1.047E-08  4.186E-10
+         5  3.9259E-05 -3.8983E-06  1742  -1.30E+01  -1.30E+01  1.436E-09  6.094E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      148    DELTAT:   5.0328E+01    TIME:   6.3605E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.5103E+00  3.9628E-01  1723  -7.05E+00  -7.45E+00  1.618E-05  6.746E-07
+         2  6.8509E-01  3.8799E-02  1741  -1.17E+01  -1.17E+01  7.222E-07  3.160E-08
+         3  9.4301E-03  9.2240E-04  1344  -1.22E+01  -1.22E+01  6.902E-08  3.136E-09
+         4  3.0213E-03 -1.7783E-04  1720  -1.02E+01  -1.02E+01  1.032E-08  4.116E-10
+         5  3.1097E-05 -3.7324E-06  1742  -1.27E+01  -1.27E+01  1.415E-09  6.014E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      149    DELTAT:   5.0328E+01    TIME:   6.4108E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.6336E+00  3.9805E-01  1720  -9.76E+00  -1.02E+01  1.609E-05  6.666E-07
+         2  6.6683E-01  3.9927E-02  1744  -1.18E+01  -1.18E+01  7.223E-07  3.187E-08
+         3  8.4483E-03  9.0376E-04  1344  -1.18E+01  -1.18E+01  6.820E-08  3.105E-09
+         4  3.0225E-03 -1.7983E-04  1720  -9.72E+00  -9.72E+00  1.018E-08  4.047E-10
+         5  2.4867E-05 -3.4632E-06  1742  -1.24E+01  -1.24E+01  1.394E-09  5.933E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      150    DELTAT:   5.0328E+01    TIME:   6.4611E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.7040E+00  4.0419E-01  1720  -9.32E+00  -9.72E+00  1.600E-05  6.583E-07
+         2  6.4463E-01  4.0767E-02  1744  -1.14E+01  -1.14E+01  7.223E-07  3.214E-08
+         3  7.5153E-03  8.9040E-04  1742  -1.20E+01  -1.20E+01  6.738E-08  3.075E-09
+         4  2.9996E-03 -1.8001E-04  1720  -9.28E+00  -9.28E+00  1.003E-08  3.977E-10
+         5  2.2253E-05 -3.0899E-06  1742  -1.20E+01  -1.20E+01  1.372E-09  5.852E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      151    DELTAT:   5.0328E+01    TIME:   6.5115E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.7222E+00  4.0681E-01  1720  -8.88E+00  -9.28E+00  1.592E-05  6.496E-07
+         2  6.1948E-01  4.1128E-02  1344  -1.10E+01  -1.10E+01  7.222E-07  3.239E-08
+         3  6.6858E-03  8.6714E-04  1742  -1.16E+01  -1.16E+01  6.654E-08  3.046E-09
+         4  2.9547E-03 -1.8746E-04  1344  -1.10E+01  -1.10E+01  9.892E-09  3.906E-10
+         5  2.3979E-05 -2.6170E-06  1742  -1.16E+01  -1.16E+01  1.351E-09  5.770E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      152    DELTAT:   5.0328E+01    TIME:   6.5618E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.6906E+00  4.0606E-01  1720  -8.44E+00  -8.84E+00  1.584E-05  6.405E-07
+         2  5.9241E-01  4.1009E-02  1344  -1.06E+01  -1.06E+01  7.221E-07  3.264E-08
+         3  6.0155E-03  8.3089E-04  1742  -1.12E+01  -1.12E+01  6.570E-08  3.017E-09
+         4  2.8904E-03 -1.9453E-04  1344  -1.06E+01  -1.06E+01  9.753E-09  3.836E-10
+         5  2.8604E-05  2.5985E-06  1343  -5.48E+00  -5.48E+00  1.329E-09  5.688E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      153    DELTAT:   5.0328E+01    TIME:   6.6121E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.6133E+00  4.0386E-01  1364  -9.39E+00  -9.80E+00  1.577E-05  6.311E-07
+         2  5.6439E-01  4.0435E-02  1344  -1.01E+01  -1.02E+01  7.218E-07  3.288E-08
+         3  5.5512E-03  7.8286E-04  1742  -1.08E+01  -1.08E+01  6.486E-08  2.988E-09
+         4  2.8100E-03 -1.9963E-04  1744  -1.01E+01  -1.01E+01  9.618E-09  3.775E-10
+         5  3.4287E-05  2.8607E-06  1343  -5.14E+00  -5.14E+00  1.307E-09  5.605E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      154    DELTAT:   5.0328E+01    TIME:   6.6625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.4956E+00  4.0868E-01  1744  -9.72E+00  -1.01E+01  1.570E-05  6.214E-07
+         2  5.3634E-01  4.0144E-02  1742  -1.04E+01  -1.04E+01  7.215E-07  3.312E-08
+         3  5.3145E-03  7.2818E-04  1745  -1.37E+01  -1.37E+01  6.401E-08  2.961E-09
+         4  2.7171E-03 -2.0265E-04  1744  -9.68E+00  -9.68E+00  9.484E-09  3.729E-10
+         5  3.9941E-05  3.0615E-06  1343  -4.81E+00  -4.81E+00  1.286E-09  5.521E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      155    DELTAT:   5.0328E+01    TIME:   6.7128E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3433E+00  4.1544E-01  1744  -9.27E+00  -9.68E+00  1.564E-05  6.114E-07
+         2  5.0903E-01  3.9447E-02  1742  -9.97E+00  -1.00E+01  7.211E-07  3.334E-08
+         3  5.2884E-03  7.7062E-04  1365  -1.35E+01  -1.35E+01  6.316E-08  2.933E-09
+         4  2.6156E-03 -2.0358E-04  1744  -9.23E+00  -9.23E+00  9.353E-09  3.683E-10
+         5  4.5037E-05  3.2382E-06  1719  -7.04E+00  -7.04E+00  1.264E-09  5.436E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      156    DELTAT:   5.0328E+01    TIME:   6.7631E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1631E+00  4.1843E-01  1744  -8.81E+00  -9.23E+00  1.559E-05  6.010E-07
+         2  4.8308E-01  3.8377E-02  1742  -9.52E+00  -9.56E+00  7.208E-07  3.356E-08
+         3  5.4207E-03  8.0517E-04  1745  -1.33E+01  -1.33E+01  6.232E-08  2.906E-09
+         4  2.5092E-03 -2.0250E-04  1344  -8.77E+00  -8.77E+00  9.224E-09  3.637E-10
+         5  4.9335E-05  3.6190E-06  1720  -6.73E+00  -6.73E+00  1.243E-09  5.351E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      157    DELTAT:   5.0328E+01    TIME:   6.8134E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9615E+00  4.1780E-01  1344  -8.36E+00  -8.77E+00  1.554E-05  5.903E-07
+         2  4.5891E-01  3.6993E-02  1742  -9.07E+00  -9.11E+00  7.205E-07  3.377E-08
+         3  5.6448E-03  8.2990E-04  1365  -1.30E+01  -1.30E+01  6.148E-08  2.880E-09
+         4  2.4014E-03 -2.0254E-04  1742  -9.07E+00  -9.07E+00  9.098E-09  3.591E-10
+         5  5.2737E-05  3.9484E-06  1720  -6.35E+00  -6.35E+00  1.221E-09  5.270E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      158    DELTAT:   5.0328E+01    TIME:   6.8638E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7449E+00  4.1497E-01  1742  -8.66E+00  -9.07E+00  1.549E-05  5.809E-07
+         2  4.3673E-01  3.5359E-02  1742  -8.62E+00  -8.66E+00  7.202E-07  3.396E-08
+         3  5.8997E-03  8.4323E-04  1745  -1.27E+01  -1.27E+01  6.066E-08  2.853E-09
+         4  2.2956E-03 -2.0104E-04  1742  -8.62E+00  -8.62E+00  8.973E-09  3.546E-10
+         5  5.5237E-05  4.2030E-06  1720  -5.98E+00  -5.98E+00  1.200E-09  5.206E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      159    DELTAT:   5.0328E+01    TIME:   6.9141E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5194E+00  4.1327E-01  1742  -8.21E+00  -8.62E+00  1.545E-05  5.787E-07
+         2  4.1654E-01  3.5175E-02  1365  -1.24E+01  -1.24E+01  7.200E-07  3.415E-08
+         3  6.1388E-03  8.5691E-04  1763  -1.32E+01  -1.32E+01  5.985E-08  2.827E-09
+         4  2.1941E-03 -1.9781E-04  1742  -8.17E+00  -8.17E+00  8.850E-09  3.501E-10
+         5  5.6884E-05  4.3875E-06  1720  -5.63E+00  -5.63E+00  1.179E-09  5.141E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      160    DELTAT:   5.0328E+01    TIME:   6.9644E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2899E+00  4.0840E-01  1742  -7.77E+00  -8.17E+00  1.542E-05  5.766E-07
+         2  3.9815E-01  3.6615E-02  1365  -1.21E+01  -1.21E+01  7.200E-07  3.433E-08
+         3  6.3316E-03  8.8447E-04  1763  -1.29E+01  -1.29E+01  5.905E-08  2.801E-09
+         4  2.0989E-03 -1.9305E-04  1742  -7.73E+00  -7.73E+00  8.729E-09  3.455E-10
+         5  5.7770E-05  4.5078E-06  1720  -5.29E+00  -5.29E+00  1.159E-09  5.077E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      161    DELTAT:   5.0328E+01    TIME:   7.0148E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0607E+00  4.0068E-01  1742  -7.33E+00  -7.73E+00  1.540E-05  5.745E-07
+         2  3.8124E-01  3.7674E-02  1745  -1.17E+01  -1.18E+01  7.201E-07  3.449E-08
+         3  6.4610E-03  9.0009E-04  1743  -1.26E+01  -1.26E+01  5.828E-08  2.776E-09
+         4  2.0108E-03 -1.8698E-04  1742  -7.30E+00  -7.30E+00  8.610E-09  3.410E-10
+         5  5.8019E-05  4.5708E-06  1720  -4.98E+00  -4.98E+00  1.138E-09  5.011E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      162    DELTAT:   5.0328E+01    TIME:   7.0651E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8349E+00  3.9052E-01  1742  -6.91E+00  -7.30E+00  1.538E-05  5.726E-07
+         2  3.6540E-01  3.8318E-02  1745  -1.13E+01  -1.14E+01  7.203E-07  3.464E-08
+         3  6.5203E-03  9.0251E-04  1763  -1.23E+01  -1.23E+01  5.754E-08  2.750E-09
+         4  1.9301E-03 -1.7984E-04  1742  -6.89E+00  -6.89E+00  8.492E-09  3.365E-10
+         5  5.7775E-05  4.7322E-06  1344  -6.20E+00  -6.20E+00  1.118E-09  4.945E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      163    DELTAT:   5.0328E+01    TIME:   7.1154E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6146E+00  3.7834E-01  1742  -6.51E+00  -6.89E+00  1.536E-05  5.708E-07
+         2  3.5023E-01  3.8531E-02  1745  -1.09E+01  -1.10E+01  7.206E-07  3.477E-08
+         3  6.5106E-03  8.9103E-04  1743  -1.20E+01  -1.20E+01  5.682E-08  2.725E-09
+         4  1.8561E-03 -1.8743E-04  1745  -1.09E+01  -1.09E+01  8.377E-09  3.319E-10
+         5  5.7189E-05  4.9582E-06  1744  -5.83E+00  -5.83E+00  1.098E-09  4.879E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      164    DELTAT:   5.0328E+01    TIME:   7.1657E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.4007E+00  3.7464E-01  1365  -1.06E+01  -1.09E+01  1.535E-05  5.691E-07
+         2  3.3535E-01  3.9027E-02  1763  -1.16E+01  -1.16E+01  7.211E-07  3.489E-08
+         3  6.4385E-03  8.6563E-04  1763  -1.16E+01  -1.16E+01  5.613E-08  2.699E-09
+         4  1.7875E-03 -1.9343E-04  1745  -1.05E+01  -1.05E+01  8.263E-09  3.273E-10
+         5  5.6405E-05  5.1115E-06  1344  -5.46E+00  -5.46E+00  1.078E-09  4.812E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      165    DELTAT:   5.0328E+01    TIME:   7.2161E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1934E+00  3.8738E-01  1365  -1.01E+01  -1.05E+01  1.535E-05  5.676E-07
+         2  3.2049E-01  3.9628E-02  1743  -1.12E+01  -1.12E+01  7.218E-07  3.500E-08
+         3  6.3143E-03  8.2693E-04  1763  -1.12E+01  -1.12E+01  5.547E-08  2.674E-09
+         4  1.7228E-03 -1.9747E-04  1745  -1.01E+01  -1.01E+01  8.151E-09  3.227E-10
+         5  5.5551E-05  5.1986E-06  1344  -5.12E+00  -5.12E+00  1.059E-09  4.744E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      166    DELTAT:   5.0328E+01    TIME:   7.2664E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9922E+00  3.9682E-01  1365  -9.71E+00  -1.01E+01  1.535E-05  5.662E-07
+         2  3.0550E-01  3.9779E-02  1763  -1.08E+01  -1.08E+01  7.225E-07  3.509E-08
+         3  6.1502E-03  7.7731E-04  1764  -1.37E+01  -1.37E+01  5.485E-08  2.648E-09
+         4  1.6603E-03 -2.0420E-04  1743  -1.08E+01  -1.08E+01  8.041E-09  3.180E-10
+         5  5.4717E-05  5.2266E-06  1744  -4.80E+00  -4.80E+00  1.040E-09  4.677E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      167    DELTAT:   5.0328E+01    TIME:   7.3167E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7963E+00  4.0284E-01  1745  -9.27E+00  -9.67E+00  1.535E-05  5.649E-07
+         2  2.9030E-01  3.9490E-02  1763  -1.04E+01  -1.04E+01  7.234E-07  3.515E-08
+         3  5.9592E-03  8.2672E-04  1764  -1.35E+01  -1.35E+01  5.426E-08  2.623E-09
+         4  1.5986E-03 -2.1076E-04  1743  -1.04E+01  -1.04E+01  7.933E-09  3.133E-10
+         5  5.3957E-05  5.2293E-06  1742  -5.03E+00  -5.03E+00  1.021E-09  4.608E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      168    DELTAT:   5.0328E+01    TIME:   7.3671E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6046E+00  4.0544E-01  1745  -8.83E+00  -9.23E+00  1.536E-05  5.637E-07
+         2  2.7495E-01  3.8790E-02  1763  -9.93E+00  -9.96E+00  7.244E-07  3.521E-08
+         3  5.7532E-03  8.6828E-04  1764  -1.32E+01  -1.32E+01  5.371E-08  2.597E-09
+         4  1.5365E-03 -2.1521E-04  1743  -9.93E+00  -9.93E+00  7.826E-09  3.086E-10
+         5  5.3283E-05  5.2474E-06  1742  -4.72E+00  -4.72E+00  1.003E-09  4.540E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      169    DELTAT:   5.0328E+01    TIME:   7.4174E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4163E+00  4.0514E-01  1743  -9.52E+00  -9.93E+00  1.537E-05  5.626E-07
+         2  2.5953E-01  3.7727E-02  1743  -9.48E+00  -9.52E+00  7.255E-07  3.524E-08
+         3  5.5431E-03  8.9982E-04  1764  -1.30E+01  -1.30E+01  5.320E-08  2.571E-09
+         4  1.4734E-03 -2.1747E-04  1743  -9.48E+00  -9.48E+00  7.721E-09  3.038E-10
+         5  5.2674E-05  5.2192E-06  1742  -4.42E+00  -4.42E+00  9.847E-10  4.471E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      170    DELTAT:   5.0328E+01    TIME:   7.4677E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2306E+00  4.1022E-01  1743  -9.07E+00  -9.48E+00  1.539E-05  5.615E-07
+         2  2.4419E-01  3.6357E-02  1743  -9.04E+00  -9.07E+00  7.266E-07  3.526E-08
+         3  5.3372E-03  9.1941E-04  1764  -1.27E+01  -1.27E+01  5.273E-08  2.550E-09
+         4  1.4088E-03 -2.1757E-04  1743  -9.04E+00  -9.04E+00  7.618E-09  2.990E-10
+         5  5.2088E-05  5.1515E-06  1742  -4.13E+00  -4.13E+00  9.670E-10  4.402E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      171    DELTAT:   5.0328E+01    TIME:   7.5180E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0471E+00  4.1177E-01  1743  -8.62E+00  -9.04E+00  1.541E-05  5.604E-07
+         2  2.2909E-01  3.6222E-02  1764  -1.24E+01  -1.24E+01  7.278E-07  3.525E-08
+         3  5.1417E-03  9.2557E-04  1764  -1.24E+01  -1.24E+01  5.229E-08  2.530E-09
+         4  1.3428E-03 -2.1560E-04  1763  -8.59E+00  -8.59E+00  7.517E-09  2.941E-10
+         5  5.1475E-05  5.1928E-06  1722  -7.78E+00  -7.78E+00  9.497E-10  4.333E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      172    DELTAT:   5.0328E+01    TIME:   7.5684E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8658E+00  4.0995E-01  1743  -8.18E+00  -8.59E+00  1.543E-05  5.592E-07
+         2  2.1438E-01  3.7791E-02  1764  -1.20E+01  -1.21E+01  7.290E-07  3.523E-08
+         3  4.9603E-03  9.1740E-04  1764  -1.20E+01  -1.20E+01  5.190E-08  2.507E-09
+         4  1.2757E-03 -2.1175E-04  1763  -8.15E+00  -8.15E+00  7.418E-09  2.893E-10
+         5  5.0787E-05  5.5554E-06  1722  -7.37E+00  -7.37E+00  9.328E-10  4.263E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      173    DELTAT:   5.0328E+01    TIME:   7.6187E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6867E+00  4.0502E-01  1763  -7.74E+00  -8.15E+00  1.546E-05  5.580E-07
+         2  2.0018E-01  3.8968E-02  1764  -1.17E+01  -1.17E+01  7.303E-07  3.519E-08
+         3  4.7947E-03  8.9467E-04  1764  -1.17E+01  -1.17E+01  5.154E-08  2.482E-09
+         4  1.2081E-03 -2.0624E-04  1743  -7.71E+00  -7.71E+00  7.320E-09  2.843E-10
+         5  4.9986E-05  5.8326E-06  1722  -6.96E+00  -6.96E+00  9.162E-10  4.194E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      174    DELTAT:   5.0328E+01    TIME:   7.6690E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.5103E+00  3.9731E-01  1763  -7.31E+00  -7.71E+00  1.549E-05  5.568E-07
+         2  1.8662E-01  3.9712E-02  1764  -1.13E+01  -1.13E+01  7.315E-07  3.513E-08
+         3  4.6452E-03  8.5786E-04  1764  -1.13E+01  -1.13E+01  5.122E-08  2.453E-09
+         4  1.1405E-03 -2.0727E-04  1764  -1.13E+01  -1.13E+01  7.224E-09  2.794E-10
+         5  4.9052E-05  6.0267E-06  1762  -6.57E+00  -6.57E+00  9.000E-10  4.125E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      175    DELTAT:   5.0328E+01    TIME:   7.7194E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.3372E+00  3.8723E-01  1763  -6.90E+00  -7.28E+00  1.553E-05  5.554E-07
+         2  1.7378E-01  4.0006E-02  1764  -1.09E+01  -1.09E+01  7.328E-07  3.506E-08
+         3  4.5111E-03  8.0811E-04  1764  -1.09E+01  -1.09E+01  5.094E-08  2.422E-09
+         4  1.0735E-03 -2.1699E-04  1764  -1.09E+01  -1.09E+01  7.129E-09  2.744E-10
+         5  4.7975E-05  6.1425E-06  1722  -6.19E+00  -6.19E+00  8.841E-10  4.056E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      176    DELTAT:   5.0328E+01    TIME:   7.7697E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.1680E+00  3.8158E-01  1764  -1.05E+01  -1.09E+01  1.556E-05  5.540E-07
+         2  1.6173E-01  3.9853E-02  1764  -1.05E+01  -1.05E+01  7.340E-07  3.496E-08
+         3  4.3912E-03  7.4710E-04  1764  -1.05E+01  -1.05E+01  5.070E-08  2.389E-09
+         4  1.0078E-03 -2.2463E-04  1764  -1.05E+01  -1.05E+01  7.037E-09  2.694E-10
+         5  4.6761E-05  6.1870E-06  1722  -5.82E+00  -5.82E+00  8.686E-10  3.988E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      177    DELTAT:   5.0328E+01    TIME:   7.8200E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0032E+00  3.9466E-01  1764  -1.01E+01  -1.05E+01  1.560E-05  5.524E-07
+         2  1.5057E-01  3.9278E-02  1764  -1.00E+01  -1.01E+01  7.353E-07  3.485E-08
+         3  4.2848E-03  6.7696E-04  1764  -1.00E+01  -1.00E+01  5.050E-08  2.362E-09
+         4  9.4392E-04 -2.2999E-04  1764  -1.00E+01  -1.00E+01  6.946E-09  2.652E-10
+         5  4.5425E-05  6.1977E-06  1743  -6.08E+00  -6.08E+00  8.535E-10  3.920E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      178    DELTAT:   5.0328E+01    TIME:   7.8703E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8437E+00  4.0430E-01  1764  -9.61E+00  -1.00E+01  1.565E-05  5.507E-07
+         2  1.4036E-01  3.8323E-02  1764  -9.58E+00  -9.61E+00  7.365E-07  3.473E-08
+         3  4.1913E-03  6.0003E-04  1764  -9.58E+00  -9.58E+00  5.033E-08  2.335E-09
+         4  8.8233E-04 -2.3296E-04  1764  -9.58E+00  -9.58E+00  6.857E-09  2.642E-10
+         5  4.3987E-05  6.2841E-06  1763  -5.72E+00  -5.72E+00  8.387E-10  3.903E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      179    DELTAT:   5.0328E+01    TIME:   7.9207E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6900E+00  4.1037E-01  1764  -9.17E+00  -9.58E+00  1.569E-05  5.488E-07
+         2  1.3120E-01  3.7044E-02  1764  -9.13E+00  -9.17E+00  7.376E-07  3.459E-08
+         3  4.1112E-03  5.1874E-04  1764  -9.13E+00  -9.13E+00  5.020E-08  2.309E-09
+         4  8.2352E-04 -2.3356E-04  1764  -9.13E+00  -9.13E+00  6.769E-09  2.631E-10
+         5  4.2471E-05  6.3026E-06  1763  -5.37E+00  -5.37E+00  8.242E-10  3.885E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      180    DELTAT:   5.0328E+01    TIME:   7.9710E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5427E+00  4.1286E-01  1764  -8.72E+00  -9.13E+00  1.574E-05  5.467E-07
+         2  1.2324E-01  3.5504E-02  1764  -8.68E+00  -8.72E+00  7.386E-07  3.443E-08
+         3  4.0456E-03  4.3547E-04  1764  -8.68E+00  -8.68E+00  5.011E-08  2.282E-09
+         4  7.6795E-04 -2.3188E-04  1764  -8.68E+00  -8.68E+00  6.683E-09  2.621E-10
+         5  4.0905E-05  6.2614E-06  1763  -5.03E+00  -5.03E+00  8.101E-10  3.867E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      181    DELTAT:   5.0328E+01    TIME:   8.0213E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4026E+00  4.1192E-01  1764  -8.27E+00  -8.68E+00  1.579E-05  5.553E-07
+         2  1.1665E-01  3.3768E-02  1764  -8.23E+00  -8.27E+00  7.396E-07  3.426E-08
+         3  3.9965E-03  4.1023E-04  1765  -1.43E+01  -1.43E+01  5.005E-08  2.255E-09
+         4  7.1611E-04 -2.2811E-04  1764  -8.23E+00  -8.23E+00  6.599E-09  2.610E-10
+         5  3.9311E-05  6.1691E-06  1763  -4.72E+00  -4.72E+00  7.964E-10  3.848E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      182    DELTAT:   5.0328E+01    TIME:   8.0717E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2704E+00  4.0777E-01  1764  -7.83E+00  -8.23E+00  1.584E-05  5.647E-07
+         2  1.1163E-01  3.1901E-02  1764  -7.79E+00  -7.83E+00  7.405E-07  3.408E-08
+         3  3.9667E-03  4.4746E-04  1765  -1.42E+01  -1.42E+01  5.003E-08  2.229E-09
+         4  6.6855E-04 -2.2248E-04  1764  -7.79E+00  -7.79E+00  6.516E-09  2.599E-10
+         5  3.7715E-05  6.0344E-06  1763  -4.42E+00  -4.42E+00  7.830E-10  3.829E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      183    DELTAT:   5.0328E+01    TIME:   8.1220E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1469E+00  4.0073E-01  1764  -7.39E+00  -7.79E+00  1.589E-05  5.739E-07
+         2  1.0842E-01  2.9959E-02  1764  -7.36E+00  -7.39E+00  7.413E-07  3.389E-08
+         3  3.9593E-03  4.8387E-04  1765  -1.40E+01  -1.40E+01  5.004E-08  2.203E-09
+         4  6.2596E-04 -2.1528E-04  1764  -7.36E+00  -7.36E+00  6.435E-09  2.588E-10
+         5  3.6137E-05  5.8653E-06  1763  -4.14E+00  -4.14E+00  7.699E-10  3.809E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      184    DELTAT:   5.0328E+01    TIME:   8.1723E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0332E+00  3.9120E-01  1764  -6.97E+00  -7.36E+00  1.595E-05  5.831E-07
+         2  1.0727E-01  2.7993E-02  1764  -6.94E+00  -6.97E+00  7.419E-07  3.368E-08
+         3  3.9780E-03  5.1834E-04  1765  -1.39E+01  -1.39E+01  5.008E-08  2.176E-09
+         4  5.8917E-04 -2.0681E-04  1764  -6.94E+00  -6.94E+00  6.355E-09  2.577E-10
+         5  3.4597E-05  5.7664E-06  1764  -6.94E+00  -6.94E+00  7.572E-10  3.789E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      185    DELTAT:   5.0328E+01    TIME:   8.2226E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9306E+00  3.7957E-01  1764  -6.56E+00  -6.94E+00  1.600E-05  5.921E-07
+         2  1.0836E-01  2.6044E-02  1764  -6.54E+00  -6.56E+00  7.424E-07  3.347E-08
+         3  4.0259E-03  5.4967E-04  1765  -1.37E+01  -1.37E+01  5.015E-08  2.150E-09
+         4  5.5922E-04 -1.9737E-04  1764  -6.54E+00  -6.54E+00  6.277E-09  2.566E-10
+         5  3.3112E-05  6.0102E-06  1764  -6.54E+00  -6.54E+00  7.448E-10  3.768E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      186    DELTAT:   5.0328E+01    TIME:   8.2730E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8407E+00  3.6626E-01  1764  -6.17E+00  -6.54E+00  1.606E-05  6.018E-07
+         2  1.1182E-01  2.4143E-02  1764  -6.15E+00  -6.17E+00  7.427E-07  3.324E-08
+         3  4.1060E-03  5.7654E-04  1765  -1.35E+01  -1.35E+01  5.026E-08  2.125E-09
+         4  5.3730E-04 -1.8723E-04  1764  -6.15E+00  -6.15E+00  6.201E-09  2.554E-10
+         5  3.1697E-05  6.1694E-06  1764  -6.15E+00  -6.15E+00  7.328E-10  3.747E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      187    DELTAT:   5.0328E+01    TIME:   8.3233E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7655E+00  3.5167E-01  1764  -5.80E+00  -6.15E+00  1.612E-05  6.122E-07
+         2  1.1766E-01  2.5589E-02  1765  -1.33E+01  -1.33E+01  7.429E-07  3.301E-08
+         3  4.2201E-03  5.9765E-04  1765  -1.33E+01  -1.33E+01  5.039E-08  2.099E-09
+         4  5.2466E-04 -1.7667E-04  1764  -5.77E+00  -5.77E+00  6.126E-09  2.543E-10
+         5  3.0365E-05  6.2508E-06  1764  -5.77E+00  -5.77E+00  7.211E-10  3.726E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      188    DELTAT:   5.0328E+01    TIME:   8.3736E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7075E+00  3.3616E-01  1764  -5.44E+00  -5.77E+00  1.618E-05  6.225E-07
+         2  1.2581E-01  2.7443E-02  1765  -1.31E+01  -1.31E+01  7.428E-07  3.277E-08
+         3  4.3689E-03  6.1177E-04  1765  -1.31E+01  -1.31E+01  5.056E-08  2.073E-09
+         4  5.2243E-04 -1.6592E-04  1764  -5.42E+00  -5.42E+00  6.053E-09  2.531E-10
+         5  2.9127E-05  6.2628E-06  1764  -5.42E+00  -5.42E+00  7.098E-10  3.705E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      189    DELTAT:   5.0328E+01    TIME:   8.4239E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6692E+00  3.2008E-01  1764  -5.10E+00  -5.42E+00  1.623E-05  6.326E-07
+         2  1.3611E-01  2.9154E-02  1765  -1.28E+01  -1.28E+01  7.426E-07  3.252E-08
+         3  4.5522E-03  6.1784E-04  1765  -1.28E+01  -1.28E+01  5.076E-08  2.048E-09
+         4  5.3140E-04 -1.5516E-04  1764  -5.08E+00  -5.08E+00  5.981E-09  2.520E-10
+         5  2.7990E-05  6.2148E-06  1764  -5.08E+00  -5.08E+00  6.988E-10  3.684E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      190    DELTAT:   5.0328E+01    TIME:   8.4743E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6531E+00  3.0372E-01  1764  -4.78E+00  -5.08E+00  1.629E-05  6.425E-07
+         2  1.4841E-01  3.0671E-02  1765  -1.25E+01  -1.25E+01  7.421E-07  3.226E-08
+         3  4.7682E-03  6.1504E-04  1765  -1.25E+01  -1.25E+01  5.098E-08  2.023E-09
+         4  5.5186E-04 -1.4456E-04  1764  -4.76E+00  -4.76E+00  5.911E-09  2.508E-10
+         5  2.6963E-05  6.1161E-06  1764  -4.76E+00  -4.76E+00  6.881E-10  3.662E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      191    DELTAT:   5.0328E+01    TIME:   8.5246E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6617E+00  2.8732E-01  1764  -4.47E+00  -4.76E+00  1.634E-05  6.533E-07
+         2  1.6250E-01  3.1944E-02  1765  -1.22E+01  -1.22E+01  7.414E-07  3.199E-08
+         3  5.0147E-03  6.0289E-04  1765  -1.22E+01  -1.22E+01  5.123E-08  1.998E-09
+         4  5.8358E-04 -1.3425E-04  1764  -4.46E+00  -4.46E+00  5.842E-09  2.496E-10
+         5  2.6053E-05  5.9758E-06  1764  -4.46E+00  -4.46E+00  6.778E-10  3.641E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      192    DELTAT:   5.0328E+01    TIME:   8.5749E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6964E+00  2.9274E-01  1765  -1.19E+01  -1.22E+01  1.640E-05  6.642E-07
+         2  1.7823E-01  3.2933E-02  1765  -1.19E+01  -1.19E+01  7.405E-07  3.172E-08
+         3  5.2889E-03  5.8129E-04  1765  -1.19E+01  -1.19E+01  5.151E-08  1.973E-09
+         4  6.2586E-04 -1.3833E-04  1765  -1.19E+01  -1.19E+01  5.775E-09  2.485E-10
+         5  2.5268E-05  5.8026E-06  1764  -4.17E+00  -4.17E+00  6.679E-10  3.620E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      193    DELTAT:   5.0328E+01    TIME:   8.6253E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7582E+00  3.1150E-01  1765  -1.16E+01  -1.19E+01  1.645E-05  6.750E-07
+         2  1.9543E-01  3.3606E-02  1765  -1.15E+01  -1.16E+01  7.393E-07  3.145E-08
+         3  5.5875E-03  5.6351E-04  1783  -1.34E+01  -1.34E+01  5.182E-08  1.963E-09
+         4  6.7778E-04 -1.4562E-04  1765  -1.15E+01  -1.15E+01  5.709E-09  2.473E-10
+         5  2.4621E-05  5.6040E-06  1764  -3.90E+00  -3.90E+00  6.583E-10  3.599E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      194    DELTAT:   5.0328E+01    TIME:   8.6756E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8468E+00  3.2864E-01  1765  -1.12E+01  -1.15E+01  1.650E-05  6.855E-07
+         2  2.1395E-01  3.3945E-02  1765  -1.12E+01  -1.12E+01  7.378E-07  3.116E-08
+         3  5.9075E-03  5.7972E-04  2143  -1.32E+01  -1.32E+01  5.215E-08  2.005E-09
+         4  7.3829E-04 -1.5185E-04  1765  -1.12E+01  -1.12E+01  5.644E-09  2.461E-10
+         5  2.4127E-05  5.3872E-06  1764  -3.65E+00  -3.65E+00  6.490E-10  3.578E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      195    DELTAT:   5.0328E+01    TIME:   8.7259E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9612E+00  3.4377E-01  1765  -1.08E+01  -1.12E+01  1.655E-05  6.959E-07
+         2  2.3370E-01  3.3945E-02  1765  -1.08E+01  -1.08E+01  7.360E-07  3.088E-08
+         3  6.2461E-03  5.8862E-04  2143  -1.30E+01  -1.30E+01  5.251E-08  2.048E-09
+         4  8.0639E-04 -1.5683E-04  1765  -1.08E+01  -1.08E+01  5.581E-09  2.449E-10
+         5  2.3806E-05  5.1579E-06  1764  -3.41E+00  -3.41E+00  6.401E-10  3.558E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      196    DELTAT:   5.0328E+01    TIME:   8.7762E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0999E+00  3.5655E-01  1765  -1.04E+01  -1.08E+01  1.659E-05  7.060E-07
+         2  2.5456E-01  3.3616E-02  1765  -1.04E+01  -1.04E+01  7.340E-07  3.058E-08
+         3  6.6002E-03  5.8931E-04  1783  -1.27E+01  -1.27E+01  5.290E-08  2.090E-09
+         4  8.8120E-04 -1.6045E-04  1765  -1.04E+01  -1.04E+01  5.520E-09  2.439E-10
+         5  2.3681E-05  4.9213E-06  1764  -3.19E+00  -3.19E+00  6.315E-10  3.538E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      197    DELTAT:   5.0328E+01    TIME:   8.8266E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2612E+00  3.6673E-01  1765  -1.00E+01  -1.04E+01  1.663E-05  7.158E-07
+         2  2.7648E-01  3.2981E-02  1765  -1.00E+01  -1.00E+01  7.318E-07  3.028E-08
+         3  6.9665E-03  5.8361E-04  2164  -1.33E+01  -1.33E+01  5.330E-08  2.132E-09
+         4  9.6194E-04 -1.6264E-04  1765  -1.00E+01  -1.00E+01  5.460E-09  2.447E-10
+         5  2.3772E-05  4.6815E-06  1764  -2.99E+00  -2.99E+00  6.233E-10  3.518E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      198    DELTAT:   5.0328E+01    TIME:   8.8769E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4434E+00  3.7413E-01  1765  -9.63E+00  -1.00E+01  1.666E-05  7.254E-07
+         2  2.9939E-01  3.2072E-02  1765  -9.60E+00  -9.63E+00  7.293E-07  2.998E-08
+         3  7.3408E-03  5.9495E-04  2164  -1.31E+01  -1.31E+01  5.373E-08  2.174E-09
+         4  1.0480E-03 -1.6337E-04  1765  -9.60E+00  -9.60E+00  5.401E-09  2.454E-10
+         5  2.4090E-05  4.4421E-06  1764  -2.80E+00  -2.80E+00  6.154E-10  3.499E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      199    DELTAT:   5.0328E+01    TIME:   8.9272E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6448E+00  3.7868E-01  1765  -9.22E+00  -9.60E+00  1.669E-05  7.347E-07
+         2  3.2324E-01  3.2759E-02  1783  -1.18E+01  -1.18E+01  7.266E-07  2.967E-08
+         3  7.7171E-03  5.9804E-04  1784  -1.28E+01  -1.28E+01  5.418E-08  2.215E-09
+         4  1.1389E-03 -1.6267E-04  1765  -9.19E+00  -9.19E+00  5.344E-09  2.460E-10
+         5  2.4628E-05  4.2575E-06  1765  -9.19E+00  -9.19E+00  6.078E-10  3.480E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      200    DELTAT:   5.0328E+01    TIME:   8.9776E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8639E+00  3.8041E-01  1765  -8.81E+00  -9.19E+00  1.672E-05  7.437E-07
+         2  3.4794E-01  3.3293E-02  1783  -1.14E+01  -1.14E+01  7.237E-07  2.935E-08
+         3  8.0873E-03  5.9217E-04  2164  -1.25E+01  -1.25E+01  5.464E-08  2.275E-09
+         4  1.2342E-03 -1.6063E-04  1765  -8.78E+00  -8.78E+00  5.288E-09  2.466E-10
+         5  2.5358E-05  4.6650E-06  1765  -8.78E+00  -8.78E+00  6.005E-10  3.462E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      201    DELTAT:   5.0328E+01    TIME:   9.0279E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0997E+00  3.7942E-01  1765  -8.40E+00  -8.78E+00  1.673E-05  7.523E-07
+         2  3.7338E-01  3.3499E-02  1783  -1.11E+01  -1.11E+01  7.208E-07  2.903E-08
+         3  8.4408E-03  5.7698E-04  1784  -1.22E+01  -1.22E+01  5.511E-08  2.336E-09
+         4  1.3337E-03 -1.5736E-04  1765  -8.37E+00  -8.37E+00  5.235E-09  2.470E-10
+         5  2.6233E-05  5.0212E-06  1765  -8.37E+00  -8.37E+00  5.936E-10  3.444E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      202    DELTAT:   5.0328E+01    TIME:   9.0782E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.3510E+00  3.7590E-01  1765  -7.99E+00  -8.37E+00  1.674E-05  7.604E-07
+         2  3.9935E-01  3.3400E-02  1784  -1.19E+01  -1.19E+01  7.177E-07  2.871E-08
+         3  8.7644E-03  5.5250E-04  2164  -1.19E+01  -1.19E+01  5.559E-08  2.397E-09
+         4  1.4371E-03 -1.5899E-04  1783  -1.07E+01  -1.07E+01  5.183E-09  2.475E-10
+         5  2.7191E-05  5.3201E-06  1765  -7.97E+00  -7.97E+00  5.869E-10  3.427E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      203    DELTAT:   5.0328E+01    TIME:   9.1285E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6165E+00  3.7008E-01  1765  -7.60E+00  -7.97E+00  1.675E-05  7.682E-07
+         2  4.2557E-01  3.4078E-02  2164  -1.15E+01  -1.16E+01  7.147E-07  2.837E-08
+         3  9.0427E-03  5.1917E-04  2164  -1.15E+01  -1.15E+01  5.607E-08  2.457E-09
+         4  1.5438E-03 -1.6195E-04  1783  -1.03E+01  -1.03E+01  5.134E-09  2.478E-10
+         5  2.8169E-05  5.5586E-06  1765  -7.57E+00  -7.57E+00  5.805E-10  3.410E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      204    DELTAT:   5.0328E+01    TIME:   9.1789E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8949E+00  3.6686E-01  1783  -9.91E+00  -1.03E+01  1.674E-05  7.754E-07
+         2  4.5166E-01  3.4415E-02  2164  -1.12E+01  -1.12E+01  7.117E-07  2.804E-08
+         3  9.2588E-03  5.1406E-04  2161  -1.35E+01  -1.35E+01  5.655E-08  2.519E-09
+         4  1.6533E-03 -1.6347E-04  2143  -9.88E+00  -9.88E+00  5.087E-09  2.481E-10
+         5  2.9117E-05  5.7358E-06  1765  -7.19E+00  -7.19E+00  5.743E-10  3.394E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      205    DELTAT:   5.0328E+01    TIME:   9.2292E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.1841E+00  3.7322E-01  1783  -9.51E+00  -9.88E+00  1.673E-05  7.821E-07
+         2  4.7710E-01  3.4408E-02  1784  -1.08E+01  -1.08E+01  7.088E-07  2.769E-08
+         3  9.3960E-03  5.2900E-04  2161  -1.33E+01  -1.33E+01  5.701E-08  2.580E-09
+         4  1.7645E-03 -1.6671E-04  2164  -1.08E+01  -1.08E+01  5.043E-09  2.484E-10
+         5  3.0014E-05  5.8528E-06  1765  -6.81E+00  -6.81E+00  5.683E-10  3.379E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      206    DELTAT:   5.0328E+01    TIME:   9.2795E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4818E+00  3.7679E-01  1783  -9.10E+00  -9.48E+00  1.671E-05  7.883E-07
+         2  5.0133E-01  3.4067E-02  1784  -1.04E+01  -1.04E+01  7.062E-07  2.734E-08
+         3  9.4386E-03  5.3719E-04  2161  -1.31E+01  -1.31E+01  5.746E-08  2.641E-09
+         4  1.8760E-03 -1.7040E-04  1784  -1.04E+01  -1.04E+01  5.003E-09  2.486E-10
+         5  3.0882E-05  5.9125E-06  1765  -6.45E+00  -6.45E+00  5.624E-10  3.364E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      207    DELTAT:   5.0328E+01    TIME:   9.3299E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7845E+00  3.7762E-01  1783  -8.69E+00  -9.07E+00  1.668E-05  7.938E-07
+         2  5.2368E-01  3.3416E-02  2164  -9.99E+00  -1.00E+01  7.038E-07  2.719E-08
+         3  9.3738E-03  5.3769E-04  2161  -1.28E+01  -1.28E+01  5.787E-08  2.702E-09
+         4  1.9861E-03 -1.7258E-04  1784  -9.99E+00  -9.99E+00  4.966E-09  2.488E-10
+         5  3.1793E-05  5.9191E-06  1765  -6.10E+00  -6.10E+00  5.567E-10  3.349E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      208    DELTAT:   5.0328E+01    TIME:   9.3802E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.0881E+00  3.7681E-01  1784  -9.61E+00  -9.99E+00  1.665E-05  7.986E-07
+         2  5.4349E-01  3.2489E-02  2164  -9.58E+00  -9.61E+00  7.017E-07  2.736E-08
+         3  9.1930E-03  5.3236E-04  2162  -1.34E+01  -1.34E+01  5.825E-08  2.763E-09
+         4  2.0925E-03 -1.7322E-04  2164  -9.58E+00  -9.58E+00  4.933E-09  2.489E-10
+         5  3.2867E-05  5.8778E-06  1765  -5.77E+00  -5.77E+00  5.512E-10  3.335E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      209    DELTAT:   5.0328E+01    TIME:   9.4305E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3878E+00  3.8131E-01  1784  -9.20E+00  -9.58E+00  1.661E-05  8.027E-07
+         2  5.6014E-01  3.1328E-02  2164  -9.17E+00  -9.20E+00  6.999E-07  2.753E-08
+         3  8.8929E-03  5.4566E-04  1785  -1.34E+01  -1.34E+01  5.859E-08  2.824E-09
+         4  2.1927E-03 -1.7236E-04  2164  -9.17E+00  -9.17E+00  4.904E-09  2.490E-10
+         5  3.4255E-05  5.7943E-06  1765  -5.45E+00  -5.45E+00  5.456E-10  3.322E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      210    DELTAT:   5.0328E+01    TIME:   9.4808E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6781E+00  3.8293E-01  1784  -8.79E+00  -9.17E+00  1.657E-05  8.060E-07
+         2  5.7308E-01  3.0943E-02  2161  -1.19E+01  -1.20E+01  6.984E-07  2.768E-08
+         3  8.4763E-03  5.5592E-04  1785  -1.32E+01  -1.32E+01  5.887E-08  2.883E-09
+         4  2.2841E-03 -1.7010E-04  1784  -8.76E+00  -8.76E+00  4.880E-09  2.490E-10
+         5  3.6106E-05  5.6745E-06  1765  -5.15E+00  -5.15E+00  5.402E-10  3.308E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      211    DELTAT:   5.0328E+01    TIME:   9.5312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9531E+00  3.8181E-01  2164  -8.37E+00  -8.76E+00  1.652E-05  8.086E-07
+         2  5.8187E-01  3.1563E-02  2161  -1.16E+01  -1.16E+01  6.972E-07  2.782E-08
+         3  7.9528E-03  5.5817E-04  2185  -1.29E+01  -1.29E+01  5.910E-08  2.941E-09
+         4  2.3640E-03 -1.6656E-04  2164  -8.35E+00  -8.35E+00  4.861E-09  2.489E-10
+         5  3.8522E-05  5.5243E-06  1765  -4.86E+00  -4.86E+00  5.347E-10  3.295E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      212    DELTAT:   5.0328E+01    TIME:   9.5815E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2072E+00  3.7811E-01  2164  -7.97E+00  -8.35E+00  1.647E-05  8.103E-07
+         2  5.8627E-01  3.1879E-02  2161  -1.13E+01  -1.13E+01  6.963E-07  2.795E-08
+         3  7.3389E-03  5.6199E-04  2183  -1.31E+01  -1.31E+01  5.926E-08  2.998E-09
+         4  2.4302E-03 -1.6190E-04  2164  -7.94E+00  -7.94E+00  4.846E-09  2.488E-10
+         5  4.1529E-05  5.3886E-06  2122  -6.73E+00  -6.73E+00  5.292E-10  3.282E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      213    DELTAT:   5.0328E+01    TIME:   9.6318E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4348E+00  3.7210E-01  2164  -7.57E+00  -7.94E+00  1.641E-05  8.113E-07
+         2  5.8620E-01  3.1887E-02  2161  -1.09E+01  -1.09E+01  6.956E-07  2.807E-08
+         3  6.6585E-03  5.6379E-04  2183  -1.29E+01  -1.29E+01  5.936E-08  3.053E-09
+         4  2.4805E-03 -1.5629E-04  1784  -7.54E+00  -7.54E+00  4.836E-09  2.487E-10
+         5  4.5068E-05  5.4105E-06  1782  -6.38E+00  -6.38E+00  5.237E-10  3.269E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      214    DELTAT:   5.0328E+01    TIME:   9.6822E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6310E+00  3.6406E-01  2164  -7.18E+00  -7.54E+00  1.636E-05  8.113E-07
+         2  5.8175E-01  3.2507E-02  2185  -1.20E+01  -1.21E+01  6.949E-07  2.817E-08
+         3  5.9431E-03  5.5678E-04  2183  -1.26E+01  -1.26E+01  5.938E-08  3.104E-09
+         4  2.5137E-03 -1.5022E-04  2161  -1.05E+01  -1.05E+01  4.830E-09  2.484E-10
+         5  4.9010E-05  5.3870E-06  1782  -6.05E+00  -6.05E+00  5.182E-10  3.256E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      215    DELTAT:   5.0328E+01    TIME:   9.7325E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7918E+00  3.5429E-01  2164  -6.80E+00  -7.16E+00  1.630E-05  8.106E-07
+         2  5.7320E-01  3.3278E-02  2185  -1.17E+01  -1.17E+01  6.944E-07  2.827E-08
+         3  5.2334E-03  5.4061E-04  2183  -1.23E+01  -1.23E+01  5.934E-08  3.153E-09
+         4  2.5289E-03 -1.5196E-04  2161  -1.01E+01  -1.01E+01  4.827E-09  2.481E-10
+         5  5.3179E-05  5.3231E-06  1782  -5.72E+00  -5.72E+00  5.127E-10  3.243E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      216    DELTAT:   5.0328E+01    TIME:   9.7828E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9145E+00  3.6103E-01  2161  -9.78E+00  -1.01E+01  1.625E-05  8.091E-07
+         2  5.6100E-01  3.3719E-02  2185  -1.13E+01  -1.14E+01  6.938E-07  2.835E-08
+         3  4.5808E-03  5.1530E-04  2183  -1.20E+01  -1.20E+01  5.922E-08  3.197E-09
+         4  2.5261E-03 -1.5318E-04  2162  -1.11E+01  -1.11E+01  4.828E-09  2.477E-10
+         5  5.7389E-05  5.2239E-06  2122  -5.41E+00  -5.41E+00  5.072E-10  3.230E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      217    DELTAT:   5.0328E+01    TIME:   9.8331E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9974E+00  3.6596E-01  2161  -9.39E+00  -9.75E+00  1.620E-05  8.068E-07
+         2  5.4570E-01  3.3822E-02  1785  -1.10E+01  -1.10E+01  6.932E-07  2.842E-08
+         3  4.0476E-03  4.8126E-04  2183  -1.16E+01  -1.16E+01  5.904E-08  3.238E-09
+         4  2.5058E-03 -1.5714E-04  2162  -1.07E+01  -1.07E+01  4.831E-09  2.471E-10
+         5  6.1458E-05  5.0948E-06  1782  -5.12E+00  -5.12E+00  5.017E-10  3.216E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      218    DELTAT:   5.0328E+01    TIME:   9.8835E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0403E+00  3.6828E-01  2161  -8.99E+00  -9.36E+00  1.616E-05  8.038E-07
+         2  5.2794E-01  3.3912E-02  2183  -1.13E+01  -1.13E+01  6.925E-07  2.847E-08
+         3  3.6996E-03  4.3929E-04  2183  -1.13E+01  -1.13E+01  5.878E-08  3.273E-09
+         4  2.4692E-03 -1.6035E-04  2185  -1.06E+01  -1.06E+01  4.835E-09  2.465E-10
+         5  6.5224E-05  4.9467E-06  2143  -4.81E+00  -4.81E+00  4.962E-10  3.201E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      219    DELTAT:   5.0328E+01    TIME:   9.9338E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0443E+00  3.6806E-01  2161  -8.59E+00  -8.96E+00  1.612E-05  8.002E-07
+         2  5.0839E-01  3.3986E-02  2183  -1.09E+01  -1.09E+01  6.917E-07  2.852E-08
+         3  3.5808E-03  4.4115E-04  2163  -1.40E+01  -1.40E+01  5.847E-08  3.303E-09
+         4  2.4181E-03 -1.6557E-04  2183  -1.09E+01  -1.09E+01  4.840E-09  2.457E-10
+         5  6.8555E-05  4.8135E-06  2143  -4.54E+00  -4.54E+00  4.907E-10  3.186E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      220    DELTAT:   5.0328E+01    TIME:   9.9841E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0113E+00  3.7108E-01  2185  -9.81E+00  -1.02E+01  1.609E-05  7.960E-07
+         2  4.8775E-01  3.3731E-02  2183  -1.05E+01  -1.06E+01  6.909E-07  2.855E-08
+         3  3.6843E-03  4.6658E-04  2203  -1.39E+01  -1.39E+01  5.810E-08  3.328E-09
+         4  2.3547E-03 -1.6940E-04  2183  -1.05E+01  -1.05E+01  4.845E-09  2.448E-10
+         5  7.1350E-05  4.6602E-06  2143  -4.29E+00  -4.29E+00  4.853E-10  3.170E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      221    DELTAT:   5.0328E+01    TIME:   1.0034E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9446E+00  3.7667E-01  2185  -9.40E+00  -9.78E+00  1.606E-05  7.913E-07
+         2  4.6667E-01  3.3165E-02  2183  -1.01E+01  -1.02E+01  6.899E-07  2.856E-08
+         3  3.9521E-03  4.8751E-04  2203  -1.37E+01  -1.37E+01  5.767E-08  3.347E-09
+         4  2.2813E-03 -1.7170E-04  2183  -1.01E+01  -1.01E+01  4.849E-09  2.438E-10
+         5  7.3538E-05  4.4911E-06  1783  -4.05E+00  -4.05E+00  4.799E-10  3.152E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      222    DELTAT:   5.0328E+01    TIME:   1.0085E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.8479E+00  3.7943E-01  2185  -8.99E+00  -9.37E+00  1.604E-05  7.863E-07
+         2  4.4569E-01  3.2321E-02  2183  -9.72E+00  -9.75E+00  6.889E-07  2.857E-08
+         3  4.3094E-03  5.0265E-04  2203  -1.35E+01  -1.35E+01  5.720E-08  3.360E-09
+         4  2.2005E-03 -1.7245E-04  2183  -9.72E+00  -9.72E+00  4.851E-09  2.426E-10
+         5  7.5077E-05  4.5291E-06  2139  -7.47E+00  -7.47E+00  4.747E-10  3.134E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      223    DELTAT:   5.0328E+01    TIME:   1.0135E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7256E+00  3.7942E-01  1785  -8.58E+00  -8.96E+00  1.602E-05  7.809E-07
+         2  4.2530E-01  3.1237E-02  2183  -9.31E+00  -9.34E+00  6.879E-07  2.855E-08
+         3  4.6933E-03  5.1075E-04  2203  -1.33E+01  -1.33E+01  5.669E-08  3.366E-09
+         4  2.1148E-03 -1.7168E-04  2183  -9.31E+00  -9.31E+00  4.852E-09  2.413E-10
+         5  7.5952E-05  4.5664E-06  2139  -7.12E+00  -7.12E+00  4.695E-10  3.114E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      224    DELTAT:   5.0328E+01    TIME:   1.0185E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5822E+00  3.8012E-01  2183  -8.93E+00  -9.31E+00  1.601E-05  7.752E-07
+         2  4.0583E-01  2.9958E-02  2183  -8.90E+00  -8.93E+00  6.869E-07  2.852E-08
+         3  5.0602E-03  5.2332E-04  2184  -1.34E+01  -1.34E+01  5.615E-08  3.366E-09
+         4  2.0268E-03 -1.6947E-04  2183  -8.90E+00  -8.90E+00  4.849E-09  2.398E-10
+         5  7.6170E-05  4.5610E-06  2139  -6.78E+00  -6.78E+00  4.644E-10  3.093E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      225    DELTAT:   5.0328E+01    TIME:   1.0236E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4223E+00  3.7984E-01  2183  -8.52E+00  -8.90E+00  1.601E-05  7.694E-07
+         2  3.8746E-01  2.8749E-02  2186  -1.26E+01  -1.26E+01  6.859E-07  2.847E-08
+         3  5.3831E-03  5.2952E-04  2204  -1.32E+01  -1.32E+01  5.558E-08  3.360E-09
+         4  1.9383E-03 -1.6594E-04  2183  -8.49E+00  -8.49E+00  4.844E-09  2.381E-10
+         5  7.5759E-05  4.5171E-06  2139  -6.44E+00  -6.44E+00  4.594E-10  3.071E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      226    DELTAT:   5.0328E+01    TIME:   1.0286E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2503E+00  3.7698E-01  2183  -8.12E+00  -8.49E+00  1.601E-05  7.634E-07
+         2  3.7024E-01  2.9902E-02  2186  -1.23E+01  -1.23E+01  6.849E-07  2.841E-08
+         3  5.6477E-03  5.2699E-04  2184  -1.30E+01  -1.30E+01  5.499E-08  3.348E-09
+         4  1.8512E-03 -1.6126E-04  2183  -8.09E+00  -8.09E+00  4.835E-09  2.363E-10
+         5  7.4762E-05  4.4977E-06  2160  -6.07E+00  -6.07E+00  4.545E-10  3.047E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      227    DELTAT:   5.0328E+01    TIME:   1.0336E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0700E+00  3.7176E-01  2183  -7.72E+00  -8.09E+00  1.602E-05  7.574E-07
+         2  3.5412E-01  3.0899E-02  2203  -1.22E+01  -1.23E+01  6.840E-07  2.833E-08
+         3  5.8483E-03  5.1497E-04  2184  -1.27E+01  -1.27E+01  5.438E-08  3.329E-09
+         4  1.7667E-03 -1.5559E-04  2183  -7.69E+00  -7.69E+00  4.822E-09  2.343E-10
+         5  7.3238E-05  4.4440E-06  2140  -5.75E+00  -5.75E+00  4.497E-10  3.021E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      228    DELTAT:   5.0328E+01    TIME:   1.0387E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8848E+00  3.6446E-01  2183  -7.33E+00  -7.69E+00  1.604E-05  7.513E-07
+         2  3.3891E-01  3.1766E-02  2163  -1.19E+01  -1.19E+01  6.833E-07  2.823E-08
+         3  5.9853E-03  4.9310E-04  2184  -1.24E+01  -1.24E+01  5.376E-08  3.305E-09
+         4  1.6854E-03 -1.4912E-04  2183  -7.30E+00  -7.30E+00  4.806E-09  2.320E-10
+         5  7.1258E-05  4.3584E-06  2160  -5.46E+00  -5.46E+00  4.449E-10  2.993E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      229    DELTAT:   5.0328E+01    TIME:   1.0437E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6974E+00  3.5537E-01  2183  -6.95E+00  -7.30E+00  1.606E-05  7.453E-07
+         2  3.2440E-01  3.2323E-02  2163  -1.16E+01  -1.16E+01  6.826E-07  2.811E-08
+         3  6.0639E-03  4.6144E-04  2204  -1.21E+01  -1.21E+01  5.313E-08  3.274E-09
+         4  1.6075E-03 -1.4203E-04  2183  -6.93E+00  -6.93E+00  4.786E-09  2.296E-10
+         5  6.8903E-05  4.2765E-06  2161  -5.12E+00  -5.12E+00  4.403E-10  2.963E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      230    DELTAT:   5.0328E+01    TIME:   1.0487E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.5099E+00  3.4479E-01  2183  -6.58E+00  -6.93E+00  1.608E-05  7.392E-07
+         2  3.1036E-01  3.3115E-02  2204  -1.18E+01  -1.18E+01  6.820E-07  2.797E-08
+         3  6.0919E-03  4.5102E-04  2205  -1.40E+01  -1.40E+01  5.251E-08  3.238E-09
+         4  1.5330E-03 -1.4336E-04  2204  -1.18E+01  -1.18E+01  4.762E-09  2.270E-10
+         5  6.6258E-05  4.1763E-06  2161  -4.85E+00  -4.85E+00  4.357E-10  2.932E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      231    DELTAT:   5.0328E+01    TIME:   1.0538E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3236E+00  3.4199E-01  2186  -1.06E+01  -1.10E+01  1.611E-05  7.333E-07
+         2  2.9656E-01  3.3577E-02  2184  -1.14E+01  -1.14E+01  6.816E-07  2.781E-08
+         3  6.0787E-03  4.7032E-04  2205  -1.38E+01  -1.38E+01  5.188E-08  3.196E-09
+         4  1.4613E-03 -1.4892E-04  2184  -1.14E+01  -1.14E+01  4.735E-09  2.243E-10
+         5  6.3413E-05 -4.3855E-06  2205  -1.38E+01  -1.38E+01  4.311E-10  2.898E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      232    DELTAT:   5.0328E+01    TIME:   1.0588E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1392E+00  3.5220E-01  2186  -1.02E+01  -1.06E+01  1.614E-05  7.274E-07
+         2  2.8286E-01  3.3693E-02  2184  -1.10E+01  -1.11E+01  6.812E-07  2.763E-08
+         3  6.0342E-03  4.8331E-04  2205  -1.36E+01  -1.36E+01  5.127E-08  3.149E-09
+         4  1.3918E-03 -1.5310E-04  2204  -1.10E+01  -1.10E+01  4.704E-09  2.213E-10
+         5  6.0450E-05 -4.5937E-06  2205  -1.36E+01  -1.36E+01  4.265E-10  2.863E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      233    DELTAT:   5.0328E+01    TIME:   1.0638E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9570E+00  3.5987E-01  2186  -9.85E+00  -1.02E+01  1.617E-05  7.215E-07
+         2  2.6914E-01  3.3470E-02  2204  -1.07E+01  -1.07E+01  6.810E-07  2.743E-08
+         3  5.9676E-03  4.8866E-04  2205  -1.34E+01  -1.34E+01  5.066E-08  3.097E-09
+         4  1.3238E-03 -1.5577E-04  2184  -1.07E+01  -1.07E+01  4.670E-09  2.181E-10
+         5  5.7447E-05 -4.7505E-06  2205  -1.34E+01  -1.34E+01  4.220E-10  2.826E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      234    DELTAT:   5.0328E+01    TIME:   1.0689E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7770E+00  3.6622E-01  2163  -9.71E+00  -1.01E+01  1.621E-05  7.157E-07
+         2  2.5539E-01  3.2925E-02  2184  -1.03E+01  -1.03E+01  6.808E-07  2.721E-08
+         3  5.8867E-03  4.8521E-04  2205  -1.32E+01  -1.32E+01  5.007E-08  3.041E-09
+         4  1.2569E-03 -1.5688E-04  2184  -1.03E+01  -1.03E+01  4.633E-09  2.147E-10
+         5  5.4468E-05 -4.8450E-06  2205  -1.32E+01  -1.32E+01  4.176E-10  2.786E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      235    DELTAT:   5.0328E+01    TIME:   1.0739E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.5992E+00  3.7053E-01  2163  -9.31E+00  -9.68E+00  1.625E-05  7.100E-07
+         2  2.4160E-01  3.2090E-02  2204  -9.87E+00  -9.90E+00  6.806E-07  2.697E-08
+         3  5.7975E-03  4.7212E-04  2205  -1.29E+01  -1.29E+01  4.949E-08  2.980E-09
+         4  1.1906E-03 -1.5643E-04  2204  -9.87E+00  -9.87E+00  4.592E-09  2.112E-10
+         5  5.1564E-05 -4.8680E-06  2205  -1.29E+01  -1.29E+01  4.131E-10  2.745E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      236    DELTAT:   5.0328E+01    TIME:   1.0789E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4232E+00  3.7463E-01  2184  -9.49E+00  -9.87E+00  1.629E-05  7.043E-07
+         2  2.2786E-01  3.1004E-02  2184  -9.46E+00  -9.49E+00  6.805E-07  2.671E-08
+         3  5.7039E-03  4.4892E-04  2205  -1.27E+01  -1.27E+01  4.894E-08  2.915E-09
+         4  1.1247E-03 -1.5448E-04  2184  -9.46E+00  -9.46E+00  4.549E-09  2.075E-10
+         5  4.8769E-05 -4.8131E-06  2205  -1.27E+01  -1.27E+01  4.086E-10  2.703E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      237    DELTAT:   5.0328E+01    TIME:   1.0840E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2489E+00  3.7772E-01  2184  -9.09E+00  -9.46E+00  1.634E-05  6.986E-07
+         2  2.1424E-01  3.1644E-02  2205  -1.24E+01  -1.24E+01  6.805E-07  2.643E-08
+         3  5.6082E-03  4.1560E-04  2205  -1.24E+01  -1.24E+01  4.840E-08  2.847E-09
+         4  1.0593E-03 -1.5114E-04  2184  -9.06E+00  -9.06E+00  4.504E-09  2.036E-10
+         5  4.6103E-05 -4.6772E-06  2205  -1.24E+01  -1.24E+01  4.042E-10  2.659E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      238    DELTAT:   5.0328E+01    TIME:   1.0890E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0764E+00  3.7804E-01  2184  -8.68E+00  -9.06E+00  1.638E-05  6.929E-07
+         2  2.0086E-01  3.2647E-02  2205  -1.21E+01  -1.21E+01  6.804E-07  2.614E-08
+         3  5.5109E-03  3.7267E-04  2205  -1.21E+01  -1.21E+01  4.789E-08  2.775E-09
+         4  9.9446E-04 -1.4658E-04  2184  -8.65E+00  -8.65E+00  4.456E-09  1.996E-10
+         5  4.3574E-05 -4.4613E-06  2205  -1.21E+01  -1.21E+01  3.998E-10  2.613E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      239    DELTAT:   5.0328E+01    TIME:   1.0940E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.9056E+00  3.7573E-01  2204  -8.27E+00  -8.65E+00  1.643E-05  6.873E-07
+         2  1.8780E-01  3.3319E-02  2205  -1.17E+01  -1.17E+01  6.804E-07  2.583E-08
+         3  5.4116E-03 -3.2124E-04  2183  -3.93E+00  -3.93E+00  4.740E-08  2.700E-09
+         4  9.3056E-04 -1.4098E-04  2184  -8.25E+00  -8.25E+00  4.406E-09  1.955E-10
+         5  4.1183E-05 -4.1707E-06  2205  -1.17E+01  -1.17E+01  3.954E-10  2.566E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      240    DELTAT:   5.0328E+01    TIME:   1.0991E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7368E+00  3.7101E-01  2204  -7.88E+00  -8.25E+00  1.648E-05  6.816E-07
+         2  1.7517E-01  3.3642E-02  2205  -1.14E+01  -1.14E+01  6.803E-07  2.551E-08
+         3  5.3095E-03 -3.1855E-04  2183  -3.71E+00  -3.70E+00  4.694E-08  2.623E-09
+         4  8.6792E-04 -1.4366E-04  2205  -1.14E+01  -1.14E+01  4.355E-09  1.913E-10
+         5  3.8921E-05 -3.8147E-06  2205  -1.14E+01  -1.14E+01  3.910E-10  2.518E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      241    DELTAT:   5.0328E+01    TIME:   1.1041E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.5705E+00  3.6416E-01  2204  -7.49E+00  -7.85E+00  1.653E-05  6.760E-07
+         2  1.6304E-01  3.3612E-02  2205  -1.10E+01  -1.10E+01  6.801E-07  2.518E-08
+         3  5.2033E-03 -3.1392E-04  2183  -3.50E+00  -3.50E+00  4.650E-08  2.544E-09
+         4  8.0691E-04 -1.4614E-04  2205  -1.10E+01  -1.10E+01  4.302E-09  1.870E-10
+         5  3.6780E-05 -3.4059E-06  2205  -1.10E+01  -1.10E+01  3.867E-10  2.470E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      242    DELTAT:   5.0328E+01    TIME:   1.1091E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4069E+00  3.5547E-01  2204  -7.11E+00  -7.47E+00  1.659E-05  6.703E-07
+         2  1.5145E-01  3.3242E-02  2205  -1.06E+01  -1.06E+01  6.800E-07  2.483E-08
+         3  5.0921E-03 -3.0888E-04  2203  -6.61E+00  -6.61E+00  4.610E-08  2.463E-09
+         4  7.4787E-04 -1.4707E-04  2205  -1.06E+01  -1.06E+01  4.248E-09  1.826E-10
+         5  3.4750E-05 -2.9590E-06  2205  -1.06E+01  -1.06E+01  3.824E-10  2.420E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      243    DELTAT:   5.0328E+01    TIME:   1.1142E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2466E+00  3.6208E-01  2205  -1.02E+01  -1.06E+01  1.664E-05  6.646E-07
+         2  1.4046E-01  3.2557E-02  2205  -1.02E+01  -1.02E+01  6.797E-07  2.447E-08
+         3  4.9752E-03 -3.3143E-04  2163  -6.26E+00  -6.26E+00  4.572E-08  2.381E-09
+         4  6.9113E-04 -1.4646E-04  2205  -1.02E+01  -1.02E+01  4.193E-09  1.782E-10
+         5  3.2822E-05 -2.4901E-06  2205  -1.02E+01  -1.02E+01  3.781E-10  2.371E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      244    DELTAT:   5.0328E+01    TIME:   1.1192E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0901E+00  3.7007E-01  2205  -9.84E+00  -1.02E+01  1.669E-05  6.589E-07
+         2  1.3009E-01  3.1594E-02  2205  -9.81E+00  -9.84E+00  6.794E-07  2.411E-08
+         3  4.8521E-03 -3.4857E-04  2203  -5.94E+00  -5.94E+00  4.537E-08  2.298E-09
+         4  6.3696E-04 -1.4440E-04  2205  -9.81E+00  -9.81E+00  4.137E-09  1.737E-10
+         5  3.0990E-05  2.0504E-06  2183  -2.95E+00  -2.95E+00  3.739E-10  2.321E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      245    DELTAT:   5.0328E+01    TIME:   1.1242E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9377E+00  3.7518E-01  2205  -9.43E+00  -9.81E+00  1.675E-05  6.532E-07
+         2  1.2036E-01  3.0398E-02  2205  -9.40E+00  -9.43E+00  6.790E-07  2.374E-08
+         3  4.7229E-03 -3.6072E-04  2203  -5.62E+00  -5.62E+00  4.504E-08  2.214E-09
+         4  5.8555E-04 -1.4099E-04  2205  -9.40E+00  -9.40E+00  4.082E-09  1.699E-10
+         5  2.9249E-05  2.0376E-06  2163  -5.62E+00  -5.62E+00  3.697E-10  2.271E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      246    DELTAT:   5.0328E+01    TIME:   1.1293E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7899E+00  3.7744E-01  2205  -9.02E+00  -9.40E+00  1.680E-05  6.474E-07
+         2  1.1127E-01  2.9019E-02  2205  -9.00E+00  -9.02E+00  6.785E-07  2.336E-08
+         3  4.5881E-03 -3.6835E-04  2203  -5.32E+00  -5.32E+00  4.475E-08  2.131E-09
+         4  5.3707E-04 -1.3641E-04  2205  -9.00E+00  -9.00E+00  4.026E-09  1.676E-10
+         5  2.7593E-05  2.0352E-06  2203  -5.32E+00  -5.32E+00  3.657E-10  2.221E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      247    DELTAT:   5.0328E+01    TIME:   1.1343E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6470E+00  3.7695E-01  2205  -8.62E+00  -9.00E+00  1.686E-05  6.416E-07
+         2  1.0282E-01  2.7505E-02  2205  -8.59E+00  -8.62E+00  6.780E-07  2.298E-08
+         3  4.4483E-03 -3.7198E-04  2203  -5.04E+00  -5.04E+00  4.448E-08  2.048E-09
+         4  4.9159E-04 -1.3085E-04  2205  -8.59E+00  -8.59E+00  3.971E-09  1.652E-10
+         5  2.6021E-05  2.0107E-06  2163  -5.04E+00  -5.04E+00  3.617E-10  2.171E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      248    DELTAT:   5.0328E+01    TIME:   1.1393E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5094E+00  3.7390E-01  2205  -8.22E+00  -8.59E+00  1.692E-05  6.357E-07
+         2  9.5011E-02  2.5905E-02  2205  -8.19E+00  -8.22E+00  6.773E-07  2.267E-08
+         3  4.3044E-03 -3.7717E-04  2184  -5.11E+00  -5.11E+00  4.424E-08  1.965E-09
+         4  4.4917E-04 -1.2453E-04  2205  -8.19E+00  -8.19E+00  3.916E-09  1.626E-10
+         5  2.4530E-05  1.9687E-06  2203  -4.77E+00  -4.77E+00  3.578E-10  2.122E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      249    DELTAT:   5.0328E+01    TIME:   1.1444E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3772E+00  3.6853E-01  2205  -7.82E+00  -8.19E+00  1.697E-05  6.298E-07
+         2  8.7838E-02  2.4261E-02  2205  -7.80E+00  -7.82E+00  6.764E-07  2.313E-08
+         3  4.1574E-03 -3.7915E-04  2204  -4.83E+00  -4.83E+00  4.402E-08  1.884E-09
+         4  4.0983E-04 -1.1765E-04  2205  -7.80E+00  -7.80E+00  3.862E-09  1.601E-10
+         5  2.3119E-05  1.9132E-06  2163  -4.51E+00  -4.51E+00  3.540E-10  2.074E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      250    DELTAT:   5.0328E+01    TIME:   1.1494E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2506E+00  3.6112E-01  2205  -7.44E+00  -7.80E+00  1.703E-05  6.296E-07
+         2  8.1302E-02  2.2611E-02  2205  -7.42E+00  -7.44E+00  6.755E-07  2.355E-08
+         3  4.0086E-03 -3.7772E-04  2204  -4.56E+00  -4.56E+00  4.383E-08  1.803E-09
+         4  3.7354E-04 -1.1042E-04  2205  -7.42E+00  -7.42E+00  3.809E-09  1.575E-10
+         5  2.1785E-05  1.8478E-06  2203  -4.27E+00  -4.27E+00  3.503E-10  2.026E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      251    DELTAT:   5.0328E+01    TIME:   1.1544E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1299E+00  3.5198E-01  2205  -7.06E+00  -7.42E+00  1.709E-05  6.377E-07
+         2  7.5408E-02  2.0985E-02  2205  -7.04E+00  -7.06E+00  6.744E-07  2.393E-08
+         3  3.8593E-03 -3.7338E-04  2204  -4.31E+00  -4.31E+00  4.366E-08  1.725E-09
+         4  3.4028E-04 -1.0301E-04  2205  -7.04E+00  -7.04E+00  3.757E-09  1.549E-10
+         5  2.0528E-05  1.7753E-06  2203  -4.04E+00  -4.04E+00  3.468E-10  1.979E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      252    DELTAT:   5.0328E+01    TIME:   1.1595E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0150E+00  3.4141E-01  2205  -6.70E+00  -7.04E+00  1.714E-05  6.457E-07
+         2  7.0170E-02  1.9407E-02  2205  -6.68E+00  -6.70E+00  6.732E-07  2.428E-08
+         3  3.7107E-03 -3.8015E-04  2205  -6.68E+00  -6.68E+00  4.351E-08  1.693E-09
+         4  3.1000E-04 -9.5583E-05  2205  -6.68E+00  -6.68E+00  3.706E-09  1.523E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      253    DELTAT:   5.5361E+01    TIME:   1.1650E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0867E+00  3.6092E-01  2205  -6.32E+00  -6.68E+00  1.720E-05  6.539E-07
+         2  7.8988E-02  2.1456E-02  2205  -6.30E+00  -6.32E+00  7.406E-07  2.691E-08
+         3  4.6439E-03 -5.1539E-04  2205  -6.30E+00  -6.30E+00  5.246E-08  2.010E-09
+         4  4.1084E-04 -1.2738E-04  2205  -6.30E+00  -6.30E+00  4.877E-09  1.978E-10
+         5  2.8581E-05  2.5073E-06  2163  -3.60E+00  -3.60E+00  4.961E-10  2.767E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      254    DELTAT:   5.5361E+01    TIME:   1.1705E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9629E+00  3.4566E-01  2205  -5.96E+00  -6.30E+00  1.726E-05  6.633E-07
+         2  7.4009E-02  1.9570E-02  2205  -5.94E+00  -5.96E+00  7.388E-07  2.726E-08
+         3  4.4401E-03 -5.3219E-04  2205  -5.94E+00  -5.94E+00  5.231E-08  1.975E-09
+         4  3.7236E-04 -1.1618E-04  2205  -5.94E+00  -5.94E+00  4.808E-09  1.943E-10
+         5  2.6814E-05  2.3862E-06  2184  -3.60E+00  -3.60E+00  4.911E-10  2.697E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      255    DELTAT:   5.5361E+01    TIME:   1.1761E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8473E+00  3.2970E-01  2205  -5.61E+00  -5.94E+00  1.732E-05  6.725E-07
+         2  7.0170E-02  1.7812E-02  2205  -5.59E+00  -5.61E+00  7.368E-07  2.757E-08
+         3  4.2445E-03 -5.4100E-04  2205  -5.59E+00  -5.59E+00  5.219E-08  1.939E-09
+         4  3.3906E-04 -1.0553E-04  2205  -5.59E+00  -5.59E+00  4.742E-09  1.914E-10
+         5  2.5179E-05  2.2767E-06  2184  -3.39E+00  -3.39E+00  4.864E-10  2.629E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      256    DELTAT:   5.5361E+01    TIME:   1.1816E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7401E+00  3.1336E-01  2205  -5.28E+00  -5.59E+00  1.738E-05  6.821E-07
+         2  6.7570E-02  1.6186E-02  2205  -5.26E+00  -5.28E+00  7.346E-07  2.784E-08
+         3  4.0594E-03 -5.4288E-04  2205  -5.26E+00  -5.26E+00  5.209E-08  1.905E-09
+         4  3.1105E-04 -9.5550E-05  2205  -5.26E+00  -5.26E+00  4.678E-09  1.889E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      257    DELTAT:   6.0897E+01    TIME:   1.1877E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7965E+00  3.2479E-01  2205  -4.94E+00  -5.26E+00  1.744E-05  6.916E-07
+         2  8.0092E-02  1.7611E-02  2205  -4.92E+00  -4.94E+00  8.073E-07  3.073E-08
+         3  5.0712E-03 -6.9694E-04  2205  -4.92E+00  -4.92E+00  6.285E-08  2.307E-09
+         4  4.2058E-04 -1.2453E-04  2205  -4.92E+00  -4.92E+00  6.162E-09  2.468E-10
+         5  3.4994E-05  3.1682E-06  2204  -2.98E+00  -2.98E+00  6.970E-10  3.663E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      258    DELTAT:   6.0897E+01    TIME:   1.1938E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6889E+00  3.0509E-01  2205  -4.61E+00  -4.92E+00  1.751E-05  7.018E-07
+         2  8.0500E-02  1.6769E-02  2206  -1.41E+01  -1.41E+01  8.042E-07  3.098E-08
+         3  4.8523E-03 -6.8379E-04  2205  -4.60E+00  -4.60E+00  6.278E-08  2.354E-09
+         4  3.9474E-04 -1.1111E-04  2205  -4.60E+00  -4.60E+00  6.079E-09  2.457E-10
+         5  3.2865E-05  2.9816E-06  2204  -2.79E+00  -2.79E+00  6.909E-10  3.565E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      259    DELTAT:   6.0897E+01    TIME:   1.1999E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5939E+00  2.8585E-01  2205  -4.31E+00  -4.60E+00  1.758E-05  7.117E-07
+         2  8.3039E-02  1.8540E-02  2206  -1.39E+01  -1.40E+01  8.008E-07  3.119E-08
+         3  4.6624E-03 -6.6472E-04  2205  -4.30E+00  -4.30E+00  6.273E-08  2.397E-09
+         4  3.7965E-04 -9.8989E-05  2205  -4.30E+00  -4.30E+00  6.001E-09  2.447E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+         nsf  (# of seepage faces)               =      0
+
+
+          TIME STEP:      260    DELTAT:   6.6987E+01    TIME:   1.2066E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6573E+00  2.9218E-01  2205  -4.01E+00  -4.30E+00  3.218E-05  1.388E-06
+         2  1.0645E-01  2.4658E-02  2206  -1.37E+01  -1.38E+01  3.059E-06  1.291E-07
+         3  6.0183E-03 -8.4154E-04  2205  -3.99E+00  -3.99E+00  2.449E-07  1.118E-08
+         4  7.2985E-04 -1.5032E-04  2205  -3.99E+00  -3.99E+00  3.363E-08  1.198E-09
+         5  1.1117E-04 -1.0410E-05  2206  -1.37E+01  -1.37E+01  5.707E-09  2.738E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      261    DELTAT:   6.6987E+01    TIME:   1.2133E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5789E+00  2.7071E-01  2205  -3.72E+00  -3.99E+00  2.982E-05  1.231E-06
+         2  1.1518E-01  2.7030E-02  2206  -1.35E+01  -1.36E+01  2.425E-06  9.476E-08
+         3  6.2405E-03 -8.6109E-04  2205  -3.71E+00  -3.71E+00  1.951E-07  8.596E-09
+         4  8.1428E-04 -1.4966E-04  2206  -1.35E+01  -1.35E+01  2.250E-08  8.832E-10
+         5  6.0243E-05 -1.3356E-05  2206  -1.35E+01  -1.35E+01  3.704E-09  1.770E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      262    DELTAT:   6.6987E+01    TIME:   1.2200E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5229E+00  2.5035E-01  2205  -3.46E+00  -3.71E+00  2.809E-05  1.106E-06
+         2  1.2637E-01  2.9288E-02  2206  -1.33E+01  -1.33E+01  2.027E-06  7.146E-08
+         3  6.4526E-03 -8.8545E-04  2205  -3.45E+00  -3.45E+00  1.673E-07  7.641E-09
+         4  8.7132E-04 -1.8253E-04  2206  -1.33E+01  -1.33E+01  1.652E-08  7.096E-10
+         5  5.6055E-05 -1.3582E-05  2206  -1.33E+01  -1.33E+01  2.457E-09  1.166E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      263    DELTAT:   6.6987E+01    TIME:   1.2267E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.4922E+00  2.3114E-01  2205  -3.22E+00  -3.45E+00  2.675E-05  1.003E-06
+         2  1.3971E-01  3.1325E-02  2206  -1.31E+01  -1.31E+01  1.766E-06  5.420E-08
+         3  6.5507E-03 -9.0249E-04  2205  -3.21E+00  -3.21E+00  1.501E-07  6.691E-09
+         4  9.3898E-04 -2.1444E-04  2206  -1.31E+01  -1.31E+01  1.349E-08  5.497E-10
+         5  6.1218E-05 -1.1793E-05  2206  -1.31E+01  -1.31E+01  1.710E-09  7.910E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      264    DELTAT:   6.6987E+01    TIME:   1.2334E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.4895E+00  2.4853E-01  2206  -1.28E+01  -1.31E+01  2.564E-05  9.151E-07
+         2  1.5482E-01  3.3031E-02  2206  -1.28E+01  -1.28E+01  1.586E-06  4.629E-08
+         3  6.4953E-03 -9.0550E-04  2205  -2.99E+00  -2.99E+00  1.380E-07  5.785E-09
+         4  1.0312E-03 -2.4201E-04  2206  -1.28E+01  -1.28E+01  1.184E-08  4.218E-10
+         5  6.1021E-05 -8.7014E-06  2206  -1.28E+01  -1.28E+01  1.297E-09  5.639E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      265    DELTAT:   6.6987E+01    TIME:   1.2401E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5168E+00  2.7147E-01  2206  -1.25E+01  -1.28E+01  2.469E-05  8.389E-07
+         2  1.7126E-01  3.4308E-02  2206  -1.25E+01  -1.25E+01  1.454E-06  4.840E-08
+         3  6.2861E-03 -8.9219E-04  2205  -2.78E+00  -2.78E+00  1.288E-07  4.952E-09
+         4  1.1424E-03 -2.6290E-04  2206  -1.25E+01  -1.25E+01  1.067E-08  4.216E-10
+         5  5.5479E-05 -4.9992E-06  2224  -1.39E+01  -1.39E+01  1.083E-09  4.647E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      266    DELTAT:   6.6987E+01    TIME:   1.2468E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5747E+00  2.9342E-01  2206  -1.22E+01  -1.25E+01  2.384E-05  7.721E-07
+         2  1.8858E-01  3.5079E-02  2206  -1.21E+01  -1.22E+01  1.351E-06  4.981E-08
+         3  5.9471E-03 -8.6331E-04  2205  -2.60E+00  -2.60E+00  1.214E-07  4.503E-09
+         4  1.2601E-03 -2.7584E-04  2206  -1.21E+01  -1.21E+01  9.656E-09  4.288E-10
+         5  4.7078E-05  4.8834E-06  2205  -2.60E+00  -2.60E+00  9.663E-10  4.269E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      267    DELTAT:   6.6987E+01    TIME:   1.2535E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6620E+00  3.1373E-01  2206  -1.18E+01  -1.21E+01  2.306E-05  7.682E-07
+         2  2.0634E-01  3.5301E-02  2206  -1.18E+01  -1.18E+01  1.266E-06  5.050E-08
+         3  5.5174E-03 -8.2144E-04  2205  -2.43E+00  -2.43E+00  1.149E-07  4.578E-09
+         4  1.3724E-03 -2.8052E-04  2206  -1.18E+01  -1.18E+01  8.707E-09  4.124E-10
+         5  3.8630E-05  5.0396E-06  2205  -2.43E+00  -2.43E+00  8.844E-10  3.982E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      268    DELTAT:   6.6987E+01    TIME:   1.2602E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7764E+00  3.3176E-01  2206  -1.15E+01  -1.18E+01  2.233E-05  7.685E-07
+         2  2.2413E-01  3.4965E-02  2206  -1.14E+01  -1.15E+01  1.191E-06  5.053E-08
+         3  5.0476E-03 -7.6999E-04  2205  -2.27E+00  -2.27E+00  1.090E-07  4.585E-09
+         4  1.4711E-03 -2.7744E-04  2206  -1.14E+01  -1.14E+01  7.821E-09  3.895E-10
+         5  3.3098E-05  5.6264E-06  2206  -1.14E+01  -1.14E+01  8.109E-10  3.583E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      269    DELTAT:   6.6987E+01    TIME:   1.2669E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9146E+00  3.4700E-01  2206  -1.11E+01  -1.14E+01  2.164E-05  7.670E-07
+         2  2.4159E-01  3.4100E-02  2206  -1.10E+01  -1.11E+01  1.122E-06  4.999E-08
+         3  4.5974E-03 -7.1246E-04  2205  -2.13E+00  -2.13E+00  1.034E-07  4.533E-09
+         4  1.5515E-03 -2.6763E-04  2206  -1.10E+01  -1.10E+01  7.014E-09  3.612E-10
+         5  3.2654E-05  8.0599E-06  2206  -1.10E+01  -1.10E+01  7.380E-10  3.156E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      270    DELTAT:   6.6987E+01    TIME:   1.2736E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0728E+00  3.5905E-01  2206  -1.07E+01  -1.10E+01  2.099E-05  7.637E-07
+         2  2.5840E-01  3.2766E-02  2206  -1.07E+01  -1.07E+01  1.059E-06  4.898E-08
+         3  4.2334E-03 -6.5200E-04  2205  -2.00E+00  -2.00E+00  9.796E-08  4.431E-09
+         4  1.6115E-03 -2.5246E-04  2206  -1.07E+01  -1.07E+01  6.295E-09  3.285E-10
+         5  3.6694E-05  9.7987E-06  2206  -1.07E+01  -1.07E+01  6.650E-10  2.872E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      271    DELTAT:   6.6987E+01    TIME:   1.2803E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2474E+00  3.6765E-01  2206  -1.03E+01  -1.07E+01  2.037E-05  7.588E-07
+         2  2.7432E-01  3.1043E-02  2206  -1.03E+01  -1.03E+01  9.992E-07  4.761E-08
+         3  4.0193E-03 -7.7879E-04  2206  -1.03E+01  -1.03E+01  9.253E-08  4.289E-09
+         4  1.6506E-03 -2.3344E-04  2206  -1.03E+01  -1.03E+01  5.666E-09  2.946E-10
+         5  4.2789E-05  1.0877E-05  2206  -1.03E+01  -1.03E+01  5.938E-10  2.573E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      272    DELTAT:   6.6987E+01    TIME:   1.2870E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4347E+00  3.7274E-01  2206  -9.88E+00  -1.03E+01  1.977E-05  7.525E-07
+         2  2.8911E-01  2.9029E-02  2206  -9.85E+00  -9.88E+00  9.430E-07  4.595E-08
+         3  3.9976E-03 -8.8150E-04  2206  -9.85E+00  -9.85E+00  8.712E-08  4.118E-09
+         4  1.6700E-03 -2.1202E-04  2206  -9.85E+00  -9.85E+00  5.120E-09  2.615E-10
+         5  4.9061E-05  1.1375E-05  2206  -9.85E+00  -9.85E+00  5.261E-10  2.299E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      273    DELTAT:   6.6987E+01    TIME:   1.2937E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6316E+00  3.7438E-01  2206  -9.48E+00  -9.85E+00  1.919E-05  7.447E-07
+         2  3.0262E-01  2.8570E-02  2224  -1.19E+01  -1.19E+01  8.903E-07  4.411E-08
+         3  4.1708E-03 -9.5738E-04  2206  -9.45E+00  -9.45E+00  8.176E-08  3.926E-09
+         4  1.6711E-03 -1.8950E-04  2206  -9.45E+00  -9.45E+00  4.646E-09  2.305E-10
+         5  5.4575E-05  1.1396E-05  2206  -9.45E+00  -9.45E+00  4.634E-10  2.047E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      274    DELTAT:   6.6987E+01    TIME:   1.3004E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8352E+00  3.7280E-01  2206  -9.08E+00  -9.45E+00  1.863E-05  7.357E-07
+         2  3.1469E-01  2.7923E-02  2224  -1.16E+01  -1.16E+01  8.410E-07  4.215E-08
+         3  4.5044E-03 -1.0073E-03  2206  -9.06E+00  -9.06E+00  7.648E-08  3.720E-09
+         4  1.6561E-03 -1.6753E-04  2224  -1.16E+01  -1.16E+01  4.234E-09  2.020E-10
+         5  5.8957E-05  1.1051E-05  2206  -9.06E+00  -9.06E+00  4.062E-10  1.810E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      275    DELTAT:   6.6987E+01    TIME:   1.3071E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0430E+00  3.6828E-01  2206  -8.69E+00  -9.06E+00  1.808E-05  7.256E-07
+         2  3.2515E-01  2.6957E-02  2224  -1.12E+01  -1.12E+01  7.951E-07  4.013E-08
+         3  4.9485E-03 -1.0333E-03  2206  -8.67E+00  -8.67E+00  7.131E-08  3.508E-09
+         4  1.6269E-03 -1.5602E-04  2224  -1.12E+01  -1.12E+01  3.873E-09  1.765E-10
+         5  6.2119E-05  1.0446E-05  2206  -8.67E+00  -8.67E+00  3.550E-10  1.613E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      276    DELTAT:   6.6987E+01    TIME:   1.3138E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2525E+00  3.6123E-01  2206  -8.31E+00  -8.67E+00  1.755E-05  7.145E-07
+         2  3.3386E-01  2.6040E-02  2605  -1.19E+01  -1.19E+01  7.526E-07  3.809E-08
+         3  5.4574E-03 -1.0385E-03  2206  -8.29E+00  -8.29E+00  6.631E-08  3.294E-09
+         4  1.5856E-03 -1.4341E-04  2224  -1.09E+01  -1.09E+01  3.553E-09  1.546E-10
+         5  6.4112E-05  9.6720E-06  2206  -8.29E+00  -8.29E+00  3.095E-10  1.448E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      277    DELTAT:   6.6987E+01    TIME:   1.3205E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4614E+00  3.5205E-01  2206  -7.94E+00  -8.29E+00  1.704E-05  7.025E-07
+         2  3.4067E-01  2.5333E-02  2225  -1.15E+01  -1.16E+01  7.135E-07  3.607E-08
+         3  5.9960E-03 -1.0263E-03  2206  -7.92E+00  -7.92E+00  6.150E-08  3.082E-09
+         4  1.5339E-03 -1.3184E-04  2225  -1.15E+01  -1.15E+01  3.267E-09  1.360E-10
+         5  6.5053E-05  8.8060E-06  2206  -7.92E+00  -7.92E+00  2.694E-10  1.292E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      278    DELTAT:   6.6987E+01    TIME:   1.3272E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6674E+00  3.4116E-01  2206  -7.58E+00  -7.92E+00  1.654E-05  6.899E-07
+         2  3.4542E-01  2.4380E-02  2605  -1.12E+01  -1.12E+01  6.775E-07  3.409E-08
+         3  6.5395E-03 -1.0001E-03  2206  -7.56E+00  -7.56E+00  5.690E-08  2.875E-09
+         4  1.4736E-03 -1.2215E-04  2605  -1.12E+01  -1.12E+01  3.010E-09  1.195E-10
+         5  6.5082E-05  7.9071E-06  2206  -7.56E+00  -7.56E+00  2.344E-10  1.147E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      279    DELTAT:   6.6987E+01    TIME:   1.3339E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8681E+00  3.3594E-01  2224  -9.82E+00  -1.02E+01  1.606E-05  6.765E-07
+         2  3.4800E-01  2.3226E-02  2605  -1.09E+01  -1.09E+01  6.445E-07  3.218E-08
+         3  7.0697E-03 -9.6320E-04  2206  -7.22E+00  -7.22E+00  5.255E-08  2.675E-09
+         4  1.4062E-03 -1.1199E-04  2605  -1.09E+01  -1.09E+01  2.776E-09  1.051E-10
+         5  6.4338E-05  7.0189E-06  2206  -7.22E+00  -7.22E+00  2.040E-10  1.021E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      280    DELTAT:   6.6987E+01    TIME:   1.3406E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0613E+00  3.3498E-01  2224  -9.46E+00  -9.80E+00  1.559E-05  6.627E-07
+         2  3.4832E-01  2.1920E-02  2605  -1.05E+01  -1.06E+01  6.143E-07  3.034E-08
+         3  7.5727E-03 -9.1868E-04  2206  -6.89E+00  -6.89E+00  4.844E-08  2.484E-09
+         4  1.3330E-03 -1.0168E-04  2225  -1.05E+01  -1.05E+01  2.563E-09  9.543E-11
+         5  6.2953E-05  6.2635E-06  2584  -9.44E+00  -9.44E+00  1.776E-10  9.166E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      281    DELTAT:   6.6987E+01    TIME:   1.3472E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2445E+00  3.3189E-01  2224  -9.11E+00  -9.44E+00  1.513E-05  6.484E-07
+         2  3.4633E-01  2.0509E-02  2605  -1.02E+01  -1.02E+01  5.867E-07  2.858E-08
+         3  8.0372E-03 -8.6908E-04  2206  -6.58E+00  -6.58E+00  4.458E-08  2.302E-09
+         4  1.2554E-03 -9.1492E-05  2225  -1.02E+01  -1.02E+01  2.367E-09  9.185E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      282    DELTAT:   7.3686E+01    TIME:   1.3546E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8473E+00  3.5830E-01  2584  -8.74E+00  -9.09E+00  1.469E-05  6.338E-07
+         2  4.1286E-01  2.2880E-02  2605  -9.83E+00  -9.85E+00  6.160E-07  2.955E-08
+         3  1.1152E-02 -1.0675E-03  2206  -6.26E+00  -6.26E+00  4.931E-08  2.562E-09
+         4  1.7072E-03 -1.1810E-04  2605  -9.83E+00  -9.83E+00  2.872E-09  1.150E-10
+         5  9.2658E-05  8.2440E-06  2224  -8.72E+00  -8.72E+00  1.947E-10  1.062E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      283    DELTAT:   7.3686E+01    TIME:   1.3620E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.0333E+00  3.5189E-01  2225  -9.47E+00  -9.83E+00  1.423E-05  6.173E-07
+         2  4.0396E-01  2.1495E-02  2602  -1.23E+01  -1.24E+01  5.880E-07  2.765E-08
+         3  1.1666E-02 -1.0343E-03  2224  -8.35E+00  -8.35E+00  4.490E-08  2.348E-09
+         4  1.5744E-03 -1.0328E-04  2225  -9.45E+00  -9.45E+00  2.631E-09  1.089E-10
+         5  8.8007E-05  7.3625E-06  2224  -8.35E+00  -8.35E+00  1.681E-10  9.444E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      284    DELTAT:   7.3686E+01    TIME:   1.3694E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1971E+00  3.4806E-01  2605  -9.11E+00  -9.45E+00  1.378E-05  6.006E-07
+         2  3.9218E-01  2.0994E-02  2602  -1.21E+01  -1.21E+01  5.623E-07  2.587E-08
+         3  1.2081E-02 -9.9397E-04  2584  -8.00E+00  -8.00E+00  4.085E-08  2.149E-09
+         4  1.4410E-03 -8.9598E-05  2225  -9.09E+00  -9.09E+00  2.409E-09  1.026E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      285    DELTAT:   8.1054E+01    TIME:   1.3775E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8560E+00  3.7492E-01  2605  -8.71E+00  -9.09E+00  1.335E-05  5.838E-07
+         2  4.5541E-01  2.4477E-02  2602  -1.17E+01  -1.18E+01  5.909E-07  2.658E-08
+         3  1.6330E-02 -1.2393E-03  2224  -7.62E+00  -7.62E+00  4.470E-08  2.362E-09
+         4  1.8995E-03 -1.1147E-04  2605  -8.69E+00  -8.69E+00  2.897E-09  1.261E-10
+         5  1.2214E-04  9.0413E-06  2605  -8.69E+00  -8.69E+00  1.819E-10  1.064E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      286    DELTAT:   8.1054E+01    TIME:   1.3856E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9884E+00  3.6541E-01  2605  -8.33E+00  -8.69E+00  1.290E-05  5.653E-07
+         2  4.3334E-01  2.3345E-02  2602  -1.14E+01  -1.14E+01  5.646E-07  2.472E-08
+         3  1.6600E-02 -1.1676E-03  2225  -8.31E+00  -8.31E+00  4.027E-08  2.136E-09
+         4  1.6942E-03 -1.0020E-04  2602  -1.14E+01  -1.14E+01  2.626E-09  1.171E-10
+         5  1.1241E-04  7.9888E-06  2605  -8.31E+00  -8.31E+00  1.565E-10  9.316E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      287    DELTAT:   8.1054E+01    TIME:   1.3937E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0848E+00  3.5408E-01  2605  -7.96E+00  -8.31E+00  1.247E-05  5.468E-07
+         2  4.0905E-01  2.2557E-02  2626  -1.23E+01  -1.23E+01  5.402E-07  2.299E-08
+         3  1.6699E-02 -1.1100E-03  2605  -7.94E+00  -7.94E+00  3.629E-08  1.929E-09
+         4  1.4986E-03 -9.0916E-05  2626  -1.23E+01  -1.23E+01  2.377E-09  1.083E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      288    DELTAT:   8.9160E+01    TIME:   1.4026E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7403E+00  3.7390E-01  2605  -7.57E+00  -7.94E+00  1.206E-05  5.283E-07
+         2  4.6124E-01  2.6503E-02  2626  -1.20E+01  -1.20E+01  5.675E-07  2.349E-08
+         3  2.1890E-02 -1.3689E-03  2605  -7.55E+00  -7.55E+00  3.938E-08  2.093E-09
+         4  1.9058E-03 -1.2234E-04  2226  -1.20E+01  -1.20E+01  2.824E-09  1.309E-10
+         5  1.4628E-04  9.5331E-06  2225  -7.55E+00  -7.55E+00  1.688E-10  1.022E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      289    DELTAT:   8.9160E+01    TIME:   1.4115E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7659E+00  3.5731E-01  2605  -7.20E+00  -7.55E+00  1.164E-05  5.084E-07
+         2  4.2602E-01  2.5464E-02  2626  -1.17E+01  -1.17E+01  5.418E-07  2.173E-08
+         3  2.1562E-02 -1.2735E-03  2225  -7.18E+00  -7.18E+00  3.522E-08  1.865E-09
+         4  1.6366E-03 -1.1152E-04  2626  -1.17E+01  -1.17E+01  2.525E-09  1.193E-10
+         5  1.3007E-04  8.1350E-06  2605  -7.18E+00  -7.18E+00  1.453E-10  8.843E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      290    DELTAT:   8.9160E+01    TIME:   1.4204E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7480E+00  3.4734E-01  2602  -1.00E+01  -1.04E+01  1.125E-05  4.887E-07
+         2  3.9086E-01  2.4209E-02  2626  -1.13E+01  -1.14E+01  5.176E-07  2.011E-08
+         3  2.1037E-02 -1.1773E-03  2605  -6.83E+00  -6.83E+00  3.158E-08  1.659E-09
+         4  1.3939E-03 -1.0070E-04  2626  -1.13E+01  -1.13E+01  2.253E-09  1.084E-10
+         5  1.1474E-04  6.9058E-06  2225  -6.83E+00  -6.83E+00  1.257E-10  7.661E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      291    DELTAT:   8.9160E+01    TIME:   1.4293E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6907E+00  3.4509E-01  2602  -9.65E+00  -9.99E+00  1.088E-05  4.695E-07
+         2  3.5662E-01  2.2792E-02  2226  -1.10E+01  -1.10E+01  4.948E-07  1.863E-08
+         3  2.0350E-02 -1.0828E-03  2225  -6.50E+00  -6.50E+00  2.840E-08  1.473E-09
+         4  1.1786E-03 -9.0124E-05  2626  -1.10E+01  -1.10E+01  2.008E-09  9.813E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      292    DELTAT:   9.8076E+01    TIME:   1.4391E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2337E+00  3.7334E-01  2602  -9.26E+00  -9.63E+00  1.053E-05  4.508E-07
+         2  3.8939E-01  2.5941E-02  2624  -1.12E+01  -1.12E+01  5.191E-07  1.896E-08
+         3  2.5647E-02 -1.3238E-03  2602  -9.24E+00  -9.24E+00  3.086E-08  1.571E-09
+         4  1.4355E-03 -1.1598E-04  2624  -1.12E+01  -1.12E+01  2.351E-09  1.165E-10
+         5  1.3761E-04  8.2521E-06  2602  -9.24E+00  -9.24E+00  1.368E-10  8.258E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      293    DELTAT:   9.8076E+01    TIME:   1.4490E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0832E+00  3.6539E-01  2602  -8.87E+00  -9.24E+00  1.018E-05  4.309E-07
+         2  3.4910E-01  2.4184E-02  2624  -1.08E+01  -1.08E+01  4.944E-07  1.834E-08
+         3  2.4327E-02 -1.2628E-03  2602  -8.86E+00  -8.85E+00  2.772E-08  1.373E-09
+         4  1.1788E-03 -1.0216E-04  2624  -1.08E+01  -1.08E+01  2.066E-09  1.039E-10
+         5  1.1740E-04  7.1557E-06  2602  -8.86E+00  -8.86E+00  1.182E-10  7.092E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      294    DELTAT:   9.8076E+01    TIME:   1.4588E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9018E+00  3.5770E-01  2626  -9.88E+00  -1.02E+01  9.846E-06  4.117E-07
+         2  3.1230E-01  2.2341E-02  2624  -1.04E+01  -1.05E+01  4.712E-07  1.804E-08
+         3  2.2923E-02 -1.1946E-03  2602  -8.49E+00  -8.49E+00  2.504E-08  1.196E-09
+         4  9.6348E-04 -8.9218E-05  2624  -1.04E+01  -1.04E+01  1.812E-09  9.245E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      295    DELTAT:   1.0788E+02    TIME:   1.4695E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3380E+00  3.8859E-01  2626  -9.47E+00  -9.86E+00  9.540E-06  3.933E-07
+         2  3.3552E-01  2.4594E-02  2624  -1.00E+01  -1.01E+01  4.928E-07  1.938E-08
+         3  2.8142E-02 -1.4687E-03  2602  -8.09E+00  -8.09E+00  2.740E-08  1.253E-09
+         4  1.1410E-03 -1.1172E-04  2624  -1.00E+01  -1.00E+01  2.092E-09  1.080E-10
+         5  1.3226E-04  8.4652E-06  2226  -9.45E+00  -9.45E+00  1.278E-10  7.523E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      296    DELTAT:   1.0788E+02    TIME:   1.4803E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0680E+00  3.8172E-01  2626  -9.07E+00  -9.45E+00  9.228E-06  3.741E-07
+         2  2.9686E-01  2.2146E-02  2624  -9.65E+00  -9.67E+00  4.679E-07  1.890E-08
+         3  2.6054E-02 -1.3610E-03  2602  -7.72E+00  -7.72E+00  2.486E-08  1.071E-09
+         4  9.1209E-04 -9.4629E-05  2624  -9.65E+00  -9.65E+00  1.809E-09  9.517E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      297    DELTAT:   1.1867E+02    TIME:   1.4922E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.4318E+00  4.0796E-01  2226  -8.64E+00  -9.05E+00  8.939E-06  3.558E-07
+         2  3.1639E-01  2.5172E-02  2627  -1.28E+01  -1.28E+01  4.876E-07  2.015E-08
+         3  3.1421E-02 -1.6484E-03  2603  -8.37E+00  -8.37E+00  2.734E-08  1.099E-09
+         4  1.0644E-03 -1.1481E-04  2624  -9.23E+00  -9.23E+00  2.061E-09  1.115E-10
+         5  1.4192E-04  1.0130E-05  2626  -8.62E+00  -8.62E+00  1.356E-10  7.822E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      298    DELTAT:   1.1867E+02    TIME:   1.5041E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0818E+00  3.9415E-01  2226  -8.23E+00  -8.62E+00  8.646E-06  3.369E-07
+         2  2.7818E-01  2.4651E-02  2247  -1.25E+01  -1.26E+01  4.612E-07  1.950E-08
+         3  2.8619E-02 -1.5292E-03  2226  -8.21E+00  -8.21E+00  2.497E-08  9.169E-10
+         4  8.4218E-04 -9.4673E-05  2627  -1.25E+01  -1.25E+01  1.757E-09  9.821E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      299    DELTAT:   1.3054E+02    TIME:   1.5171E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3720E+00  4.1866E-01  2624  -8.39E+00  -8.81E+00  8.376E-06  3.191E-07
+         2  2.9532E-01  2.8828E-02  2604  -1.23E+01  -1.23E+01  4.790E-07  2.063E-08
+         3  3.3965E-02 -1.8478E-03  2626  -7.78E+00  -7.78E+00  2.764E-08  1.061E-09
+         4  9.8262E-04 -1.2410E-04  2627  -1.22E+01  -1.22E+01  1.977E-09  1.135E-10
+         5  1.4568E-04  1.1460E-05  2226  -7.78E+00  -7.78E+00  1.408E-10  7.972E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      300    DELTAT:   1.3054E+02    TIME:   1.5302E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9586E+00  4.0205E-01  2624  -7.97E+00  -8.37E+00  8.101E-06  3.009E-07
+         2  2.5870E-01  2.7531E-02  2644  -1.19E+01  -1.20E+01  4.514E-07  1.981E-08
+         3  3.0492E-02 -1.6956E-03  2624  -7.95E+00  -7.95E+00  2.543E-08  1.026E-09
+         4  7.8331E-04 -1.1091E-04  2645  -1.24E+01  -1.24E+01  1.663E-09  9.910E-11
+         5  1.1541E-04  9.5205E-06  2626  -7.37E+00  -7.37E+00  1.181E-10  6.658E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      301    DELTAT:   1.3054E+02    TIME:   1.5432E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5602E+00  3.8388E-01  2624  -7.57E+00  -7.96E+00  7.848E-06  2.839E-07
+         2  2.2747E-01  2.6381E-02  2625  -1.21E+01  -1.21E+01  4.258E-07  1.899E-08
+         3  2.7341E-02 -1.5540E-03  2624  -7.56E+00  -7.56E+00  2.355E-08  9.871E-10
+         4  6.3692E-04 -9.9496E-05  2645  -1.21E+01  -1.21E+01  1.402E-09  8.701E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      302    DELTAT:   1.4359E+02    TIME:   1.5576E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7662E+00  3.9935E-01  2624  -7.16E+00  -7.56E+00  7.613E-06  2.682E-07
+         2  2.4131E-01  3.0217E-02  2625  -1.17E+01  -1.17E+01  4.413E-07  1.994E-08
+         3  3.2000E-02 -1.8487E-03  2624  -7.14E+00  -7.14E+00  2.636E-08  1.136E-09
+         4  7.6542E-04 -1.2781E-04  2645  -1.17E+01  -1.17E+01  1.566E-09  1.002E-10
+         5  1.1502E-04  1.0134E-05  2226  -6.59E+00  -6.59E+00  1.201E-10  6.690E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      303    DELTAT:   1.4359E+02    TIME:   1.5719E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3336E+00  3.7584E-01  2624  -6.77E+00  -7.14E+00  7.374E-06  2.522E-07
+         2  2.1051E-01  2.8237E-02  2645  -1.13E+01  -1.13E+01  4.148E-07  1.903E-08
+         3  2.8375E-02 -1.6623E-03  2624  -6.76E+00  -6.75E+00  2.449E-08  1.081E-09
+         4  6.3313E-04 -1.1081E-04  2625  -1.13E+01  -1.13E+01  1.309E-09  8.679E-11
+         5  9.0138E-05  8.1827E-06  2226  -6.22E+00  -6.22E+00  9.941E-11  5.544E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      304    DELTAT:   1.4359E+02    TIME:   1.5863E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9286E+00  3.7042E-01  2247  -1.04E+01  -1.07E+01  7.153E-06  2.375E-07
+         2  1.8374E-01  2.6091E-02  2625  -1.09E+01  -1.10E+01  3.904E-07  1.823E-08
+         3  2.5174E-02 -1.4893E-03  2624  -6.39E+00  -6.39E+00  2.285E-08  1.026E-09
+         4  5.3237E-04 -9.4988E-05  2625  -1.09E+01  -1.09E+01  1.100E-09  7.509E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      305    DELTAT:   1.5795E+02    TIME:   1.6021E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0762E+00  4.0434E-01  2247  -9.94E+00  -1.03E+01  6.946E-06  2.239E-07
+         2  1.9285E-01  2.8671E-02  2645  -1.05E+01  -1.05E+01  4.038E-07  1.912E-08
+         3  2.9188E-02 -1.7901E-03  2644  -9.98E+00  -9.98E+00  2.568E-08  1.166E-09
+         4  6.4924E-04 -1.1639E-04  2645  -1.05E+01  -1.05E+01  1.232E-09  8.548E-11
+         5  8.8998E-05  9.2238E-06  2247  -9.92E+00  -9.92E+00  9.916E-11  5.486E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      306    DELTAT:   1.5795E+02    TIME:   1.6179E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6534E+00  3.9869E-01  2247  -9.52E+00  -9.92E+00  6.734E-06  2.116E-07
+         2  1.6584E-01  2.5712E-02  2625  -1.01E+01  -1.01E+01  3.787E-07  1.820E-08
+         3  2.5652E-02 -1.6956E-03  2644  -9.56E+00  -9.56E+00  2.393E-08  1.096E-09
+         4  5.4843E-04 -9.5971E-05  2645  -1.01E+01  -1.01E+01  1.037E-09  7.291E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      307    DELTAT:   1.7375E+02    TIME:   1.6353E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.7600E+00  4.2760E-01  2604  -9.13E+00  -9.56E+00  6.537E-06  2.105E-07
+         2  1.7123E-01  3.0058E-02  2646  -1.25E+01  -1.25E+01  3.904E-07  1.903E-08
+         3  2.9459E-02 -2.0842E-03  2604  -9.11E+00  -9.11E+00  2.681E-08  1.234E-09
+         4  6.6451E-04 -1.2120E-04  2646  -1.25E+01  -1.25E+01  1.165E-09  8.200E-11
+         5  8.6436E-05  1.0593E-05  2627  -9.05E+00  -9.05E+00  9.685E-11  5.306E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      308    DELTAT:   1.7375E+02    TIME:   1.6526E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3271E+00  4.1761E-01  2645  -9.23E+00  -9.65E+00  6.335E-06  2.089E-07
+         2  1.4462E-01  2.8790E-02  2646  -1.21E+01  -1.21E+01  3.649E-07  1.808E-08
+         3  2.5651E-02 -1.9248E-03  2644  -8.68E+00  -8.68E+00  2.491E-08  1.150E-09
+         4  5.6259E-04 -1.0699E-04  2646  -1.21E+01  -1.21E+01  9.883E-10  6.893E-11
+         5  6.6895E-05  8.8259E-06  2627  -8.62E+00  -8.62E+00  7.842E-11  4.306E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      309    DELTAT:   1.7375E+02    TIME:   1.6700E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9302E+00  4.0612E-01  2645  -8.80E+00  -9.21E+00  6.146E-06  2.070E-07
+         2  1.2195E-01  2.7230E-02  2646  -1.18E+01  -1.18E+01  3.415E-07  1.717E-08
+         3  2.2374E-02 -1.7645E-03  2604  -8.26E+00  -8.26E+00  2.317E-08  1.070E-09
+         4  4.8147E-04 -9.3298E-05  2646  -1.18E+01  -1.18E+01  8.507E-10  5.794E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      310    DELTAT:   1.9112E+02    TIME:   1.6891E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9975E+00  4.2950E-01  2645  -8.36E+00  -8.79E+00  5.970E-06  2.049E-07
+         2  1.2356E-01  3.0628E-02  2646  -1.14E+01  -1.14E+01  3.514E-07  1.786E-08
+         3  2.5509E-02 -2.1163E-03  2645  -8.34E+00  -8.34E+00  2.587E-08  1.194E-09
+         4  5.8498E-04 -1.1630E-04  2646  -1.14E+01  -1.14E+01  9.778E-10  6.448E-11
+         5  6.4663E-05  9.4343E-06  2627  -7.77E+00  -7.77E+00  7.606E-11  4.178E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      311    DELTAT:   1.9112E+02    TIME:   1.7082E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.5976E+00  4.1041E-01  2645  -7.93E+00  -8.34E+00  5.788E-06  2.024E-07
+         2  1.0231E-01  2.8083E-02  2646  -1.10E+01  -1.10E+01  3.278E-07  1.686E-08
+         3  2.2048E-02 -1.9222E-03  2625  -7.91E+00  -7.91E+00  2.394E-08  1.102E-09
+         4  5.0240E-04 -9.7489E-05  2646  -1.10E+01  -1.10E+01  8.540E-10  5.341E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      312    DELTAT:   2.1023E+02    TIME:   1.7293E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6330E+00  4.2686E-01  2645  -7.48E+00  -7.91E+00  5.617E-06  1.997E-07
+         2  1.0193E-01  3.0589E-02  2646  -1.06E+01  -1.06E+01  3.362E-07  1.745E-08
+         3  2.4901E-02 -2.2653E-03  2645  -7.47E+00  -7.47E+00  2.658E-08  1.221E-09
+         4  6.0925E-04 -1.1663E-04  2646  -1.06E+01  -1.06E+01  9.911E-10  5.875E-11
+         5  6.1146E-05  9.8408E-06  2645  -7.47E+00  -7.47E+00  7.307E-11  4.219E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      313    DELTAT:   2.1023E+02    TIME:   1.7503E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2371E+00  4.0748E-01  2646  -1.01E+01  -1.06E+01  5.442E-06  1.966E-07
+         2  8.2961E-02  2.7154E-02  2646  -1.01E+01  -1.01E+01  3.125E-07  1.638E-08
+         3  2.1326E-02 -2.0148E-03  2645  -7.05E+00  -7.05E+00  2.445E-08  1.118E-09
+         4  5.2472E-04 -9.3454E-05  2646  -1.01E+01  -1.01E+01  8.770E-10  4.793E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      314    DELTAT:   2.3126E+02    TIME:   1.7734E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2456E+00  4.4170E-01  2646  -9.68E+00  -1.01E+01  5.278E-06  1.934E-07
+         2  8.1452E-02  2.8635E-02  2646  -9.65E+00  -9.68E+00  3.194E-07  1.687E-08
+         3  2.3864E-02 -2.3750E-03  2646  -9.65E+00  -9.65E+00  2.698E-08  1.230E-09
+         4  6.3480E-04 -1.0685E-04  2646  -9.66E+00  -9.65E+00  1.024E-09  5.216E-11
+         5  5.6571E-05  1.1017E-05  2646  -9.66E+00  -9.66E+00  7.001E-11  4.248E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      315    DELTAT:   1.3290E+02    TIME:   1.7867E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2743E+00  2.5300E-01  2646  -9.40E+00  -9.66E+00  5.109E-06  1.898E-07
+         2  2.1967E-02  8.4734E-03  2646  -9.39E+00  -9.40E+00  1.716E-07  9.184E-09
+         3  4.2326E-03 -4.4989E-04  2646  -9.39E+00  -9.39E+00  8.503E-09  3.866E-10
+         4  7.4229E-05 -9.2580E-06  2646  -9.39E+00  -9.39E+00  1.919E-10  8.343E-12
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      316    DELTAT:   1.3290E+02    TIME:   1.8000E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1549E+00  2.4912E-01  2646  -9.14E+00  -9.39E+00  5.017E-06  1.878E-07
+         2  1.9326E-02  7.7380E-03  2646  -9.14E+00  -9.14E+00  1.643E-07  8.826E-09
+         3  3.8508E-03 -4.2997E-04  2646  -9.14E+00  -9.14E+00  8.073E-09  3.674E-10
+         4  6.7975E-05 -7.7817E-06  2646  -9.14E+00  -9.14E+00  1.807E-10  7.969E-12
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+    Note: The following floating-point exceptions are signalling: 
+    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 148-150
 
 .. code-block:: Python
 
     df_sw, _ = simu.read_outputs('sw')
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 151-155
@@ -266,18 +5539,39 @@ This mesh is automatically created when updating with update_nansfneubc()
     simu_with_neubc = copy.copy(simu)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 156-162
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 156-158
+
+Impose a flux of 1.2e-6 on the bottom nodes: mesh nodes are ordered by
+node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
+
+.. GENERATED FROM PYTHON SOURCE LINES 158-168
 
 .. code-block:: Python
 
+    nnod = int(simu_with_neubc.grid3d["nnod"])
+    nnod3 = int(simu_with_neubc.grid3d["nnod3"])
+    bottom_nodes = np.arange(nnod3 - nnod, nnod3)
     simu_with_neubc.update_nansfneubc(
-                                    time = time,
-                                    bot_bound=1.2e-6
+                                    time=time,
+                                    nodes=bottom_nodes,
+                                    flux=1.2e-6,
                                     )
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 163-170
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 169-176
 
 .. code-block:: Python
 
@@ -289,7 +5583,36 @@ This mesh is automatically created when updating with update_nansfneubc()
                           )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-175
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_005.png
+         :alt: nansfdirbc Time 0, nansfneubc Time 0, sfbc Time 0
+         :srcset: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_005.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_006.png
+         :alt: nansfneubc Time 0
+         :srcset: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_006.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x74b3be3fab50>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 177-181
 
 .. code-block:: Python
 
@@ -298,7 +5621,4839 @@ This mesh is automatically created when updating with update_nansfneubc()
                                   verbose=True
                         )
 
-.. GENERATED FROM PYTHON SOURCE LINES 176-197
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update parm file 
+    🛠  Recompile src files [28s]
+    🍳 gfortran compilation [36s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+         nsf  (# of seepage faces)               =      0
+
+
+          TIME STEP:        1    DELTAT:   1.0000E+03    TIME:   1.0000E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9997E+02  5.7386E+01     1   5.24E+01  -5.00E+00  3.416E-05  1.200E-06
+         2  7.9279E+02  6.6869E+01   442   5.19E+01  -1.50E+01  1.719E-01  8.608E-03
+         3  8.2411E+02 -5.1835E+01     1   5.51E-01   5.24E+01  6.418E-01  3.215E-02
+         4  2.5725E+02  2.6486E+01    91   2.15E+01  -4.99E+00  6.192E-02  5.897E-03
+         5  3.0401E+02  3.0042E+01   532   2.09E+01  -9.18E+00  5.767E-02  7.235E-03
+         6  3.0959E+02  2.0980E+01  1998   5.98E+00  -1.50E+01  2.277E-01  2.432E-02
+         7  3.1227E+02  2.3990E+01   243   1.93E+01  -4.70E+00  1.464E-01  1.359E-02
+         8  3.3277E+02  2.8145E+01   684   1.93E+01  -8.81E+00  1.013E-01  8.842E-03
+         9  3.2462E+02 -2.1714E+01   243  -2.43E+00   1.93E+01  1.908E-01  1.952E-02
+        10  2.7202E+02  1.5685E+01  2391   1.02E+00  -1.47E+01  5.528E-02  6.634E-03
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        1    DELTAT:   5.0000E+02    TIME:   5.0000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5711E+02  2.6536E+01     1   2.15E+01  -5.00E+00  3.175E-05  1.200E-06
+         2  4.5622E+02  3.6330E+01   442   2.13E+01  -1.50E+01  9.918E-02  4.984E-03
+         3  5.7332E+02 -3.0892E+01   243  -2.48E+01   6.11E+00  3.652E-01  1.569E-02
+         4  2.1047E+02  1.4637E+01  1659  -3.63E-01  -1.50E+01  4.550E-02  5.581E-03
+         5  2.5610E+02  1.5105E+01   337   1.07E+01  -4.40E+00  5.135E-02  3.549E-03
+         6  4.4824E+02 -2.6395E+01   243  -2.64E+01   1.98E-03  2.047E-01  1.097E-02
+         7  2.5330E+02  1.6785E+01   684  -9.51E+00  -2.63E+01  1.063E-01  1.147E-02
+         8  2.7189E+02  1.5099E+01   832   1.00E-01  -1.50E+01  5.988E-02  4.459E-03
+         9  5.6543E+02 -3.1892E+01   199  -3.19E+01   1.98E-03  1.948E-01  9.712E-03
+        10  3.4461E+02  2.8371E+01   640  -3.42E+00  -3.18E+01  3.349E-02  8.950E-03
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        1    DELTAT:   2.5000E+02    TIME:   2.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.7545E+01  1.1109E+01     1   6.11E+00  -5.00E+00  2.785E-05  1.200E-06
+         2  1.1152E+02  2.1127E+01   442   6.13E+00  -1.50E+01  8.447E-03  1.661E-03
+         3  1.4304E+02  1.6566E+01   464   1.60E+00  -1.50E+01  3.988E-02  5.476E-03
+         4  1.5839E+02  1.5837E+01   486   8.46E-01  -1.50E+01  9.143E-02  1.181E-02
+         5  1.3196E+02  1.5339E+01   508   3.44E-01  -1.50E+01  5.842E-02  8.019E-03
+         6  1.2113E+02  1.4868E+01   530  -1.27E-01  -1.50E+01  5.194E-02  7.764E-03
+         7  8.5710E+01  1.2528E+01   971  -2.47E+00  -1.50E+01  1.882E-03  1.281E-03
+         8  1.2361E+02  1.1919E+01   485  -4.47E-01  -1.24E+01  1.744E-02  2.502E-03
+         9  1.3478E+02  1.5379E+01   442   6.14E+00  -9.24E+00  8.559E-02  8.518E-03
+        10  7.1179E+01  1.2696E+01   883  -4.41E-01  -1.31E+01  3.146E-03  2.042E-03
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        1    DELTAT:   1.2500E+02    TIME:   1.2500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3865E+01  3.5686E+00  7056  -1.14E+01  -1.50E+01  2.550E-05  1.200E-06
+         2  2.1709E+00 -7.7552E-01     1  -2.38E+00  -1.60E+00  1.197E-06  2.585E-07
+         3  1.2563E+01 -1.7474E+00   441  -6.75E+00  -5.00E+00  3.774E-06  3.389E-07
+         4  4.0102E-02 -4.0097E-02     1  -2.77E+00  -2.73E+00  5.761E-09  5.761E-09
+         5  1.2558E+01 -1.7474E+00   441  -6.75E+00  -5.00E+00  3.774E-06  3.389E-07
+         6  3.1109E-04  3.2549E-05   882  -1.50E+01  -1.50E+01  2.545E-11  1.343E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:        2    DELTAT:   1.2500E+02    TIME:   2.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.0951E+01  3.8738E+00     2   7.68E-02  -3.80E+00  3.680E-05  1.375E-06
+         2  9.5913E+01  1.5572E+01   442   5.75E-01  -1.50E+01  7.345E-03  1.221E-03
+         3  1.5635E+02 -2.0014E+01   442  -1.94E+01   5.75E-01  2.894E-02  3.163E-03
+         4  2.1560E+01  5.3484E+00   442  -1.41E+01  -1.94E+01  3.426E-06  5.440E-07
+         5  1.3239E+02  1.5094E+01   459   9.52E-02  -1.50E+01  2.026E-02  2.932E-03
+         6  4.4050E+02 -4.1833E+01   442  -4.17E+01   9.53E-02  7.641E-02  7.657E-03
+         7  3.6543E+02  5.4007E+01   442   1.23E+01  -4.17E+01  7.967E-06  1.178E-06
+         8  1.2494E+02  1.5113E+01   928   1.13E-01  -1.50E+01  3.002E-02  8.423E-03
+         9  6.8332E+02 -5.1537E+01   459  -5.15E+01   8.43E-02  7.988E-02  1.073E-02
+        10  8.4673E+02  8.4066E+01   459   3.26E+01  -5.15E+01  5.551E-05  1.879E-05
+     CONVERGENCE NOT ACHIEVED IN   10 ITERATIONS
+
+
+          TIME STEP:        2    DELTAT:   6.2500E+01    TIME:   1.8750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0476E+01  1.9369E+00     2  -1.86E+00  -3.80E+00  3.680E-05  1.375E-06
+         2  8.1511E+00 -4.4821E-01     2  -2.31E+00  -1.86E+00  1.128E-05  5.711E-07
+         3  9.4681E-01 -1.1303E-01     1  -1.64E+00  -1.52E+00  1.007E-06  7.573E-08
+         4  1.8265E-02 -6.2731E-03     1  -1.64E+00  -1.64E+00  1.387E-08  3.788E-09
+         5  4.1419E-05 -3.1920E-05   442  -1.50E+01  -1.50E+01  1.061E-11  7.890E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        3    DELTAT:   6.2500E+01    TIME:   2.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4684E+01  1.1492E+00   419  -2.36E+00  -3.51E+00  3.680E-05  1.375E-06
+         2  4.3521E+00 -2.1190E-01   397  -2.57E+00  -2.36E+00  8.888E-06  4.522E-07
+         3  3.2147E-01 -2.6350E-02     1  -1.08E+00  -1.05E+00  5.575E-07  3.058E-08
+         4  2.5095E-03 -9.0169E-04   442  -1.50E+01  -1.50E+01  2.878E-09  4.636E-10
+         5  1.6987E-05 -1.2856E-05   442  -1.50E+01  -1.50E+01  2.197E-12  1.049E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        4    DELTAT:   6.2500E+01    TIME:   3.1250E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6647E+01  9.5341E-01  6636  -8.80E+00  -9.75E+00  3.679E-05  1.375E-06
+         2  2.5250E+00 -1.2306E-01   397  -1.97E+00  -1.85E+00  7.347E-06  3.745E-07
+         3  1.3415E-01 -1.6643E-02   442  -1.49E+01  -1.49E+01  3.412E-07  1.711E-08
+         4  1.9732E-03 -1.1307E-03   442  -1.49E+01  -1.49E+01  7.465E-10  9.274E-11
+         5  5.3255E-06 -1.6311E-06   442  -1.49E+01  -1.49E+01  8.796E-13  1.338E-13
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        5    DELTAT:   6.2500E+01    TIME:   3.7500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.2228E+01  8.2942E-01  7036  -8.03E+00  -8.86E+00  3.679E-05  1.375E-06
+         2  1.5747E+00  8.6747E-02   442  -1.48E+01  -1.49E+01  6.271E-06  3.198E-07
+         3  8.1498E-02 -2.8809E-02   442  -1.48E+01  -1.48E+01  2.223E-07  1.130E-08
+         4  2.3737E-03 -1.2736E-03   442  -1.49E+01  -1.48E+01  3.288E-10  1.059E-10
+         5  1.1715E-05  1.1598E-05   442  -1.49E+01  -1.49E+01  1.401E-12  9.744E-13
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        6    DELTAT:   6.2500E+01    TIME:   4.3750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  9.6616E+00  7.2575E-01  7036  -7.36E+00  -8.08E+00  3.678E-05  1.374E-06
+         2  1.0823E+00  1.6082E-01   442  -1.46E+01  -1.48E+01  5.480E-06  2.794E-07
+         3  9.5516E-02 -4.7323E-02   442  -1.46E+01  -1.46E+01  1.506E-07  7.769E-09
+         4  2.5499E-03 -1.0273E-03   442  -1.46E+01  -1.46E+01  3.939E-10  8.786E-11
+         5  2.4782E-05  2.2187E-05   442  -1.46E+01  -1.46E+01  3.250E-12  1.906E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        7    DELTAT:   6.2500E+01    TIME:   5.0000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.1070E+00  6.3844E-01  7036  -6.77E+00  -7.40E+00  3.675E-05  1.373E-06
+         2  9.2687E-01  2.6448E-01   442  -1.42E+01  -1.44E+01  4.879E-06  2.485E-07
+         3  1.4140E-01 -7.2692E-02   442  -1.42E+01  -1.42E+01  1.042E-07  6.601E-09
+         4  2.3459E-03 -3.4524E-04   460  -1.48E+01  -1.48E+01  4.364E-10  4.085E-11
+         5  2.7558E-05 -1.6298E-05   442  -1.42E+01  -1.42E+01  4.287E-12  1.470E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:        8    DELTAT:   6.2500E+01    TIME:   5.6250E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1499E+00  5.6442E-01  7056  -6.24E+00  -6.80E+00  3.672E-05  1.371E-06
+         2  1.0787E+00  3.7662E-01   442  -1.35E+01  -1.39E+01  4.415E-06  2.245E-07
+         3  2.0577E-01 -1.0186E-01   442  -1.36E+01  -1.35E+01  7.441E-08  1.013E-08
+         4  3.3532E-03  2.9087E-03   442  -1.36E+01  -1.36E+01  5.903E-10  3.476E-10
+         5  2.3391E-04 -2.3315E-04   442  -1.36E+01  -1.36E+01  3.260E-11  2.296E-11
+         6  1.5278E-05  1.5273E-05   442  -1.36E+01  -1.36E+01  2.129E-12  1.505E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:        9    DELTAT:   6.2500E+01    TIME:   6.2500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6177E+00  6.0815E-01   442  -1.30E+01  -1.36E+01  3.665E-05  1.369E-06
+         2  1.4371E+00  4.5542E-01   442  -1.25E+01  -1.30E+01  4.054E-06  2.057E-07
+         3  2.8276E-01 -1.2633E-01   442  -1.27E+01  -1.25E+01  6.052E-08  1.431E-08
+         4  7.3656E-03  7.1002E-03   442  -1.26E+01  -1.27E+01  1.300E-09  9.151E-10
+         5  7.8000E-04 -7.7770E-04   442  -1.26E+01  -1.26E+01  1.232E-10  8.705E-11
+         6  7.2278E-05  7.2251E-05   442  -1.26E+01  -1.26E+01  1.145E-11  8.096E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       10    DELTAT:   6.2500E+01    TIME:   6.8750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4930E+00  8.3784E-01   442  -1.18E+01  -1.26E+01  3.656E-05  1.365E-06
+         2  1.8898E+00  4.6699E-01   442  -1.13E+01  -1.18E+01  3.778E-06  1.910E-07
+         3  3.6527E-01 -1.3664E-01   442  -1.15E+01  -1.13E+01  6.549E-08  1.829E-08
+         4  1.3203E-02  1.1475E-02   442  -1.15E+01  -1.15E+01  2.654E-09  1.702E-09
+         5  1.6262E-03 -1.5927E-03   442  -1.15E+01  -1.15E+01  3.032E-10  2.104E-10
+         6  1.9094E-04  1.9037E-04   442  -1.15E+01  -1.15E+01  3.571E-11  2.519E-11
+         7  2.2931E-05 -2.2920E-05   442  -1.15E+01  -1.15E+01  4.285E-12  3.029E-12
+     CONVERGENCE ACHIEVED IN    7 ITERATIONS
+
+
+          TIME STEP:       11    DELTAT:   3.1250E+01    TIME:   7.1875E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4277E+00  5.2376E-01   442  -1.09E+01  -1.15E+01  3.642E-05  1.358E-06
+         2  5.1740E-01  1.0107E-01   442  -1.08E+01  -1.09E+01  1.654E-06  8.328E-08
+         3  4.5543E-02 -1.5697E-02   442  -1.09E+01  -1.08E+01  1.728E-08  4.322E-09
+         4  1.3078E-03  1.0135E-03   442  -1.09E+01  -1.09E+01  5.167E-10  2.849E-10
+         5  7.7518E-05 -7.4085E-05   442  -1.09E+01  -1.09E+01  3.016E-11  2.037E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       12    DELTAT:   3.1250E+01    TIME:   7.5000E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6156E+00  5.5642E-01   442  -1.03E+01  -1.09E+01  3.632E-05  1.354E-06
+         2  5.7472E-01  9.3440E-02   442  -1.02E+01  -1.03E+01  1.619E-06  8.128E-08
+         3  5.0559E-02 -1.5471E-02   442  -1.02E+01  -1.02E+01  2.046E-08  4.675E-09
+         4  1.5745E-03  1.1148E-03   442  -1.02E+01  -1.02E+01  6.675E-10  3.436E-10
+         5  9.6089E-05 -8.9183E-05   442  -1.02E+01  -1.02E+01  4.079E-11  2.691E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       13    DELTAT:   3.1250E+01    TIME:   7.8125E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8621E+00  5.7408E-01   442  -9.65E+00  -1.02E+01  3.622E-05  1.349E-06
+         2  6.2879E-01  8.3904E-02   442  -9.57E+00  -9.65E+00  1.591E-06  7.957E-08
+         3  5.5239E-02 -1.4835E-02   442  -9.58E+00  -9.57E+00  2.388E-08  4.951E-09
+         4  1.8472E-03  1.1718E-03   442  -9.58E+00  -9.58E+00  8.390E-10  3.985E-10
+         5  1.1385E-04 -1.0093E-04   442  -9.58E+00  -9.58E+00  5.275E-11  3.363E-11
+         6  8.5618E-06  8.3458E-06   442  -9.58E+00  -9.58E+00  4.021E-12  2.783E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       14    DELTAT:   3.1250E+01    TIME:   8.1250E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.1582E+00  5.7739E-01   442  -9.00E+00  -9.58E+00  3.609E-05  1.343E-06
+         2  6.7879E-01  7.6616E-02   460  -1.21E+01  -1.22E+01  1.568E-06  7.814E-08
+         3  5.9420E-02 -1.3905E-02   442  -8.94E+00  -8.93E+00  2.748E-08  5.149E-09
+         4  2.1185E-03  1.1856E-03   442  -8.94E+00  -8.94E+00  1.030E-09  4.469E-10
+         5  1.3076E-04 -1.0842E-04   442  -8.94E+00  -8.94E+00  6.591E-11  4.009E-11
+         6  9.9684E-06  9.5074E-06   442  -8.94E+00  -8.94E+00  5.161E-12  3.518E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       15    DELTAT:   3.1250E+01    TIME:   8.4375E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4937E+00  5.6832E-01   442  -8.37E+00  -8.94E+00  3.595E-05  1.336E-06
+         2  7.2469E-01  7.6148E-02   820  -1.16E+01  -1.16E+01  1.550E-06  7.697E-08
+         3  6.2991E-02 -1.2795E-02   442  -8.32E+00  -8.31E+00  3.121E-08  5.274E-09
+         4  2.3764E-03  1.1623E-03   442  -8.32E+00  -8.32E+00  1.237E-09  4.874E-10
+         5  1.4711E-04 -1.1157E-04   442  -8.32E+00  -8.32E+00  8.025E-11  4.593E-11
+         6  1.1151E-05  1.0255E-05   442  -8.32E+00  -8.32E+00  6.350E-12  4.226E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       16    DELTAT:   3.1250E+01    TIME:   8.7500E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8588E+00  5.4950E-01   442  -7.77E+00  -8.32E+00  3.580E-05  1.328E-06
+         2  7.6690E-01  7.3723E-02   460  -1.10E+01  -1.11E+01  1.538E-06  7.602E-08
+         3  6.5920E-02 -1.1606E-02   442  -7.73E+00  -7.72E+00  3.501E-08  5.338E-09
+         4  2.6060E-03  1.1110E-03   442  -7.73E+00  -7.73E+00  1.457E-09  5.194E-10
+         5  1.6294E-04 -1.1089E-04   442  -7.73E+00  -7.73E+00  9.577E-11  5.094E-11
+         6  1.2158E-05  1.0583E-05   442  -7.73E+00  -7.73E+00  7.572E-12  4.867E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       17    DELTAT:   3.1250E+01    TIME:   9.0625E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.2454E+00  5.2371E-01   442  -7.20E+00  -7.73E+00  3.562E-05  1.319E-06
+         2  8.0577E-01  6.9692E-02   820  -1.05E+01  -1.05E+01  1.530E-06  7.529E-08
+         3  6.8253E-02 -1.0415E-02   442  -7.17E+00  -7.16E+00  3.887E-08  5.351E-09
+         4  2.7934E-03  1.0408E-03   442  -7.17E+00  -7.17E+00  1.682E-09  5.432E-10
+         5  1.7766E-04 -1.0719E-04   442  -7.17E+00  -7.17E+00  1.123E-10  5.501E-11
+         6  1.3054E-05  1.0542E-05   442  -7.17E+00  -7.17E+00  8.832E-12  5.417E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       18    DELTAT:   3.1250E+01    TIME:   9.3750E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6471E+00  5.1021E-01   460  -9.97E+00  -1.05E+01  3.543E-05  1.309E-06
+         2  8.4103E-01  6.5948E-02   841  -1.06E+01  -1.06E+01  1.525E-06  7.473E-08
+         3  7.0090E-02 -9.2738E-03   442  -6.65E+00  -6.64E+00  4.275E-08  5.324E-09
+         4  2.9300E-03  9.5994E-04   442  -6.64E+00  -6.65E+00  1.908E-09  5.596E-10
+         5  1.9031E-04 -1.0138E-04   442  -6.64E+00  -6.64E+00  1.295E-10  5.816E-11
+         6  1.3862E-05  1.0210E-05   442  -6.64E+00  -6.64E+00  1.013E-11  5.864E-12
+     CONVERGENCE ACHIEVED IN    6 ITERATIONS
+
+
+          TIME STEP:       19    DELTAT:   3.1250E+01    TIME:   9.6875E+02
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0579E+00  5.1612E-01   460  -9.40E+00  -9.92E+00  3.523E-05  1.297E-06
+         2  8.7166E-01  6.1460E-02   841  -1.00E+01  -1.01E+01  1.524E-06  7.432E-08
+         3  7.1538E-02 -8.2128E-03   442  -6.16E+00  -6.15E+00  4.665E-08  5.266E-09
+         4  3.0142E-03  8.7495E-04   442  -6.16E+00  -6.16E+00  2.128E-09  5.695E-10
+         5  1.9989E-04 -9.4269E-05   442  -6.16E+00  -6.16E+00  1.470E-10  6.043E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       20    DELTAT:   3.1250E+01    TIME:   1.0000E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4707E+00  5.1362E-01   460  -8.84E+00  -9.35E+00  3.501E-05  1.284E-06
+         2  8.9600E-01  5.6315E-02   841  -9.47E+00  -9.53E+00  1.524E-06  7.403E-08
+         3  7.2673E-02 -7.4833E-03   820  -8.79E+00  -8.78E+00  5.054E-08  5.187E-09
+         4  3.0514E-03  7.9050E-04   442  -5.71E+00  -5.71E+00  2.341E-09  5.740E-10
+         5  2.0579E-04 -8.6534E-05   442  -5.71E+00  -5.71E+00  1.640E-10  6.193E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       21    DELTAT:   3.1250E+01    TIME:   1.0312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.8766E+00  5.0391E-01   820  -8.29E+00  -8.79E+00  3.478E-05  1.269E-06
+         2  9.1220E-01  5.0881E-02   841  -8.93E+00  -8.98E+00  1.527E-06  7.382E-08
+         3  7.3521E-02 -6.9895E-03   820  -8.25E+00  -8.24E+00  5.443E-08  5.093E-09
+         4  3.0515E-03  7.0970E-04   442  -5.30E+00  -5.30E+00  2.543E-09  5.742E-10
+         5  2.0787E-04 -7.8665E-05   442  -5.30E+00  -5.30E+00  1.802E-10  6.278E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       22    DELTAT:   3.1250E+01    TIME:   1.0625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2644E+00  4.9400E-01   841  -8.44E+00  -8.93E+00  3.455E-05  1.253E-06
+         2  9.1869E-01  4.7555E-02   838  -1.21E+01  -1.21E+01  1.529E-06  7.365E-08
+         3  7.4056E-02 -6.4621E-03   460  -7.72E+00  -7.72E+00  5.828E-08  4.989E-09
+         4  3.0265E-03  6.3438E-04   442  -4.92E+00  -4.92E+00  2.737E-09  5.711E-10
+         5  2.0647E-04 -7.1005E-05   442  -4.92E+00  -4.92E+00  1.952E-10  6.309E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       23    DELTAT:   3.1250E+01    TIME:   1.0938E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.6215E+00  4.8081E-01   841  -7.92E+00  -8.40E+00  3.431E-05  1.235E-06
+         2  9.1453E-01  4.7681E-02   838  -1.17E+01  -1.17E+01  1.531E-06  7.349E-08
+         3  7.4217E-02 -5.9661E-03   841  -7.89E+00  -7.88E+00  6.205E-08  4.879E-09
+         4  2.9872E-03  5.6546E-04   442  -4.57E+00  -4.57E+00  2.922E-09  5.654E-10
+         5  2.0224E-04 -6.3766E-05   442  -4.57E+00  -4.57E+00  2.088E-10  6.296E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       24    DELTAT:   3.1250E+01    TIME:   1.1250E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.9353E+00  4.6327E-01   841  -7.42E+00  -7.89E+00  3.408E-05  1.217E-06
+         2  8.9957E-01  4.7075E-02   838  -1.13E+01  -1.13E+01  1.532E-06  7.331E-08
+         3  7.3938E-02 -5.5034E-03   461  -7.39E+00  -7.39E+00  6.572E-08  4.767E-09
+         4  2.9417E-03  5.0322E-04   442  -4.26E+00  -4.26E+00  3.102E-09  5.578E-10
+         5  1.9598E-04 -5.7068E-05   442  -4.26E+00  -4.26E+00  2.210E-10  6.250E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       25    DELTAT:   3.1250E+01    TIME:   1.1562E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.1946E+00  4.4260E-01   841  -6.95E+00  -7.39E+00  3.384E-05  1.200E-06
+         2  8.7452E-01  4.5802E-02   838  -1.08E+01  -1.09E+01  1.531E-06  7.310E-08
+         3  7.3168E-02 -5.0436E-03   461  -6.92E+00  -6.92E+00  6.923E-08  4.655E-09
+         4  2.8941E-03  4.4754E-04   442  -3.97E+00  -3.97E+00  3.276E-09  5.489E-10
+         5  1.8847E-04 -5.0963E-05   442  -3.97E+00  -3.97E+00  2.318E-10  6.179E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       26    DELTAT:   3.1250E+01    TIME:   1.1875E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.3908E+00  4.1990E-01   841  -6.50E+00  -6.92E+00  3.362E-05  1.200E-06
+         2  8.4071E-01  4.3960E-02   838  -1.04E+01  -1.04E+01  1.528E-06  7.282E-08
+         3  7.1885E-02 -4.5987E-03   841  -6.48E+00  -6.48E+00  7.254E-08  4.544E-09
+         4  2.8453E-03  3.9805E-04   442  -3.70E+00  -3.70E+00  3.447E-09  5.391E-10
+         5  1.8038E-04 -4.5457E-05   442  -3.70E+00  -3.70E+00  2.414E-10  6.089E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       27    DELTAT:   3.1250E+01    TIME:   1.2188E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.5187E+00  4.2141E-01   838  -9.95E+00  -1.04E+01  3.341E-05  1.200E-06
+         2  7.9996E-01  4.1866E-02   859  -1.06E+01  -1.07E+01  1.522E-06  7.247E-08
+         3  7.0100E-02 -4.1766E-03   841  -6.06E+00  -6.06E+00  7.560E-08  4.436E-09
+         4  2.7936E-03  3.5424E-04   442  -3.46E+00  -3.46E+00  3.615E-09  5.287E-10
+         5  1.7221E-04 -4.0530E-05   442  -3.46E+00  -3.46E+00  2.501E-10  5.985E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       28    DELTAT:   3.1250E+01    TIME:   1.2500E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.5770E+00  4.2574E-01   838  -9.49E+00  -9.91E+00  3.321E-05  1.200E-06
+         2  7.5428E-01  4.0403E-02   862  -1.06E+01  -1.07E+01  1.514E-06  7.205E-08
+         3  6.7859E-02 -3.7824E-03   841  -5.68E+00  -5.67E+00  7.840E-08  4.330E-09
+         4  2.7363E-03  3.1557E-04   442  -3.24E+00  -3.24E+00  3.778E-09  5.180E-10
+         5  1.6424E-04 -3.6144E-05   442  -3.24E+00  -3.24E+00  2.579E-10  5.873E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       29    DELTAT:   3.1250E+01    TIME:   1.2812E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.5679E+00  4.2572E-01   838  -9.02E+00  -9.45E+00  3.302E-05  1.200E-06
+         2  7.0565E-01  3.8802E-02   462  -1.02E+01  -1.02E+01  1.503E-06  7.155E-08
+         3  6.5230E-02 -3.4183E-03   841  -5.31E+00  -5.31E+00  8.091E-08  4.228E-09
+         4  2.6710E-03  2.8149E-04   442  -3.04E+00  -3.04E+00  3.935E-09  5.071E-10
+         5  1.5662E-04 -3.2254E-05   442  -3.04E+00  -3.04E+00  2.651E-10  5.754E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       30    DELTAT:   3.1250E+01    TIME:   1.3125E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.4961E+00  4.2174E-01   838  -8.57E+00  -8.99E+00  3.285E-05  1.200E-06
+         2  6.5590E-01  3.6874E-02   462  -9.75E+00  -9.79E+00  1.491E-06  7.098E-08
+         3  6.2296E-02 -3.1368E-03   817  -8.58E+00  -8.57E+00  8.311E-08  4.130E-09
+         4  2.5960E-03  2.5148E-04   442  -2.85E+00  -2.85E+00  4.085E-09  4.963E-10
+         5  1.4934E-04 -2.8811E-05   442  -2.85E+00  -2.85E+00  2.717E-10  5.633E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       31    DELTAT:   3.1250E+01    TIME:   1.3438E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.3688E+00  4.1428E-01   838  -8.12E+00  -8.54E+00  3.269E-05  1.200E-06
+         2  6.0652E-01  3.4737E-02   860  -9.45E+00  -9.49E+00  1.476E-06  7.034E-08
+         3  5.9143E-02 -2.9827E-03   837  -8.14E+00  -8.13E+00  8.501E-08  4.036E-09
+         4  2.5107E-03  2.2505E-04   442  -2.68E+00  -2.68E+00  4.225E-09  4.856E-10
+         5  1.4236E-04 -2.5768E-05   442  -2.68E+00  -2.68E+00  2.778E-10  5.510E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       32    DELTAT:   3.1250E+01    TIME:   1.3750E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  8.1943E+00  4.0679E-01   859  -8.48E+00  -8.88E+00  3.255E-05  1.200E-06
+         2  5.5866E-01  3.2522E-02   860  -9.02E+00  -9.05E+00  1.460E-06  6.964E-08
+         3  5.5857E-02 -2.8176E-03   837  -7.71E+00  -7.71E+00  8.661E-08  3.973E-09
+         4  2.4158E-03  2.0176E-04   442  -2.52E+00  -2.52E+00  4.355E-09  4.751E-10
+         5  1.3558E-04 -2.3080E-05   442  -2.52E+00  -2.52E+00  2.835E-10  5.388E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       33    DELTAT:   3.1250E+01    TIME:   1.4062E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.9814E+00  4.0217E-01   862  -8.48E+00  -8.88E+00  3.242E-05  1.200E-06
+         2  5.1313E-01  3.0222E-02   860  -8.60E+00  -8.63E+00  1.443E-06  6.890E-08
+         3  5.2515E-02 -2.6466E-03   817  -7.30E+00  -7.30E+00  8.794E-08  3.915E-09
+         4  2.3127E-03  1.8121E-04   442  -2.37E+00  -2.37E+00  4.474E-09  4.649E-10
+         5  1.2894E-04 -2.0705E-05   442  -2.37E+00  -2.37E+00  2.888E-10  5.267E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       34    DELTAT:   3.1250E+01    TIME:   1.4375E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.7388E+00  3.9524E-01   462  -8.06E+00  -8.45E+00  3.231E-05  1.200E-06
+         2  4.7042E-01  2.9088E-02   840  -1.13E+01  -1.14E+01  1.425E-06  6.811E-08
+         3  4.9182E-02 -2.4741E-03   837  -6.90E+00  -6.90E+00  8.900E-08  3.857E-09
+         4  2.2031E-03  1.6307E-04   442  -2.24E+00  -2.24E+00  4.580E-09  4.549E-10
+         5  1.2239E-04 -1.8605E-05   442  -2.24E+00  -2.24E+00  2.936E-10  5.148E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       35    DELTAT:   3.1250E+01    TIME:   1.4688E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.4745E+00  3.8582E-01   462  -7.64E+00  -8.03E+00  3.221E-05  1.200E-06
+         2  4.3078E-01  2.8718E-02   840  -1.10E+01  -1.10E+01  1.407E-06  6.730E-08
+         3  4.5911E-02 -2.3034E-03   837  -6.53E+00  -6.52E+00  8.983E-08  3.798E-09
+         4  2.0893E-03  1.4702E-04   442  -2.11E+00  -2.11E+00  4.674E-09  4.452E-10
+         5  1.1592E-04 -1.6748E-05   442  -2.11E+00  -2.11E+00  2.979E-10  5.032E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       36    DELTAT:   3.1250E+01    TIME:   1.5000E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1957E+00  3.7445E-01   860  -7.40E+00  -7.77E+00  3.212E-05  1.200E-06
+         2  3.9423E-01  2.8120E-02   880  -1.06E+01  -1.07E+01  1.388E-06  6.647E-08
+         3  4.2744E-02 -2.1558E-03   859  -6.83E+00  -6.83E+00  9.043E-08  3.740E-09
+         4  1.9734E-03  1.3280E-04   442  -2.00E+00  -2.00E+00  4.755E-09  4.359E-10
+         5  1.0953E-04 -1.5102E-05   442  -2.00E+00  -2.00E+00  3.018E-10  4.919E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       37    DELTAT:   3.1250E+01    TIME:   1.5312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9085E+00  3.6228E-01   860  -7.01E+00  -7.37E+00  3.205E-05  1.200E-06
+         2  3.6071E-01  2.7322E-02   880  -1.03E+01  -1.03E+01  1.370E-06  6.563E-08
+         3  3.9710E-02 -2.0170E-03   860  -6.99E+00  -6.99E+00  9.085E-08  3.681E-09
+         4  1.8572E-03  1.2048E-04   459  -2.95E+00  -2.95E+00  4.825E-09  4.268E-10
+         5  1.0324E-04 -1.3643E-05   442  -1.89E+00  -1.89E+00  3.052E-10  4.809E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       38    DELTAT:   3.1250E+01    TIME:   1.5625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6180E+00  3.4884E-01   860  -6.64E+00  -6.99E+00  3.198E-05  1.200E-06
+         2  3.3003E-01  2.6534E-02   881  -1.02E+01  -1.02E+01  1.351E-06  6.478E-08
+         3  3.6827E-02 -1.8909E-03   860  -6.63E+00  -6.62E+00  9.109E-08  3.624E-09
+         4  1.7425E-03  1.0951E-04   459  -2.79E+00  -2.79E+00  4.883E-09  4.181E-10
+         5  9.7096E-05 -1.2347E-05   442  -1.79E+00  -1.79E+00  3.081E-10  4.703E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       39    DELTAT:   3.1250E+01    TIME:   1.5938E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3282E+00  3.4367E-01   483  -9.57E+00  -9.91E+00  3.192E-05  1.200E-06
+         2  3.0200E-01  2.5608E-02   881  -9.86E+00  -9.89E+00  1.333E-06  6.393E-08
+         3  3.4109E-02 -1.7668E-03   860  -6.28E+00  -6.27E+00  9.118E-08  3.567E-09
+         4  1.6306E-03  9.9636E-05   799  -2.63E+00  -2.63E+00  4.931E-09  4.097E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:       40    DELTAT:   3.4375E+01    TIME:   1.6281E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6157E+00  3.7797E-01   483  -9.17E+00  -9.55E+00  3.187E-05  1.200E-06
+         2  3.3384E-01  2.9639E-02   881  -9.46E+00  -9.49E+00  1.454E-06  6.974E-08
+         3  4.1676E-02 -2.1743E-03   860  -5.91E+00  -5.91E+00  1.107E-07  4.273E-09
+         4  2.1902E-03  1.3063E-04   459  -2.47E+00  -2.47E+00  6.591E-09  5.342E-10
+         5  1.3462E-04 -1.6067E-05   442  -1.60E+00  -1.60E+00  4.541E-10  6.548E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       41    DELTAT:   3.4375E+01    TIME:   1.6625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2782E+00  3.7660E-01   483  -8.76E+00  -9.14E+00  3.182E-05  1.200E-06
+         2  3.0295E-01  2.8091E-02   881  -9.06E+00  -9.09E+00  1.433E-06  6.874E-08
+         3  3.8220E-02 -2.0048E-03   860  -5.56E+00  -5.56E+00  1.104E-07  4.200E-09
+         4  2.0267E-03  1.1807E-04   459  -2.33E+00  -2.33E+00  6.631E-09  5.228E-10
+         5  1.2501E-04 -1.4488E-05   442  -1.52E+00  -1.52E+00  4.564E-10  6.396E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       42    DELTAT:   3.4375E+01    TIME:   1.6969E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9517E+00  3.7275E-01   483  -8.37E+00  -8.74E+00  3.177E-05  1.200E-06
+         2  2.7497E-01  2.7232E-02   882  -1.06E+01  -1.06E+01  1.412E-06  6.775E-08
+         3  3.5033E-02 -1.8446E-03   860  -5.24E+00  -5.23E+00  1.101E-07  4.130E-09
+         4  1.8726E-03  1.0688E-04   459  -2.19E+00  -2.19E+00  6.660E-09  5.119E-10
+         5  1.1592E-04 -1.3090E-05   442  -1.43E+00  -1.43E+00  4.581E-10  6.250E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       43    DELTAT:   3.4375E+01    TIME:   1.7312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6380E+00  3.6735E-01   881  -8.30E+00  -8.67E+00  3.174E-05  1.200E-06
+         2  2.4965E-01  2.6521E-02   882  -1.02E+01  -1.03E+01  1.391E-06  6.678E-08
+         3  3.2102E-02 -1.6943E-03   860  -4.93E+00  -4.93E+00  1.096E-07  4.067E-09
+         4  1.7282E-03  9.6892E-05   799  -2.07E+00  -2.07E+00  6.678E-09  5.014E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:       44    DELTAT:   3.7812E+01    TIME:   1.7691E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8434E+00  3.9570E-01   881  -7.88E+00  -8.28E+00  3.171E-05  1.200E-06
+         2  2.7394E-01  3.0978E-02   882  -9.83E+00  -9.86E+00  1.518E-06  7.280E-08
+         3  3.8800E-02 -2.1233E-03   819  -7.55E+00  -7.55E+00  1.324E-07  4.917E-09
+         4  2.2897E-03  1.2673E-04   442  -1.28E+00  -1.28E+00  8.866E-09  6.539E-10
+         5  1.5649E-04 -1.6994E-05   442  -1.28E+00  -1.28E+00  6.678E-10  8.703E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       45    DELTAT:   3.7812E+01    TIME:   1.8069E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.4995E+00  3.8596E-01   881  -7.47E+00  -7.86E+00  3.168E-05  1.200E-06
+         2  2.4656E-01  2.9628E-02   882  -9.43E+00  -9.46E+00  1.495E-06  7.168E-08
+         3  3.5239E-02 -2.0021E-03   819  -7.15E+00  -7.14E+00  1.316E-07  4.882E-09
+         4  2.0938E-03  1.1441E-04   442  -1.21E+00  -1.21E+00  8.865E-09  6.397E-10
+         5  1.4368E-04 -1.5308E-05   442  -1.21E+00  -1.21E+00  6.679E-10  8.505E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       46    DELTAT:   3.7812E+01    TIME:   1.8447E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1752E+00  3.7430E-01   881  -7.07E+00  -7.45E+00  3.165E-05  1.200E-06
+         2  2.2207E-01  2.8141E-02   882  -9.03E+00  -9.06E+00  1.472E-06  7.059E-08
+         3  3.2015E-02 -1.8795E-03   879  -6.76E+00  -6.76E+00  1.306E-07  4.845E-09
+         4  1.9148E-03  1.0353E-04   442  -1.15E+00  -1.15E+00  8.855E-09  6.262E-10
+         5  1.3194E-04 -1.3821E-05   442  -1.15E+00  -1.15E+00  6.673E-10  8.316E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       47    DELTAT:   3.7812E+01    TIME:   1.8825E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8704E+00  3.7110E-01   882  -8.66E+00  -9.03E+00  3.164E-05  1.200E-06
+         2  2.0020E-01  2.6563E-02   882  -8.63E+00  -8.66E+00  1.450E-06  6.953E-08
+         3  2.9098E-02 -1.7577E-03   879  -6.39E+00  -6.38E+00  1.296E-07  4.805E-09
+         4  1.7519E-03  9.3878E-05   442  -1.09E+00  -1.09E+00  8.836E-09  6.131E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:       48    DELTAT:   4.1594E+01    TIME:   1.9241E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.0188E+00  4.0227E-01   882  -8.23E+00  -8.64E+00  3.162E-05  1.200E-06
+         2  2.1853E-01  3.0057E-02   882  -8.20E+00  -8.23E+00  1.583E-06  7.580E-08
+         3  3.4880E-02 -2.1648E-03   819  -6.00E+00  -5.99E+00  1.561E-07  5.791E-09
+         4  2.3038E-03  1.2324E-04   442  -1.02E+00  -1.02E+00  1.168E-08  7.998E-10
+         5  1.7580E-04 -1.7928E-05   442  -1.02E+00  -1.02E+00  9.648E-10  1.160E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       49    DELTAT:   4.1594E+01    TIME:   1.9657E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6985E+00  3.9484E-01   882  -7.81E+00  -8.21E+00  3.160E-05  1.200E-06
+         2  1.9581E-01  2.7871E-02   882  -7.78E+00  -7.81E+00  1.558E-06  7.459E-08
+         3  3.1443E-02 -1.9998E-03   881  -5.89E+00  -5.89E+00  1.547E-07  5.733E-09
+         4  2.0959E-03 -1.3068E-04   883  -1.47E+01  -1.47E+01  1.163E-08  7.823E-10
+         5  1.6113E-04  1.8815E-05   883  -1.47E+01  -1.47E+01  9.616E-10  1.134E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       50    DELTAT:   4.1594E+01    TIME:   2.0073E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4023E+00  3.8510E-01   882  -7.40E+00  -7.79E+00  3.159E-05  1.200E-06
+         2  1.7611E-01  2.5718E-02   882  -7.37E+00  -7.40E+00  1.534E-06  7.347E-08
+         3  2.8374E-02 -1.8639E-03   882  -7.38E+00  -7.37E+00  1.532E-07  5.675E-09
+         4  1.9124E-03 -1.4843E-04   883  -1.46E+01  -1.46E+01  1.158E-08  7.657E-10
+         5  1.4847E-04  2.1369E-05   883  -1.46E+01  -1.46E+01  9.579E-10  1.109E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       51    DELTAT:   4.1594E+01    TIME:   2.0489E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.1294E+00  3.7348E-01   882  -7.00E+00  -7.38E+00  3.159E-05  1.200E-06
+         2  1.5928E-01  2.3637E-02   882  -6.98E+00  -7.00E+00  1.510E-06  7.240E-08
+         3  2.5634E-02 -1.7579E-03   882  -6.98E+00  -6.98E+00  1.517E-07  5.616E-09
+         4  1.7524E-03 -1.6765E-04   883  -1.45E+01  -1.45E+01  1.152E-08  7.512E-10
+         5  1.3784E-04  2.4141E-05   883  -1.45E+01  -1.45E+01  9.539E-10  1.086E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       52    DELTAT:   4.1594E+01    TIME:   2.0905E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8787E+00  3.6037E-01   882  -6.62E+00  -6.98E+00  3.158E-05  1.200E-06
+         2  1.4527E-01  2.1653E-02   882  -6.60E+00  -6.62E+00  1.488E-06  7.139E-08
+         3  2.3189E-02 -1.6511E-03   882  -6.60E+00  -6.60E+00  1.502E-07  5.557E-09
+         4  1.6155E-03 -1.8828E-04   883  -1.44E+01  -1.44E+01  1.146E-08  7.375E-10
+         5  1.2931E-04  2.7122E-05   883  -1.44E+01  -1.44E+01  9.496E-10  1.064E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       53    DELTAT:   4.1594E+01    TIME:   2.1321E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6493E+00  3.4617E-01   882  -6.25E+00  -6.60E+00  3.158E-05  1.200E-06
+         2  1.3413E-01  1.9785E-02   882  -6.23E+00  -6.25E+00  1.466E-06  7.043E-08
+         3  2.1009E-02 -1.5451E-03   882  -6.24E+00  -6.23E+00  1.487E-07  5.499E-09
+         4  1.5018E-03 -2.1018E-04   883  -1.43E+01  -1.43E+01  1.140E-08  7.244E-10
+         5  1.2299E-04  3.0295E-05   883  -1.43E+01  -1.43E+01  9.452E-10  1.043E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       54    DELTAT:   4.1594E+01    TIME:   2.1737E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4403E+00  3.3121E-01   882  -5.90E+00  -6.24E+00  3.157E-05  1.200E-06
+         2  1.2601E-01  1.8845E-02   883  -1.42E+01  -1.42E+01  1.444E-06  6.949E-08
+         3  1.9068E-02 -1.4414E-03   882  -5.89E+00  -5.89E+00  1.472E-07  5.442E-09
+         4  1.4119E-03 -2.3315E-04   883  -1.42E+01  -1.42E+01  1.133E-08  7.120E-10
+         5  1.1900E-04  3.3633E-05   883  -1.42E+01  -1.42E+01  9.407E-10  1.024E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       55    DELTAT:   4.1594E+01    TIME:   2.2152E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2511E+00  3.1582E-01   882  -5.57E+00  -5.89E+00  3.157E-05  1.200E-06
+         2  1.2112E-01  2.1126E-02   883  -1.40E+01  -1.41E+01  1.423E-06  6.857E-08
+         3  1.7342E-02 -1.3412E-03   882  -5.56E+00  -5.56E+00  1.457E-07  5.386E-09
+         4  1.3465E-03 -2.5690E-04   883  -1.40E+01  -1.40E+01  1.127E-08  7.002E-10
+         5  1.1741E-04  3.7101E-05   883  -1.40E+01  -1.40E+01  9.361E-10  1.005E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       56    DELTAT:   4.1594E+01    TIME:   2.2568E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0812E+00  3.0024E-01   882  -5.26E+00  -5.56E+00  3.157E-05  1.200E-06
+         2  1.1963E-01  2.3477E-02   883  -1.39E+01  -1.39E+01  1.403E-06  6.768E-08
+         3  1.5813E-02 -1.2452E-03   882  -5.24E+00  -5.24E+00  1.442E-07  5.331E-09
+         4  1.3066E-03 -2.8109E-04   883  -1.39E+01  -1.39E+01  1.120E-08  6.890E-10
+         5  1.1826E-04  4.0651E-05   883  -1.39E+01  -1.39E+01  9.317E-10  9.872E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       57    DELTAT:   4.1594E+01    TIME:   2.2984E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9307E+00  2.8470E-01   882  -4.96E+00  -5.24E+00  3.158E-05  1.200E-06
+         2  1.2166E-01  2.5853E-02   883  -1.37E+01  -1.37E+01  1.383E-06  6.680E-08
+         3  1.4464E-02 -1.1539E-03   882  -4.95E+00  -4.94E+00  1.428E-07  5.278E-09
+         4  1.2925E-03 -3.0528E-04   883  -1.37E+01  -1.37E+01  1.114E-08  6.784E-10
+         5  1.2147E-04  4.4224E-05   883  -1.37E+01  -1.37E+01  9.273E-10  9.705E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       58    DELTAT:   4.1594E+01    TIME:   2.3400E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7997E+00  2.6937E-01   882  -4.68E+00  -4.95E+00  3.158E-05  1.200E-06
+         2  1.2715E-01  2.8195E-02   883  -1.35E+01  -1.35E+01  1.364E-06  6.596E-08
+         3  1.3281E-02 -1.0678E-03   882  -4.67E+00  -4.66E+00  1.414E-07  5.226E-09
+         4  1.3042E-03 -3.2898E-04   883  -1.35E+01  -1.35E+01  1.107E-08  6.683E-10
+         5  1.2691E-04  4.7752E-05   883  -1.35E+01  -1.35E+01  9.231E-10  9.547E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       59    DELTAT:   4.1594E+01    TIME:   2.3816E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6891E+00  2.5441E-01   882  -4.41E+00  -4.67E+00  3.158E-05  1.200E-06
+         2  1.3589E-01  3.0442E-02   883  -1.32E+01  -1.33E+01  1.345E-06  6.513E-08
+         3  1.2254E-02 -9.8692E-04   882  -4.40E+00  -4.40E+00  1.400E-07  5.175E-09
+         4  1.3405E-03 -3.5164E-04   883  -1.32E+01  -1.32E+01  1.101E-08  6.586E-10
+         5  1.3436E-04  5.1158E-05   883  -1.32E+01  -1.32E+01  9.192E-10  9.398E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       60    DELTAT:   4.1594E+01    TIME:   2.4232E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5999E+00  2.3991E-01   882  -4.16E+00  -4.40E+00  3.159E-05  1.200E-06
+         2  1.4761E-01  3.2525E-02   883  -1.30E+01  -1.30E+01  1.326E-06  6.432E-08
+         3  1.1373E-02 -9.1137E-04   882  -4.15E+00  -4.15E+00  1.387E-07  5.126E-09
+         4  1.3993E-03 -3.7267E-04   883  -1.30E+01  -1.30E+01  1.095E-08  6.494E-10
+         5  1.4357E-04  5.4360E-05   883  -1.30E+01  -1.30E+01  9.154E-10  9.255E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       61    DELTAT:   4.1594E+01    TIME:   2.4648E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5339E+00  2.6011E-01   883  -1.27E+01  -1.30E+01  3.159E-05  1.200E-06
+         2  1.6198E-01  3.4377E-02   883  -1.27E+01  -1.27E+01  1.308E-06  6.354E-08
+         3  1.0630E-02 -8.4104E-04   882  -3.92E+00  -3.92E+00  1.374E-07  5.078E-09
+         4  1.4783E-03 -3.9149E-04   883  -1.27E+01  -1.27E+01  1.090E-08  6.406E-10
+         5  1.5428E-04  5.7273E-05   883  -1.27E+01  -1.27E+01  9.120E-10  9.120E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       62    DELTAT:   4.1594E+01    TIME:   2.5064E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4929E+00  2.8366E-01   883  -1.24E+01  -1.27E+01  3.159E-05  1.200E-06
+         2  1.7870E-01  3.5933E-02   883  -1.23E+01  -1.24E+01  1.290E-06  6.277E-08
+         3  1.0020E-02 -7.7581E-04   882  -3.70E+00  -3.70E+00  1.361E-07  5.032E-09
+         4  1.5745E-03 -4.0755E-04   883  -1.23E+01  -1.23E+01  1.084E-08  6.321E-10
+         5  1.6622E-04  5.9817E-05   883  -1.23E+01  -1.23E+01  9.089E-10  8.991E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       63    DELTAT:   4.1594E+01    TIME:   2.5480E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4789E+00  3.0641E-01   883  -1.20E+01  -1.23E+01  3.160E-05  1.200E-06
+         2  1.9749E-01  3.7141E-02   883  -1.20E+01  -1.20E+01  1.272E-06  6.202E-08
+         3  9.5340E-03 -7.1545E-04   882  -3.49E+00  -3.49E+00  1.348E-07  4.988E-09
+         4  1.6851E-03 -4.2036E-04   883  -1.20E+01  -1.20E+01  1.079E-08  6.239E-10
+         5  1.7915E-04  6.1916E-05   883  -1.20E+01  -1.20E+01  9.061E-10  8.868E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       64    DELTAT:   4.1594E+01    TIME:   2.5896E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4937E+00  3.2780E-01   883  -1.17E+01  -1.20E+01  3.160E-05  1.200E-06
+         2  2.1813E-01  3.7959E-02   883  -1.16E+01  -1.17E+01  1.254E-06  6.129E-08
+         3  9.1657E-03 -6.5973E-04   882  -3.30E+00  -3.29E+00  1.336E-07  4.946E-09
+         4  1.8075E-03 -4.2952E-04   883  -1.16E+01  -1.16E+01  1.075E-08  6.160E-10
+         5  1.9281E-04  6.3510E-05   883  -1.16E+01  -1.16E+01  9.037E-10  8.749E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       65    DELTAT:   4.1594E+01    TIME:   2.6312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5385E+00  3.4730E-01   883  -1.13E+01  -1.16E+01  3.160E-05  1.200E-06
+         2  2.4039E-01  3.8363E-02   883  -1.12E+01  -1.13E+01  1.237E-06  6.057E-08
+         3  8.9057E-03 -6.0838E-04   882  -3.11E+00  -3.11E+00  1.324E-07  4.905E-09
+         4  1.9391E-03 -4.3477E-04   883  -1.12E+01  -1.12E+01  1.070E-08  6.082E-10
+         5  2.0696E-04  6.4554E-05   883  -1.12E+01  -1.12E+01  9.016E-10  8.634E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       66    DELTAT:   4.1594E+01    TIME:   2.6728E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6141E+00  3.6439E-01   883  -1.09E+01  -1.12E+01  3.160E-05  1.200E-06
+         2  2.6411E-01  3.8347E-02   883  -1.08E+01  -1.09E+01  1.220E-06  5.987E-08
+         3  8.7437E-03  5.7110E-04   901  -1.30E+01  -1.30E+01  1.313E-07  4.866E-09
+         4  2.0776E-03 -4.3599E-04   883  -1.08E+01  -1.08E+01  1.067E-08  6.005E-10
+         5  2.2139E-04  6.5021E-05   883  -1.08E+01  -1.08E+01  9.000E-10  8.522E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       67    DELTAT:   4.1594E+01    TIME:   2.7144E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7204E+00  3.7868E-01   883  -1.05E+01  -1.08E+01  3.160E-05  1.200E-06
+         2  2.8911E-01  3.7926E-02   883  -1.04E+01  -1.05E+01  1.203E-06  5.918E-08
+         3  8.6674E-03  5.7349E-04  1261  -1.28E+01  -1.28E+01  1.302E-07  4.828E-09
+         4  2.2212E-03 -4.3323E-04   883  -1.04E+01  -1.04E+01  1.063E-08  5.930E-10
+         5  2.3589E-04  6.4909E-05   883  -1.04E+01  -1.04E+01  8.989E-10  8.413E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       68    DELTAT:   4.1594E+01    TIME:   2.7560E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8566E+00  3.8985E-01   883  -1.00E+01  -1.04E+01  3.160E-05  1.200E-06
+         2  3.1527E-01  3.7129E-02   883  -9.99E+00  -1.00E+01  1.186E-06  5.850E-08
+         3  8.6632E-03  5.6797E-04  1261  -1.25E+01  -1.25E+01  1.291E-07  4.792E-09
+         4  2.3679E-03 -4.2664E-04   883  -9.99E+00  -9.99E+00  1.060E-08  5.854E-10
+         5  2.5026E-04  6.4233E-05   883  -9.99E+00  -9.99E+00  8.982E-10  8.305E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       69    DELTAT:   4.1594E+01    TIME:   2.7976E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0214E+00  3.9771E-01   883  -9.60E+00  -9.99E+00  3.159E-05  1.200E-06
+         2  3.4244E-01  3.6000E-02   883  -9.56E+00  -9.60E+00  1.170E-06  5.784E-08
+         3  8.7158E-03  5.5436E-04   901  -1.21E+01  -1.21E+01  1.280E-07  4.758E-09
+         4  2.5165E-03 -4.1654E-04   883  -9.56E+00  -9.56E+00  1.058E-08  5.779E-10
+         5  2.6435E-04  6.3031E-05   883  -9.56E+00  -9.56E+00  8.979E-10  8.198E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       70    DELTAT:   4.1594E+01    TIME:   2.8392E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2129E+00  4.0219E-01   883  -9.16E+00  -9.56E+00  3.159E-05  1.200E-06
+         2  3.7047E-01  3.5857E-02   904  -1.17E+01  -1.18E+01  1.153E-06  5.719E-08
+         3  8.8090E-03  5.3283E-04   901  -1.18E+01  -1.18E+01  1.269E-07  4.725E-09
+         4  2.6658E-03 -4.0335E-04   883  -9.12E+00  -9.12E+00  1.056E-08  5.703E-10
+         5  2.7803E-04  6.1353E-05   883  -9.12E+00  -9.12E+00  8.982E-10  8.091E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       71    DELTAT:   4.1594E+01    TIME:   2.8808E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4293E+00  4.0334E-01   883  -8.72E+00  -9.12E+00  3.158E-05  1.200E-06
+         2  3.9917E-01  3.6428E-02  1261  -1.14E+01  -1.15E+01  1.137E-06  5.655E-08
+         3  8.9251E-03  5.1926E-04   902  -1.24E+01  -1.24E+01  1.259E-07  4.693E-09
+         4  2.8147E-03 -3.8754E-04   883  -8.69E+00  -8.69E+00  1.055E-08  5.627E-10
+         5  2.9124E-04  5.9265E-05   883  -8.69E+00  -8.69E+00  8.990E-10  7.984E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       72    DELTAT:   4.1594E+01    TIME:   2.9223E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6684E+00  4.0132E-01   883  -8.29E+00  -8.69E+00  3.156E-05  1.200E-06
+         2  4.2831E-01  3.6638E-02   901  -1.10E+01  -1.11E+01  1.121E-06  5.592E-08
+         3  9.0454E-03  5.0603E-04   902  -1.21E+01  -1.21E+01  1.249E-07  4.663E-09
+         4  2.9623E-03 -3.6964E-04   883  -8.26E+00  -8.26E+00  1.054E-08  5.550E-10
+         5  3.0392E-04  5.6837E-05   883  -8.26E+00  -8.26E+00  9.003E-10  7.876E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       73    DELTAT:   4.1594E+01    TIME:   2.9639E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.9279E+00  3.9640E-01   883  -7.86E+00  -8.26E+00  3.155E-05  1.200E-06
+         2  4.5756E-01  3.6473E-02  1261  -1.06E+01  -1.07E+01  1.105E-06  5.531E-08
+         3  9.1508E-03  4.8595E-04   902  -1.17E+01  -1.17E+01  1.239E-07  4.633E-09
+         4  3.1077E-03 -3.5019E-04   883  -7.83E+00  -7.83E+00  1.053E-08  5.472E-10
+         5  3.1609E-04  5.4146E-05   883  -7.83E+00  -7.83E+00  9.021E-10  7.767E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       74    DELTAT:   4.1594E+01    TIME:   3.0055E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2053E+00  3.8887E-01   883  -7.44E+00  -7.83E+00  3.153E-05  1.201E-06
+         2  4.8648E-01  3.5950E-02  1261  -1.02E+01  -1.03E+01  1.089E-06  5.470E-08
+         3  9.2219E-03  4.5949E-04  1282  -1.14E+01  -1.14E+01  1.230E-07  4.604E-09
+         4  3.2497E-03 -3.2969E-04   883  -7.41E+00  -7.41E+00  1.053E-08  5.392E-10
+         5  3.2774E-04  5.1265E-05   883  -7.41E+00  -7.41E+00  9.045E-10  7.657E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       75    DELTAT:   4.1594E+01    TIME:   3.0471E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4977E+00  3.8560E-01   904  -9.76E+00  -1.01E+01  3.151E-05  1.201E-06
+         2  5.1456E-01  3.5320E-02   902  -1.10E+01  -1.10E+01  1.074E-06  5.409E-08
+         3  9.2405E-03  4.6986E-04  1279  -1.34E+01  -1.34E+01  1.220E-07  4.576E-09
+         4  3.3869E-03 -3.1366E-04  1261  -9.80E+00  -9.80E+00  1.054E-08  5.312E-10
+         5  3.3892E-04  4.8263E-05   883  -7.01E+00  -7.01E+00  9.074E-10  7.545E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       76    DELTAT:   4.1594E+01    TIME:   3.0887E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8016E+00  3.9114E-01   904  -9.33E+00  -9.73E+00  3.148E-05  1.201E-06
+         2  5.4117E-01  3.5175E-02  1282  -1.06E+01  -1.06E+01  1.058E-06  5.350E-08
+         3  9.1903E-03  4.7927E-04  1279  -1.32E+01  -1.32E+01  1.210E-07  4.548E-09
+         4  3.5172E-03 -3.0657E-04  1261  -9.38E+00  -9.38E+00  1.055E-08  5.230E-10
+         5  3.4960E-04  4.5205E-05   883  -6.62E+00  -6.62E+00  9.108E-10  7.432E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       77    DELTAT:   4.1594E+01    TIME:   3.1303E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1127E+00  3.9417E-01   901  -8.98E+00  -9.38E+00  3.145E-05  1.201E-06
+         2  5.6561E-01  3.4703E-02  1282  -1.02E+01  -1.02E+01  1.043E-06  5.291E-08
+         3  9.0581E-03  4.8268E-04  1279  -1.29E+01  -1.29E+01  1.201E-07  4.519E-09
+         4  3.6382E-03 -2.9732E-04  1261  -8.95E+00  -8.95E+00  1.056E-08  5.148E-10
+         5  3.5976E-04  4.2146E-05   883  -6.24E+00  -6.24E+00  9.147E-10  7.318E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       78    DELTAT:   4.1594E+01    TIME:   3.1719E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.4261E+00  3.9421E-01  1261  -8.55E+00  -8.95E+00  3.142E-05  1.201E-06
+         2  5.8717E-01  3.3931E-02  1282  -9.79E+00  -9.82E+00  1.029E-06  5.233E-08
+         3  8.8350E-03  4.7953E-04  1279  -1.26E+01  -1.26E+01  1.191E-07  4.491E-09
+         4  3.7473E-03 -2.8624E-04  1261  -8.52E+00  -8.52E+00  1.057E-08  5.065E-10
+         5  3.6929E-04  3.9132E-05   883  -5.88E+00  -5.88E+00  9.191E-10  7.202E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       79    DELTAT:   4.1594E+01    TIME:   3.2135E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.7360E+00  3.9138E-01  1261  -8.13E+00  -8.52E+00  3.138E-05  1.201E-06
+         2  6.0516E-01  3.2897E-02  1282  -9.37E+00  -9.40E+00  1.014E-06  5.176E-08
+         3  8.5170E-03  4.6953E-04  1279  -1.23E+01  -1.23E+01  1.181E-07  4.461E-09
+         4  3.8414E-03 -2.7368E-04   901  -8.10E+00  -8.10E+00  1.059E-08  4.980E-10
+         5  3.7803E-04  3.6202E-05   883  -5.54E+00  -5.54E+00  9.240E-10  7.085E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       80    DELTAT:   4.1594E+01    TIME:   3.2551E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0361E+00  3.8737E-01   902  -8.98E+00  -9.37E+00  3.135E-05  1.201E-06
+         2  6.1900E-01  3.2165E-02  1262  -1.19E+01  -1.19E+01  9.999E-07  5.119E-08
+         3  8.1060E-03  4.5475E-04  1280  -1.30E+01  -1.30E+01  1.171E-07  4.431E-09
+         4  3.9174E-03 -2.6435E-04   902  -8.95E+00  -8.95E+00  1.061E-08  4.896E-10
+         5  3.8579E-04  3.3817E-05  1219  -7.67E+00  -7.67E+00  9.294E-10  6.968E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       81    DELTAT:   4.1594E+01    TIME:   3.2967E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3200E+00  3.8761E-01  1282  -8.56E+00  -8.95E+00  3.131E-05  1.201E-06
+         2  6.2821E-01  3.2865E-02  1279  -1.17E+01  -1.17E+01  9.860E-07  5.062E-08
+         3  7.6092E-03  4.6297E-04   903  -1.31E+01  -1.31E+01  1.161E-07  4.399E-09
+         4  3.9727E-03 -2.5497E-04  1282  -8.53E+00  -8.53E+00  1.064E-08  4.810E-10
+         5  3.9230E-04  3.2185E-05   899  -7.27E+00  -7.27E+00  9.351E-10  6.849E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       82    DELTAT:   4.1594E+01    TIME:   3.3383E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5810E+00  3.8513E-01  1282  -8.15E+00  -8.53E+00  3.126E-05  1.201E-06
+         2  6.3253E-01  3.3303E-02  1279  -1.13E+01  -1.14E+01  9.724E-07  5.006E-08
+         3  7.0395E-03  4.6841E-04   903  -1.29E+01  -1.29E+01  1.151E-07  4.366E-09
+         4  4.0048E-03 -2.4430E-04  1282  -8.12E+00  -8.12E+00  1.066E-08  4.725E-10
+         5  3.9731E-04  3.0468E-05   899  -6.88E+00  -6.88E+00  9.411E-10  6.730E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       83    DELTAT:   4.1594E+01    TIME:   3.3799E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.8129E+00  3.8014E-01  1282  -7.74E+00  -8.12E+00  3.122E-05  1.201E-06
+         2  6.3187E-01  3.3423E-02  1279  -1.10E+01  -1.10E+01  9.592E-07  4.950E-08
+         3  6.4150E-03  4.6811E-04  1303  -1.26E+01  -1.26E+01  1.140E-07  4.330E-09
+         4  4.0122E-03 -2.3264E-04   902  -7.71E+00  -7.71E+00  1.068E-08  4.649E-10
+         5  4.0059E-04  2.8704E-05   899  -6.50E+00  -6.50E+00  9.474E-10  6.610E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       84    DELTAT:   4.1594E+01    TIME:   3.4215E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0106E+00  3.7292E-01  1282  -7.34E+00  -7.71E+00  3.117E-05  1.201E-06
+         2  6.2636E-01  3.3230E-02  1279  -1.06E+01  -1.06E+01  9.462E-07  4.894E-08
+         3  5.7583E-03  4.6177E-04  1303  -1.23E+01  -1.23E+01  1.129E-07  4.293E-09
+         4  3.9940E-03 -2.2028E-04  1282  -7.31E+00  -7.31E+00  1.070E-08  4.603E-10
+         5  4.0192E-04  2.6923E-05   899  -6.14E+00  -6.14E+00  9.539E-10  6.490E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       85    DELTAT:   4.1594E+01    TIME:   3.4631E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1696E+00  3.6377E-01  1282  -6.95E+00  -7.31E+00  3.113E-05  1.201E-06
+         2  6.1632E-01  3.2741E-02  1279  -1.02E+01  -1.02E+01  9.336E-07  4.838E-08
+         3  5.0964E-03  4.4928E-04   903  -1.20E+01  -1.20E+01  1.118E-07  4.252E-09
+         4  3.9505E-03 -2.0749E-04  1282  -6.93E+00  -6.93E+00  1.072E-08  4.554E-10
+         5  4.0115E-04  2.5153E-05  1219  -5.79E+00  -5.79E+00  9.604E-10  6.371E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       86    DELTAT:   4.1594E+01    TIME:   3.5047E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2871E+00  3.6949E-01   922  -9.70E+00  -1.01E+01  3.108E-05  1.201E-06
+         2  6.0222E-01  3.2468E-02  1280  -1.11E+01  -1.11E+01  9.212E-07  4.783E-08
+         3  4.4609E-03  4.3078E-04   903  -1.17E+01  -1.17E+01  1.106E-07  4.210E-09
+         4  3.8826E-03 -2.0236E-04  1279  -9.78E+00  -9.78E+00  1.073E-08  4.507E-10
+         5  3.9822E-04  2.3499E-05  1282  -6.55E+00  -6.55E+00  9.670E-10  6.251E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       87    DELTAT:   4.1594E+01    TIME:   3.5462E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3614E+00  3.7437E-01  1279  -9.40E+00  -9.78E+00  3.104E-05  1.201E-06
+         2  5.8466E-01  3.2525E-02  1303  -1.13E+01  -1.14E+01  9.090E-07  4.727E-08
+         3  3.8879E-03  4.0664E-04   903  -1.13E+01  -1.13E+01  1.094E-07  4.165E-09
+         4  3.7921E-03 -1.9892E-04  1279  -9.37E+00  -9.37E+00  1.075E-08  4.458E-10
+         5  3.9314E-04  2.2095E-05  1282  -6.19E+00  -6.19E+00  9.735E-10  6.132E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       88    DELTAT:   4.1594E+01    TIME:   3.5878E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3926E+00  3.7717E-01  1279  -9.00E+00  -9.37E+00  3.099E-05  1.201E-06
+         2  5.6433E-01  3.2730E-02  1303  -1.10E+01  -1.10E+01  8.972E-07  4.672E-08
+         3  3.4170E-03  3.7912E-04  1301  -1.14E+01  -1.14E+01  1.082E-07  4.117E-09
+         4  3.6816E-03 -1.9409E-04  1279  -8.97E+00  -8.97E+00  1.075E-08  4.408E-10
+         5  3.8597E-04  2.0693E-05   902  -5.84E+00  -5.84E+00  9.798E-10  6.014E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       89    DELTAT:   4.1594E+01    TIME:   3.6294E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3819E+00  3.7731E-01  1279  -8.59E+00  -8.97E+00  3.095E-05  1.201E-06
+         2  5.4194E-01  3.2641E-02  1303  -1.06E+01  -1.06E+01  8.856E-07  4.616E-08
+         3  3.0858E-03  3.5181E-04  1301  -1.10E+01  -1.10E+01  1.070E-07  4.066E-09
+         4  3.5539E-03 -1.8806E-04  1279  -8.56E+00  -8.56E+00  1.076E-08  4.356E-10
+         5  3.7689E-04  1.9401E-05  1257  -8.41E+00  -8.41E+00  9.858E-10  5.897E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       90    DELTAT:   4.1594E+01    TIME:   3.6710E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3318E+00  3.7492E-01  1279  -8.19E+00  -8.56E+00  3.091E-05  1.201E-06
+         2  5.1820E-01  3.2270E-02  1303  -1.02E+01  -1.02E+01  8.743E-07  4.561E-08
+         3  2.9170E-03  3.4845E-04  1304  -1.35E+01  -1.35E+01  1.057E-07  4.014E-09
+         4  3.4124E-03 -1.8101E-04  1279  -8.16E+00  -8.16E+00  1.075E-08  4.302E-10
+         5  3.6608E-04  1.8898E-05  1257  -8.02E+00  -8.02E+00  9.915E-10  5.782E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       91    DELTAT:   4.1594E+01    TIME:   3.7126E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2458E+00  3.7117E-01   923  -9.09E+00  -9.46E+00  3.087E-05  1.201E-06
+         2  4.9376E-01  3.1638E-02   903  -9.80E+00  -9.84E+00  8.632E-07  4.506E-08
+         3  2.9034E-03  3.5752E-04  1304  -1.34E+01  -1.34E+01  1.044E-07  3.958E-09
+         4  3.2604E-03 -1.7425E-04  1280  -9.16E+00  -9.16E+00  1.074E-08  4.298E-10
+         5  3.5380E-04  1.8297E-05  1257  -7.63E+00  -7.63E+00  9.968E-10  5.667E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       92    DELTAT:   4.1594E+01    TIME:   3.7542E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1282E+00  3.7274E-01  1280  -8.79E+00  -9.16E+00  3.083E-05  1.201E-06
+         2  4.6921E-01  3.0946E-02  1301  -9.86E+00  -9.89E+00  8.525E-07  4.450E-08
+         3  3.0079E-03  3.6291E-04   924  -1.31E+01  -1.31E+01  1.031E-07  3.901E-09
+         4  3.1013E-03 -1.6976E-04  1300  -8.76E+00  -8.76E+00  1.073E-08  4.315E-10
+         5  3.4031E-04  1.7617E-05  1257  -7.25E+00  -7.25E+00  1.002E-09  5.554E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       93    DELTAT:   4.1594E+01    TIME:   3.7958E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9835E+00  3.7351E-01  1303  -9.03E+00  -9.40E+00  3.080E-05  1.202E-06
+         2  4.4503E-01  3.0159E-02  1301  -9.47E+00  -9.50E+00  8.420E-07  4.394E-08
+         3  3.1817E-03  3.6417E-04  1304  -1.29E+01  -1.29E+01  1.017E-07  3.841E-09
+         4  2.9383E-03 -1.6476E-04   903  -9.00E+00  -9.00E+00  1.071E-08  4.329E-10
+         5  3.2590E-04  1.6874E-05  1257  -6.89E+00  -6.89E+00  1.006E-09  5.443E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       94    DELTAT:   4.1594E+01    TIME:   3.8374E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.8167E+00  3.7429E-01  1303  -8.63E+00  -9.00E+00  3.077E-05  1.202E-06
+         2  4.2160E-01  2.9179E-02  1301  -9.07E+00  -9.10E+00  8.318E-07  4.339E-08
+         3  3.3813E-03  3.6241E-04  1302  -1.32E+01  -1.32E+01  1.004E-07  3.783E-09
+         4  2.7742E-03 -1.6032E-04  1303  -8.60E+00  -8.60E+00  1.068E-08  4.339E-10
+         5  3.1083E-04  1.6087E-05  1257  -6.53E+00  -6.53E+00  1.010E-09  5.333E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       95    DELTAT:   4.1594E+01    TIME:   3.8790E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6325E+00  3.7259E-01   903  -8.23E+00  -8.60E+00  3.074E-05  1.202E-06
+         2  3.9916E-01  2.8043E-02  1301  -8.67E+00  -8.70E+00  8.219E-07  4.283E-08
+         3  3.5762E-03  3.6605E-04  1322  -1.29E+01  -1.29E+01  9.904E-08  3.745E-09
+         4  2.6115E-03 -1.5499E-04  1303  -8.20E+00  -8.20E+00  1.065E-08  4.345E-10
+         5  2.9538E-04  1.5269E-05  1257  -6.19E+00  -6.19E+00  1.013E-09  5.225E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       96    DELTAT:   4.1594E+01    TIME:   3.9206E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4356E+00  3.6860E-01   903  -7.83E+00  -8.20E+00  3.071E-05  1.202E-06
+         2  3.7788E-01  2.6843E-02  1304  -1.21E+01  -1.21E+01  8.124E-07  4.227E-08
+         3  3.7476E-03  3.6554E-04  1302  -1.27E+01  -1.27E+01  9.768E-08  3.707E-09
+         4  2.4523E-03 -1.4996E-04  1301  -8.28E+00  -8.28E+00  1.061E-08  4.347E-10
+         5  2.7977E-04  1.4436E-05  1257  -5.86E+00  -5.86E+00  1.016E-09  5.120E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       97    DELTAT:   4.1594E+01    TIME:   3.9622E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2300E+00  3.6493E-01  1301  -7.91E+00  -8.28E+00  3.068E-05  1.202E-06
+         2  3.5780E-01  2.7540E-02   924  -1.18E+01  -1.18E+01  8.032E-07  4.171E-08
+         3  3.8854E-03  3.6061E-04  1302  -1.24E+01  -1.24E+01  9.631E-08  3.667E-09
+         4  2.2982E-03 -1.4438E-04  1301  -7.89E+00  -7.89E+00  1.056E-08  4.345E-10
+         5  2.6422E-04  1.3601E-05  1257  -5.55E+00  -5.55E+00  1.017E-09  5.016E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       98    DELTAT:   4.1594E+01    TIME:   4.0038E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0194E+00  3.5948E-01  1301  -7.53E+00  -7.89E+00  3.066E-05  1.202E-06
+         2  3.3889E-01  2.8027E-02   924  -1.15E+01  -1.15E+01  7.943E-07  4.116E-08
+         3  3.9856E-03  3.5114E-04  1322  -1.22E+01  -1.22E+01  9.494E-08  3.627E-09
+         4  2.1505E-03 -1.3823E-04  1301  -7.50E+00  -7.50E+00  1.051E-08  4.339E-10
+         5  2.4892E-04  1.2773E-05  1257  -5.25E+00  -5.25E+00  1.019E-09  4.914E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:       99    DELTAT:   4.1594E+01    TIME:   4.0454E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8068E+00  3.5223E-01  1301  -7.15E+00  -7.50E+00  3.064E-05  1.202E-06
+         2  3.2107E-01  2.8294E-02   924  -1.12E+01  -1.12E+01  7.858E-07  4.060E-08
+         3  4.0483E-03  3.3716E-04  1302  -1.19E+01  -1.19E+01  9.357E-08  3.586E-09
+         4  2.0099E-03 -1.3166E-04  1301  -7.13E+00  -7.13E+00  1.046E-08  4.330E-10
+         5  2.3399E-04  1.1961E-05  1257  -4.96E+00  -4.96E+00  1.020E-09  4.814E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      100    DELTAT:   4.1594E+01    TIME:   4.0870E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.5946E+00  3.4341E-01  1301  -6.79E+00  -7.13E+00  3.062E-05  1.202E-06
+         2  3.0422E-01  2.8339E-02  1304  -1.08E+01  -1.09E+01  7.776E-07  4.004E-08
+         3  4.0761E-03  3.1885E-04  1322  -1.16E+01  -1.16E+01  9.220E-08  3.545E-09
+         4  1.8769E-03 -1.2480E-04  1301  -6.76E+00  -6.76E+00  1.040E-08  4.317E-10
+         5  2.1957E-04  1.1286E-05  1299  -5.77E+00  -5.77E+00  1.020E-09  4.717E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      101    DELTAT:   4.1594E+01    TIME:   4.1286E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3846E+00  3.3330E-01  1301  -6.43E+00  -6.76E+00  3.060E-05  1.202E-06
+         2  2.8820E-01  2.8201E-02  1281  -1.06E+01  -1.06E+01  7.698E-07  3.948E-08
+         3  4.0731E-03  2.9813E-04  1323  -1.35E+01  -1.35E+01  9.084E-08  3.503E-09
+         4  1.7517E-03 -1.1778E-04  1301  -6.41E+00  -6.41E+00  1.034E-08  4.301E-10
+         5  2.0574E-04  1.0662E-05  1299  -5.46E+00  -5.46E+00  1.019E-09  4.621E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      102    DELTAT:   4.1594E+01    TIME:   4.1702E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1781E+00  3.3470E-01   924  -1.01E+01  -1.05E+01  3.059E-05  1.202E-06
+         2  2.7290E-01  2.8282E-02  1322  -1.09E+01  -1.09E+01  7.623E-07  3.893E-08
+         3  4.0444E-03  3.0458E-04  1323  -1.33E+01  -1.33E+01  8.948E-08  3.461E-09
+         4  1.6340E-03 -1.1355E-04  1304  -1.01E+01  -1.01E+01  1.027E-08  4.282E-10
+         5  1.9254E-04  1.0066E-05  1301  -6.07E+00  -6.07E+00  1.018E-09  4.528E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      103    DELTAT:   4.1594E+01    TIME:   4.2118E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9759E+00  3.4151E-01   924  -9.77E+00  -1.01E+01  3.057E-05  1.202E-06
+         2  2.5822E-01  2.8187E-02  1322  -1.05E+01  -1.06E+01  7.552E-07  3.837E-08
+         3  3.9951E-03  3.0811E-04  1323  -1.31E+01  -1.31E+01  8.814E-08  3.419E-09
+         4  1.5237E-03 -1.1294E-04  1304  -9.74E+00  -9.74E+00  1.019E-08  4.260E-10
+         5  1.8003E-04  9.5665E-06  1301  -5.74E+00  -5.74E+00  1.017E-09  4.436E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      104    DELTAT:   4.1594E+01    TIME:   4.2533E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7785E+00  3.4621E-01   924  -9.39E+00  -9.74E+00  3.056E-05  1.203E-06
+         2  2.4407E-01  2.7884E-02  1322  -1.02E+01  -1.02E+01  7.483E-07  3.782E-08
+         3  3.9302E-03  3.0839E-04  1323  -1.28E+01  -1.28E+01  8.681E-08  3.381E-09
+         4  1.4204E-03 -1.1183E-04  1321  -9.46E+00  -9.46E+00  1.012E-08  4.235E-10
+         5  1.6820E-04  9.0606E-06  1301  -5.43E+00  -5.43E+00  1.014E-09  4.347E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      105    DELTAT:   4.1594E+01    TIME:   4.2949E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.5859E+00  3.4879E-01   924  -9.02E+00  -9.37E+00  3.055E-05  1.203E-06
+         2  2.3041E-01  2.7389E-02  1322  -9.81E+00  -9.83E+00  7.418E-07  3.727E-08
+         3  3.8544E-03  3.0518E-04  1323  -1.26E+01  -1.26E+01  8.549E-08  3.349E-09
+         4  1.3236E-03 -1.1002E-04  1281  -9.09E+00  -9.09E+00  1.004E-08  4.208E-10
+         5  1.5705E-04  8.5548E-06  1301  -5.13E+00  -5.13E+00  1.012E-09  4.260E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      106    DELTAT:   4.1594E+01    TIME:   4.3365E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.3983E+00  3.4930E-01   924  -8.64E+00  -8.99E+00  3.054E-05  1.203E-06
+         2  2.1721E-01  2.6723E-02  1302  -9.44E+00  -9.46E+00  7.356E-07  3.672E-08
+         3  3.7715E-03  2.9834E-04  1323  -1.23E+01  -1.23E+01  8.419E-08  3.317E-09
+         4  1.2328E-03 -1.0756E-04  1321  -8.71E+00  -8.71E+00  9.959E-09  4.178E-10
+         5  1.4659E-04  8.0547E-06  1301  -4.85E+00  -4.85E+00  1.009E-09  4.191E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      107    DELTAT:   4.1594E+01    TIME:   4.3781E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2156E+00  3.4807E-01  1281  -8.37E+00  -8.71E+00  3.054E-05  1.203E-06
+         2  2.0448E-01  2.5909E-02  1322  -9.06E+00  -9.09E+00  7.298E-07  3.617E-08
+         3  3.6849E-03  2.8784E-04  1323  -1.21E+01  -1.21E+01  8.290E-08  3.292E-09
+         4  1.1477E-03 -1.0533E-04  1322  -9.06E+00  -9.06E+00  9.875E-09  4.146E-10
+         5  1.3677E-04  7.8291E-06  1320  -8.32E+00  -8.32E+00  1.005E-09  4.181E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      108    DELTAT:   4.1594E+01    TIME:   4.4197E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0377E+00  3.4892E-01  1302  -8.71E+00  -9.06E+00  3.053E-05  1.203E-06
+         2  1.9223E-01  2.4973E-02  1322  -8.69E+00  -8.71E+00  7.242E-07  3.563E-08
+         3  3.5972E-03  2.7375E-04  1323  -1.18E+01  -1.18E+01  8.164E-08  3.267E-09
+         4  1.0678E-03 -1.0317E-04  1302  -8.69E+00  -8.69E+00  9.788E-09  4.113E-10
+         5  1.2757E-04  7.7277E-06  1260  -7.95E+00  -7.95E+00  1.001E-09  4.170E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      109    DELTAT:   4.1594E+01    TIME:   4.4613E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8646E+00  3.4800E-01  1302  -8.34E+00  -8.69E+00  3.053E-05  1.203E-06
+         2  1.8048E-01  2.5331E-02  1323  -1.15E+01  -1.15E+01  7.188E-07  3.509E-08
+         3  3.5102E-03  2.5626E-04  1323  -1.15E+01  -1.15E+01  8.038E-08  3.241E-09
+         4  9.9272E-04 -1.0047E-04  1302  -8.32E+00  -8.32E+00  9.700E-09  4.077E-10
+         5  1.1896E-04  7.5852E-06  1320  -7.59E+00  -7.59E+00  9.969E-10  4.155E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      110    DELTAT:   4.1594E+01    TIME:   4.5029E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6963E+00  3.4519E-01  1302  -7.97E+00  -8.32E+00  3.052E-05  1.203E-06
+         2  1.6927E-01  2.5600E-02  1323  -1.12E+01  -1.12E+01  7.138E-07  3.455E-08
+         3  3.4255E-03  2.3569E-04  1323  -1.12E+01  -1.12E+01  7.915E-08  3.215E-09
+         4  9.2223E-04 -9.7283E-05  1322  -7.95E+00  -7.95E+00  9.610E-09  4.040E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      111    DELTAT:   4.5753E+01    TIME:   4.5487E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8676E+00  3.7312E-01  1302  -7.57E+00  -7.95E+00  3.052E-05  1.204E-06
+         2  1.9037E-01  3.0948E-02  1323  -1.08E+01  -1.09E+01  7.829E-07  3.767E-08
+         3  4.3207E-03  2.8476E-04  1323  -1.08E+01  -1.08E+01  9.517E-08  3.878E-09
+         4  1.2476E-03 -1.3639E-04  1322  -7.55E+00  -7.55E+00  1.273E-08  5.350E-10
+         5  1.6445E-04  1.1451E-05  1320  -6.86E+00  -6.86E+00  1.445E-09  6.035E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      112    DELTAT:   4.5753E+01    TIME:   4.5944E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6762E+00  3.6555E-01  1302  -7.18E+00  -7.55E+00  3.052E-05  1.204E-06
+         2  1.7715E-01  3.0801E-02  1323  -1.04E+01  -1.05E+01  7.773E-07  3.703E-08
+         3  4.2142E-03  2.5320E-04  1324  -1.47E+01  -1.47E+01  9.359E-08  3.842E-09
+         4  1.1484E-03 -1.3006E-04  1302  -7.16E+00  -7.16E+00  1.260E-08  5.292E-10
+         5  1.5219E-04  1.1029E-05  1320  -6.49E+00  -6.49E+00  1.437E-09  6.004E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      113    DELTAT:   4.5753E+01    TIME:   4.6402E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4917E+00  3.5624E-01  1302  -6.80E+00  -7.16E+00  3.051E-05  1.204E-06
+         2  1.6489E-01  3.0412E-02  1323  -1.01E+01  -1.01E+01  7.719E-07  3.640E-08
+         3  4.1169E-03  2.8626E-04  1324  -1.46E+01  -1.46E+01  9.203E-08  3.806E-09
+         4  1.0561E-03 -1.2335E-04  1302  -6.78E+00  -6.78E+00  1.246E-08  5.233E-10
+         5  1.4084E-04  1.0571E-05  1260  -6.14E+00  -6.14E+00  1.428E-09  5.969E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      114    DELTAT:   4.5753E+01    TIME:   4.6859E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.3144E+00  3.5655E-01  1323  -9.71E+00  -1.01E+01  3.051E-05  1.204E-06
+         2  1.5369E-01  2.9804E-02  1323  -9.68E+00  -9.71E+00  7.669E-07  3.577E-08
+         3  4.0306E-03  3.2174E-04  1324  -1.46E+01  -1.46E+01  9.051E-08  3.769E-09
+         4  9.7033E-04 -1.2238E-04  1323  -9.68E+00  -9.68E+00  1.233E-08  5.172E-10
+         5  1.3033E-04  1.0086E-05  1260  -5.80E+00  -5.80E+00  1.418E-09  5.932E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      115    DELTAT:   4.5753E+01    TIME:   4.7317E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.1445E+00  3.6156E-01  1323  -9.32E+00  -9.68E+00  3.051E-05  1.204E-06
+         2  1.4364E-01  2.9002E-02  1323  -9.29E+00  -9.32E+00  7.621E-07  3.516E-08
+         3  3.9578E-03  3.5931E-04  1324  -1.45E+01  -1.45E+01  8.902E-08  3.732E-09
+         4  8.9096E-04 -1.2126E-04  1323  -9.29E+00  -9.29E+00  1.219E-08  5.109E-10
+         5  1.2063E-04  9.5847E-06  1260  -5.48E+00  -5.48E+00  1.408E-09  5.893E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      116    DELTAT:   4.5753E+01    TIME:   4.7774E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9825E+00  3.6419E-01  1323  -8.93E+00  -9.29E+00  3.051E-05  1.205E-06
+         2  1.3489E-01  2.8038E-02  1323  -8.90E+00  -8.93E+00  7.576E-07  3.455E-08
+         3  3.9015E-03  3.9852E-04  1324  -1.44E+01  -1.44E+01  8.755E-08  3.695E-09
+         4  8.1779E-04 -1.1931E-04  1323  -8.90E+00  -8.90E+00  1.205E-08  5.046E-10
+         5  1.1168E-04  9.0745E-06  1260  -5.17E+00  -5.17E+00  1.398E-09  5.852E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      117    DELTAT:   4.5753E+01    TIME:   4.8232E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8289E+00  3.6448E-01  1323  -8.54E+00  -8.90E+00  3.051E-05  1.205E-06
+         2  1.2761E-01  2.6942E-02  1323  -8.51E+00  -8.54E+00  7.532E-07  3.395E-08
+         3  3.8652E-03  4.3871E-04  1324  -1.43E+01  -1.43E+01  8.613E-08  3.657E-09
+         4  7.5071E-04 -1.1661E-04  1323  -8.51E+00  -8.51E+00  1.191E-08  4.982E-10
+         5  1.0346E-04  8.6393E-06  1322  -5.40E+00  -5.40E+00  1.387E-09  5.808E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      118    DELTAT:   4.5753E+01    TIME:   4.8689E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6841E+00  3.6255E-01  1323  -8.15E+00  -8.51E+00  3.051E-05  1.205E-06
+         2  1.2203E-01  2.5749E-02  1323  -8.12E+00  -8.15E+00  7.491E-07  3.336E-08
+         3  3.8532E-03  4.7906E-04  1324  -1.41E+01  -1.41E+01  8.473E-08  3.619E-09
+         4  6.8970E-04 -1.1325E-04  1323  -8.12E+00  -8.12E+00  1.177E-08  4.918E-10
+         5  9.5941E-05  8.2041E-06  1302  -5.09E+00  -5.09E+00  1.376E-09  5.763E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      119    DELTAT:   4.5753E+01    TIME:   4.9147E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5490E+00  3.5857E-01  1323  -7.76E+00  -8.12E+00  3.052E-05  1.205E-06
+         2  1.1840E-01  2.4489E-02  1323  -7.74E+00  -7.76E+00  7.452E-07  3.277E-08
+         3  3.8697E-03  5.1858E-04  1324  -1.40E+01  -1.40E+01  8.337E-08  3.581E-09
+         4  6.3487E-04 -1.0932E-04  1323  -7.74E+00  -7.74E+00  1.163E-08  4.852E-10
+         5  8.9095E-05  7.9401E-06  1323  -7.74E+00  -7.74E+00  1.364E-09  5.717E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      120    DELTAT:   4.5753E+01    TIME:   4.9604E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4243E+00  3.5272E-01  1323  -7.39E+00  -7.74E+00  3.052E-05  1.205E-06
+         2  1.1697E-01  2.3189E-02  1323  -7.36E+00  -7.39E+00  7.414E-07  3.220E-08
+         3  3.9190E-03  5.5614E-04  1324  -1.38E+01  -1.38E+01  8.204E-08  3.543E-09
+         4  5.8648E-04 -1.0495E-04  1323  -7.36E+00  -7.36E+00  1.148E-08  4.787E-10
+         5  8.2908E-05  7.8235E-06  1323  -7.36E+00  -7.36E+00  1.353E-09  5.669E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      121    DELTAT:   4.5753E+01    TIME:   5.0062E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3113E+00  3.4524E-01  1323  -7.02E+00  -7.36E+00  3.052E-05  1.206E-06
+         2  1.1795E-01  2.2665E-02  1324  -1.37E+01  -1.37E+01  7.377E-07  3.163E-08
+         3  4.0050E-03  5.9048E-04  1324  -1.37E+01  -1.37E+01  8.075E-08  3.506E-09
+         4  5.4499E-04 -1.0023E-04  1323  -7.00E+00  -7.00E+00  1.134E-08  4.722E-10
+         5  7.7370E-05  7.6645E-06  1323  -7.00E+00  -7.00E+00  1.341E-09  5.620E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      122    DELTAT:   4.5753E+01    TIME:   5.0519E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2113E+00  3.3637E-01  1323  -6.66E+00  -7.00E+00  3.052E-05  1.206E-06
+         2  1.2147E-01  2.4665E-02  1324  -1.35E+01  -1.35E+01  7.342E-07  3.108E-08
+         3  4.1304E-03  6.2028E-04  1324  -1.35E+01  -1.35E+01  7.948E-08  3.468E-09
+         4  5.1107E-04 -9.5258E-05  1323  -6.64E+00  -6.64E+00  1.120E-08  4.656E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      123    DELTAT:   5.0328E+01    TIME:   5.1023E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3287E+00  3.5720E-01  1323  -6.28E+00  -6.64E+00  3.052E-05  1.206E-06
+         2  1.5428E-01  3.2164E-02  1324  -1.32E+01  -1.32E+01  8.064E-07  3.385E-08
+         3  5.6924E-03  8.6054E-04  1324  -1.32E+01  -1.32E+01  9.569E-08  4.175E-09
+         4  7.0885E-04 -1.3111E-04  1323  -6.26E+00  -6.26E+00  1.483E-08  6.150E-10
+         5  1.0896E-04  1.1499E-05  1323  -6.26E+00  -6.26E+00  1.930E-09  8.092E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      124    DELTAT:   5.0328E+01    TIME:   5.1526E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2479E+00  3.4382E-01  1323  -5.91E+00  -6.26E+00  3.052E-05  1.207E-06
+         2  1.6597E-01  3.4535E-02  1324  -1.29E+01  -1.30E+01  8.023E-07  3.320E-08
+         3  6.0132E-03  8.8373E-04  1324  -1.29E+01  -1.29E+01  9.410E-08  4.126E-09
+         4  6.8382E-04 -1.2277E-04  1323  -5.89E+00  -5.89E+00  1.462E-08  6.055E-10
+         5  1.0280E-04  1.1051E-05  1323  -5.89E+00  -5.89E+00  1.910E-09  8.010E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      125    DELTAT:   5.0328E+01    TIME:   5.2029E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1932E+00  3.2957E-01  1323  -5.56E+00  -5.89E+00  3.052E-05  1.207E-06
+         2  1.8103E-01  3.6643E-02  1324  -1.26E+01  -1.27E+01  7.982E-07  3.256E-08
+         3  6.3966E-03  8.9390E-04  1324  -1.26E+01  -1.26E+01  9.256E-08  4.076E-09
+         4  6.7691E-04 -1.1490E-04  1324  -1.26E+01  -1.26E+01  1.442E-08  5.961E-10
+         5  9.7847E-05 -1.0649E-05  1324  -1.26E+01  -1.26E+01  1.890E-09  7.926E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      126    DELTAT:   5.0328E+01    TIME:   5.2533E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1682E+00  3.1474E-01  1323  -5.23E+00  -5.54E+00  3.052E-05  1.207E-06
+         2  1.9914E-01  3.8405E-02  1324  -1.23E+01  -1.23E+01  7.943E-07  3.194E-08
+         3  6.8378E-03  8.9000E-04  1324  -1.23E+01  -1.23E+01  9.107E-08  4.027E-09
+         4  6.8908E-04 -1.2498E-04  1324  -1.23E+01  -1.23E+01  1.422E-08  5.868E-10
+         5  9.4053E-05 -1.0711E-05  1324  -1.23E+01  -1.23E+01  1.869E-09  7.842E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      127    DELTAT:   5.0328E+01    TIME:   5.3036E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1763E+00  3.1852E-01  1324  -1.20E+01  -1.23E+01  3.052E-05  1.208E-06
+         2  2.1998E-01  3.9755E-02  1324  -1.19E+01  -1.20E+01  7.904E-07  3.133E-08
+         3  7.3311E-03  8.7163E-04  1324  -1.19E+01  -1.19E+01  8.963E-08  3.978E-09
+         4  7.2032E-04 -1.3440E-04  1324  -1.19E+01  -1.19E+01  1.402E-08  5.775E-10
+         5  9.1340E-05 -1.0618E-05  1324  -1.19E+01  -1.19E+01  1.849E-09  7.757E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      128    DELTAT:   5.0328E+01    TIME:   5.3539E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2201E+00  3.4147E-01  1324  -1.16E+01  -1.19E+01  3.052E-05  1.208E-06
+         2  2.4327E-01  4.0641E-02  1324  -1.15E+01  -1.16E+01  7.865E-07  3.073E-08
+         3  7.8701E-03  8.3916E-04  1324  -1.15E+01  -1.15E+01  8.824E-08  3.930E-09
+         4  7.6961E-04 -1.4286E-04  1324  -1.15E+01  -1.15E+01  1.383E-08  5.684E-10
+         5  8.9596E-05 -1.0369E-05  1324  -1.15E+01  -1.15E+01  1.828E-09  7.671E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      129    DELTAT:   5.0328E+01    TIME:   5.4042E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3008E+00  3.6224E-01  1324  -1.12E+01  -1.15E+01  3.052E-05  1.208E-06
+         2  2.6872E-01  4.1037E-02  1324  -1.11E+01  -1.12E+01  7.826E-07  3.015E-08
+         3  8.4484E-03  8.4715E-04  1342  -1.32E+01  -1.32E+01  8.691E-08  3.882E-09
+         4  8.3530E-04 -1.5008E-04  1324  -1.11E+01  -1.11E+01  1.363E-08  5.593E-10
+         5  8.8684E-05 -9.9677E-06  1324  -1.11E+01  -1.11E+01  1.808E-09  7.585E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      130    DELTAT:   5.0328E+01    TIME:   5.4546E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4183E+00  3.8026E-01  1324  -1.08E+01  -1.11E+01  3.051E-05  1.209E-06
+         2  2.9614E-01  4.0941E-02  1324  -1.07E+01  -1.08E+01  7.788E-07  2.957E-08
+         3  9.0596E-03  8.7289E-04  1342  -1.30E+01  -1.30E+01  8.562E-08  3.836E-09
+         4  9.1552E-04 -1.5582E-04  1324  -1.07E+01  -1.07E+01  1.344E-08  5.504E-10
+         5  8.8450E-05 -9.4278E-06  1324  -1.07E+01  -1.07E+01  1.787E-09  7.499E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      131    DELTAT:   5.0328E+01    TIME:   5.5049E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5716E+00  3.9505E-01  1324  -1.03E+01  -1.07E+01  3.050E-05  1.209E-06
+         2  3.2533E-01  4.0375E-02  1324  -1.03E+01  -1.03E+01  7.750E-07  2.902E-08
+         3  9.6966E-03  8.8629E-04  1342  -1.27E+01  -1.27E+01  8.439E-08  3.789E-09
+         4  1.0085E-03 -1.5992E-04  1324  -1.03E+01  -1.03E+01  1.325E-08  5.416E-10
+         5  8.8730E-05 -8.7691E-06  1324  -1.03E+01  -1.03E+01  1.766E-09  7.413E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      132    DELTAT:   5.0328E+01    TIME:   5.5552E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7586E+00  4.0626E-01  1324  -9.88E+00  -1.03E+01  3.050E-05  1.209E-06
+         2  3.5613E-01  3.9385E-02  1324  -9.84E+00  -9.88E+00  7.713E-07  2.847E-08
+         3  1.0351E-02  8.8619E-04  1342  -1.23E+01  -1.23E+01  8.321E-08  3.744E-09
+         4  1.1128E-03 -1.6229E-04  1324  -9.84E+00  -9.84E+00  1.306E-08  5.330E-10
+         5  8.9367E-05 -8.0158E-06  1324  -9.84E+00  -9.84E+00  1.746E-09  7.327E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      133    DELTAT:   5.0328E+01    TIME:   5.6056E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9769E+00  4.1372E-01  1324  -9.43E+00  -9.84E+00  3.048E-05  1.210E-06
+         2  3.8840E-01  3.9056E-02  1342  -1.20E+01  -1.20E+01  7.675E-07  2.793E-08
+         3  1.1013E-02  8.7398E-04  1723  -1.31E+01  -1.31E+01  8.208E-08  3.699E-09
+         4  1.2271E-03 -1.6291E-04  1324  -9.39E+00  -9.39E+00  1.287E-08  5.245E-10
+         5  9.0203E-05 -7.6879E-06  1702  -1.20E+01  -1.20E+01  1.725E-09  7.241E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      134    DELTAT:   5.0328E+01    TIME:   5.6559E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2240E+00  4.1739E-01  1324  -8.97E+00  -9.39E+00  3.047E-05  1.210E-06
+         2  4.2195E-01  4.0047E-02  1342  -1.16E+01  -1.17E+01  7.639E-07  2.741E-08
+         3  1.1666E-02  8.9581E-04  1343  -1.28E+01  -1.28E+01  8.100E-08  3.655E-09
+         4  1.3506E-03 -1.6186E-04  1324  -8.93E+00  -8.93E+00  1.268E-08  5.161E-10
+         5  9.1085E-05 -7.3726E-06  1342  -1.16E+01  -1.16E+01  1.704E-09  7.156E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      135    DELTAT:   5.0328E+01    TIME:   5.7062E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4974E+00  4.1738E-01  1324  -8.52E+00  -8.93E+00  3.045E-05  1.211E-06
+         2  4.5652E-01  4.0566E-02  1342  -1.12E+01  -1.13E+01  7.604E-07  2.728E-08
+         3  1.2294E-02  9.0485E-04  1343  -1.25E+01  -1.25E+01  7.996E-08  3.612E-09
+         4  1.4825E-03 -1.5924E-04  1324  -8.48E+00  -8.48E+00  1.250E-08  5.079E-10
+         5  9.1852E-05 -6.9793E-06  1343  -1.25E+01  -1.25E+01  1.684E-09  7.071E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      136    DELTAT:   5.0328E+01    TIME:   5.7565E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7949E+00  4.1392E-01  1324  -8.07E+00  -8.48E+00  3.043E-05  1.211E-06
+         2  4.9172E-01  4.0605E-02  1702  -1.08E+01  -1.08E+01  7.571E-07  2.768E-08
+         3  1.2873E-02  9.0022E-04  1723  -1.22E+01  -1.22E+01  7.897E-08  3.570E-09
+         4  1.6220E-03 -1.6371E-04  1342  -1.08E+01  -1.08E+01  1.232E-08  4.998E-10
+         5  9.2333E-05 -6.8117E-06  1723  -1.22E+01  -1.22E+01  1.663E-09  6.987E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      137    DELTAT:   5.0328E+01    TIME:   5.8069E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.1138E+00  4.0736E-01  1324  -7.63E+00  -8.03E+00  3.040E-05  1.212E-06
+         2  5.2701E-01  4.0180E-02  1342  -1.04E+01  -1.04E+01  7.540E-07  2.807E-08
+         3  1.3377E-02  8.8164E-04  1723  -1.18E+01  -1.18E+01  7.803E-08  3.529E-09
+         4  1.7679E-03 -1.6855E-04  1702  -1.04E+01  -1.04E+01  1.214E-08  4.918E-10
+         5  9.2339E-05 -6.5164E-06  1343  -1.18E+01  -1.18E+01  1.643E-09  6.903E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      138    DELTAT:   5.0328E+01    TIME:   5.8572E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4510E+00  4.0215E-01  1345  -9.78E+00  -1.02E+01  3.038E-05  1.212E-06
+         2  5.6166E-01  4.0697E-02  1343  -1.14E+01  -1.15E+01  7.512E-07  2.845E-08
+         3  1.3778E-02  8.4954E-04  1723  -1.14E+01  -1.14E+01  7.712E-08  3.489E-09
+         4  1.9189E-03 -1.7163E-04  1702  -9.94E+00  -9.94E+00  1.196E-08  4.840E-10
+         5  9.1672E-05 -6.0979E-06  1723  -1.14E+01  -1.14E+01  1.622E-09  6.820E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      139    DELTAT:   5.0328E+01    TIME:   5.9075E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8028E+00  4.1007E-01  1342  -9.53E+00  -9.94E+00  3.034E-05  1.213E-06
+         2  5.9481E-01  4.1027E-02  1343  -1.10E+01  -1.10E+01  7.488E-07  2.881E-08
+         3  1.4050E-02  8.0496E-04  1723  -1.10E+01  -1.10E+01  7.625E-08  3.449E-09
+         4  2.0727E-03 -1.7291E-04  1342  -9.49E+00  -9.49E+00  1.178E-08  4.764E-10
+         5  9.0134E-05 -5.5668E-06  1723  -1.10E+01  -1.10E+01  1.602E-09  6.738E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      140    DELTAT:   5.0328E+01    TIME:   5.9579E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1644E+00  4.1469E-01  1342  -9.07E+00  -9.49E+00  3.031E-05  1.213E-06
+         2  6.2543E-01  4.0881E-02  1723  -1.06E+01  -1.06E+01  7.467E-07  2.916E-08
+         3  1.4170E-02  8.2405E-04  1720  -1.31E+01  -1.31E+01  7.540E-08  3.411E-09
+         4  2.2268E-03 -1.7416E-04  1723  -1.06E+01  -1.06E+01  1.161E-08  4.689E-10
+         5  8.7548E-05 -4.9398E-06  1723  -1.06E+01  -1.06E+01  1.581E-09  6.656E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      141    DELTAT:   5.0328E+01    TIME:   6.0082E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.5295E+00  4.1565E-01  1342  -8.62E+00  -9.04E+00  3.027E-05  1.214E-06
+         2  6.5250E-01  4.0284E-02  1343  -1.01E+01  -1.02E+01  7.450E-07  2.950E-08
+         3  1.4120E-02  8.3879E-04  1720  -1.28E+01  -1.28E+01  7.458E-08  3.374E-09
+         4  2.3775E-03 -1.7870E-04  1343  -1.01E+01  -1.01E+01  1.144E-08  4.614E-10
+         5  8.3783E-05 -4.5971E-06  1720  -1.28E+01  -1.28E+01  1.561E-09  6.575E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      142    DELTAT:   5.0328E+01    TIME:   6.0585E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8912E+00  4.1315E-01  1702  -8.17E+00  -8.58E+00  3.023E-05  1.214E-06
+         2  6.7502E-01  3.9282E-02  1723  -9.69E+00  -9.73E+00  7.436E-07  2.982E-08
+         3  1.3892E-02  8.4073E-04  1720  -1.25E+01  -1.25E+01  7.377E-08  3.337E-09
+         4  2.5211E-03 -1.8140E-04  1343  -9.69E+00  -9.69E+00  1.127E-08  4.541E-10
+         5  7.8771E-05 -4.4157E-06  1720  -1.25E+01  -1.25E+01  1.540E-09  6.494E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      143    DELTAT:   5.0328E+01    TIME:   6.1088E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2413E+00  4.1487E-01  1343  -9.27E+00  -9.69E+00  3.018E-05  1.215E-06
+         2  6.9214E-01  3.7934E-02  1723  -9.24E+00  -9.27E+00  7.427E-07  3.014E-08
+         3  1.3486E-02  8.2909E-04  1720  -1.21E+01  -1.21E+01  7.298E-08  3.301E-09
+         4  2.6533E-03 -1.8224E-04  1723  -9.24E+00  -9.24E+00  1.111E-08  4.469E-10
+         5  7.2529E-05 -4.1508E-06  1721  -1.32E+01  -1.32E+01  1.520E-09  6.413E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      144    DELTAT:   5.0328E+01    TIME:   6.1592E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5714E+00  4.1778E-01  1723  -8.82E+00  -9.24E+00  3.014E-05  1.216E-06
+         2  7.0325E-01  3.8105E-02  1720  -1.18E+01  -1.18E+01  7.420E-07  3.045E-08
+         3  1.2911E-02  8.5874E-04  1344  -1.34E+01  -1.34E+01  7.219E-08  3.267E-09
+         4  2.7701E-03 -1.8131E-04  1343  -8.78E+00  -8.78E+00  1.094E-08  4.398E-10
+         5  6.5174E-05 -4.1493E-06  1344  -1.34E+01  -1.34E+01  1.499E-09  6.333E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      145    DELTAT:   5.0328E+01    TIME:   6.2095E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.8729E+00  4.1709E-01  1723  -8.36E+00  -8.78E+00  3.009E-05  1.216E-06
+         2  7.0798E-01  3.8758E-02  1720  -1.14E+01  -1.14E+01  7.416E-07  3.075E-08
+         3  1.2188E-02  8.9346E-04  1744  -1.31E+01  -1.31E+01  7.141E-08  3.233E-09
+         4  2.8679E-03 -1.7872E-04  1343  -8.33E+00  -8.33E+00  1.078E-08  4.327E-10
+         5  5.6924E-05 -4.1345E-06  1744  -1.31E+01  -1.31E+01  1.478E-09  6.254E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      146    DELTAT:   5.0328E+01    TIME:   6.2598E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1380E+00  4.1304E-01  1723  -7.92E+00  -8.33E+00  3.004E-05  1.217E-06
+         2  7.0631E-01  3.8961E-02  1720  -1.10E+01  -1.10E+01  7.414E-07  3.104E-08
+         3  1.1343E-02  9.1659E-04  1744  -1.28E+01  -1.28E+01  7.062E-08  3.200E-09
+         4  2.9435E-03 -1.7465E-04  1723  -7.88E+00  -7.88E+00  1.063E-08  4.256E-10
+         5  4.8120E-05 -4.0233E-06  1744  -1.28E+01  -1.28E+01  1.457E-09  6.174E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      147    DELTAT:   5.0328E+01    TIME:   6.3102E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3600E+00  4.0597E-01  1723  -7.48E+00  -7.88E+00  2.999E-05  1.218E-06
+         2  6.9850E-01  3.8720E-02  1720  -1.06E+01  -1.06E+01  7.413E-07  3.133E-08
+         3  1.0410E-02  9.2656E-04  1744  -1.25E+01  -1.25E+01  6.982E-08  3.167E-09
+         4  2.9950E-03 -1.7399E-04  1720  -1.06E+01  -1.06E+01  1.047E-08  4.186E-10
+         5  3.9259E-05 -3.8983E-06  1742  -1.30E+01  -1.30E+01  1.436E-09  6.094E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      148    DELTAT:   5.0328E+01    TIME:   6.3605E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.5338E+00  3.9628E-01  1723  -7.05E+00  -7.45E+00  2.994E-05  1.218E-06
+         2  6.8510E-01  3.8799E-02  1741  -1.17E+01  -1.17E+01  7.413E-07  3.160E-08
+         3  9.4301E-03  9.2240E-04  1344  -1.22E+01  -1.22E+01  6.902E-08  3.136E-09
+         4  3.0213E-03 -1.7783E-04  1720  -1.02E+01  -1.02E+01  1.032E-08  4.116E-10
+         5  3.1097E-05 -3.7324E-06  1742  -1.27E+01  -1.27E+01  1.415E-09  6.014E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      149    DELTAT:   5.0328E+01    TIME:   6.4108E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.6562E+00  3.9805E-01  1720  -9.76E+00  -1.02E+01  2.990E-05  1.219E-06
+         2  6.6684E-01  3.9927E-02  1744  -1.18E+01  -1.18E+01  7.412E-07  3.187E-08
+         3  8.4483E-03  9.0376E-04  1344  -1.18E+01  -1.18E+01  6.820E-08  3.105E-09
+         4  3.0225E-03 -1.7983E-04  1720  -9.72E+00  -9.72E+00  1.018E-08  4.047E-10
+         5  2.4867E-05 -3.4632E-06  1742  -1.24E+01  -1.24E+01  1.394E-09  5.933E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      150    DELTAT:   5.0328E+01    TIME:   6.4611E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.7258E+00  4.0419E-01  1720  -9.32E+00  -9.72E+00  2.985E-05  1.220E-06
+         2  6.4464E-01  4.0767E-02  1744  -1.14E+01  -1.14E+01  7.410E-07  3.214E-08
+         3  7.5153E-03  8.9040E-04  1742  -1.20E+01  -1.20E+01  6.738E-08  3.075E-09
+         4  2.9996E-03 -1.8001E-04  1720  -9.28E+00  -9.28E+00  1.003E-08  3.977E-10
+         5  2.2253E-05 -3.0899E-06  1742  -1.20E+01  -1.20E+01  1.372E-09  5.852E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      151    DELTAT:   5.0328E+01    TIME:   6.5115E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.7434E+00  4.0681E-01  1720  -8.88E+00  -9.28E+00  2.981E-05  1.221E-06
+         2  6.1949E-01  4.1128E-02  1344  -1.10E+01  -1.10E+01  7.408E-07  3.239E-08
+         3  6.6858E-03  8.6714E-04  1742  -1.16E+01  -1.16E+01  6.654E-08  3.046E-09
+         4  2.9547E-03 -1.8746E-04  1344  -1.10E+01  -1.10E+01  9.892E-09  3.906E-10
+         5  2.3979E-05 -2.6170E-06  1742  -1.16E+01  -1.16E+01  1.351E-09  5.770E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      152    DELTAT:   5.0328E+01    TIME:   6.5618E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.7114E+00  4.0606E-01  1720  -8.44E+00  -8.84E+00  2.977E-05  1.221E-06
+         2  5.9242E-01  4.1009E-02  1344  -1.06E+01  -1.06E+01  7.405E-07  3.264E-08
+         3  6.0155E-03  8.3089E-04  1742  -1.12E+01  -1.12E+01  6.570E-08  3.017E-09
+         4  2.8904E-03 -1.9453E-04  1344  -1.06E+01  -1.06E+01  9.753E-09  3.836E-10
+         5  2.8604E-05  2.5985E-06  1343  -5.48E+00  -5.48E+00  1.329E-09  5.688E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      153    DELTAT:   5.0328E+01    TIME:   6.6121E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.6338E+00  4.0386E-01  1364  -9.39E+00  -9.80E+00  2.973E-05  1.222E-06
+         2  5.6440E-01  4.0435E-02  1344  -1.01E+01  -1.02E+01  7.401E-07  3.288E-08
+         3  5.5512E-03  7.8286E-04  1742  -1.08E+01  -1.08E+01  6.486E-08  2.988E-09
+         4  2.8100E-03 -1.9963E-04  1744  -1.01E+01  -1.01E+01  9.618E-09  3.775E-10
+         5  3.4287E-05  2.8607E-06  1343  -5.14E+00  -5.14E+00  1.307E-09  5.605E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      154    DELTAT:   5.0328E+01    TIME:   6.6625E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.5159E+00  4.0868E-01  1744  -9.72E+00  -1.01E+01  2.969E-05  1.223E-06
+         2  5.3635E-01  4.0144E-02  1742  -1.04E+01  -1.04E+01  7.396E-07  3.312E-08
+         3  5.3145E-03  7.2818E-04  1745  -1.37E+01  -1.37E+01  6.401E-08  2.961E-09
+         4  2.7171E-03 -2.0265E-04  1744  -9.68E+00  -9.68E+00  9.484E-09  3.729E-10
+         5  3.9941E-05  3.0615E-06  1343  -4.81E+00  -4.81E+00  1.286E-09  5.521E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      155    DELTAT:   5.0328E+01    TIME:   6.7128E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3635E+00  4.1544E-01  1744  -9.27E+00  -9.68E+00  2.966E-05  1.224E-06
+         2  5.0905E-01  3.9447E-02  1742  -9.97E+00  -1.00E+01  7.391E-07  3.334E-08
+         3  5.2884E-03  7.7062E-04  1365  -1.35E+01  -1.35E+01  6.316E-08  2.933E-09
+         4  2.6156E-03 -2.0358E-04  1744  -9.23E+00  -9.23E+00  9.353E-09  3.683E-10
+         5  4.5037E-05  3.2382E-06  1719  -7.04E+00  -7.04E+00  1.264E-09  5.436E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      156    DELTAT:   5.0328E+01    TIME:   6.7631E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.1833E+00  4.1843E-01  1744  -8.81E+00  -9.23E+00  2.963E-05  1.225E-06
+         2  4.8309E-01  3.8377E-02  1742  -9.52E+00  -9.56E+00  7.386E-07  3.356E-08
+         3  5.4207E-03  8.0517E-04  1745  -1.33E+01  -1.33E+01  6.232E-08  2.906E-09
+         4  2.5092E-03 -2.0250E-04  1344  -8.77E+00  -8.77E+00  9.224E-09  3.637E-10
+         5  4.9335E-05  3.6190E-06  1720  -6.73E+00  -6.73E+00  1.243E-09  5.351E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      157    DELTAT:   5.0328E+01    TIME:   6.8134E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9818E+00  4.1780E-01  1344  -8.36E+00  -8.77E+00  2.960E-05  1.226E-06
+         2  4.5892E-01  3.6993E-02  1742  -9.07E+00  -9.11E+00  7.382E-07  3.377E-08
+         3  5.6448E-03  8.2990E-04  1365  -1.30E+01  -1.30E+01  6.148E-08  2.880E-09
+         4  2.4014E-03 -2.0254E-04  1742  -9.07E+00  -9.07E+00  9.098E-09  3.591E-10
+         5  5.2737E-05  3.9484E-06  1720  -6.35E+00  -6.35E+00  1.221E-09  5.270E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      158    DELTAT:   5.0328E+01    TIME:   6.8638E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7655E+00  4.1497E-01  1742  -8.66E+00  -9.07E+00  2.958E-05  1.227E-06
+         2  4.3674E-01  3.5359E-02  1742  -8.62E+00  -8.66E+00  7.378E-07  3.396E-08
+         3  5.8997E-03  8.4323E-04  1745  -1.27E+01  -1.27E+01  6.066E-08  2.853E-09
+         4  2.2956E-03 -2.0104E-04  1742  -8.62E+00  -8.62E+00  8.973E-09  3.546E-10
+         5  5.5237E-05  4.2030E-06  1720  -5.98E+00  -5.98E+00  1.200E-09  5.206E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      159    DELTAT:   5.0328E+01    TIME:   6.9141E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5401E+00  4.1327E-01  1742  -8.21E+00  -8.62E+00  2.956E-05  1.228E-06
+         2  4.1655E-01  3.5175E-02  1365  -1.24E+01  -1.24E+01  7.375E-07  3.415E-08
+         3  6.1388E-03  8.5691E-04  1763  -1.32E+01  -1.32E+01  5.985E-08  2.827E-09
+         4  2.1941E-03 -1.9781E-04  1742  -8.17E+00  -8.17E+00  8.850E-09  3.501E-10
+         5  5.6884E-05  4.3875E-06  1720  -5.63E+00  -5.63E+00  1.179E-09  5.141E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      160    DELTAT:   5.0328E+01    TIME:   6.9644E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3109E+00  4.0840E-01  1742  -7.77E+00  -8.17E+00  2.954E-05  1.229E-06
+         2  3.9816E-01  3.6615E-02  1365  -1.21E+01  -1.21E+01  7.373E-07  3.433E-08
+         3  6.3316E-03  8.8447E-04  1763  -1.29E+01  -1.29E+01  5.905E-08  2.801E-09
+         4  2.0989E-03 -1.9305E-04  1742  -7.73E+00  -7.73E+00  8.729E-09  3.455E-10
+         5  5.7770E-05  4.5078E-06  1720  -5.29E+00  -5.29E+00  1.159E-09  5.077E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      161    DELTAT:   5.0328E+01    TIME:   7.0148E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0819E+00  4.0068E-01  1742  -7.33E+00  -7.73E+00  2.953E-05  1.230E-06
+         2  3.8125E-01  3.7674E-02  1745  -1.17E+01  -1.18E+01  7.372E-07  3.449E-08
+         3  6.4610E-03  9.0009E-04  1743  -1.26E+01  -1.26E+01  5.828E-08  2.776E-09
+         4  2.0108E-03 -1.8698E-04  1742  -7.30E+00  -7.30E+00  8.610E-09  3.410E-10
+         5  5.8019E-05  4.5708E-06  1720  -4.98E+00  -4.98E+00  1.138E-09  5.011E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      162    DELTAT:   5.0328E+01    TIME:   7.0651E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8565E+00  3.9052E-01  1742  -6.91E+00  -7.30E+00  2.952E-05  1.231E-06
+         2  3.6541E-01  3.8318E-02  1745  -1.13E+01  -1.14E+01  7.373E-07  3.464E-08
+         3  6.5203E-03  9.0251E-04  1763  -1.23E+01  -1.23E+01  5.754E-08  2.750E-09
+         4  1.9301E-03 -1.7984E-04  1742  -6.89E+00  -6.89E+00  8.492E-09  3.365E-10
+         5  5.7775E-05  4.7322E-06  1344  -6.20E+00  -6.20E+00  1.118E-09  4.945E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      163    DELTAT:   5.0328E+01    TIME:   7.1154E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6365E+00  3.7834E-01  1742  -6.51E+00  -6.89E+00  2.951E-05  1.232E-06
+         2  3.5024E-01  3.8531E-02  1745  -1.09E+01  -1.10E+01  7.375E-07  3.477E-08
+         3  6.5106E-03  8.9103E-04  1743  -1.20E+01  -1.20E+01  5.682E-08  2.725E-09
+         4  1.8561E-03 -1.8743E-04  1745  -1.09E+01  -1.09E+01  8.377E-09  3.319E-10
+         5  5.7189E-05  4.9582E-06  1744  -5.83E+00  -5.83E+00  1.098E-09  4.879E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      164    DELTAT:   5.0328E+01    TIME:   7.1657E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.4229E+00  3.7464E-01  1365  -1.06E+01  -1.09E+01  2.951E-05  1.233E-06
+         2  3.3536E-01  3.9027E-02  1763  -1.16E+01  -1.16E+01  7.379E-07  3.489E-08
+         3  6.4385E-03  8.6563E-04  1763  -1.16E+01  -1.16E+01  5.613E-08  2.699E-09
+         4  1.7875E-03 -1.9343E-04  1745  -1.05E+01  -1.05E+01  8.263E-09  3.273E-10
+         5  5.6405E-05  5.1115E-06  1344  -5.46E+00  -5.46E+00  1.078E-09  4.812E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      165    DELTAT:   5.0328E+01    TIME:   7.2161E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.2160E+00  3.8738E-01  1365  -1.01E+01  -1.05E+01  2.950E-05  1.234E-06
+         2  3.2051E-01  3.9628E-02  1743  -1.12E+01  -1.12E+01  7.384E-07  3.500E-08
+         3  6.3143E-03  8.2693E-04  1763  -1.12E+01  -1.12E+01  5.547E-08  2.674E-09
+         4  1.7228E-03 -1.9747E-04  1745  -1.01E+01  -1.01E+01  8.151E-09  3.227E-10
+         5  5.5551E-05  5.1986E-06  1344  -5.12E+00  -5.12E+00  1.059E-09  4.744E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      166    DELTAT:   5.0328E+01    TIME:   7.2664E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.0152E+00  3.9682E-01  1365  -9.71E+00  -1.01E+01  2.950E-05  1.236E-06
+         2  3.0551E-01  3.9779E-02  1763  -1.08E+01  -1.08E+01  7.390E-07  3.509E-08
+         3  6.1502E-03  7.7731E-04  1764  -1.37E+01  -1.37E+01  5.485E-08  2.648E-09
+         4  1.6603E-03 -2.0420E-04  1743  -1.08E+01  -1.08E+01  8.041E-09  3.180E-10
+         5  5.4717E-05  5.2266E-06  1744  -4.80E+00  -4.80E+00  1.040E-09  4.677E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      167    DELTAT:   5.0328E+01    TIME:   7.3167E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8197E+00  4.0284E-01  1745  -9.27E+00  -9.67E+00  2.951E-05  1.237E-06
+         2  2.9032E-01  3.9490E-02  1763  -1.04E+01  -1.04E+01  7.397E-07  3.515E-08
+         3  5.9592E-03  8.2672E-04  1764  -1.35E+01  -1.35E+01  5.426E-08  2.623E-09
+         4  1.5986E-03 -2.1076E-04  1743  -1.04E+01  -1.04E+01  7.933E-09  3.133E-10
+         5  5.3957E-05  5.2293E-06  1742  -5.03E+00  -5.03E+00  1.021E-09  4.608E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      168    DELTAT:   5.0328E+01    TIME:   7.3671E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6284E+00  4.0544E-01  1745  -8.83E+00  -9.23E+00  2.951E-05  1.238E-06
+         2  2.7496E-01  3.8790E-02  1763  -9.93E+00  -9.96E+00  7.405E-07  3.521E-08
+         3  5.7532E-03  8.6828E-04  1764  -1.32E+01  -1.32E+01  5.371E-08  2.597E-09
+         4  1.5365E-03 -2.1521E-04  1743  -9.93E+00  -9.93E+00  7.826E-09  3.086E-10
+         5  5.3283E-05  5.2474E-06  1742  -4.72E+00  -4.72E+00  1.003E-09  4.540E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      169    DELTAT:   5.0328E+01    TIME:   7.4174E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4405E+00  4.0514E-01  1743  -9.52E+00  -9.93E+00  2.952E-05  1.239E-06
+         2  2.5954E-01  3.7727E-02  1743  -9.48E+00  -9.52E+00  7.414E-07  3.524E-08
+         3  5.5431E-03  8.9982E-04  1764  -1.30E+01  -1.30E+01  5.320E-08  2.571E-09
+         4  1.4734E-03 -2.1747E-04  1743  -9.48E+00  -9.48E+00  7.721E-09  3.038E-10
+         5  5.2674E-05  5.2192E-06  1742  -4.42E+00  -4.42E+00  9.847E-10  4.471E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      170    DELTAT:   5.0328E+01    TIME:   7.4677E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2553E+00  4.1022E-01  1743  -9.07E+00  -9.48E+00  2.953E-05  1.241E-06
+         2  2.4421E-01  3.6357E-02  1743  -9.04E+00  -9.07E+00  7.424E-07  3.526E-08
+         3  5.3372E-03  9.1941E-04  1764  -1.27E+01  -1.27E+01  5.273E-08  2.550E-09
+         4  1.4088E-03 -2.1757E-04  1743  -9.04E+00  -9.04E+00  7.618E-09  2.990E-10
+         5  5.2088E-05  5.1515E-06  1742  -4.13E+00  -4.13E+00  9.670E-10  4.402E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      171    DELTAT:   5.0328E+01    TIME:   7.5180E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0724E+00  4.1177E-01  1743  -8.62E+00  -9.04E+00  2.954E-05  1.242E-06
+         2  2.2911E-01  3.6222E-02  1764  -1.24E+01  -1.24E+01  7.434E-07  3.525E-08
+         3  5.1417E-03  9.2557E-04  1764  -1.24E+01  -1.24E+01  5.229E-08  2.530E-09
+         4  1.3428E-03 -2.1560E-04  1763  -8.59E+00  -8.59E+00  7.517E-09  2.941E-10
+         5  5.1475E-05  5.1928E-06  1722  -7.78E+00  -7.78E+00  9.497E-10  4.333E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      172    DELTAT:   5.0328E+01    TIME:   7.5684E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8916E+00  4.0995E-01  1743  -8.18E+00  -8.59E+00  2.955E-05  1.244E-06
+         2  2.1439E-01  3.7791E-02  1764  -1.20E+01  -1.21E+01  7.445E-07  3.523E-08
+         3  4.9603E-03  9.1740E-04  1764  -1.20E+01  -1.20E+01  5.190E-08  2.507E-09
+         4  1.2757E-03 -2.1175E-04  1763  -8.15E+00  -8.15E+00  7.418E-09  2.893E-10
+         5  5.0787E-05  5.5554E-06  1722  -7.37E+00  -7.37E+00  9.328E-10  4.263E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      173    DELTAT:   5.0328E+01    TIME:   7.6187E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7132E+00  4.0502E-01  1763  -7.74E+00  -8.15E+00  2.956E-05  1.245E-06
+         2  2.0020E-01  3.8968E-02  1764  -1.17E+01  -1.17E+01  7.456E-07  3.519E-08
+         3  4.7947E-03  8.9467E-04  1764  -1.17E+01  -1.17E+01  5.154E-08  2.482E-09
+         4  1.2081E-03 -2.0624E-04  1743  -7.71E+00  -7.71E+00  7.320E-09  2.843E-10
+         5  4.9986E-05  5.8326E-06  1722  -6.96E+00  -6.96E+00  9.162E-10  4.194E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      174    DELTAT:   5.0328E+01    TIME:   7.6690E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.5375E+00  3.9731E-01  1763  -7.31E+00  -7.71E+00  2.958E-05  1.247E-06
+         2  1.8663E-01  3.9712E-02  1764  -1.13E+01  -1.13E+01  7.468E-07  3.513E-08
+         3  4.6452E-03  8.5786E-04  1764  -1.13E+01  -1.13E+01  5.122E-08  2.453E-09
+         4  1.1405E-03 -2.0727E-04  1764  -1.13E+01  -1.13E+01  7.224E-09  2.794E-10
+         5  4.9052E-05  6.0267E-06  1762  -6.57E+00  -6.57E+00  9.000E-10  4.125E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      175    DELTAT:   5.0328E+01    TIME:   7.7194E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.3652E+00  3.8723E-01  1763  -6.90E+00  -7.28E+00  2.960E-05  1.248E-06
+         2  1.7379E-01  4.0006E-02  1764  -1.09E+01  -1.09E+01  7.479E-07  3.506E-08
+         3  4.5111E-03  8.0811E-04  1764  -1.09E+01  -1.09E+01  5.094E-08  2.422E-09
+         4  1.0735E-03 -2.1699E-04  1764  -1.09E+01  -1.09E+01  7.129E-09  2.744E-10
+         5  4.7975E-05  6.1425E-06  1722  -6.19E+00  -6.19E+00  8.841E-10  4.056E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      176    DELTAT:   5.0328E+01    TIME:   7.7697E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.1967E+00  3.8158E-01  1764  -1.05E+01  -1.09E+01  2.962E-05  1.250E-06
+         2  1.6175E-01  3.9853E-02  1764  -1.05E+01  -1.05E+01  7.490E-07  3.496E-08
+         3  4.3912E-03  7.4710E-04  1764  -1.05E+01  -1.05E+01  5.070E-08  2.389E-09
+         4  1.0078E-03 -2.2463E-04  1764  -1.05E+01  -1.05E+01  7.037E-09  2.694E-10
+         5  4.6761E-05  6.1870E-06  1722  -5.82E+00  -5.82E+00  8.686E-10  3.988E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      177    DELTAT:   5.0328E+01    TIME:   7.8200E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0329E+00  3.9466E-01  1764  -1.01E+01  -1.05E+01  2.964E-05  1.251E-06
+         2  1.5058E-01  3.9278E-02  1764  -1.00E+01  -1.01E+01  7.501E-07  3.485E-08
+         3  4.2848E-03  6.7696E-04  1764  -1.00E+01  -1.00E+01  5.050E-08  2.362E-09
+         4  9.4392E-04 -2.2999E-04  1764  -1.00E+01  -1.00E+01  6.946E-09  2.652E-10
+         5  4.5425E-05  6.1977E-06  1743  -6.08E+00  -6.08E+00  8.535E-10  3.920E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      178    DELTAT:   5.0328E+01    TIME:   7.8703E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8743E+00  4.0430E-01  1764  -9.61E+00  -1.00E+01  2.966E-05  1.253E-06
+         2  1.4037E-01  3.8323E-02  1764  -9.58E+00  -9.61E+00  7.511E-07  3.473E-08
+         3  4.1913E-03  6.0003E-04  1764  -9.58E+00  -9.58E+00  5.033E-08  2.335E-09
+         4  8.8233E-04 -2.3296E-04  1764  -9.58E+00  -9.58E+00  6.857E-09  2.642E-10
+         5  4.3987E-05  6.2841E-06  1763  -5.72E+00  -5.72E+00  8.387E-10  3.903E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      179    DELTAT:   5.0328E+01    TIME:   7.9207E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7217E+00  4.1037E-01  1764  -9.17E+00  -9.58E+00  2.969E-05  1.255E-06
+         2  1.3122E-01  3.7044E-02  1764  -9.13E+00  -9.17E+00  7.521E-07  3.459E-08
+         3  4.1112E-03  5.1874E-04  1764  -9.13E+00  -9.13E+00  5.020E-08  2.309E-09
+         4  8.2352E-04 -2.3356E-04  1764  -9.13E+00  -9.13E+00  6.769E-09  2.631E-10
+         5  4.2471E-05  6.3026E-06  1763  -5.37E+00  -5.37E+00  8.242E-10  3.885E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      180    DELTAT:   5.0328E+01    TIME:   7.9710E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5755E+00  4.1286E-01  1764  -8.72E+00  -9.13E+00  2.971E-05  1.256E-06
+         2  1.2326E-01  3.5504E-02  1764  -8.68E+00  -8.72E+00  7.531E-07  3.443E-08
+         3  4.0456E-03  4.3547E-04  1764  -8.68E+00  -8.68E+00  5.011E-08  2.282E-09
+         4  7.6795E-04 -2.3188E-04  1764  -8.68E+00  -8.68E+00  6.683E-09  2.621E-10
+         5  4.0905E-05  6.2614E-06  1763  -5.03E+00  -5.03E+00  8.101E-10  3.867E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      181    DELTAT:   5.0328E+01    TIME:   8.0213E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4365E+00  4.1192E-01  1764  -8.27E+00  -8.68E+00  2.974E-05  1.258E-06
+         2  1.1667E-01  3.3768E-02  1764  -8.23E+00  -8.27E+00  7.539E-07  3.426E-08
+         3  3.9965E-03  4.1023E-04  1765  -1.43E+01  -1.43E+01  5.005E-08  2.255E-09
+         4  7.1611E-04 -2.2811E-04  1764  -8.23E+00  -8.23E+00  6.599E-09  2.610E-10
+         5  3.9311E-05  6.1691E-06  1763  -4.72E+00  -4.72E+00  7.964E-10  3.848E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      182    DELTAT:   5.0328E+01    TIME:   8.0717E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3055E+00  4.0777E-01  1764  -7.83E+00  -8.23E+00  2.976E-05  1.260E-06
+         2  1.1165E-01  3.1901E-02  1764  -7.79E+00  -7.83E+00  7.547E-07  3.408E-08
+         3  3.9667E-03  4.4746E-04  1765  -1.42E+01  -1.42E+01  5.003E-08  2.229E-09
+         4  6.6855E-04 -2.2248E-04  1764  -7.79E+00  -7.79E+00  6.516E-09  2.599E-10
+         5  3.7715E-05  6.0344E-06  1763  -4.42E+00  -4.42E+00  7.830E-10  3.829E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      183    DELTAT:   5.0328E+01    TIME:   8.1220E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1832E+00  4.0073E-01  1764  -7.39E+00  -7.79E+00  2.979E-05  1.262E-06
+         2  1.0844E-01  2.9959E-02  1764  -7.36E+00  -7.39E+00  7.553E-07  3.389E-08
+         3  3.9593E-03  4.8387E-04  1765  -1.40E+01  -1.40E+01  5.004E-08  2.203E-09
+         4  6.2596E-04 -2.1528E-04  1764  -7.36E+00  -7.36E+00  6.435E-09  2.588E-10
+         5  3.6137E-05  5.8653E-06  1763  -4.14E+00  -4.14E+00  7.699E-10  3.809E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      184    DELTAT:   5.0328E+01    TIME:   8.1723E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0706E+00  3.9120E-01  1764  -6.97E+00  -7.36E+00  2.982E-05  1.264E-06
+         2  1.0729E-01  2.7993E-02  1764  -6.94E+00  -6.97E+00  7.558E-07  3.368E-08
+         3  3.9780E-03  5.1834E-04  1765  -1.39E+01  -1.39E+01  5.008E-08  2.176E-09
+         4  5.8917E-04 -2.0681E-04  1764  -6.94E+00  -6.94E+00  6.355E-09  2.577E-10
+         5  3.4597E-05  5.7664E-06  1764  -6.94E+00  -6.94E+00  7.572E-10  3.789E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      185    DELTAT:   5.0328E+01    TIME:   8.2226E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9691E+00  3.7957E-01  1764  -6.56E+00  -6.94E+00  2.985E-05  1.266E-06
+         2  1.0838E-01  2.6044E-02  1764  -6.54E+00  -6.56E+00  7.562E-07  3.347E-08
+         3  4.0259E-03  5.4967E-04  1765  -1.37E+01  -1.37E+01  5.015E-08  2.150E-09
+         4  5.5922E-04 -1.9737E-04  1764  -6.54E+00  -6.54E+00  6.277E-09  2.566E-10
+         5  3.3112E-05  6.0102E-06  1764  -6.54E+00  -6.54E+00  7.448E-10  3.768E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      186    DELTAT:   5.0328E+01    TIME:   8.2730E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8803E+00  3.6626E-01  1764  -6.17E+00  -6.54E+00  2.988E-05  1.268E-06
+         2  1.1184E-01  2.4143E-02  1764  -6.15E+00  -6.17E+00  7.564E-07  3.324E-08
+         3  4.1060E-03  5.7654E-04  1765  -1.35E+01  -1.35E+01  5.026E-08  2.125E-09
+         4  5.3730E-04 -1.8723E-04  1764  -6.15E+00  -6.15E+00  6.201E-09  2.554E-10
+         5  3.1697E-05  6.1694E-06  1764  -6.15E+00  -6.15E+00  7.328E-10  3.747E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      187    DELTAT:   5.0328E+01    TIME:   8.3233E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8059E+00  3.5167E-01  1764  -5.80E+00  -6.15E+00  2.991E-05  1.270E-06
+         2  1.1768E-01  2.5589E-02  1765  -1.33E+01  -1.33E+01  7.565E-07  3.301E-08
+         3  4.2201E-03  5.9765E-04  1765  -1.33E+01  -1.33E+01  5.039E-08  2.099E-09
+         4  5.2466E-04 -1.7667E-04  1764  -5.77E+00  -5.77E+00  6.126E-09  2.543E-10
+         5  3.0365E-05  6.2508E-06  1764  -5.77E+00  -5.77E+00  7.211E-10  3.726E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      188    DELTAT:   5.0328E+01    TIME:   8.3736E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7483E+00  3.3616E-01  1764  -5.44E+00  -5.77E+00  2.994E-05  1.272E-06
+         2  1.2582E-01  2.7443E-02  1765  -1.31E+01  -1.31E+01  7.564E-07  3.277E-08
+         3  4.3689E-03  6.1177E-04  1765  -1.31E+01  -1.31E+01  5.056E-08  2.073E-09
+         4  5.2243E-04 -1.6592E-04  1764  -5.42E+00  -5.42E+00  6.053E-09  2.531E-10
+         5  2.9127E-05  6.2628E-06  1764  -5.42E+00  -5.42E+00  7.098E-10  3.705E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      189    DELTAT:   5.0328E+01    TIME:   8.4239E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7101E+00  3.2008E-01  1764  -5.10E+00  -5.42E+00  2.997E-05  1.274E-06
+         2  1.3613E-01  2.9154E-02  1765  -1.28E+01  -1.28E+01  7.560E-07  3.252E-08
+         3  4.5522E-03  6.1784E-04  1765  -1.28E+01  -1.28E+01  5.076E-08  2.048E-09
+         4  5.3140E-04 -1.5516E-04  1764  -5.08E+00  -5.08E+00  5.981E-09  2.520E-10
+         5  2.7990E-05  6.2148E-06  1764  -5.08E+00  -5.08E+00  6.988E-10  3.684E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      190    DELTAT:   5.0328E+01    TIME:   8.4743E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6935E+00  3.0372E-01  1764  -4.78E+00  -5.08E+00  3.000E-05  1.276E-06
+         2  1.4842E-01  3.0671E-02  1765  -1.25E+01  -1.25E+01  7.555E-07  3.226E-08
+         3  4.7682E-03  6.1504E-04  1765  -1.25E+01  -1.25E+01  5.098E-08  2.023E-09
+         4  5.5186E-04 -1.4456E-04  1764  -4.76E+00  -4.76E+00  5.911E-09  2.508E-10
+         5  2.6963E-05  6.1161E-06  1764  -4.76E+00  -4.76E+00  6.881E-10  3.662E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      191    DELTAT:   5.0328E+01    TIME:   8.5246E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7010E+00  2.8732E-01  1764  -4.47E+00  -4.76E+00  3.003E-05  1.279E-06
+         2  1.6252E-01  3.1944E-02  1765  -1.22E+01  -1.22E+01  7.547E-07  3.199E-08
+         3  5.0147E-03  6.0289E-04  1765  -1.22E+01  -1.22E+01  5.123E-08  1.998E-09
+         4  5.8358E-04 -1.3425E-04  1764  -4.46E+00  -4.46E+00  5.842E-09  2.496E-10
+         5  2.6053E-05  5.9758E-06  1764  -4.46E+00  -4.46E+00  6.778E-10  3.641E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      192    DELTAT:   5.0328E+01    TIME:   8.5749E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7342E+00  2.9274E-01  1765  -1.19E+01  -1.22E+01  3.006E-05  1.281E-06
+         2  1.7824E-01  3.2933E-02  1765  -1.19E+01  -1.19E+01  7.537E-07  3.172E-08
+         3  5.2889E-03  5.8129E-04  1765  -1.19E+01  -1.19E+01  5.151E-08  1.973E-09
+         4  6.2586E-04 -1.3833E-04  1765  -1.19E+01  -1.19E+01  5.775E-09  2.485E-10
+         5  2.5268E-05  5.8026E-06  1764  -4.17E+00  -4.17E+00  6.679E-10  3.620E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      193    DELTAT:   5.0328E+01    TIME:   8.6253E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7939E+00  3.1150E-01  1765  -1.16E+01  -1.19E+01  3.009E-05  1.283E-06
+         2  1.9543E-01  3.3606E-02  1765  -1.15E+01  -1.16E+01  7.524E-07  3.145E-08
+         3  5.5875E-03  5.6351E-04  1783  -1.34E+01  -1.34E+01  5.182E-08  1.963E-09
+         4  6.7778E-04 -1.4562E-04  1765  -1.15E+01  -1.15E+01  5.709E-09  2.473E-10
+         5  2.4621E-05  5.6040E-06  1764  -3.90E+00  -3.90E+00  6.583E-10  3.599E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      194    DELTAT:   5.0328E+01    TIME:   8.6756E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8801E+00  3.2864E-01  1765  -1.12E+01  -1.15E+01  3.012E-05  1.286E-06
+         2  2.1396E-01  3.3945E-02  1765  -1.12E+01  -1.12E+01  7.508E-07  3.116E-08
+         3  5.9075E-03  5.7972E-04  2143  -1.32E+01  -1.32E+01  5.215E-08  2.005E-09
+         4  7.3829E-04 -1.5185E-04  1765  -1.12E+01  -1.12E+01  5.644E-09  2.461E-10
+         5  2.4127E-05  5.3872E-06  1764  -3.65E+00  -3.65E+00  6.490E-10  3.578E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      195    DELTAT:   5.0328E+01    TIME:   8.7259E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9920E+00  3.4377E-01  1765  -1.08E+01  -1.12E+01  3.014E-05  1.288E-06
+         2  2.3370E-01  3.3945E-02  1765  -1.08E+01  -1.08E+01  7.490E-07  3.088E-08
+         3  6.2461E-03  5.8862E-04  2143  -1.30E+01  -1.30E+01  5.251E-08  2.048E-09
+         4  8.0639E-04 -1.5683E-04  1765  -1.08E+01  -1.08E+01  5.581E-09  2.449E-10
+         5  2.3806E-05  5.1579E-06  1764  -3.41E+00  -3.41E+00  6.401E-10  3.558E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      196    DELTAT:   5.0328E+01    TIME:   8.7762E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1281E+00  3.5655E-01  1765  -1.04E+01  -1.08E+01  3.017E-05  1.291E-06
+         2  2.5457E-01  3.3616E-02  1765  -1.04E+01  -1.04E+01  7.470E-07  3.058E-08
+         3  6.6002E-03  5.8931E-04  1783  -1.27E+01  -1.27E+01  5.290E-08  2.090E-09
+         4  8.8120E-04 -1.6045E-04  1765  -1.04E+01  -1.04E+01  5.520E-09  2.439E-10
+         5  2.3681E-05  4.9213E-06  1764  -3.19E+00  -3.19E+00  6.315E-10  3.538E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      197    DELTAT:   5.0328E+01    TIME:   8.8266E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2869E+00  3.6673E-01  1765  -1.00E+01  -1.04E+01  3.019E-05  1.293E-06
+         2  2.7649E-01  3.2981E-02  1765  -1.00E+01  -1.00E+01  7.447E-07  3.028E-08
+         3  6.9665E-03  5.8361E-04  2164  -1.33E+01  -1.33E+01  5.330E-08  2.132E-09
+         4  9.6194E-04 -1.6264E-04  1765  -1.00E+01  -1.00E+01  5.460E-09  2.447E-10
+         5  2.3772E-05  4.6815E-06  1764  -2.99E+00  -2.99E+00  6.233E-10  3.518E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      198    DELTAT:   5.0328E+01    TIME:   8.8769E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4667E+00  3.7413E-01  1765  -9.63E+00  -1.00E+01  3.021E-05  1.296E-06
+         2  2.9940E-01  3.2072E-02  1765  -9.60E+00  -9.63E+00  7.421E-07  2.998E-08
+         3  7.3408E-03  5.9495E-04  2164  -1.31E+01  -1.31E+01  5.373E-08  2.174E-09
+         4  1.0480E-03 -1.6337E-04  1765  -9.60E+00  -9.60E+00  5.401E-09  2.454E-10
+         5  2.4090E-05  4.4421E-06  1764  -2.80E+00  -2.80E+00  6.154E-10  3.499E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      199    DELTAT:   5.0328E+01    TIME:   8.9272E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6659E+00  3.7868E-01  1765  -9.22E+00  -9.60E+00  3.022E-05  1.299E-06
+         2  3.2324E-01  3.2759E-02  1783  -1.18E+01  -1.18E+01  7.394E-07  2.967E-08
+         3  7.7171E-03  5.9804E-04  1784  -1.28E+01  -1.28E+01  5.418E-08  2.215E-09
+         4  1.1389E-03 -1.6267E-04  1765  -9.19E+00  -9.19E+00  5.344E-09  2.460E-10
+         5  2.4628E-05  4.2575E-06  1765  -9.19E+00  -9.19E+00  6.078E-10  3.480E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      200    DELTAT:   5.0328E+01    TIME:   8.9776E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8831E+00  3.8041E-01  1765  -8.81E+00  -9.19E+00  3.024E-05  1.302E-06
+         2  3.4795E-01  3.3293E-02  1783  -1.14E+01  -1.14E+01  7.365E-07  2.935E-08
+         3  8.0873E-03  5.9217E-04  2164  -1.25E+01  -1.25E+01  5.464E-08  2.275E-09
+         4  1.2342E-03 -1.6063E-04  1765  -8.78E+00  -8.78E+00  5.288E-09  2.466E-10
+         5  2.5358E-05  4.6650E-06  1765  -8.78E+00  -8.78E+00  6.005E-10  3.462E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      201    DELTAT:   5.0328E+01    TIME:   9.0279E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.1170E+00  3.7942E-01  1765  -8.40E+00  -8.78E+00  3.025E-05  1.304E-06
+         2  3.7338E-01  3.3499E-02  1783  -1.11E+01  -1.11E+01  7.335E-07  2.903E-08
+         3  8.4408E-03  5.7698E-04  1784  -1.22E+01  -1.22E+01  5.511E-08  2.336E-09
+         4  1.3337E-03 -1.5736E-04  1765  -8.37E+00  -8.37E+00  5.235E-09  2.470E-10
+         5  2.6233E-05  5.0212E-06  1765  -8.37E+00  -8.37E+00  5.936E-10  3.444E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      202    DELTAT:   5.0328E+01    TIME:   9.0782E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.3667E+00  3.7590E-01  1765  -7.99E+00  -8.37E+00  3.025E-05  1.307E-06
+         2  3.9935E-01  3.3400E-02  1784  -1.19E+01  -1.19E+01  7.304E-07  2.871E-08
+         3  8.7644E-03  5.5250E-04  2164  -1.19E+01  -1.19E+01  5.559E-08  2.397E-09
+         4  1.4371E-03 -1.5899E-04  1783  -1.07E+01  -1.07E+01  5.183E-09  2.475E-10
+         5  2.7191E-05  5.3201E-06  1765  -7.97E+00  -7.97E+00  5.869E-10  3.427E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      203    DELTAT:   5.0328E+01    TIME:   9.1285E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6308E+00  3.7008E-01  1765  -7.60E+00  -7.97E+00  3.025E-05  1.310E-06
+         2  4.2558E-01  3.4078E-02  2164  -1.15E+01  -1.16E+01  7.273E-07  2.837E-08
+         3  9.0427E-03  5.1917E-04  2164  -1.15E+01  -1.15E+01  5.607E-08  2.457E-09
+         4  1.5438E-03 -1.6195E-04  1783  -1.03E+01  -1.03E+01  5.134E-09  2.478E-10
+         5  2.8169E-05  5.5586E-06  1765  -7.57E+00  -7.57E+00  5.805E-10  3.410E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      204    DELTAT:   5.0328E+01    TIME:   9.1789E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.9078E+00  3.6686E-01  1783  -9.91E+00  -1.03E+01  3.025E-05  1.313E-06
+         2  4.5166E-01  3.4415E-02  2164  -1.12E+01  -1.12E+01  7.243E-07  2.804E-08
+         3  9.2588E-03  5.1406E-04  2161  -1.35E+01  -1.35E+01  5.655E-08  2.519E-09
+         4  1.6533E-03 -1.6347E-04  2143  -9.88E+00  -9.88E+00  5.087E-09  2.481E-10
+         5  2.9117E-05  5.7358E-06  1765  -7.19E+00  -7.19E+00  5.743E-10  3.394E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      205    DELTAT:   5.0328E+01    TIME:   9.2292E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.1960E+00  3.7322E-01  1783  -9.51E+00  -9.88E+00  3.024E-05  1.316E-06
+         2  4.7711E-01  3.4408E-02  1784  -1.08E+01  -1.08E+01  7.214E-07  2.769E-08
+         3  9.3960E-03  5.2900E-04  2161  -1.33E+01  -1.33E+01  5.701E-08  2.580E-09
+         4  1.7645E-03 -1.6671E-04  2164  -1.08E+01  -1.08E+01  5.043E-09  2.484E-10
+         5  3.0014E-05  5.8528E-06  1765  -6.81E+00  -6.81E+00  5.683E-10  3.379E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      206    DELTAT:   5.0328E+01    TIME:   9.2795E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4926E+00  3.7679E-01  1783  -9.10E+00  -9.48E+00  3.023E-05  1.320E-06
+         2  5.0133E-01  3.4067E-02  1784  -1.04E+01  -1.04E+01  7.187E-07  2.734E-08
+         3  9.4386E-03  5.3719E-04  2161  -1.31E+01  -1.31E+01  5.746E-08  2.641E-09
+         4  1.8760E-03 -1.7040E-04  1784  -1.04E+01  -1.04E+01  5.003E-09  2.486E-10
+         5  3.0882E-05  5.9125E-06  1765  -6.45E+00  -6.45E+00  5.624E-10  3.364E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      207    DELTAT:   5.0328E+01    TIME:   9.3299E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7944E+00  3.7762E-01  1783  -8.69E+00  -9.07E+00  3.022E-05  1.323E-06
+         2  5.2368E-01  3.3416E-02  2164  -9.99E+00  -1.00E+01  7.163E-07  2.719E-08
+         3  9.3738E-03  5.3769E-04  2161  -1.28E+01  -1.28E+01  5.787E-08  2.702E-09
+         4  1.9861E-03 -1.7258E-04  1784  -9.99E+00  -9.99E+00  4.966E-09  2.488E-10
+         5  3.1793E-05  5.9191E-06  1765  -6.10E+00  -6.10E+00  5.567E-10  3.349E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      208    DELTAT:   5.0328E+01    TIME:   9.3802E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.0973E+00  3.7681E-01  1784  -9.61E+00  -9.99E+00  3.020E-05  1.326E-06
+         2  5.4349E-01  3.2489E-02  2164  -9.58E+00  -9.61E+00  7.142E-07  2.736E-08
+         3  9.1930E-03  5.3236E-04  2162  -1.34E+01  -1.34E+01  5.825E-08  2.763E-09
+         4  2.0925E-03 -1.7322E-04  2164  -9.58E+00  -9.58E+00  4.933E-09  2.489E-10
+         5  3.2867E-05  5.8778E-06  1765  -5.77E+00  -5.77E+00  5.512E-10  3.335E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      209    DELTAT:   5.0328E+01    TIME:   9.4305E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3963E+00  3.8131E-01  1784  -9.20E+00  -9.58E+00  3.018E-05  1.329E-06
+         2  5.6014E-01  3.1328E-02  2164  -9.17E+00  -9.20E+00  7.123E-07  2.753E-08
+         3  8.8929E-03  5.4566E-04  1785  -1.34E+01  -1.34E+01  5.859E-08  2.824E-09
+         4  2.1927E-03 -1.7236E-04  2164  -9.17E+00  -9.17E+00  4.904E-09  2.490E-10
+         5  3.4255E-05  5.7943E-06  1765  -5.45E+00  -5.45E+00  5.456E-10  3.322E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      210    DELTAT:   5.0328E+01    TIME:   9.4808E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6860E+00  3.8293E-01  1784  -8.79E+00  -9.17E+00  3.015E-05  1.333E-06
+         2  5.7308E-01  3.0943E-02  2161  -1.19E+01  -1.20E+01  7.108E-07  2.768E-08
+         3  8.4763E-03  5.5592E-04  1785  -1.32E+01  -1.32E+01  5.887E-08  2.883E-09
+         4  2.2841E-03 -1.7010E-04  1784  -8.76E+00  -8.76E+00  4.880E-09  2.490E-10
+         5  3.6106E-05  5.6745E-06  1765  -5.15E+00  -5.15E+00  5.402E-10  3.308E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      211    DELTAT:   5.0328E+01    TIME:   9.5312E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9605E+00  3.8181E-01  2164  -8.37E+00  -8.76E+00  3.013E-05  1.336E-06
+         2  5.8188E-01  3.1563E-02  2161  -1.16E+01  -1.16E+01  7.095E-07  2.782E-08
+         3  7.9528E-03  5.5817E-04  2185  -1.29E+01  -1.29E+01  5.910E-08  2.941E-09
+         4  2.3640E-03 -1.6656E-04  2164  -8.35E+00  -8.35E+00  4.861E-09  2.489E-10
+         5  3.8522E-05  5.5243E-06  1765  -4.86E+00  -4.86E+00  5.347E-10  3.295E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      212    DELTAT:   5.0328E+01    TIME:   9.5815E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2142E+00  3.7811E-01  2164  -7.97E+00  -8.35E+00  3.010E-05  1.340E-06
+         2  5.8628E-01  3.1879E-02  2161  -1.13E+01  -1.13E+01  7.085E-07  2.795E-08
+         3  7.3389E-03  5.6199E-04  2183  -1.31E+01  -1.31E+01  5.926E-08  2.998E-09
+         4  2.4302E-03 -1.6190E-04  2164  -7.94E+00  -7.94E+00  4.846E-09  2.488E-10
+         5  4.1529E-05  5.3886E-06  2122  -6.73E+00  -6.73E+00  5.292E-10  3.282E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      213    DELTAT:   5.0328E+01    TIME:   9.6318E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4414E+00  3.7210E-01  2164  -7.57E+00  -7.94E+00  3.007E-05  1.343E-06
+         2  5.8620E-01  3.1887E-02  2161  -1.09E+01  -1.09E+01  7.077E-07  2.807E-08
+         3  6.6585E-03  5.6379E-04  2183  -1.29E+01  -1.29E+01  5.936E-08  3.053E-09
+         4  2.4805E-03 -1.5629E-04  1784  -7.54E+00  -7.54E+00  4.836E-09  2.487E-10
+         5  4.5068E-05  5.4105E-06  1782  -6.38E+00  -6.38E+00  5.237E-10  3.269E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      214    DELTAT:   5.0328E+01    TIME:   9.6822E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6373E+00  3.6406E-01  2164  -7.18E+00  -7.54E+00  3.004E-05  1.347E-06
+         2  5.8175E-01  3.2507E-02  2185  -1.20E+01  -1.21E+01  7.070E-07  2.817E-08
+         3  5.9431E-03  5.5678E-04  2183  -1.26E+01  -1.26E+01  5.938E-08  3.104E-09
+         4  2.5137E-03 -1.5022E-04  2161  -1.05E+01  -1.05E+01  4.830E-09  2.484E-10
+         5  4.9010E-05  5.3870E-06  1782  -6.05E+00  -6.05E+00  5.182E-10  3.256E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      215    DELTAT:   5.0328E+01    TIME:   9.7325E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7978E+00  3.5429E-01  2164  -6.80E+00  -7.16E+00  3.001E-05  1.351E-06
+         2  5.7320E-01  3.3278E-02  2185  -1.17E+01  -1.17E+01  7.064E-07  2.827E-08
+         3  5.2334E-03  5.4061E-04  2183  -1.23E+01  -1.23E+01  5.934E-08  3.153E-09
+         4  2.5289E-03 -1.5196E-04  2161  -1.01E+01  -1.01E+01  4.827E-09  2.481E-10
+         5  5.3179E-05  5.3231E-06  1782  -5.72E+00  -5.72E+00  5.127E-10  3.243E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      216    DELTAT:   5.0328E+01    TIME:   9.7828E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9203E+00  3.6103E-01  2161  -9.78E+00  -1.01E+01  2.998E-05  1.354E-06
+         2  5.6100E-01  3.3719E-02  2185  -1.13E+01  -1.14E+01  7.058E-07  2.835E-08
+         3  4.5808E-03  5.1530E-04  2183  -1.20E+01  -1.20E+01  5.922E-08  3.197E-09
+         4  2.5261E-03 -1.5318E-04  2162  -1.11E+01  -1.11E+01  4.828E-09  2.477E-10
+         5  5.7389E-05  5.2239E-06  1782  -5.41E+00  -5.41E+00  5.072E-10  3.230E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      217    DELTAT:   5.0328E+01    TIME:   9.8331E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0030E+00  3.6596E-01  2161  -9.39E+00  -9.75E+00  2.996E-05  1.358E-06
+         2  5.4570E-01  3.3822E-02  1785  -1.10E+01  -1.10E+01  7.051E-07  2.842E-08
+         3  4.0476E-03  4.8126E-04  2183  -1.16E+01  -1.16E+01  5.904E-08  3.238E-09
+         4  2.5058E-03 -1.5714E-04  2162  -1.07E+01  -1.07E+01  4.831E-09  2.471E-10
+         5  6.1458E-05  5.0948E-06  1782  -5.12E+00  -5.12E+00  5.017E-10  3.216E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      218    DELTAT:   5.0328E+01    TIME:   9.8835E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0458E+00  3.6828E-01  2161  -8.99E+00  -9.36E+00  2.993E-05  1.362E-06
+         2  5.2794E-01  3.3912E-02  2183  -1.13E+01  -1.13E+01  7.043E-07  2.847E-08
+         3  3.6996E-03  4.3929E-04  2183  -1.13E+01  -1.13E+01  5.878E-08  3.273E-09
+         4  2.4692E-03 -1.6035E-04  2185  -1.06E+01  -1.06E+01  4.835E-09  2.465E-10
+         5  6.5224E-05  4.9467E-06  2143  -4.81E+00  -4.81E+00  4.962E-10  3.201E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      219    DELTAT:   5.0328E+01    TIME:   9.9338E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0496E+00  3.6806E-01  2161  -8.59E+00  -8.96E+00  2.991E-05  1.366E-06
+         2  5.0839E-01  3.3986E-02  2183  -1.09E+01  -1.09E+01  7.035E-07  2.852E-08
+         3  3.5808E-03  4.4115E-04  2203  -1.40E+01  -1.40E+01  5.847E-08  3.303E-09
+         4  2.4181E-03 -1.6557E-04  2183  -1.09E+01  -1.09E+01  4.840E-09  2.457E-10
+         5  6.8555E-05  4.8135E-06  1783  -4.54E+00  -4.54E+00  4.907E-10  3.186E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      220    DELTAT:   5.0328E+01    TIME:   9.9841E+03
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0166E+00  3.7108E-01  2185  -9.81E+00  -1.02E+01  2.989E-05  1.370E-06
+         2  4.8776E-01  3.3731E-02  2183  -1.05E+01  -1.06E+01  7.026E-07  2.855E-08
+         3  3.6843E-03  4.6658E-04  2163  -1.39E+01  -1.39E+01  5.810E-08  3.328E-09
+         4  2.3547E-03 -1.6940E-04  2183  -1.05E+01  -1.05E+01  4.845E-09  2.448E-10
+         5  7.1350E-05  4.6602E-06  2143  -4.29E+00  -4.29E+00  4.853E-10  3.170E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      221    DELTAT:   5.0328E+01    TIME:   1.0034E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9499E+00  3.7667E-01  2185  -9.40E+00  -9.78E+00  2.988E-05  1.374E-06
+         2  4.6667E-01  3.3165E-02  2183  -1.01E+01  -1.02E+01  7.016E-07  2.856E-08
+         3  3.9521E-03  4.8751E-04  2163  -1.37E+01  -1.37E+01  5.767E-08  3.347E-09
+         4  2.2813E-03 -1.7170E-04  2183  -1.01E+01  -1.01E+01  4.849E-09  2.438E-10
+         5  7.3538E-05  4.4911E-06  2143  -4.05E+00  -4.05E+00  4.799E-10  3.152E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      222    DELTAT:   5.0328E+01    TIME:   1.0085E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.8532E+00  3.7943E-01  2185  -8.99E+00  -9.37E+00  2.987E-05  1.379E-06
+         2  4.4570E-01  3.2321E-02  2183  -9.72E+00  -9.75E+00  7.005E-07  2.857E-08
+         3  4.3095E-03  5.0265E-04  2163  -1.35E+01  -1.35E+01  5.720E-08  3.360E-09
+         4  2.2005E-03 -1.7245E-04  2183  -9.72E+00  -9.72E+00  4.851E-09  2.426E-10
+         5  7.5077E-05  4.5291E-06  2139  -7.47E+00  -7.47E+00  4.747E-10  3.134E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      223    DELTAT:   5.0328E+01    TIME:   1.0135E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7308E+00  3.7942E-01  1785  -8.58E+00  -8.96E+00  2.986E-05  1.383E-06
+         2  4.2530E-01  3.1237E-02  2183  -9.31E+00  -9.34E+00  6.994E-07  2.855E-08
+         3  4.6933E-03  5.1075E-04  2203  -1.33E+01  -1.33E+01  5.669E-08  3.366E-09
+         4  2.1148E-03 -1.7168E-04  2183  -9.31E+00  -9.31E+00  4.852E-09  2.413E-10
+         5  7.5952E-05  4.5664E-06  2139  -7.12E+00  -7.12E+00  4.695E-10  3.114E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      224    DELTAT:   5.0328E+01    TIME:   1.0185E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5874E+00  3.8012E-01  2183  -8.93E+00  -9.31E+00  2.985E-05  1.387E-06
+         2  4.0583E-01  2.9958E-02  2183  -8.90E+00  -8.93E+00  6.983E-07  2.852E-08
+         3  5.0602E-03  5.2332E-04  2184  -1.34E+01  -1.34E+01  5.615E-08  3.366E-09
+         4  2.0268E-03 -1.6947E-04  2183  -8.90E+00  -8.90E+00  4.849E-09  2.398E-10
+         5  7.6170E-05  4.5610E-06  2139  -6.78E+00  -6.78E+00  4.644E-10  3.093E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      225    DELTAT:   5.0328E+01    TIME:   1.0236E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.4276E+00  3.7984E-01  2183  -8.52E+00  -8.90E+00  2.985E-05  1.392E-06
+         2  3.8746E-01  2.8749E-02  2186  -1.26E+01  -1.26E+01  6.973E-07  2.847E-08
+         3  5.3831E-03  5.2952E-04  2204  -1.32E+01  -1.32E+01  5.558E-08  3.360E-09
+         4  1.9383E-03 -1.6594E-04  2183  -8.49E+00  -8.49E+00  4.844E-09  2.381E-10
+         5  7.5759E-05  4.5171E-06  2139  -6.44E+00  -6.44E+00  4.594E-10  3.071E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      226    DELTAT:   5.0328E+01    TIME:   1.0286E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.2556E+00  3.7698E-01  2183  -8.12E+00  -8.49E+00  2.985E-05  1.396E-06
+         2  3.7025E-01  2.9902E-02  2186  -1.23E+01  -1.23E+01  6.963E-07  2.841E-08
+         3  5.6477E-03  5.2699E-04  2184  -1.30E+01  -1.30E+01  5.499E-08  3.348E-09
+         4  1.8512E-03 -1.6126E-04  2183  -8.09E+00  -8.09E+00  4.835E-09  2.363E-10
+         5  7.4762E-05  4.4977E-06  2160  -6.07E+00  -6.07E+00  4.545E-10  3.047E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      227    DELTAT:   5.0328E+01    TIME:   1.0336E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0753E+00  3.7176E-01  2183  -7.72E+00  -8.09E+00  2.986E-05  1.401E-06
+         2  3.5412E-01  3.0899E-02  2163  -1.22E+01  -1.23E+01  6.954E-07  2.833E-08
+         3  5.8483E-03  5.1497E-04  2204  -1.27E+01  -1.27E+01  5.438E-08  3.329E-09
+         4  1.7667E-03 -1.5559E-04  2183  -7.69E+00  -7.69E+00  4.822E-09  2.343E-10
+         5  7.3238E-05  4.4440E-06  2140  -5.75E+00  -5.75E+00  4.497E-10  3.021E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      228    DELTAT:   5.0328E+01    TIME:   1.0387E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8902E+00  3.6446E-01  2183  -7.33E+00  -7.69E+00  2.986E-05  1.405E-06
+         2  3.3891E-01  3.1766E-02  2203  -1.19E+01  -1.19E+01  6.945E-07  2.823E-08
+         3  5.9853E-03  4.9310E-04  2184  -1.24E+01  -1.24E+01  5.376E-08  3.305E-09
+         4  1.6854E-03 -1.4912E-04  2183  -7.30E+00  -7.30E+00  4.806E-09  2.320E-10
+         5  7.1258E-05  4.3584E-06  2140  -5.46E+00  -5.46E+00  4.449E-10  2.993E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      229    DELTAT:   5.0328E+01    TIME:   1.0437E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.7029E+00  3.5537E-01  2183  -6.95E+00  -7.30E+00  2.987E-05  1.410E-06
+         2  3.2440E-01  3.2323E-02  2163  -1.16E+01  -1.16E+01  6.938E-07  2.811E-08
+         3  6.0639E-03  4.6144E-04  2184  -1.21E+01  -1.21E+01  5.313E-08  3.274E-09
+         4  1.6075E-03 -1.4203E-04  2183  -6.93E+00  -6.93E+00  4.786E-09  2.296E-10
+         5  6.8903E-05  4.2765E-06  2161  -5.12E+00  -5.12E+00  4.403E-10  2.963E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      230    DELTAT:   5.0328E+01    TIME:   1.0487E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.5155E+00  3.4479E-01  2183  -6.58E+00  -6.93E+00  2.989E-05  1.415E-06
+         2  3.1036E-01  3.3115E-02  2204  -1.18E+01  -1.18E+01  6.932E-07  2.797E-08
+         3  6.0919E-03  4.5102E-04  2205  -1.40E+01  -1.40E+01  5.251E-08  3.238E-09
+         4  1.5330E-03 -1.4336E-04  2204  -1.18E+01  -1.18E+01  4.762E-09  2.270E-10
+         5  6.6258E-05  4.1763E-06  2161  -4.85E+00  -4.85E+00  4.357E-10  2.932E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      231    DELTAT:   5.0328E+01    TIME:   1.0538E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3293E+00  3.4199E-01  2186  -1.06E+01  -1.10E+01  2.990E-05  1.420E-06
+         2  2.9657E-01  3.3577E-02  2184  -1.14E+01  -1.14E+01  6.927E-07  2.781E-08
+         3  6.0787E-03  4.7032E-04  2205  -1.38E+01  -1.38E+01  5.188E-08  3.196E-09
+         4  1.4613E-03 -1.4892E-04  2184  -1.14E+01  -1.14E+01  4.735E-09  2.243E-10
+         5  6.3413E-05 -4.3855E-06  2205  -1.38E+01  -1.38E+01  4.311E-10  2.898E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      232    DELTAT:   5.0328E+01    TIME:   1.0588E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.1449E+00  3.5220E-01  2186  -1.02E+01  -1.06E+01  2.992E-05  1.425E-06
+         2  2.8286E-01  3.3693E-02  2204  -1.10E+01  -1.11E+01  6.922E-07  2.763E-08
+         3  6.0342E-03  4.8331E-04  2205  -1.36E+01  -1.36E+01  5.127E-08  3.149E-09
+         4  1.3918E-03 -1.5310E-04  2204  -1.10E+01  -1.10E+01  4.704E-09  2.213E-10
+         5  6.0450E-05 -4.5937E-06  2205  -1.36E+01  -1.36E+01  4.265E-10  2.863E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      233    DELTAT:   5.0328E+01    TIME:   1.0638E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9629E+00  3.5987E-01  2186  -9.85E+00  -1.02E+01  2.994E-05  1.430E-06
+         2  2.6915E-01  3.3470E-02  2184  -1.07E+01  -1.07E+01  6.919E-07  2.743E-08
+         3  5.9676E-03  4.8866E-04  2205  -1.34E+01  -1.34E+01  5.066E-08  3.097E-09
+         4  1.3238E-03 -1.5577E-04  2184  -1.07E+01  -1.07E+01  4.670E-09  2.181E-10
+         5  5.7447E-05 -4.7505E-06  2205  -1.34E+01  -1.34E+01  4.220E-10  2.826E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      234    DELTAT:   5.0328E+01    TIME:   1.0689E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.7830E+00  3.6622E-01  2163  -9.71E+00  -1.01E+01  2.996E-05  1.435E-06
+         2  2.5539E-01  3.2925E-02  2204  -1.03E+01  -1.03E+01  6.917E-07  2.721E-08
+         3  5.8867E-03  4.8521E-04  2205  -1.32E+01  -1.32E+01  5.007E-08  3.041E-09
+         4  1.2569E-03 -1.5688E-04  2184  -1.03E+01  -1.03E+01  4.633E-09  2.147E-10
+         5  5.4468E-05 -4.8450E-06  2205  -1.32E+01  -1.32E+01  4.176E-10  2.786E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      235    DELTAT:   5.0328E+01    TIME:   1.0739E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6053E+00  3.7053E-01  2163  -9.31E+00  -9.68E+00  2.998E-05  1.440E-06
+         2  2.4160E-01  3.2090E-02  2204  -9.87E+00  -9.90E+00  6.915E-07  2.697E-08
+         3  5.7975E-03  4.7212E-04  2205  -1.29E+01  -1.29E+01  4.949E-08  2.980E-09
+         4  1.1906E-03 -1.5643E-04  2204  -9.87E+00  -9.87E+00  4.592E-09  2.112E-10
+         5  5.1564E-05 -4.8680E-06  2205  -1.29E+01  -1.29E+01  4.131E-10  2.745E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      236    DELTAT:   5.0328E+01    TIME:   1.0789E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.4294E+00  3.7463E-01  2184  -9.49E+00  -9.87E+00  3.000E-05  1.445E-06
+         2  2.2786E-01  3.1004E-02  2204  -9.46E+00  -9.49E+00  6.913E-07  2.671E-08
+         3  5.7039E-03  4.4892E-04  2205  -1.27E+01  -1.27E+01  4.894E-08  2.915E-09
+         4  1.1247E-03 -1.5448E-04  2204  -9.46E+00  -9.46E+00  4.549E-09  2.075E-10
+         5  4.8769E-05 -4.8131E-06  2205  -1.27E+01  -1.27E+01  4.086E-10  2.703E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      237    DELTAT:   5.0328E+01    TIME:   1.0840E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2553E+00  3.7772E-01  2184  -9.09E+00  -9.46E+00  3.003E-05  1.451E-06
+         2  2.1425E-01  3.1644E-02  2205  -1.24E+01  -1.24E+01  6.912E-07  2.643E-08
+         3  5.6082E-03  4.1560E-04  2205  -1.24E+01  -1.24E+01  4.840E-08  2.847E-09
+         4  1.0593E-03 -1.5114E-04  2204  -9.06E+00  -9.06E+00  4.504E-09  2.036E-10
+         5  4.6103E-05 -4.6772E-06  2205  -1.24E+01  -1.24E+01  4.042E-10  2.659E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      238    DELTAT:   5.0328E+01    TIME:   1.0890E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0829E+00  3.7804E-01  2184  -8.68E+00  -9.06E+00  3.005E-05  1.456E-06
+         2  2.0086E-01  3.2647E-02  2205  -1.21E+01  -1.21E+01  6.911E-07  2.614E-08
+         3  5.5109E-03  3.7267E-04  2205  -1.21E+01  -1.21E+01  4.789E-08  2.775E-09
+         4  9.9446E-04 -1.4658E-04  2184  -8.65E+00  -8.65E+00  4.456E-09  1.996E-10
+         5  4.3574E-05 -4.4613E-06  2205  -1.21E+01  -1.21E+01  3.998E-10  2.613E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      239    DELTAT:   5.0328E+01    TIME:   1.0940E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.9123E+00  3.7573E-01  2204  -8.27E+00  -8.65E+00  3.008E-05  1.461E-06
+         2  1.8781E-01  3.3319E-02  2205  -1.17E+01  -1.17E+01  6.909E-07  2.583E-08
+         3  5.4117E-03 -3.2124E-04  2183  -3.93E+00  -3.93E+00  4.740E-08  2.700E-09
+         4  9.3056E-04 -1.4098E-04  2204  -8.25E+00  -8.25E+00  4.406E-09  1.955E-10
+         5  4.1183E-05 -4.1707E-06  2205  -1.17E+01  -1.17E+01  3.954E-10  2.566E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      240    DELTAT:   5.0328E+01    TIME:   1.0991E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.7437E+00  3.7101E-01  2204  -7.88E+00  -8.25E+00  3.010E-05  1.467E-06
+         2  1.7518E-01  3.3642E-02  2205  -1.14E+01  -1.14E+01  6.908E-07  2.551E-08
+         3  5.3095E-03 -3.1855E-04  2183  -3.71E+00  -3.70E+00  4.694E-08  2.623E-09
+         4  8.6792E-04 -1.4366E-04  2205  -1.14E+01  -1.14E+01  4.355E-09  1.913E-10
+         5  3.8921E-05 -3.8147E-06  2205  -1.14E+01  -1.14E+01  3.910E-10  2.518E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      241    DELTAT:   5.0328E+01    TIME:   1.1041E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.5776E+00  3.6416E-01  2204  -7.49E+00  -7.85E+00  3.013E-05  1.473E-06
+         2  1.6304E-01  3.3612E-02  2205  -1.10E+01  -1.10E+01  6.906E-07  2.518E-08
+         3  5.2034E-03 -3.1392E-04  2183  -3.50E+00  -3.50E+00  4.650E-08  2.544E-09
+         4  8.0691E-04 -1.4614E-04  2205  -1.10E+01  -1.10E+01  4.302E-09  1.870E-10
+         5  3.6780E-05 -3.4059E-06  2205  -1.10E+01  -1.10E+01  3.867E-10  2.470E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      242    DELTAT:   5.0328E+01    TIME:   1.1091E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4143E+00  3.5547E-01  2204  -7.11E+00  -7.47E+00  3.016E-05  1.478E-06
+         2  1.5146E-01  3.3242E-02  2205  -1.06E+01  -1.06E+01  6.904E-07  2.483E-08
+         3  5.0921E-03 -3.0888E-04  2163  -6.61E+00  -6.61E+00  4.610E-08  2.463E-09
+         4  7.4787E-04 -1.4707E-04  2205  -1.06E+01  -1.06E+01  4.248E-09  1.826E-10
+         5  3.4750E-05 -2.9590E-06  2205  -1.06E+01  -1.06E+01  3.824E-10  2.420E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      243    DELTAT:   5.0328E+01    TIME:   1.1142E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2542E+00  3.6208E-01  2205  -1.02E+01  -1.06E+01  3.019E-05  1.484E-06
+         2  1.4047E-01  3.2557E-02  2205  -1.02E+01  -1.02E+01  6.901E-07  2.447E-08
+         3  4.9752E-03 -3.3143E-04  2163  -6.26E+00  -6.26E+00  4.572E-08  2.381E-09
+         4  6.9113E-04 -1.4646E-04  2205  -1.02E+01  -1.02E+01  4.193E-09  1.782E-10
+         5  3.2822E-05 -2.4901E-06  2205  -1.02E+01  -1.02E+01  3.781E-10  2.371E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      244    DELTAT:   5.0328E+01    TIME:   1.1192E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0979E+00  3.7007E-01  2205  -9.84E+00  -1.02E+01  3.022E-05  1.490E-06
+         2  1.3010E-01  3.1594E-02  2205  -9.81E+00  -9.84E+00  6.897E-07  2.411E-08
+         3  4.8521E-03 -3.4857E-04  2163  -5.94E+00  -5.94E+00  4.537E-08  2.298E-09
+         4  6.3696E-04 -1.4440E-04  2205  -9.81E+00  -9.81E+00  4.137E-09  1.737E-10
+         5  3.0990E-05  2.0504E-06  2183  -2.95E+00  -2.95E+00  3.739E-10  2.321E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      245    DELTAT:   5.0328E+01    TIME:   1.1242E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.9458E+00  3.7518E-01  2205  -9.43E+00  -9.81E+00  3.025E-05  1.496E-06
+         2  1.2037E-01  3.0398E-02  2205  -9.40E+00  -9.43E+00  6.893E-07  2.374E-08
+         3  4.7230E-03 -3.6072E-04  2163  -5.62E+00  -5.62E+00  4.504E-08  2.214E-09
+         4  5.8555E-04 -1.4099E-04  2205  -9.40E+00  -9.40E+00  4.082E-09  1.699E-10
+         5  2.9249E-05  2.0376E-06  2163  -5.62E+00  -5.62E+00  3.697E-10  2.271E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      246    DELTAT:   5.0328E+01    TIME:   1.1293E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.7982E+00  3.7744E-01  2205  -9.02E+00  -9.40E+00  3.028E-05  1.502E-06
+         2  1.1128E-01  2.9019E-02  2205  -9.00E+00  -9.02E+00  6.887E-07  2.336E-08
+         3  4.5881E-03 -3.6835E-04  2163  -5.32E+00  -5.32E+00  4.475E-08  2.131E-09
+         4  5.3707E-04 -1.3641E-04  2205  -9.00E+00  -9.00E+00  4.026E-09  1.676E-10
+         5  2.7593E-05  2.0352E-06  2203  -5.32E+00  -5.32E+00  3.657E-10  2.221E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      247    DELTAT:   5.0328E+01    TIME:   1.1343E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6557E+00  3.7695E-01  2205  -8.62E+00  -9.00E+00  3.031E-05  1.508E-06
+         2  1.0283E-01  2.7505E-02  2205  -8.59E+00  -8.62E+00  6.881E-07  2.298E-08
+         3  4.4483E-03 -3.7198E-04  2203  -5.04E+00  -5.04E+00  4.448E-08  2.048E-09
+         4  4.9159E-04 -1.3085E-04  2205  -8.59E+00  -8.59E+00  3.971E-09  1.652E-10
+         5  2.6021E-05  2.0107E-06  2163  -5.04E+00  -5.04E+00  3.617E-10  2.171E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      248    DELTAT:   5.0328E+01    TIME:   1.1393E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.5183E+00  3.7390E-01  2205  -8.22E+00  -8.59E+00  3.034E-05  1.514E-06
+         2  9.5019E-02  2.5905E-02  2205  -8.19E+00  -8.22E+00  6.874E-07  2.267E-08
+         3  4.3044E-03 -3.7717E-04  2184  -5.11E+00  -5.11E+00  4.424E-08  1.965E-09
+         4  4.4917E-04 -1.2453E-04  2205  -8.19E+00  -8.19E+00  3.916E-09  1.626E-10
+         5  2.4530E-05  1.9687E-06  2203  -4.77E+00  -4.77E+00  3.578E-10  2.122E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      249    DELTAT:   5.0328E+01    TIME:   1.1444E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.3865E+00  3.6853E-01  2205  -7.82E+00  -8.19E+00  3.037E-05  1.520E-06
+         2  8.7847E-02  2.4261E-02  2205  -7.80E+00  -7.82E+00  6.865E-07  2.313E-08
+         3  4.1574E-03 -3.7915E-04  2184  -4.83E+00  -4.83E+00  4.402E-08  1.884E-09
+         4  4.0983E-04 -1.1765E-04  2205  -7.80E+00  -7.80E+00  3.862E-09  1.601E-10
+         5  2.3119E-05  1.9132E-06  2203  -4.51E+00  -4.51E+00  3.540E-10  2.074E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      250    DELTAT:   5.0328E+01    TIME:   1.1494E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2603E+00  3.6112E-01  2205  -7.44E+00  -7.80E+00  3.041E-05  1.526E-06
+         2  8.1311E-02  2.2611E-02  2205  -7.42E+00  -7.44E+00  6.855E-07  2.355E-08
+         3  4.0086E-03 -3.7772E-04  2184  -4.56E+00  -4.56E+00  4.383E-08  1.803E-09
+         4  3.7354E-04 -1.1042E-04  2205  -7.42E+00  -7.42E+00  3.809E-09  1.575E-10
+         5  2.1785E-05  1.8478E-06  2163  -4.27E+00  -4.27E+00  3.503E-10  2.026E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      251    DELTAT:   5.0328E+01    TIME:   1.1544E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1399E+00  3.5198E-01  2205  -7.06E+00  -7.42E+00  3.044E-05  1.533E-06
+         2  7.5418E-02  2.0985E-02  2205  -7.04E+00  -7.06E+00  6.844E-07  2.393E-08
+         3  3.8593E-03 -3.7338E-04  2204  -4.31E+00  -4.31E+00  4.366E-08  1.725E-09
+         4  3.4028E-04 -1.0301E-04  2205  -7.04E+00  -7.04E+00  3.757E-09  1.549E-10
+         5  2.0528E-05  1.7753E-06  2163  -4.04E+00  -4.04E+00  3.468E-10  1.979E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      252    DELTAT:   5.0328E+01    TIME:   1.1595E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0255E+00  3.4141E-01  2205  -6.70E+00  -7.04E+00  3.047E-05  1.539E-06
+         2  7.0182E-02  1.9407E-02  2205  -6.68E+00  -6.70E+00  6.832E-07  2.428E-08
+         3  3.7107E-03 -3.8015E-04  2205  -6.68E+00  -6.68E+00  4.351E-08  1.693E-09
+         4  3.1000E-04 -9.5583E-05  2205  -6.68E+00  -6.68E+00  3.706E-09  1.523E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      253    DELTAT:   5.5361E+01    TIME:   1.1650E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0987E+00  3.6092E-01  2205  -6.32E+00  -6.68E+00  3.050E-05  1.545E-06
+         2  7.9002E-02  2.1456E-02  2205  -6.30E+00  -6.32E+00  7.514E-07  2.691E-08
+         3  4.6439E-03 -5.1539E-04  2205  -6.30E+00  -6.30E+00  5.246E-08  2.010E-09
+         4  4.1084E-04 -1.2738E-04  2205  -6.30E+00  -6.30E+00  4.877E-09  1.978E-10
+         5  2.8581E-05  2.5073E-06  2163  -3.60E+00  -3.60E+00  4.961E-10  2.767E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      254    DELTAT:   5.5361E+01    TIME:   1.1705E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9755E+00  3.4566E-01  2205  -5.96E+00  -6.30E+00  3.054E-05  1.553E-06
+         2  7.4025E-02  1.9570E-02  2205  -5.94E+00  -5.96E+00  7.496E-07  2.726E-08
+         3  4.4402E-03 -5.3219E-04  2205  -5.94E+00  -5.94E+00  5.231E-08  1.975E-09
+         4  3.7236E-04 -1.1618E-04  2205  -5.94E+00  -5.94E+00  4.808E-09  1.943E-10
+         5  2.6814E-05  2.3862E-06  2204  -3.60E+00  -3.60E+00  4.911E-10  2.697E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      255    DELTAT:   5.5361E+01    TIME:   1.1761E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8605E+00  3.2970E-01  2205  -5.61E+00  -5.94E+00  3.057E-05  1.560E-06
+         2  7.0187E-02  1.7812E-02  2205  -5.59E+00  -5.61E+00  7.476E-07  2.757E-08
+         3  4.2445E-03 -5.4100E-04  2205  -5.59E+00  -5.59E+00  5.219E-08  1.939E-09
+         4  3.3906E-04 -1.0553E-04  2205  -5.59E+00  -5.59E+00  4.742E-09  1.914E-10
+         5  2.5179E-05  2.2767E-06  2184  -3.39E+00  -3.39E+00  4.864E-10  2.629E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      256    DELTAT:   5.5361E+01    TIME:   1.1816E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7538E+00  3.1336E-01  2205  -5.28E+00  -5.59E+00  3.061E-05  1.567E-06
+         2  6.7588E-02  1.6186E-02  2205  -5.26E+00  -5.28E+00  7.454E-07  2.784E-08
+         3  4.0594E-03 -5.4288E-04  2205  -5.26E+00  -5.26E+00  5.209E-08  1.905E-09
+         4  3.1105E-04 -9.5550E-05  2205  -5.26E+00  -5.26E+00  4.678E-09  1.889E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      257    DELTAT:   6.0897E+01    TIME:   1.1877E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.8123E+00  3.2479E-01  2205  -4.94E+00  -5.26E+00  3.064E-05  1.575E-06
+         2  8.0113E-02  1.7611E-02  2205  -4.92E+00  -4.94E+00  8.191E-07  3.073E-08
+         3  5.0713E-03 -6.9694E-04  2205  -4.92E+00  -4.92E+00  6.285E-08  2.307E-09
+         4  4.2058E-04 -1.2453E-04  2205  -4.92E+00  -4.92E+00  6.162E-09  2.468E-10
+         5  3.4994E-05  3.1682E-06  2184  -2.98E+00  -2.98E+00  6.970E-10  3.663E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      258    DELTAT:   6.0897E+01    TIME:   1.1938E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7054E+00  3.0509E-01  2205  -4.61E+00  -4.92E+00  3.068E-05  1.583E-06
+         2  8.0522E-02  1.6769E-02  2206  -1.41E+01  -1.41E+01  8.160E-07  3.098E-08
+         3  4.8523E-03 -6.8379E-04  2205  -4.60E+00  -4.60E+00  6.278E-08  2.354E-09
+         4  3.9474E-04 -1.1111E-04  2205  -4.60E+00  -4.60E+00  6.079E-09  2.457E-10
+         5  3.2865E-05  2.9816E-06  2204  -2.79E+00  -2.79E+00  6.909E-10  3.565E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      259    DELTAT:   6.0897E+01    TIME:   1.1999E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6111E+00  2.8585E-01  2205  -4.31E+00  -4.60E+00  3.072E-05  1.591E-06
+         2  8.3060E-02  1.8540E-02  2206  -1.39E+01  -1.40E+01  8.126E-07  3.119E-08
+         3  4.6624E-03 -6.6472E-04  2205  -4.30E+00  -4.30E+00  6.273E-08  2.397E-09
+         4  3.7965E-04 -9.8989E-05  2205  -4.30E+00  -4.30E+00  6.001E-09  2.447E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+         nsf  (# of seepage faces)               =      0
+
+
+          TIME STEP:      260    DELTAT:   6.6987E+01    TIME:   1.2066E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6770E+00  2.9218E-01  2205  -4.01E+00  -4.30E+00  4.087E-05  1.600E-06
+         2  1.0647E-01  2.4658E-02  2206  -1.37E+01  -1.38E+01  3.063E-06  1.291E-07
+         3  6.0184E-03 -8.4154E-04  2205  -3.99E+00  -3.99E+00  2.449E-07  1.118E-08
+         4  7.2985E-04 -1.5032E-04  2205  -3.99E+00  -3.99E+00  3.363E-08  1.198E-09
+         5  1.1117E-04 -1.0410E-05  2206  -1.37E+01  -1.37E+01  5.707E-09  2.738E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      261    DELTAT:   6.6987E+01    TIME:   1.2133E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5991E+00  2.7071E-01  2205  -3.72E+00  -3.99E+00  3.903E-05  1.609E-06
+         2  1.1520E-01  2.7030E-02  2206  -1.35E+01  -1.36E+01  2.430E-06  9.476E-08
+         3  6.2406E-03 -8.6109E-04  2205  -3.71E+00  -3.71E+00  1.951E-07  8.596E-09
+         4  8.1428E-04 -1.4966E-04  2206  -1.35E+01  -1.35E+01  2.250E-08  8.832E-10
+         5  6.0243E-05 -1.3356E-05  2206  -1.35E+01  -1.35E+01  3.704E-09  1.770E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      262    DELTAT:   6.6987E+01    TIME:   1.2200E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5435E+00  2.5035E-01  2205  -3.46E+00  -3.71E+00  3.773E-05  1.618E-06
+         2  1.2639E-01  2.9288E-02  2206  -1.33E+01  -1.33E+01  2.032E-06  7.146E-08
+         3  6.4527E-03 -8.8545E-04  2205  -3.45E+00  -3.45E+00  1.673E-07  7.641E-09
+         4  8.7132E-04 -1.8253E-04  2206  -1.33E+01  -1.33E+01  1.652E-08  7.096E-10
+         5  5.6055E-05 -1.3582E-05  2206  -1.33E+01  -1.33E+01  2.457E-09  1.166E-10
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      263    DELTAT:   6.6987E+01    TIME:   1.2267E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5129E+00  2.3114E-01  2205  -3.22E+00  -3.45E+00  3.674E-05  1.628E-06
+         2  1.3973E-01  3.1325E-02  2206  -1.31E+01  -1.31E+01  1.772E-06  5.420E-08
+         3  6.5508E-03 -9.0249E-04  2205  -3.21E+00  -3.21E+00  1.501E-07  6.691E-09
+         4  9.3898E-04 -2.1444E-04  2206  -1.31E+01  -1.31E+01  1.349E-08  5.497E-10
+         5  6.1218E-05 -1.1793E-05  2206  -1.31E+01  -1.31E+01  1.710E-09  7.910E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      264    DELTAT:   6.6987E+01    TIME:   1.2334E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5099E+00  2.4853E-01  2206  -1.28E+01  -1.31E+01  3.595E-05  1.637E-06
+         2  1.5483E-01  3.3031E-02  2206  -1.28E+01  -1.28E+01  1.593E-06  4.629E-08
+         3  6.4954E-03 -9.0550E-04  2205  -2.99E+00  -2.99E+00  1.380E-07  5.785E-09
+         4  1.0312E-03 -2.4201E-04  2206  -1.28E+01  -1.28E+01  1.184E-08  4.218E-10
+         5  6.1021E-05 -8.7014E-06  2206  -1.28E+01  -1.28E+01  1.297E-09  5.639E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      265    DELTAT:   6.6987E+01    TIME:   1.2401E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5364E+00  2.7147E-01  2206  -1.25E+01  -1.28E+01  3.527E-05  1.647E-06
+         2  1.7127E-01  3.4308E-02  2206  -1.25E+01  -1.25E+01  1.462E-06  4.840E-08
+         3  6.2862E-03 -8.9219E-04  2205  -2.78E+00  -2.78E+00  1.288E-07  4.952E-09
+         4  1.1424E-03 -2.6290E-04  2206  -1.25E+01  -1.25E+01  1.067E-08  4.216E-10
+         5  5.5479E-05 -4.9992E-06  2584  -1.39E+01  -1.39E+01  1.083E-09  4.647E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      266    DELTAT:   6.6987E+01    TIME:   1.2468E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.5932E+00  2.9342E-01  2206  -1.22E+01  -1.25E+01  3.468E-05  1.657E-06
+         2  1.8859E-01  3.5079E-02  2206  -1.21E+01  -1.22E+01  1.359E-06  4.981E-08
+         3  5.9471E-03 -8.6331E-04  2205  -2.60E+00  -2.60E+00  1.214E-07  4.503E-09
+         4  1.2601E-03 -2.7584E-04  2206  -1.21E+01  -1.21E+01  9.656E-09  4.288E-10
+         5  4.7078E-05  4.8834E-06  2205  -2.60E+00  -2.60E+00  9.663E-10  4.269E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      267    DELTAT:   6.6987E+01    TIME:   1.2535E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.6793E+00  3.1373E-01  2206  -1.18E+01  -1.21E+01  3.415E-05  1.667E-06
+         2  2.0635E-01  3.5301E-02  2206  -1.18E+01  -1.18E+01  1.274E-06  5.050E-08
+         3  5.5175E-03 -8.2144E-04  2205  -2.43E+00  -2.43E+00  1.149E-07  4.578E-09
+         4  1.3724E-03 -2.8052E-04  2206  -1.18E+01  -1.18E+01  8.707E-09  4.124E-10
+         5  3.8630E-05  5.0396E-06  2205  -2.43E+00  -2.43E+00  8.844E-10  3.982E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      268    DELTAT:   6.6987E+01    TIME:   1.2602E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.7924E+00  3.3176E-01  2206  -1.15E+01  -1.18E+01  3.366E-05  1.677E-06
+         2  2.2415E-01  3.4965E-02  2206  -1.14E+01  -1.15E+01  1.200E-06  5.053E-08
+         3  5.0477E-03 -7.6999E-04  2205  -2.27E+00  -2.27E+00  1.090E-07  4.585E-09
+         4  1.4711E-03 -2.7744E-04  2206  -1.14E+01  -1.14E+01  7.821E-09  3.895E-10
+         5  3.3098E-05  5.6264E-06  2206  -1.14E+01  -1.14E+01  8.109E-10  3.583E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      269    DELTAT:   6.6987E+01    TIME:   1.2669E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  1.9292E+00  3.4700E-01  2206  -1.11E+01  -1.14E+01  3.321E-05  1.687E-06
+         2  2.4160E-01  3.4100E-02  2206  -1.10E+01  -1.11E+01  1.132E-06  4.999E-08
+         3  4.5975E-03 -7.1246E-04  2205  -2.13E+00  -2.13E+00  1.034E-07  4.533E-09
+         4  1.5515E-03 -2.6763E-04  2206  -1.10E+01  -1.10E+01  7.014E-09  3.612E-10
+         5  3.2654E-05  8.0599E-06  2206  -1.10E+01  -1.10E+01  7.380E-10  3.156E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      270    DELTAT:   6.6987E+01    TIME:   1.2736E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.0861E+00  3.5905E-01  2206  -1.07E+01  -1.10E+01  3.279E-05  1.697E-06
+         2  2.5842E-01  3.2766E-02  2206  -1.07E+01  -1.07E+01  1.069E-06  4.898E-08
+         3  4.2335E-03 -6.5200E-04  2205  -2.00E+00  -2.00E+00  9.796E-08  4.431E-09
+         4  1.6115E-03 -2.5246E-04  2206  -1.07E+01  -1.07E+01  6.295E-09  3.285E-10
+         5  3.6694E-05  9.7987E-06  2206  -1.07E+01  -1.07E+01  6.650E-10  2.872E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      271    DELTAT:   6.6987E+01    TIME:   1.2803E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2594E+00  3.6765E-01  2206  -1.03E+01  -1.07E+01  3.239E-05  1.707E-06
+         2  2.7433E-01  3.1043E-02  2206  -1.03E+01  -1.03E+01  1.010E-06  4.761E-08
+         3  4.0194E-03 -7.7879E-04  2206  -1.03E+01  -1.03E+01  9.253E-08  4.289E-09
+         4  1.6506E-03 -2.3344E-04  2206  -1.03E+01  -1.03E+01  5.666E-09  2.946E-10
+         5  4.2789E-05  1.0877E-05  2206  -1.03E+01  -1.03E+01  5.938E-10  2.573E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      272    DELTAT:   6.6987E+01    TIME:   1.2870E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.4456E+00  3.7274E-01  2206  -9.88E+00  -1.03E+01  3.202E-05  1.717E-06
+         2  2.8912E-01  2.9029E-02  2206  -9.85E+00  -9.88E+00  9.541E-07  4.595E-08
+         3  3.9977E-03 -8.8150E-04  2206  -9.85E+00  -9.85E+00  8.712E-08  4.118E-09
+         4  1.6700E-03 -2.1202E-04  2206  -9.85E+00  -9.85E+00  5.120E-09  2.615E-10
+         5  4.9061E-05  1.1375E-05  2206  -9.85E+00  -9.85E+00  5.261E-10  2.299E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      273    DELTAT:   6.6987E+01    TIME:   1.2937E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.6415E+00  3.7438E-01  2206  -9.48E+00  -9.85E+00  3.166E-05  1.727E-06
+         2  3.0263E-01  2.8570E-02  2584  -1.19E+01  -1.19E+01  9.019E-07  4.411E-08
+         3  4.1709E-03 -9.5738E-04  2206  -9.45E+00  -9.45E+00  8.176E-08  3.926E-09
+         4  1.6711E-03 -1.8950E-04  2206  -9.45E+00  -9.45E+00  4.646E-09  2.305E-10
+         5  5.4575E-05  1.1396E-05  2206  -9.45E+00  -9.45E+00  4.634E-10  2.047E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      274    DELTAT:   6.6987E+01    TIME:   1.3004E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.8443E+00  3.7280E-01  2206  -9.08E+00  -9.45E+00  3.133E-05  1.738E-06
+         2  3.1470E-01  2.7923E-02  2224  -1.16E+01  -1.16E+01  8.532E-07  4.215E-08
+         3  4.5045E-03 -1.0073E-03  2206  -9.06E+00  -9.06E+00  7.648E-08  3.720E-09
+         4  1.6561E-03 -1.6753E-04  2584  -1.16E+01  -1.16E+01  4.234E-09  2.020E-10
+         5  5.8957E-05  1.1051E-05  2206  -9.06E+00  -9.06E+00  4.062E-10  1.810E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      275    DELTAT:   6.6987E+01    TIME:   1.3071E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.0514E+00  3.6828E-01  2206  -8.69E+00  -9.06E+00  3.101E-05  1.748E-06
+         2  3.2516E-01  2.6957E-02  2584  -1.12E+01  -1.12E+01  8.080E-07  4.013E-08
+         3  4.9486E-03 -1.0333E-03  2206  -8.67E+00  -8.67E+00  7.131E-08  3.508E-09
+         4  1.6269E-03 -1.5602E-04  2224  -1.12E+01  -1.12E+01  3.873E-09  1.765E-10
+         5  6.2119E-05  1.0446E-05  2206  -8.67E+00  -8.67E+00  3.550E-10  1.613E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      276    DELTAT:   6.6987E+01    TIME:   1.3138E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.2602E+00  3.6123E-01  2206  -8.31E+00  -8.67E+00  3.070E-05  1.759E-06
+         2  3.3387E-01  2.6040E-02  2605  -1.19E+01  -1.19E+01  7.661E-07  3.809E-08
+         3  5.4575E-03 -1.0385E-03  2206  -8.29E+00  -8.29E+00  6.631E-08  3.294E-09
+         4  1.5856E-03 -1.4341E-04  2224  -1.09E+01  -1.09E+01  3.553E-09  1.546E-10
+         5  6.4112E-05  9.6720E-06  2206  -8.29E+00  -8.29E+00  3.095E-10  1.448E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      277    DELTAT:   6.6987E+01    TIME:   1.3205E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.4685E+00  3.5205E-01  2206  -7.94E+00  -8.29E+00  3.041E-05  1.769E-06
+         2  3.4068E-01  2.5333E-02  2225  -1.15E+01  -1.16E+01  7.275E-07  3.607E-08
+         3  5.9962E-03 -1.0263E-03  2206  -7.92E+00  -7.92E+00  6.150E-08  3.082E-09
+         4  1.5339E-03 -1.3184E-04  2605  -1.15E+01  -1.15E+01  3.267E-09  1.360E-10
+         5  6.5053E-05  8.8060E-06  2206  -7.92E+00  -7.92E+00  2.694E-10  1.292E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      278    DELTAT:   6.6987E+01    TIME:   1.3272E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.6740E+00  3.4116E-01  2206  -7.58E+00  -7.92E+00  3.013E-05  1.779E-06
+         2  3.4543E-01  2.4380E-02  2605  -1.12E+01  -1.12E+01  6.922E-07  3.409E-08
+         3  6.5396E-03 -1.0001E-03  2206  -7.56E+00  -7.56E+00  5.690E-08  2.875E-09
+         4  1.4736E-03 -1.2215E-04  2605  -1.12E+01  -1.12E+01  3.010E-09  1.195E-10
+         5  6.5082E-05  7.9071E-06  2206  -7.56E+00  -7.56E+00  2.344E-10  1.147E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      279    DELTAT:   6.6987E+01    TIME:   1.3339E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  3.8744E+00  3.3594E-01  2224  -9.82E+00  -1.02E+01  2.987E-05  1.790E-06
+         2  3.4801E-01  2.3226E-02  2605  -1.09E+01  -1.09E+01  6.599E-07  3.218E-08
+         3  7.0698E-03 -9.6320E-04  2206  -7.22E+00  -7.22E+00  5.255E-08  2.675E-09
+         4  1.4062E-03 -1.1199E-04  2225  -1.09E+01  -1.09E+01  2.776E-09  1.051E-10
+         5  6.4338E-05  7.0189E-06  2206  -7.22E+00  -7.22E+00  2.040E-10  1.021E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      280    DELTAT:   6.6987E+01    TIME:   1.3406E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.0672E+00  3.3498E-01  2224  -9.46E+00  -9.80E+00  2.962E-05  1.800E-06
+         2  3.4832E-01  2.1920E-02  2605  -1.05E+01  -1.06E+01  6.303E-07  3.034E-08
+         3  7.5728E-03 -9.1868E-04  2206  -6.89E+00  -6.89E+00  4.844E-08  2.484E-09
+         4  1.3330E-03 -1.0168E-04  2225  -1.05E+01  -1.05E+01  2.563E-09  9.543E-11
+         5  6.2953E-05  6.2635E-06  2224  -9.44E+00  -9.44E+00  1.776E-10  9.166E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      281    DELTAT:   6.6987E+01    TIME:   1.3472E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2501E+00  3.3189E-01  2224  -9.11E+00  -9.44E+00  2.938E-05  1.811E-06
+         2  3.4634E-01  2.0509E-02  2605  -1.02E+01  -1.02E+01  6.033E-07  2.858E-08
+         3  8.0373E-03 -8.6908E-04  2206  -6.58E+00  -6.58E+00  4.458E-08  2.302E-09
+         4  1.2554E-03 -9.1492E-05  2225  -1.02E+01  -1.02E+01  2.367E-09  9.185E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      282    DELTAT:   7.3686E+01    TIME:   1.3546E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.8531E+00  3.5830E-01  2584  -8.74E+00  -9.09E+00  2.916E-05  1.822E-06
+         2  4.1287E-01  2.2880E-02  2605  -9.83E+00  -9.85E+00  6.350E-07  2.955E-08
+         3  1.1152E-02 -1.0675E-03  2206  -6.26E+00  -6.26E+00  4.931E-08  2.562E-09
+         4  1.7072E-03 -1.1810E-04  2225  -9.83E+00  -9.83E+00  2.872E-09  1.150E-10
+         5  9.2658E-05  8.2440E-06  2584  -8.72E+00  -8.72E+00  1.947E-10  1.062E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      283    DELTAT:   7.3686E+01    TIME:   1.3620E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.0388E+00  3.5189E-01  2225  -9.47E+00  -9.83E+00  2.893E-05  1.833E-06
+         2  4.0397E-01  2.1495E-02  2602  -1.23E+01  -1.24E+01  6.077E-07  2.765E-08
+         3  1.1667E-02 -1.0343E-03  2224  -8.35E+00  -8.35E+00  4.491E-08  2.348E-09
+         4  1.5744E-03 -1.0328E-04  2225  -9.45E+00  -9.45E+00  2.631E-09  1.089E-10
+         5  8.8007E-05  7.3625E-06  2224  -8.35E+00  -8.35E+00  1.681E-10  9.444E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      284    DELTAT:   7.3686E+01    TIME:   1.3694E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.2023E+00  3.4806E-01  2605  -9.11E+00  -9.45E+00  2.871E-05  1.845E-06
+         2  3.9219E-01  2.0994E-02  2602  -1.21E+01  -1.21E+01  5.828E-07  2.587E-08
+         3  1.2081E-02 -9.9397E-04  2224  -8.00E+00  -8.00E+00  4.086E-08  2.149E-09
+         4  1.4410E-03 -8.9598E-05  2605  -9.09E+00  -9.09E+00  2.409E-09  1.026E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      285    DELTAT:   8.1054E+01    TIME:   1.3775E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.8616E+00  3.7492E-01  2605  -8.71E+00  -9.09E+00  2.850E-05  1.856E-06
+         2  4.5542E-01  2.4477E-02  2602  -1.17E+01  -1.18E+01  6.143E-07  2.658E-08
+         3  1.6331E-02 -1.2393E-03  2224  -7.62E+00  -7.62E+00  4.470E-08  2.362E-09
+         4  1.8995E-03 -1.1147E-04  2605  -8.69E+00  -8.69E+00  2.897E-09  1.261E-10
+         5  1.2214E-04  9.0413E-06  2225  -8.69E+00  -8.69E+00  1.819E-10  1.064E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      286    DELTAT:   8.1054E+01    TIME:   1.3856E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9938E+00  3.6541E-01  2605  -8.33E+00  -8.69E+00  2.830E-05  1.869E-06
+         2  4.3335E-01  2.3345E-02  2602  -1.14E+01  -1.14E+01  5.889E-07  2.472E-08
+         3  1.6600E-02 -1.1676E-03  2605  -8.31E+00  -8.31E+00  4.027E-08  2.136E-09
+         4  1.6942E-03 -1.0020E-04  2602  -1.14E+01  -1.14E+01  2.626E-09  1.171E-10
+         5  1.1241E-04  7.9888E-06  2225  -8.31E+00  -8.31E+00  1.565E-10  9.316E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      287    DELTAT:   8.1054E+01    TIME:   1.3937E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0901E+00  3.5408E-01  2605  -7.96E+00  -8.31E+00  2.810E-05  1.882E-06
+         2  4.0906E-01  2.2557E-02  2626  -1.23E+01  -1.23E+01  5.653E-07  2.299E-08
+         3  1.6699E-02 -1.1100E-03  2225  -7.94E+00  -7.94E+00  3.629E-08  1.929E-09
+         4  1.4986E-03 -9.0916E-05  2626  -1.23E+01  -1.23E+01  2.377E-09  1.083E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      288    DELTAT:   8.9160E+01    TIME:   1.4026E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7460E+00  3.7390E-01  2605  -7.57E+00  -7.94E+00  2.793E-05  1.894E-06
+         2  4.6126E-01  2.6503E-02  2626  -1.20E+01  -1.20E+01  5.962E-07  2.349E-08
+         3  2.1891E-02 -1.3689E-03  2605  -7.55E+00  -7.55E+00  3.939E-08  2.093E-09
+         4  1.9058E-03 -1.2234E-04  2626  -1.20E+01  -1.20E+01  2.824E-09  1.309E-10
+         5  1.4628E-04  9.5331E-06  2605  -7.55E+00  -7.55E+00  1.688E-10  1.022E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      289    DELTAT:   8.9160E+01    TIME:   1.4115E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7714E+00  3.5731E-01  2605  -7.20E+00  -7.55E+00  2.775E-05  1.908E-06
+         2  4.2604E-01  2.5464E-02  2626  -1.17E+01  -1.17E+01  5.715E-07  2.173E-08
+         3  2.1562E-02 -1.2735E-03  2605  -7.18E+00  -7.18E+00  3.524E-08  1.865E-09
+         4  1.6366E-03 -1.1152E-04  2226  -1.17E+01  -1.17E+01  2.525E-09  1.193E-10
+         5  1.3007E-04  8.1350E-06  2605  -7.18E+00  -7.18E+00  1.453E-10  8.843E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      290    DELTAT:   8.9160E+01    TIME:   1.4204E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7535E+00  3.4734E-01  2602  -1.00E+01  -1.04E+01  2.758E-05  1.922E-06
+         2  3.9088E-01  2.4209E-02  2226  -1.13E+01  -1.14E+01  5.484E-07  2.011E-08
+         3  2.1037E-02 -1.1773E-03  2225  -6.83E+00  -6.83E+00  3.159E-08  1.659E-09
+         4  1.3939E-03 -1.0070E-04  2226  -1.13E+01  -1.13E+01  2.253E-09  1.084E-10
+         5  1.1474E-04  6.9058E-06  2225  -6.83E+00  -6.83E+00  1.257E-10  7.661E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      291    DELTAT:   8.9160E+01    TIME:   1.4293E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.6962E+00  3.4509E-01  2602  -9.65E+00  -9.99E+00  2.743E-05  1.936E-06
+         2  3.5665E-01  2.2792E-02  2626  -1.10E+01  -1.10E+01  5.267E-07  1.863E-08
+         3  2.0350E-02 -1.0828E-03  2225  -6.50E+00  -6.50E+00  2.841E-08  1.473E-09
+         4  1.1786E-03 -9.0124E-05  2626  -1.10E+01  -1.10E+01  2.008E-09  9.813E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      292    DELTAT:   9.8076E+01    TIME:   1.4391E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.2397E+00  3.7334E-01  2602  -9.26E+00  -9.63E+00  2.730E-05  1.950E-06
+         2  3.8943E-01  2.5941E-02  2624  -1.12E+01  -1.12E+01  5.555E-07  2.019E-08
+         3  2.5648E-02 -1.3238E-03  2602  -9.24E+00  -9.24E+00  3.088E-08  1.571E-09
+         4  1.4355E-03 -1.1598E-04  2624  -1.12E+01  -1.12E+01  2.351E-09  1.165E-10
+         5  1.3761E-04  8.2521E-06  2602  -9.24E+00  -9.24E+00  1.368E-10  8.258E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      293    DELTAT:   9.8076E+01    TIME:   1.4490E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0893E+00  3.6539E-01  2602  -8.87E+00  -9.24E+00  2.716E-05  1.964E-06
+         2  3.4914E-01  2.4184E-02  2624  -1.08E+01  -1.08E+01  5.322E-07  2.011E-08
+         3  2.4327E-02 -1.2628E-03  2602  -8.86E+00  -8.85E+00  2.775E-08  1.373E-09
+         4  1.1788E-03 -1.0216E-04  2624  -1.08E+01  -1.08E+01  2.066E-09  1.039E-10
+         5  1.1740E-04  7.1557E-06  2602  -8.86E+00  -8.86E+00  1.182E-10  7.092E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      294    DELTAT:   9.8076E+01    TIME:   1.4588E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9080E+00  3.5770E-01  2626  -9.88E+00  -1.02E+01  2.704E-05  1.979E-06
+         2  3.1234E-01  2.2341E-02  2624  -1.04E+01  -1.05E+01  5.103E-07  2.003E-08
+         3  2.2923E-02 -1.1946E-03  2602  -8.49E+00  -8.49E+00  2.507E-08  1.196E-09
+         4  9.6349E-04 -8.9218E-05  2624  -1.04E+01  -1.04E+01  1.813E-09  9.245E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      295    DELTAT:   1.0788E+02    TIME:   1.4695E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3449E+00  3.8859E-01  2626  -9.47E+00  -9.86E+00  2.693E-05  1.994E-06
+         2  3.3557E-01  2.4594E-02  2624  -1.00E+01  -1.01E+01  5.375E-07  2.197E-08
+         3  2.8143E-02 -1.4687E-03  2602  -8.09E+00  -8.09E+00  2.745E-08  1.253E-09
+         4  1.1410E-03 -1.1172E-04  2624  -1.00E+01  -1.00E+01  2.093E-09  1.080E-10
+         5  1.3226E-04  8.4652E-06  2226  -9.45E+00  -9.45E+00  1.278E-10  7.523E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      296    DELTAT:   1.0788E+02    TIME:   1.4803E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0751E+00  3.8172E-01  2626  -9.07E+00  -9.45E+00  2.682E-05  2.010E-06
+         2  2.9692E-01  2.2146E-02  2624  -9.65E+00  -9.67E+00  5.143E-07  2.186E-08
+         3  2.6055E-02 -1.3610E-03  2602  -7.72E+00  -7.72E+00  2.491E-08  1.071E-09
+         4  9.1210E-04 -9.4629E-05  2624  -9.65E+00  -9.65E+00  1.810E-09  9.517E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      297    DELTAT:   1.1867E+02    TIME:   1.4922E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.4398E+00  4.0796E-01  2226  -8.64E+00  -9.05E+00  2.673E-05  2.025E-06
+         2  3.1646E-01  2.5172E-02  2627  -1.28E+01  -1.28E+01  5.408E-07  2.397E-08
+         3  3.1422E-02 -1.6484E-03  2603  -8.37E+00  -8.37E+00  2.741E-08  1.099E-09
+         4  1.0644E-03 -1.1481E-04  2624  -9.23E+00  -9.23E+00  2.062E-09  1.115E-10
+         5  1.4192E-04  1.0130E-05  2226  -8.62E+00  -8.62E+00  1.356E-10  7.822E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      298    DELTAT:   1.1867E+02    TIME:   1.5041E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.0901E+00  3.9415E-01  2226  -8.23E+00  -8.62E+00  2.663E-05  2.042E-06
+         2  2.7827E-01  2.4651E-02  2627  -1.25E+01  -1.26E+01  5.166E-07  2.382E-08
+         3  2.8620E-02 -1.5292E-03  2626  -8.21E+00  -8.21E+00  2.505E-08  1.092E-09
+         4  8.4221E-04 -9.4673E-05  2247  -1.25E+01  -1.25E+01  1.758E-09  9.821E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      299    DELTAT:   1.3054E+02    TIME:   1.5171E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  7.3815E+00  4.1866E-01  2624  -8.39E+00  -8.81E+00  2.654E-05  2.059E-06
+         2  2.9543E-01  2.8828E-02  2604  -1.23E+01  -1.23E+01  5.425E-07  2.609E-08
+         3  3.3967E-02 -1.8478E-03  2226  -7.78E+00  -7.78E+00  2.775E-08  1.350E-09
+         4  9.8269E-04 -1.2410E-04  2627  -1.22E+01  -1.22E+01  1.979E-09  1.135E-10
+         5  1.4568E-04  1.1460E-05  2626  -7.78E+00  -7.78E+00  1.408E-10  7.972E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      300    DELTAT:   1.3054E+02    TIME:   1.5302E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.9685E+00  4.0205E-01  2624  -7.97E+00  -8.37E+00  2.646E-05  2.077E-06
+         2  2.5883E-01  2.7531E-02  2604  -1.19E+01  -1.20E+01  5.176E-07  2.590E-08
+         3  3.0494E-02 -1.6956E-03  2624  -7.95E+00  -7.95E+00  2.555E-08  1.374E-09
+         4  7.8340E-04 -1.1091E-04  2645  -1.24E+01  -1.24E+01  1.665E-09  9.910E-11
+         5  1.1541E-04  9.5205E-06  2626  -7.37E+00  -7.37E+00  1.181E-10  6.658E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      301    DELTAT:   1.3054E+02    TIME:   1.5432E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.5706E+00  3.8388E-01  2624  -7.57E+00  -7.96E+00  2.638E-05  2.094E-06
+         2  2.2761E-01  2.6381E-02  2645  -1.21E+01  -1.21E+01  4.947E-07  2.575E-08
+         3  2.7343E-02 -1.5540E-03  2624  -7.56E+00  -7.56E+00  2.369E-08  1.397E-09
+         4  6.3704E-04 -9.9496E-05  2645  -1.21E+01  -1.21E+01  1.404E-09  8.701E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      302    DELTAT:   1.4359E+02    TIME:   1.5576E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.7781E+00  3.9935E-01  2624  -7.16E+00  -7.56E+00  2.631E-05  2.111E-06
+         2  2.4150E-01  3.0217E-02  2625  -1.17E+01  -1.17E+01  5.202E-07  2.832E-08
+         3  3.2003E-02 -1.8487E-03  2624  -7.14E+00  -7.14E+00  2.654E-08  1.723E-09
+         4  7.6566E-04 -1.2781E-04  2645  -1.17E+01  -1.17E+01  1.571E-09  1.002E-10
+         5  1.1503E-04  1.0134E-05  2626  -6.59E+00  -6.59E+00  1.202E-10  6.690E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      303    DELTAT:   1.4359E+02    TIME:   1.5719E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.3460E+00  3.7584E-01  2624  -6.77E+00  -7.14E+00  2.624E-05  2.130E-06
+         2  2.1072E-01  2.8237E-02  2645  -1.13E+01  -1.13E+01  4.970E-07  2.824E-08
+         3  2.8379E-02 -1.6623E-03  2624  -6.76E+00  -6.75E+00  2.470E-08  1.751E-09
+         4  6.3342E-04 -1.1081E-04  2645  -1.13E+01  -1.13E+01  1.315E-09  8.679E-11
+         5  9.0142E-05  8.1827E-06  2626  -6.22E+00  -6.22E+00  9.953E-11  5.544E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      304    DELTAT:   1.4359E+02    TIME:   1.5863E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.9417E+00  3.7042E-01  2247  -1.04E+01  -1.07E+01  2.618E-05  2.147E-06
+         2  1.8397E-01  2.6091E-02  2625  -1.09E+01  -1.10E+01  4.758E-07  2.814E-08
+         3  2.5179E-02 -1.4893E-03  2624  -6.39E+00  -6.39E+00  2.308E-08  1.777E-09
+         4  5.3273E-04 -9.4988E-05  2645  -1.09E+01  -1.09E+01  1.108E-09  7.509E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      305    DELTAT:   1.5795E+02    TIME:   1.6021E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  6.0914E+00  4.0434E-01  2247  -9.94E+00  -1.03E+01  2.613E-05  2.164E-06
+         2  1.9317E-01  2.8671E-02  2645  -1.05E+01  -1.05E+01  5.016E-07  3.091E-08
+         3  2.9195E-02 -1.7901E-03  2644  -9.98E+00  -9.98E+00  2.598E-08  2.188E-09
+         4  6.4990E-04 -1.1639E-04  2625  -1.05E+01  -1.05E+01  1.245E-09  8.879E-11
+         5  8.9008E-05  9.2238E-06  2627  -9.92E+00  -9.92E+00  9.947E-11  5.486E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      306    DELTAT:   1.5795E+02    TIME:   1.6179E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.6694E+00  3.9869E-01  2247  -9.52E+00  -9.92E+00  2.607E-05  2.183E-06
+         2  1.6619E-01  2.5712E-02  2645  -1.01E+01  -1.01E+01  4.803E-07  3.076E-08
+         3  2.5660E-02 -1.6956E-03  2604  -9.56E+00  -9.56E+00  2.426E-08  2.217E-09
+         4  5.4924E-04 -9.5971E-05  2625  -1.01E+01  -1.01E+01  1.052E-09  9.250E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      307    DELTAT:   1.7375E+02    TIME:   1.6353E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.7786E+00  4.2760E-01  2604  -9.13E+00  -9.56E+00  2.602E-05  2.200E-06
+         2  1.7172E-01  3.0058E-02  2646  -1.25E+01  -1.25E+01  5.068E-07  3.375E-08
+         3  2.9470E-02 -2.0842E-03  2604  -9.11E+00  -9.11E+00  2.726E-08  2.727E-09
+         4  6.6601E-04 -1.2120E-04  2646  -1.25E+01  -1.25E+01  1.191E-09  1.286E-10
+         5  8.6469E-05  1.0593E-05  2247  -9.05E+00  -9.05E+00  9.770E-11  6.125E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      308    DELTAT:   1.7375E+02    TIME:   1.6526E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.3468E+00  4.1761E-01  2645  -9.23E+00  -9.65E+00  2.597E-05  2.218E-06
+         2  1.4517E-01  2.8790E-02  2646  -1.21E+01  -1.21E+01  4.858E-07  3.353E-08
+         3  2.5664E-02 -1.9248E-03  2604  -8.68E+00  -8.68E+00  2.539E-08  2.759E-09
+         4  5.6440E-04 -1.0699E-04  2646  -1.21E+01  -1.21E+01  1.021E-09  1.338E-10
+         5  6.6940E-05  8.8259E-06  2627  -8.62E+00  -8.62E+00  7.957E-11  6.554E-12
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      309    DELTAT:   1.7375E+02    TIME:   1.6700E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.9511E+00  4.0612E-01  2645  -8.80E+00  -9.21E+00  2.592E-05  2.235E-06
+         2  1.2259E-01  2.7230E-02  2646  -1.18E+01  -1.18E+01  4.668E-07  3.329E-08
+         3  2.2389E-02 -1.7645E-03  2644  -8.26E+00  -8.26E+00  2.370E-08  2.787E-09
+         4  4.8365E-04 -9.3298E-05  2646  -1.18E+01  -1.18E+01  8.907E-10  1.389E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      310    DELTAT:   1.9112E+02    TIME:   1.6891E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  5.0219E+00  4.2950E-01  2645  -8.36E+00  -8.79E+00  2.588E-05  2.252E-06
+         2  1.2446E-01  3.0628E-02  2646  -1.14E+01  -1.14E+01  4.945E-07  3.646E-08
+         3  2.5533E-02 -2.1163E-03  2645  -8.34E+00  -8.34E+00  2.658E-08  3.416E-09
+         4  5.8890E-04 -1.1630E-04  2646  -1.14E+01  -1.14E+01  1.043E-09  1.924E-10
+         5  6.4799E-05  9.4343E-06  2247  -7.77E+00  -7.77E+00  7.916E-11  1.094E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      311    DELTAT:   1.9112E+02    TIME:   1.7082E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6235E+00  4.1041E-01  2645  -7.93E+00  -8.34E+00  2.584E-05  2.269E-06
+         2  1.0339E-01  2.8083E-02  2646  -1.10E+01  -1.10E+01  4.759E-07  3.613E-08
+         3  2.2074E-02 -1.9222E-03  2625  -7.91E+00  -7.91E+00  2.472E-08  3.443E-09
+         4  5.0704E-04 -9.7489E-05  2646  -1.10E+01  -1.10E+01  9.321E-10  1.994E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      312    DELTAT:   2.1023E+02    TIME:   1.7293E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.6635E+00  4.2686E-01  2645  -7.48E+00  -7.91E+00  2.580E-05  2.284E-06
+         2  1.0350E-01  3.0589E-02  2646  -1.06E+01  -1.06E+01  5.052E-07  3.951E-08
+         3  2.4941E-02 -2.2653E-03  2645  -7.47E+00  -7.47E+00  2.762E-08  4.212E-09
+         4  6.1756E-04 -1.1663E-04  2646  -1.06E+01  -1.06E+01  1.116E-09  2.757E-10
+         5  6.1563E-05  9.8408E-06  2645  -7.47E+00  -7.47E+00  8.125E-11  1.820E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      313    DELTAT:   2.1023E+02    TIME:   1.7503E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2698E+00  4.0748E-01  2646  -1.01E+01  -1.06E+01  2.576E-05  2.300E-06
+         2  8.4864E-02  2.7154E-02  2646  -1.01E+01  -1.01E+01  4.872E-07  3.906E-08
+         3  2.1372E-02 -2.0148E-03  2625  -7.05E+00  -7.05E+00  2.559E-08  4.234E-09
+         4  5.3445E-04 -9.3454E-05  2646  -1.01E+01  -1.01E+01  1.023E-09  2.850E-10
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      314    DELTAT:   2.3126E+02    TIME:   1.7734E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  4.2842E+00  4.4170E-01  2646  -9.68E+00  -1.01E+01  2.572E-05  2.315E-06
+         2  8.4301E-02  2.8635E-02  2646  -9.65E+00  -9.68E+00  5.184E-07  4.264E-08
+         3  2.3934E-02 -2.3750E-03  2646  -9.65E+00  -9.65E+00  2.852E-08  5.168E-09
+         4  6.5210E-04 -1.0685E-04  2646  -9.66E+00  -9.65E+00  1.254E-09  3.932E-10
+         5  5.7844E-05  1.1017E-05  2646  -9.66E+00  -9.66E+00  9.056E-11  3.017E-11
+     CONVERGENCE ACHIEVED IN    5 ITERATIONS
+
+
+          TIME STEP:      315    DELTAT:   1.3290E+02    TIME:   1.7867E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.2980E+00  2.5300E-01  2646  -9.40E+00  -9.66E+00  2.569E-05  2.330E-06
+         2  2.3092E-02  8.4734E-03  2646  -9.39E+00  -9.40E+00  2.873E-07  2.369E-08
+         3  4.2460E-03 -4.4989E-04  2646  -9.39E+00  -9.39E+00  9.012E-09  1.669E-09
+         4  7.5982E-05 -9.2580E-06  2646  -9.39E+00  -9.39E+00  2.359E-10  7.507E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+
+          TIME STEP:      316    DELTAT:   1.3290E+02    TIME:   1.8000E+04
+         ******************************************************************
+
+
+                         NONLINEAR CONVERGENCE BEHAVIOR 
+     iter- convergence error norms  node    PNEW at    POLD at  residual error norms
+     ation         PL2      PIKMAX IKMAX      IKMAX      IKMAX        FL2       FINF
+         1  2.1797E+00  2.4912E-01  2646  -9.14E+00  -9.39E+00  2.567E-05  2.337E-06
+         2  2.0610E-02  7.7380E-03  2646  -9.14E+00  -9.14E+00  2.820E-07  2.348E-08
+         3  3.8653E-03 -4.2997E-04  2646  -9.14E+00  -9.14E+00  8.610E-09  1.670E-09
+         4  6.9887E-05  8.8964E-06  6615  -8.35E+00  -8.35E+00  2.280E-10  7.633E-11
+     CONVERGENCE ACHIEVED IN    4 ITERATIONS
+
+    Note: The following floating-point exceptions are signalling: 
+    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 182-203
 
 .. code-block:: Python
 
@@ -325,9 +10480,26 @@ This mesh is automatically created when updating with update_nansfneubc()
     axs[1].set_ylabel('saturation (-)')
 
 
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_007.png
+   :alt: plot 5a infiltration withBC
+   :srcset: /content/SSHydro/images/sphx_glr_plot_5a_infiltration_withBC_007.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Text(42.722222222222214, 0.5, 'saturation (-)')
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.918 seconds)
+   **Total running time of the script:** (0 minutes 43.559 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_5a_infiltration_withBC.py:

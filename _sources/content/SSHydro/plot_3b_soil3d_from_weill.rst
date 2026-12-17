@@ -244,17 +244,27 @@ the dimension of the mesh is squared (20,20)
 
 
 
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_002.png
+   :alt: plot 3b soil3d from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_002.png
+   :class: sphx-glr-single-img
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_003.png
+   :alt: plot 3b soil3d from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_003.png
+   :class: sphx-glr-single-img
+
+
 .. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
+ .. code-block:: none
 
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_3b_soil3d_from_weill.py", line 110, in <module>
-        simu.update_soil(
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 3152, in update_soil
-        self.dem_parameters['nzone'] = len(np.unique(SPP_map.index.get_level_values(0)))
-                                                     ^^^^^^^^^^^^^
-    AttributeError: 'dict' object has no attribute 'index'
+    🔄 Update soil
+    🔄 Update dem_parameters file 
 
 
 
@@ -271,6 +281,20 @@ the dimension of the mesh is squared (20,20)
                                       simu.zone, 
                                       simu.dem_parameters
                                       )
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 128-141
@@ -291,6 +315,12 @@ the dimension of the mesh is squared (20,20)
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 142-150
 
 .. code-block:: Python
@@ -301,6 +331,32 @@ the dimension of the mesh is squared (20,20)
         zone3d=zone3d_flag,
         show=True
     )
+
+
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_004.png
+   :alt: plot 3b soil3d from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_004.png
+   :class: sphx-glr-single-img
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_005.png
+   :alt: plot 3b soil3d from weill
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3b_soil3d_from_weill_005.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update soil
+    🔄 Update dem_parameters file 
+
 
 
 
@@ -316,9 +372,25 @@ the dimension of the mesh is squared (20,20)
                        )
 
 
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update parm file 
+    🛠  Recompile src files [15s]
+    🍳 gfortran compilation [22s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.079 seconds)
+   **Total running time of the script:** (2 minutes 8.362 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3b_soil3d_from_weill.py:

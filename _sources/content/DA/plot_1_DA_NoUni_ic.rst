@@ -67,7 +67,7 @@ This notebook demonstrates how to create an ensemble of models with varying init
                 'sampling_type': [['normal']*nlay],
                 'transf_type':[[None]*nlay],
                 'listUpdateParm': ['St. var.'],
-                'pert_control_name': ['layers']*nlay
+                'pert_control_name': ['layers'],  # one entry per perturbed parameter
                 }
 
 
@@ -200,24 +200,58 @@ This notebook demonstrates how to create an ensemble of models with varying init
 
 
 
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_001.png
+         :alt: Histogram of ic0
+         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_001.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_002.png
+         :alt: Histogram of ic1
+         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_002.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_003.png
+         :alt: Histogram of ic2
+         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_003.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_004.png
+         :alt: Histogram of ic3
+         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_004.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_005.png
+         :alt: Histogram of ic4
+         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_005.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_006.png
+         :alt: Histogram of ic5
+         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_006.png
+         :class: sphx-glr-multi-img
+
+
 .. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
+ .. code-block:: none
 
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_1_DA_NoUni_ic.py", line 69, in <module>
-        list_pert = perturbate.perturbate(
-                    ^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py", line 431, in perturbate
-        _, scenario_warnings = _validate(
-                               ^^^^^^^^^^
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 122, in validate_scenario
-        return _finish(errors, warnings, raise_on_error)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 330, in _finish
-        raise ScenarioError("invalid scenario:\n  - " + "\n  - ".join(errors))
-    pyCATHY.DA.scenario.ScenarioError: invalid scenario:
-      - 'pert_control_name' has 6 entries but per_name has 1: all lists are aligned with per_name
+    [DA-PARAM] perturbate: 6 layer/material entries sampled with the SEEDABLE random sampler (np.random.seed reproduces the prior; the Sobol sampler is no longer the default)
 
 
 
@@ -237,6 +271,133 @@ This in normally directly called when using run_DA_sequential()
                                       var_per_dict_stacked.keys(),
                                       cycle_nb=0
                                       )
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Could not copy processor files into cathy_origin (FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_non_uniform_ic/cathy')
+    🍳 gfortran compilation
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [6s]
+    🍳 gfortran compilation [14s]
+    ✅ Compilation successful!
+    👟 Run processor
+    0 68.96671074800851
+    1 -29.221357323874134
+    2 15.625164663075752
+    3 -42.717664856738935
+    4 -8.412727206908336
+    5 -31.23684963735059
+    0 45.68594084266475
+    1 -60.048046476365016
+    2 29.233376604983583
+    3 1.7498721918655713
+    4 -32.3235315929482
+    5 -41.25721206590415
+    0 -69.86458088246548
+    1 -76.422157518293
+    2 6.387259418634477
+    3 -29.40580790140847
+    4 7.732992443893208
+    5 -27.125277408988527
+    0 94.68454554292717
+    1 -47.48778898691081
+    2 -45.54182019804453
+    3 36.3992255050791
+    4 -78.6781536897566
+    5 -89.57753649679175
+    0 4.5081077056486425
+    1 -9.542435838737317
+    2 11.537402009011515
+    3 61.56042128885129
+    4 26.69603713072155
+    5 -24.82532489031071
+    0 -41.77188796252339
+    1 24.920490239899895
+    2 -108.808260080177
+    3 -48.87532510524006
+    4 19.979405125638568
+    5 -20.302126764991034
+    0 46.675504063135385
+    1 -54.29008672349507
+    2 -42.39279034700064
+    3 42.66829472949886
+    4 -24.40341148879721
+    5 -105.2728523460918
+    0 -15.475507992134911
+    1 -45.32894439589148
+    2 38.53882925233088
+    3 -16.861426935789964
+    4 -84.15662530418203
+    5 -90.14016500707189
+    0 -36.07272548353057
+    1 11.612144614089217
+    2 -90.44359969095629
+    3 16.4119726952947
+    4 -36.53504108870222
+    5 -91.70053961360946
+    0 98.29030029666536
+    1 46.46311286790842
+    2 86.52521708478999
+    3 -83.63743069540185
+    4 -71.67550571465175
+    5 104.48503283374615
+    0 -121.3388600394342
+    1 35.810586670635814
+    2 -7.426131858663924
+    3 -74.3138457268259
+    4 53.05903792657383
+    5 -15.250971160658464
+    0 -82.62152866840246
+    1 -3.1087779707917687
+    2 -78.24814454554293
+    3 21.173216220398132
+    4 -49.0734636064555
+    5 -55.86662849583631
+    0 10.626548482449147
+    1 31.385265986254648
+    2 -121.831295722929
+    3 81.00653268751417
+    4 -21.799444051792925
+    5 -47.877036251736975
+    0 -126.26585175014908
+    1 -12.296303619676761
+    2 -14.69115787532487
+    3 -80.98806576586554
+    4 3.653244116539167
+    5 15.390686246421772
+    0 -63.25323635049773
+    1 -73.18232793599569
+    2 -57.02357781969513
+    3 -32.727020355528914
+    4 -58.02807260552322
+    5 -44.12866628936733
+    0 -56.8071788896837
+    1 -116.06547143728474
+    2 70.6724554072178
+    3 -14.926886080890501
+    4 21.746865756072154
+    5 -28.96040982584634
+    0 39.405174084988865
+    1 -30.547609959184815
+    2 -48.20753005221203
+    3 -103.90939892135513
+    4 39.6454974133471
+    5 34.80658870708743
+    0 -10.516961608203383
+    1 40.11641588727835
+    2 -0.9285197737960699
+    3 13.463554054584785
+    4 -41.970121081876805
+    5 -62.200065362325205
+
+
+
 
 .. GENERATED FROM PYTHON SOURCE LINES 102-103
 
@@ -269,9 +430,30 @@ This in normally directly called when using run_DA_sequential()
     pl.show()
 
 
+
+
+.. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_007.png
+   :alt: plot 1 DA NoUni ic
+   :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_007.png
+   :class: sphx-glr-single-img
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    plot ic_nodes
+    plot ic_nodes
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.904 seconds)
+   **Total running time of the script:** (0 minutes 15.245 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1_DA_NoUni_ic.py:

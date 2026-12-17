@@ -240,8 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -533,7 +533,7 @@ to download the full example code.</p>
 </span>            <span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="s1">'</span><span class="s1">normal</span><span class="s1">'</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
 </span>            <span class="s1">'</span><span class="s1">transf_type</span><span class="s1">'</span><span class="p">:</span><span class="p">[</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
 </span>            <span class="s1">'</span><span class="s1">listUpdateParm</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">St. var.</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">pert_control_name</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">layers</span><span class="s1">'</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="w">
+</span>            <span class="s1">'</span><span class="s1">pert_control_name</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">layers</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span>  <span class="c1"># one entry per perturbed parameter</span><span class="w">
 </span>            <span class="p">}</span><span class="w">
 </span></pre></div></div>
 <hr class="docutils" />
@@ -591,76 +591,193 @@ homogeneous soil
 </div>
 <hr class="docutils" />
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">NENS</span></a> <span class="o">=</span> <span class="mi">3</span><span class="w">
-</span><span class="n">list_pert</span> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate</span><span class="p">(</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">list_pert</span></a> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate</span><span class="p">(</span><span class="w">
 </span>                                    <span class="n">simuWithDA</span><span class="p">,</span><span class="w">
 </span>                                    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">scenario</span></a><span class="p">,</span><span class="w">
 </span>                                    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">NENS</span></a><span class="p">,</span><span class="w">
 </span>                                 <span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">var_per_dict_stacked</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
-</span><span class="k">for</span> <span class="n">dp</span> <span class="ow">in</span> <span class="n">list_pert</span><span class="p">:</span><span class="w">
-</span>    <span class="n">var_per_dict_stacked</span> <span class="o">=</span> <span class="n">perturbate_parm</span><span class="p">(</span><span class="w">
-</span>                                <span class="n">var_per_dict_stacked</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">parm</span><span class="o">=</span><span class="n">dp</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">type_parm</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">type_parm</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># can also be VAN GENUCHTEN PARAMETERS</span><span class="w">
-</span>                                <span class="n">mean</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">sd</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">sd</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">sampling_type</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">ensemble_size</span> <span class="o">=</span>  <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">ensemble_size</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># size of the ensemble</span><span class="w">
-</span>                                <span class="n">per_type</span><span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">per_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">list_pert</span></a><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a> <span class="o">=</span> <span class="n">perturbate_parm</span><span class="p">(</span><span class="w">
+</span>                                <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="p">,</span><span class="w">
+</span>                                <span class="n">parm</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">,</span><span class="w">
+</span>                                <span class="n">type_parm</span> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">type_parm</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># can also be VAN GENUCHTEN PARAMETERS</span><span class="w">
+</span>                                <span class="n">mean</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                <span class="n">sd</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">sd</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                <span class="n">sampling_type</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                <span class="n">ensemble_size</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">ensemble_size</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># size of the ensemble</span><span class="w">
+</span>                                <span class="n">per_type</span><span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">per_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>                                <span class="n">nlayers</span> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">,</span><span class="w">
 </span>                                <span class="n">savefig</span><span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span><span class="w">
 </span>                                                      <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">,</span><span class="w">
-</span>                                                      <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="s1">'</span><span class="s1">savefig</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>                                                      <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">savefig</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span>                                <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-pytb notranslate"><div class="highlight"><pre><span></span><span class="gt">Traceback (most recent call last):</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_1_DA_NoUni_ic.py"</span>, line <span class="m">69</span>, in <span class="n">&lt;module&gt;</span>
-<span class="w">    </span><span class="n">list_pert</span> <span class="o">=</span> <span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate</span><span class="p">(</span>
-<span class="w">                </span><span class="pm">^^^^^^^^^^^^^^^^^^^^^^</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py"</span>, line <span class="m">431</span>, in <span class="n">perturbate</span>
-<span class="w">    </span><span class="n">_</span><span class="p">,</span> <span class="n">scenario_warnings</span> <span class="o">=</span> <span class="n">_validate</span><span class="p">(</span>
-<span class="w">                           </span><span class="pm">^^^^^^^^^^</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py"</span>, line <span class="m">122</span>, in <span class="n">validate_scenario</span>
-<span class="w">    </span><span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="n">warnings</span><span class="p">,</span> <span class="n">raise_on_error</span><span class="p">)</span>
-<span class="w">           </span><span class="pm">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py"</span>, line <span class="m">330</span>, in <span class="n">_finish</span>
-<span class="w">    </span><span class="k">raise</span> <span class="n">ScenarioError</span><span class="p">(</span><span class="s2">"invalid scenario:</span><span class="se">\n</span><span class="s2">  - "</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">  - "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">errors</span><span class="p">))</span>
-<span class="gr">pyCATHY.DA.scenario.ScenarioError</span>: <span class="n">invalid scenario:</span>
-<span class="x">  - 'pert_control_name' has 6 entries but per_name has 1: all lists are aligned with per_name</span>
+<ul class="sphx-glr-horizontal">
+<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_001.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_001.png" alt="Histogram of ic0" class = "sphx-glr-multi-img"/></li>
+<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_002.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_002.png" alt="Histogram of ic1" class = "sphx-glr-multi-img"/></li>
+<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_003.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_003.png" alt="Histogram of ic2" class = "sphx-glr-multi-img"/></li>
+<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_004.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_004.png" alt="Histogram of ic3" class = "sphx-glr-multi-img"/></li>
+<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_005.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_005.png" alt="Histogram of ic4" class = "sphx-glr-multi-img"/></li>
+<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_006.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_006.png" alt="Histogram of ic5" class = "sphx-glr-multi-img"/></li>
+</ul>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[DA-PARAM] perturbate: 6 layer/material entries sampled with the SEEDABLE random sampler (np.random.seed reproduces the prior; the Sobol sampler is no longer the default)
 </pre></div>
 </div>
 <p>This in normally directly called when using run_DA_sequential()</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">simuWithDA</span><span class="o">.</span><span class="n">ens_valid</span> <span class="o">=</span>  <span class="nb">list</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">NENS</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">ens_valid</span></a> <span class="o">=</span>  <span class="nb">list</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">NENS</span></a><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="n">simuWithDA</span><span class="o">.</span><span class="n">_create_subfolders_ensemble</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">simuWithDA</span><span class="o">.</span><span class="n">apply_ensemble_updates</span><span class="p">(</span><span class="n">var_per_dict_stacked</span><span class="p">,</span><span class="w">
-</span>                                  <span class="n">var_per_dict_stacked</span><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="n">simuWithDA</span><span class="o">.</span><span class="n">apply_ensemble_updates</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="p">,</span><span class="w">
+</span>                                  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>                                  <span class="n">cycle_nb</span><span class="o">=</span><span class="mi">0</span><span class="w">
 </span>                                  <span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Could not copy processor files into cathy_origin (FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_non_uniform_ic/cathy')
+🍳 gfortran compilation
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [6s]
+🍳 gfortran compilation [14s]
+✅ Compilation successful!
+👟 Run processor
+0 68.96671074800851
+1 -29.221357323874134
+2 15.625164663075752
+3 -42.717664856738935
+4 -8.412727206908336
+5 -31.23684963735059
+0 45.68594084266475
+1 -60.048046476365016
+2 29.233376604983583
+3 1.7498721918655713
+4 -32.3235315929482
+5 -41.25721206590415
+0 -69.86458088246548
+1 -76.422157518293
+2 6.387259418634477
+3 -29.40580790140847
+4 7.732992443893208
+5 -27.125277408988527
+0 94.68454554292717
+1 -47.48778898691081
+2 -45.54182019804453
+3 36.3992255050791
+4 -78.6781536897566
+5 -89.57753649679175
+0 4.5081077056486425
+1 -9.542435838737317
+2 11.537402009011515
+3 61.56042128885129
+4 26.69603713072155
+5 -24.82532489031071
+0 -41.77188796252339
+1 24.920490239899895
+2 -108.808260080177
+3 -48.87532510524006
+4 19.979405125638568
+5 -20.302126764991034
+0 46.675504063135385
+1 -54.29008672349507
+2 -42.39279034700064
+3 42.66829472949886
+4 -24.40341148879721
+5 -105.2728523460918
+0 -15.475507992134911
+1 -45.32894439589148
+2 38.53882925233088
+3 -16.861426935789964
+4 -84.15662530418203
+5 -90.14016500707189
+0 -36.07272548353057
+1 11.612144614089217
+2 -90.44359969095629
+3 16.4119726952947
+4 -36.53504108870222
+5 -91.70053961360946
+0 98.29030029666536
+1 46.46311286790842
+2 86.52521708478999
+3 -83.63743069540185
+4 -71.67550571465175
+5 104.48503283374615
+0 -121.3388600394342
+1 35.810586670635814
+2 -7.426131858663924
+3 -74.3138457268259
+4 53.05903792657383
+5 -15.250971160658464
+0 -82.62152866840246
+1 -3.1087779707917687
+2 -78.24814454554293
+3 21.173216220398132
+4 -49.0734636064555
+5 -55.86662849583631
+0 10.626548482449147
+1 31.385265986254648
+2 -121.831295722929
+3 81.00653268751417
+4 -21.799444051792925
+5 -47.877036251736975
+0 -126.26585175014908
+1 -12.296303619676761
+2 -14.69115787532487
+3 -80.98806576586554
+4 3.653244116539167
+5 15.390686246421772
+0 -63.25323635049773
+1 -73.18232793599569
+2 -57.02357781969513
+3 -32.727020355528914
+4 -58.02807260552322
+5 -44.12866628936733
+0 -56.8071788896837
+1 -116.06547143728474
+2 70.6724554072178
+3 -14.926886080890501
+4 21.746865756072154
+5 -28.96040982584634
+0 39.405174084988865
+1 -30.547609959184815
+2 -48.20753005221203
+3 -103.90939892135513
+4 39.6454974133471
+5 34.80658870708743
+0 -10.516961608203383
+1 40.11641588727835
+2 -0.9285197737960699
+3 13.463554054584785
+4 -41.970121081876805
+5 -62.200065362325205
+</pre></div>
+</div>
 <hr class="docutils" />
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pl</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span></a><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ensi</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="n">DApath</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">DA_Ensemble/cathy_</span><span class="si">{</span><span class="n">ensi</span><span class="si">}</span><span class="s1">/vtk/</span><span class="s1">'</span><span class="w">
-</span>    <span class="n">path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span></a><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">ensi</span></a> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">DApath</span></a> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">DA_Ensemble/cathy_</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">ensi</span></a><span class="si">}</span><span class="s1">/vtk/</span><span class="s1">'</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span><span class="w">
 </span>                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">,</span><span class="w">
-</span>                        <span class="n">DApath</span><span class="p">,</span><span class="w">
+</span>                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">DApath</span></a><span class="p">,</span><span class="w">
 </span>                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <span class="s1">'</span><span class="s1">.vtk</span><span class="s1">'</span><span class="w">
 </span>                        <span class="p">)</span><span class="w">
 </span><span class="w">
-</span>    <span class="n">pl</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">i</span><span class="p">)</span><span class="w">
-</span>    <span class="n">CTp</span><span class="o">.</span><span class="n">show_vtk</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.subplot.html#pyvista.Plotter.subplot" title="pyvista.Plotter.subplot"><span class="n">pl</span><span class="o">.</span><span class="n">subplot</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">CTp</span><span class="o">.</span><span class="n">show_vtk</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a><span class="p">,</span><span class="w">
 </span>                 <span class="s1">'</span><span class="s1">ic_nodes</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                 <span class="n">ax</span><span class="o">=</span><span class="n">pl</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">ax</span><span class="o">=</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a><span class="p">,</span><span class="w">
 </span>                 <span class="n">clim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">25</span><span class="p">,</span><span class="o">-</span><span class="mi">5</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>                 <span class="c1">#show_scalar_bar=True,</span><span class="w">
 </span>                 <span class="p">)</span><span class="w">
-</span>    <span class="n">_</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">add_legend</span><span class="p">(</span><span class="s1">'</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span>    <span class="n">pl</span><span class="o">.</span><span class="n">add_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Ensemble nb:</span><span class="si">{</span><span class="n">ensi</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_legend.html#pyvista.Plotter.add_legend" title="pyvista.Plotter.add_legend"><span class="n">pl</span><span class="o">.</span><span class="n">add_legend</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_title.html#pyvista.Plotter.add_title" title="pyvista.Plotter.add_title"><span class="n">pl</span><span class="o">.</span><span class="n">add_title</span></a><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Ensemble nb:</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">ensi</span></a><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.show.html#pyvista.Plotter.show" title="pyvista.Plotter.show"><span class="n">pl</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.904 seconds)</p>
+<img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_007.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_007.png" alt="plot 1 DA NoUni ic" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>plot ic_nodes
+plot ic_nodes
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 15.245 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-da-plot-1-da-nouni-ic-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/c4e8d2ec65d120ce1884e236c753bcf8/plot_1_DA_NoUni_ic.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_1_DA_NoUni_ic.ipynb</span></code></a></p>

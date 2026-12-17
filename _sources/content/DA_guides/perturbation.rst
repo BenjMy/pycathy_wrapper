@@ -145,6 +145,11 @@ inside the sampler, and ``validate_scenario`` reports it by name before the run.
      - Feddes table
      - ignored
      - **scalar only**: one nominal for every row, sampled independently per row (a list fails)
+   * - ``rFluid_Archie``, ``a_Archie``, ``m_Archie``, ``n_Archie``
+     - Archie law parameters used by the ERT observation operator (not written to CATHY files)
+     - none, layers
+     - scalar without control; a list with one entry per layer with ``layers``. Updated by
+       ``DA.update_archie_parameter`` when named in ``listUpdateParm``
    * - ``VGP``
      - nothing
      - -

@@ -93,35 +93,35 @@ Refs:
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read EM sensors dataset to be prepare for DA">
+    <div class="sphx-glr-thumbcontainer" tooltip="With a small ensemble, the sample covariance between a state and a distant observation is noise. An EnKF without localisation uses this noise to update states that the data cannot constrain: they move by a random amount and their spread collapses. Localisation multiplies the state-observation covariance by a distance-dependent weight (Gaspari-Cohn) that vanishes beyond 2 L.">
 
 .. only:: html
 
-  .. image:: /content/DA/images/thumb/sphx_glr_plot_4_EM_DA_thumb.png
+  .. image:: /content/DA/images/thumb/sphx_glr_plot_4_localisation_thumb.png
     :alt:
 
-  :doc:`/content/DA/plot_4_EM_DA`
+  :doc:`/content/DA/plot_4_localisation`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Read EM dataset observations & assimilate</div>
+      <div class="sphx-glr-thumbnail-title">Covariance localisation in the EnKF: with and without</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrates how to read an EM sensors dataset to prepare it for DA.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Covariance localisation (previous example) tapers the covariance with the distance. Domain localisation does something simpler and harder: the domain is cut into zones (``localisation=&#x27;zones&#x27;``), the analysis is run separately in each zone with only the observations of that zone, and the results are assembled on the mesh. A zone without observation is left at its prior. Nothing is tapered: the weight is 1 inside the zone and 0 outside.">
 
 .. only:: html
 
-  .. image:: /content/DA/images/thumb/sphx_glr_plot_5_covariances_thumb.png
+  .. image:: /content/DA/images/thumb/sphx_glr_plot_4_localisation_domain_thumb.png
     :alt:
 
-  :doc:`/content/DA/plot_5_covariances`
+  :doc:`/content/DA/plot_4_localisation_domain`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Observations covariances, Localisation matrix</div>
+      <div class="sphx-glr-thumbnail-title">Domain localisation in the EnKF: one analysis per zone</div>
     </div>
 
 
@@ -173,8 +173,8 @@ Refs:
    /content/DA/plot_1a_perturbate
    /content/DA/plot_2_prepare_SMC_obs4DA
    /content/DA/plot_3_run_sequentialDA_SMC
-   /content/DA/plot_4_EM_DA
-   /content/DA/plot_5_covariances
+   /content/DA/plot_4_localisation
+   /content/DA/plot_4_localisation_domain
    /content/DA/plot_6_ESMDA_synthetic
    /content/DA/plot_Weilletal_sensitivityAnalysis
 

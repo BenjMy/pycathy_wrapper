@@ -1,0 +1,1366 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyCATHY.plotters.cathyDA_plots &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.1.4&lt;/span&gt;</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=23027dbc"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://unpkg.com/@jupyter-widgets/html-manager@^0.20.1/dist/embed-amd.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pyCATHY/plotters/cathyDA_plots';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">pyCATHY <span class="project-release">0.1.4</span></p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../content/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/citing.html">Citing pyCATHY</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/gettingstarted.html">Getting Started</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Gallery of examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/SSHydro/index.html">Surface subsurface hydrological model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_1_pyCATHY_weilletal.html">Weill et al example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_2_pyCATHY_inputs.html">Input plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3b_soil3d_from_weill.html">Soil 3d from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/DA/index.html">Data Assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_1_DA_NoUni_ic.html">DA with Random Initial Conditions on Soil Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/DA_guides/index.html">Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/perturbation.html">Perturbing and updating parameters by layer, zone and vegetation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/localisation.html">Localisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/esmda.html">ES-MDA (smoother)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">From the literature</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../content/FromLiterature/LaCecilia2023_myst/LaCecilia2023_myst.html">D. La Cecilia and M. Camporese (2022)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/FromLiterature/Zanetti_WRR_2024_myst/Zanetti_WRR_2024_myst.html">Zanetti, F., Botter, G., &amp; Camporese, M. (2024)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/api/api.html">API reference: The <code class="docutils literal notranslate"><span class="pre">pyCATHY</span></code> package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/cathy_tools.html">cathy_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/importers.cathy_outputs.html">importers.cathy_outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/importers.cathy_inputs.html">importers.cathy_inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/DA.cathy_DA.html">DA.cathy_DA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/ERT.petro_Archie.html">ERT.petro_Archie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/ERT.simulate_ERT.html">ERT.simulate_ERT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/sensitivity.html">sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/plotters.cathy_plots.html">plotters.cathy_plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.html">pyCATHY.cathy_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.html">pyCATHY.meshtools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/change_log.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/cathy_list_citation.html">Who uses CATHY ?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/references.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting help and contributed</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../content/contribute.html">Contribute and support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/issues/new?title=Issue%20on%20page%20%2F_modules/pyCATHY/plotters/cathyDA_plots.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for pyCATHY.plotters.cathyDA_plots</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""</span>
+<span class="sd">Plotting functions for pyCATHY DA results(2D and 3D)</span>
+
+<span class="sd">Plotting:</span>
+<span class="sd">    - State evolution (SW anf PSI)</span>
+<span class="sd">    - DA Performance</span>
+<span class="sd">    - Parameters evolution with assimilation</span>
+<span class="sd">    - Archie Mapping performance</span>
+<span class="sd">    - Comparison between scenarios</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.cathy_utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">change_x2date</span><span class="p">,</span>
+    <span class="n">convert_time_units</span><span class="p">,</span>
+    <span class="n">label_units</span><span class="p">,</span>
+    <span class="n">transform2_time_delta</span><span class="p">,</span>
+    <span class="n">get_UNIT_divisor</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_inputs</span> <span class="k">as</span> <span class="n">in_CT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_outputs</span> <span class="k">as</span> <span class="n">out_CT</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.dates</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mdates</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">stats</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.gridspec</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gridspec</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1"># mpl.style.use('default')</span>
+<span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"grid.color"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"k"</span>
+<span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"grid.linestyle"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">":"</span>
+<span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"grid.linewidth"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.25</span>
+<span class="c1"># mpl.rcParams['font.family'] = 'Avenir'</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"font.size"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"axes.linewidth"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.75</span>
+
+<span class="c1"># nice_fonts = {</span>
+<span class="c1">#     # "font.family": "serif",</span>
+<span class="c1">#     "font.serif": "Times New Roman",</span>
+<span class="c1"># }</span>
+<span class="c1"># matplotlib.rcParams.update(nice_fonts)</span>
+
+
+<span class="c1">#%% ---------------------------------------------------------------------------</span>
+<span class="c1"># -----------------Plot PERFORMANCE DA ----------------------------------------</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_perf</span><span class="p">(</span><span class="n">id2plot</span><span class="p">,</span><span class="n">obs_df</span><span class="p">,</span><span class="n">sensor_match</span><span class="p">):</span>
+
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">sensor</span> <span class="ow">in</span> <span class="n">sensor_match</span><span class="p">:</span>
+        <span class="n">prepare_Noble_plots</span><span class="o">.</span><span class="n">DA_RMS</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'df_performance'</span><span class="p">],</span>
+                                      <span class="n">sensor</span><span class="p">,</span>
+                                      <span class="n">atmbc_times</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">obs_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sensor</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">),</span>
+                                      <span class="n">start_date</span><span class="o">=</span><span class="n">simu_args</span><span class="o">.</span><span class="n">startD</span><span class="p">,</span>
+                                      <span class="n">ax</span><span class="o">=</span><span class="n">ax</span>
+                                    <span class="p">)</span>
+        <span class="n">prepare_Noble_plots</span><span class="o">.</span><span class="n">plot_secondaxis</span><span class="p">(</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                                                <span class="n">df_atmbc</span><span class="p">,</span>
+                                                <span class="n">start_date</span><span class="o">=</span><span class="n">simu_args</span><span class="o">.</span><span class="n">startD</span><span class="p">,</span>
+                                                <span class="p">)</span>
+
+        <span class="c1"># savename = (os.path.join(simu_Noble.workdir,simu_Noble.project_name,</span>
+        <span class="c1">#                          'perf_' + sensor + '.png')</span>
+        <span class="c1">#          )</span>
+    <span class="n">savename</span> <span class="o">=</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">simu_Noble</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span><span class="n">simu_Noble</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span>
+                             <span class="s1">'perf_'</span> <span class="o">+</span> <span class="n">sensor</span> <span class="o">+</span> <span class="s1">'.png'</span><span class="p">)</span>
+             <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">savename</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">450</span><span class="p">)</span>
+
+
+
+<span class="c1">#%% ---------------------------------------------------------------------------</span>
+<span class="c1"># -----------------Plot STATE DA ----------------------------------------------</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+
+<span class="c1">#%% ---------------------------------------------------------------------------</span>
+<span class="c1"># -----------------Figure helpers (date axis, shared legend) ------------------</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+
+<span class="n">LEGEND_RENAME</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Mean pred."</span><span class="p">:</span> <span class="s2">"ETa mean pred."</span><span class="p">,</span>
+    <span class="s2">"mean DA"</span><span class="p">:</span> <span class="s2">"sw mean pred. (DA)"</span><span class="p">,</span>
+    <span class="s2">"minmax DA"</span><span class="p">:</span> <span class="s2">"sw min-max (DA)"</span><span class="p">,</span>
+    <span class="s2">"mean OL"</span><span class="p">:</span> <span class="s2">"sw mean (open loop)"</span><span class="p">,</span>
+    <span class="s2">"minmax OL"</span><span class="p">:</span> <span class="s2">"sw min-max (open loop)"</span><span class="p">,</span>
+    <span class="s2">"solution"</span><span class="p">:</span> <span class="s2">"sw solution"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">format_date_axis</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">minticks</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">maxticks</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">minor_days</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Readable date ticks: few labels, short format, rotated.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    axes : matplotlib Axes or iterable of Axes</span>
+<span class="sd">    fmt : str, optional</span>
+<span class="sd">        ``strftime`` format of the tick labels (e.g. ``'%d %b'``, ``'%b %Y'``).</span>
+<span class="sd">        Default ``None``: matplotlib's ``ConciseDateFormatter``, which adapts to the</span>
+<span class="sd">        span (hours for sub-daily data, days, months...) and never repeats a label.</span>
+<span class="sd">        A fixed daily format such as ``'%d %b'`` gives duplicated labels on a 1-2 day span.</span>
+<span class="sd">    minticks, maxticks : int</span>
+<span class="sd">        Bounds on the number of major ticks chosen by ``AutoDateLocator``.</span>
+<span class="sd">    rotation : float</span>
+<span class="sd">        Rotation of the tick labels (degrees).</span>
+<span class="sd">    minor_days : bool</span>
+<span class="sd">        Draw a minor tick every day (only useful for spans of weeks/months).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="s2">"xaxis"</span><span class="p">):</span>
+        <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">axes</span><span class="p">):</span>
+        <span class="n">loc</span> <span class="o">=</span> <span class="n">mdates</span><span class="o">.</span><span class="n">AutoDateLocator</span><span class="p">(</span><span class="n">minticks</span><span class="o">=</span><span class="n">minticks</span><span class="p">,</span> <span class="n">maxticks</span><span class="o">=</span><span class="n">maxticks</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_major_locator</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span>
+            <span class="n">mdates</span><span class="o">.</span><span class="n">ConciseDateFormatter</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span> <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">mdates</span><span class="o">.</span><span class="n">DateFormatter</span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">minor_days</span><span class="p">:</span>
+            <span class="n">a</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_minor_locator</span><span class="p">(</span><span class="n">mdates</span><span class="o">.</span><span class="n">DayLocator</span><span class="p">())</span>
+        <span class="c1"># tick_params (not setp on the labels) so the rotation survives redraws</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">"major"</span><span class="p">,</span> <span class="n">labelrotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">lab</span> <span class="ow">in</span> <span class="n">a</span><span class="o">.</span><span class="n">get_xticklabels</span><span class="p">():</span>
+            <span class="n">lab</span><span class="o">.</span><span class="n">set_ha</span><span class="p">(</span><span class="s2">"right"</span> <span class="k">if</span> <span class="n">rotation</span> <span class="k">else</span> <span class="s2">"center"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_fig_legend</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span><span class="p">,</span> <span class="n">rename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One legend below the figure gathering the entries of all ``axes``.</span>
+
+<span class="sd">    Twin axes must be passed explicitly. Labels starting with ``_`` are skipped</span>
+<span class="sd">    and repeated labels (several nodes) appear once. Call it *after* the last</span>
+<span class="sd">    ``tight_layout``: it re-runs it leaving room for the legend.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rename : dict, optional</span>
+<span class="sd">        ``{old_label: new_label}``; defaults to ``LEGEND_RENAME``.</span>
+<span class="sd">    """</span>
+    <span class="n">rename</span> <span class="o">=</span> <span class="n">LEGEND_RENAME</span> <span class="k">if</span> <span class="n">rename</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rename</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">axes</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">rename</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">l</span><span class="p">),</span> <span class="n">h</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">seen</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">labels</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">ncol</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">ncol</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)))</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span> <span class="o">/</span> <span class="n">ncol</span><span class="p">)</span>
+    <span class="n">h_frac</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.24</span> <span class="o">*</span> <span class="n">rows</span> <span class="o">+</span> <span class="mf">0.12</span><span class="p">)</span> <span class="o">/</span> <span class="n">fig</span><span class="o">.</span><span class="n">get_figheight</span><span class="p">()</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">rect</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">h_frac</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">seen</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">],</span> <span class="n">labels</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"lower center"</span><span class="p">,</span>
+        <span class="n">ncol</span><span class="o">=</span><span class="n">ncol</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wide</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">keytime</span><span class="p">,</span> <span class="n">col</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Long format (keytime, idnode, col) -&gt; wide frame (time x node), sorted by time."""</span>
+    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">keytime</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"idnode"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">col</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_plot_stat_band</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span> <span class="n">df_mean</span><span class="p">,</span> <span class="n">df_min</span><span class="p">,</span> <span class="n">df_max</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">keytime</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">mean_fmt</span><span class="p">,</span> <span class="n">bound_fmt</span><span class="p">,</span> <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mean line, min/max lines and min-max band of an ensemble, one set per node.</span>
+
+<span class="sd">    Plain matplotlib calls on numpy arrays (no ``DataFrame.plot``): the x-axis stays</span>
+<span class="sd">    a regular matplotlib date axis, so ``fill_between`` and any later ``ax.plot``</span>
+<span class="sd">    with datetimes line up (pandas' period axis made ``fill_between`` fail with a</span>
+<span class="sd">    DTypePromotionError for regularly spaced dates).</span>
+<span class="sd">    """</span>
+    <span class="n">c_mean</span><span class="p">,</span> <span class="n">c_min</span><span class="p">,</span> <span class="n">c_max</span> <span class="o">=</span> <span class="n">cols</span>
+    <span class="n">mx</span> <span class="o">=</span> <span class="n">_wide</span><span class="p">(</span><span class="n">df_max</span><span class="p">,</span> <span class="n">keytime</span><span class="p">,</span> <span class="n">c_max</span><span class="p">)</span>
+    <span class="n">mn</span> <span class="o">=</span> <span class="n">_wide</span><span class="p">(</span><span class="n">df_min</span><span class="p">,</span> <span class="n">keytime</span><span class="p">,</span> <span class="n">c_min</span><span class="p">)</span><span class="o">.</span><span class="n">reindex_like</span><span class="p">(</span><span class="n">mx</span><span class="p">)</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="n">_wide</span><span class="p">(</span><span class="n">df_mean</span><span class="p">,</span> <span class="n">keytime</span><span class="p">,</span> <span class="n">c_mean</span><span class="p">)</span><span class="o">.</span><span class="n">reindex_like</span><span class="p">(</span><span class="n">mx</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">mx</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">multi</span> <span class="o">=</span> <span class="n">mx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">mx</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" (node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">multi</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">y_mean</span><span class="p">,</span> <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">mn</span><span class="p">,</span> <span class="n">mx</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y_mean</span><span class="p">,</span> <span class="n">mean_fmt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"mean </span><span class="si">{</span><span class="n">label</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y_min</span><span class="p">,</span> <span class="n">bound_fmt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"_nolegend_"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y_max</span><span class="p">,</span> <span class="n">bound_fmt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"_nolegend_"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+            <span class="n">x</span><span class="p">,</span> <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">fill_alpha</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"minmax </span><span class="si">{</span><span class="n">label</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+
+<div class="viewcode-block" id="DA_plot_time_dynamic">
+<a class="viewcode-back" href="../../../content/api/generated/plotters.cathy_plots.DA_plot_time_dynamic.html#plotters.cathy_plots.DA_plot_time_dynamic">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">DA_plot_time_dynamic</span><span class="p">(</span>
+    <span class="n">DA</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"psi"</span><span class="p">,</span> <span class="n">nodes_of_interest</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">savefig</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plot result of Data Assimilation: state estimation evolution over the time.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    DA : pd.DataFrame</span>
+<span class="sd">        DA dataframe (``results['df_DA']``).</span>
+<span class="sd">    state : str</span>
+<span class="sd">        ``"psi"`` (pressure head) or ``"sw"`` (water saturation).</span>
+<span class="sd">    nodes_of_interest : int or list</span>
+<span class="sd">        Node ids to plot.</span>
+<span class="sd">    savefig : bool</span>
+<span class="sd">        Save the figure to ``kwargs['savename'] + '.png'``.</span>
+<span class="sd">    legend : bool</span>
+<span class="sd">        Draw the legend (as ``DataFrame.plot`` did).</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        ``ax``, ``start_date`` (+ ``atmbc_times``) to plot against dates, ``keytime``,</span>
+<span class="sd">        ``colors_minmax``, ``savename``; the rest goes to ``prepare_DA_plot_time_dynamic``.</span>
+<span class="sd">        Extra options (not forwarded):</span>
+
+<span class="sd">        - ``solution``: reference curve drawn in red and labelled, either a</span>
+<span class="sd">          ``pd.Series`` indexed by date or an ``(x, y)`` tuple.</span>
+<span class="sd">        - ``solution_label``: its legend label (default ``"solution"``).</span>
+<span class="sd">        - ``date_format``: apply :func:`format_date_axis` when plotting against</span>
+<span class="sd">          dates (default ``True``; ``False`` to keep matplotlib's default).</span>
+<span class="sd">    """</span>
+    <span class="n">solution</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"solution"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">solution_label</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"solution_label"</span><span class="p">,</span> <span class="s2">"solution"</span><span class="p">)</span>
+    <span class="n">date_format</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"date_format"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">prepare</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"prepare_DA_plot_time_dynamic"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">prepare</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># lazy import: avoids loading the heavy plotting module at import</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.plotters.cathy_plots</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare_DA_plot_time_dynamic</span> <span class="k">as</span> <span class="n">prepare</span>
+
+    <span class="k">if</span> <span class="n">nodes_of_interest</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">nodes_of_interest</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">prep_DA</span> <span class="o">=</span> <span class="n">prepare</span><span class="p">(</span><span class="n">DA</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">state</span><span class="p">,</span> <span class="n">nodes_of_interest</span><span class="o">=</span><span class="n">nodes_of_interest</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ax"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">350</span><span class="p">)</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">()</span>
+
+    <span class="n">colors_minmax</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"colors_minmax"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">)</span>
+
+    <span class="n">keytime</span><span class="p">,</span> <span class="n">xlabel</span> <span class="o">=</span> <span class="s2">"time"</span><span class="p">,</span> <span class="s2">"time (h)"</span>
+    <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"start_date"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">keytime</span><span class="p">,</span> <span class="n">xlabel</span> <span class="o">=</span> <span class="s2">"time_date"</span><span class="p">,</span> <span class="s2">"date"</span>
+    <span class="k">if</span> <span class="s2">"keytime"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+        <span class="n">keytime</span><span class="p">,</span> <span class="n">xlabel</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"keytime"</span><span class="p">],</span> <span class="s2">"assimilation_times"</span>
+
+    <span class="n">ylabel</span> <span class="o">=</span> <span class="s2">"water saturation (-)"</span> <span class="k">if</span> <span class="s2">"sw"</span> <span class="ow">in</span> <span class="n">state</span> <span class="k">else</span> <span class="sa">r</span><span class="s2">"pressure head $\psi$ (m)"</span>
+
+    <span class="c1"># Plot</span>
+    <span class="c1"># --------------------------------------------------------------------------</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">prep_DA</span><span class="p">[</span><span class="s2">"isENS"</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">"ens_mean_isENS_time"</span> <span class="ow">in</span> <span class="n">prep_DA</span><span class="p">:</span>
+        <span class="n">_plot_stat_band</span><span class="p">(</span>
+            <span class="n">ax</span><span class="p">,</span>
+            <span class="n">prep_DA</span><span class="p">[</span><span class="s2">"ens_mean_isENS_time"</span><span class="p">],</span>
+            <span class="n">prep_DA</span><span class="p">[</span><span class="s2">"ens_min_isENS_time"</span><span class="p">],</span>
+            <span class="n">prep_DA</span><span class="p">[</span><span class="s2">"ens_max_isENS_time"</span><span class="p">],</span>
+            <span class="p">(</span><span class="s2">"mean(ENS)"</span><span class="p">,</span> <span class="s2">"min(ENS)"</span><span class="p">,</span> <span class="s2">"max(ENS)"</span><span class="p">),</span>
+            <span class="n">keytime</span><span class="p">,</span>
+            <span class="n">colors_minmax</span><span class="p">,</span>
+            <span class="s2">"DA"</span><span class="p">,</span>
+            <span class="n">mean_fmt</span><span class="o">=</span><span class="s2">".-"</span><span class="p">,</span>
+            <span class="n">bound_fmt</span><span class="o">=</span><span class="s2">".-"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="s2">"ens_mean_isOL_time"</span> <span class="ow">in</span> <span class="n">prep_DA</span><span class="p">:</span>
+        <span class="n">_plot_stat_band</span><span class="p">(</span>
+            <span class="n">ax</span><span class="p">,</span>
+            <span class="n">prep_DA</span><span class="p">[</span><span class="s2">"ens_mean_isOL_time"</span><span class="p">],</span>
+            <span class="n">prep_DA</span><span class="p">[</span><span class="s2">"ens_min_isOL_time"</span><span class="p">],</span>
+            <span class="n">prep_DA</span><span class="p">[</span><span class="s2">"ens_max_isOL_time"</span><span class="p">],</span>
+            <span class="p">(</span><span class="s2">"mean(ENS)_OL"</span><span class="p">,</span> <span class="s2">"min(ENS)_OL"</span><span class="p">,</span> <span class="s2">"max(ENS)_OL"</span><span class="p">),</span>
+            <span class="n">keytime</span><span class="p">,</span>
+            <span class="s2">"grey"</span><span class="p">,</span>
+            <span class="s2">"OL"</span><span class="p">,</span>
+            <span class="n">mean_fmt</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
+            <span class="n">bound_fmt</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">solution</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+            <span class="n">x_sol</span><span class="p">,</span> <span class="n">y_sol</span> <span class="o">=</span> <span class="n">solution</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">solution</span><span class="o">.</span><span class="n">values</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">x_sol</span><span class="p">,</span> <span class="n">y_sol</span> <span class="o">=</span> <span class="n">solution</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x_sol</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y_sol</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"."</span><span class="p">,</span>
+                <span class="n">markersize</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">solution_label</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">date_format</span> <span class="ow">and</span> <span class="n">keytime</span> <span class="o">==</span> <span class="s2">"time_date"</span><span class="p">:</span>
+        <span class="n">format_date_axis</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">legend</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">savefig</span><span class="p">:</span>
+        <span class="n">savename</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"savename"</span><span class="p">,</span> <span class="s2">"showDA_dynamic"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">savename</span> <span class="o">+</span> <span class="s2">".png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span></div>
+
+
+
+<span class="c1">#%% ---------------------------------------------------------------------------</span>
+<span class="c1"># -----------------Plot STATE time series (depths) and PARAMETER evolution ----</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_state_timeseries</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">depths</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Area-mean saturation and pressure head in time at several depths.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    state : dict</span>
+<span class="sd">        ``{label: {"sw": DataFrame, "psi": DataFrame}}`` (e.g. label ``"prior"`` / ``"posterior"``); each frame has</span>
+<span class="sd">        the dates as index and one column per requested depth (m below the surface, float), already averaged over</span>
+<span class="sd">        the whole area. ``DataFrame.attrs["actual_depth"] = {depth: mean depth of the nodes used}`` is shown in the</span>
+<span class="sd">        legend when it differs from the requested one.</span>
+<span class="sd">    depths : sequence of float, optional</span>
+<span class="sd">        Depths to draw (default: the columns of the first frame).</span>
+<span class="sd">    rain : pd.Series, optional</span>
+<span class="sd">        Daily rain [mm/d], drawn as a small top panel.</span>
+
+<span class="sd">    One colour per depth; the ``"prior"`` label is dashed, the others solid. Returns the figure (None if no data).</span>
+<span class="sd">    """</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="n">state</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">s</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">labels</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="n">labels</span><span class="p">[</span><span class="mi">0</span><span class="p">]][</span><span class="s2">"sw"</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="k">if</span> <span class="n">depths</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">depths</span><span class="p">]</span>
+    <span class="n">nrow</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">rain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">ratios</span> <span class="o">=</span> <span class="p">([</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">rain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[])</span> <span class="o">+</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrow</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">2.6</span> <span class="o">*</span> <span class="n">nrow</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                            <span class="n">gridspec_kw</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">height_ratios</span><span class="o">=</span><span class="n">ratios</span><span class="p">))</span>
+    <span class="n">axs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">axs</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">rain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">rain</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">rain</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">)</span>
+        <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"rain [mm/d]"</span><span class="p">)</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">styles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"prior"</span><span class="p">:</span> <span class="s2">"--"</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">ylabel</span> <span class="ow">in</span> <span class="p">((</span><span class="n">axs</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="s2">"sw"</span><span class="p">,</span> <span class="s2">"saturation [-]"</span><span class="p">),</span> <span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"psi"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"pressure head $\psi$ [m]"</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cols</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">lab</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">:</span>
+                <span class="n">df</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="n">lab</span><span class="p">][</span><span class="n">var</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">d</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">act</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"actual_depth"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+                <span class="n">txt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" (nodes at </span><span class="si">{</span><span class="n">act</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m)"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">act</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.05</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">styles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">lab</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="sa">f</span><span class="s2">"C</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">txt</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">axs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"best"</span><span class="p">)</span>
+    <span class="n">axs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"area mean of the 3D domain at fixed depth below the surface"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">title</span><span class="p">:</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="n">format_date_axis</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">select_update_indices</span><span class="p">(</span><span class="n">n_updates</span><span class="p">,</span> <span class="n">n_inter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_times</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Positions (0-based, in the list of updates) of the ensembles to show: the first, ``n_inter`` evenly spaced</span>
+<span class="sd">    intermediate ones, and the last.</span>
+
+<span class="sd">    ``n_inter`` is inferred from the length of the time series when not given: about one intermediate ensemble per</span>
+<span class="sd">    10 time steps, between 1 and 6 (``n_times`` = number of days / windows, default: the number of updates). It is</span>
+<span class="sd">    always capped so that the positions are distinct.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">n_updates</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">n_inter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">n_times</span> <span class="k">if</span> <span class="n">n_times</span> <span class="k">else</span> <span class="n">n_updates</span>
+        <span class="n">n_inter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">n</span> <span class="o">/</span> <span class="mi">10</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">n_inter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">n_inter</span><span class="p">,</span> <span class="n">n_updates</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)))</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_updates</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n_inter</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">DA_plot_parm_evolution</span><span class="p">(</span><span class="n">parm_hist</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_inter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_times</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">truth</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                           <span class="n">log</span><span class="o">=</span><span class="p">(</span><span class="s2">"SATCELL_VG0"</span><span class="p">,</span> <span class="s2">"Ks0"</span><span class="p">,</span> <span class="s2">"Ks"</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:purple"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One panel per parameter: boxplot of the prior ensemble, of a few intermediate analyses and of the last one.</span>
+
+<span class="sd">    Unlike :func:`DA_plot_parm_dynamic_scatter` (one box per update, thinned to every 15th beyond 30 updates) the</span>
+<span class="sd">    number of boxes is bounded and readable: prior + ``n_inter`` intermediate + final (see</span>
+<span class="sd">    :func:`select_update_indices`).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    parm_hist : dict</span>
+<span class="sd">        ``{parm: {"ini_perturbation": array, "update_nb1": array, ...}}`` (``DA.dict_parm_pert`` restricted to those keys).</span>
+<span class="sd">    params : list of str, optional</span>
+<span class="sd">        Parameters to draw (default: all of ``parm_hist``). Ones without any ``update_nb*`` entry (perturbed but</span>
+<span class="sd">        not updated) show the prior only and are marked in the title.</span>
+<span class="sd">    times : sequence, optional</span>
+<span class="sd">        One date / number per update (as for ``DA_plot_parm_dynamic_scatter``); one extra leading entry is dropped.</span>
+<span class="sd">    n_inter, n_times : see :func:`select_update_indices`.</span>
+<span class="sd">    truth : dict, optional</span>
+<span class="sd">        ``{parm: value}``, drawn as a black dashed line.</span>
+<span class="sd">    log : parameters drawn on a log y-scale.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    fig, axes</span>
+<span class="sd">    """</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">params</span><span class="p">)</span> <span class="k">if</span> <span class="n">params</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">parm_hist</span><span class="p">)</span>
+    <span class="n">truth</span> <span class="o">=</span> <span class="n">truth</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">params</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.3</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">params</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">squeeze</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">params</span><span class="p">):</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="n">parm_hist</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="n">_update_keys</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+        <span class="n">groups</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="s2">"ini_perturbation"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+            <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"ini_perturbation"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)))</span>
+            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"prior"</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">times</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">):</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">sel</span> <span class="o">=</span> <span class="n">select_update_indices</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">),</span> <span class="n">n_inter</span><span class="p">,</span> <span class="n">n_times</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">sel</span><span class="p">:</span>
+            <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="n">keys</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)))</span>
+            <span class="n">lab</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"#</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="n">t</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_datetime64_any_dtype</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+                <span class="n">lab</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="si">:</span><span class="s2">%d %b</span><span class="si">}</span><span class="se">\n</span><span class="s2">#</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lab</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">(final)"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">g</span><span class="p">)]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">]</span>
+        <span class="n">bp</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">groups</span><span class="p">,</span> <span class="n">patch_artist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">showfliers</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">box</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">bp</span><span class="p">[</span><span class="s2">"boxes"</span><span class="p">]):</span>
+            <span class="n">box</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"0.75"</span> <span class="k">if</span> <span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"prior"</span><span class="p">)</span> <span class="k">else</span> <span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">truth</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">truth</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"truth </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="n">p</span><span class="p">]</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">log</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="p">(</span><span class="s2">""</span> <span class="k">if</span> <span class="n">keys</span> <span class="k">else</span> <span class="s2">" (not updated: prior only)"</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">axs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">DA_plot_ET_dynamic</span><span class="p">(</span><span class="n">ET_DA</span><span class="p">,</span>
+                        <span class="n">nodePos</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                        <span class="n">nodeIndice</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                        <span class="n">observations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                        <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                        <span class="n">unit</span><span class="o">=</span><span class="s1">'m/s'</span><span class="p">,</span>
+                        <span class="o">**</span><span class="n">kwargs</span>
+                        <span class="p">):</span>
+
+    <span class="n">meanETacolor</span> <span class="o">=</span> <span class="s1">'red'</span>
+    <span class="k">if</span> <span class="s1">'color'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+        <span class="n">meanETacolor</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'color'</span><span class="p">)</span>
+    <span class="n">alphaENS</span> <span class="o">=</span> <span class="mf">0.1</span>
+    <span class="k">if</span> <span class="s1">'alphaENS'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+        <span class="n">alphaENS</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'alphaENS'</span><span class="p">)</span>
+        
+    <span class="k">if</span> <span class="n">nodePos</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Select data for the specific node</span>
+        <span class="n">ET_DA_node</span> <span class="o">=</span> <span class="n">ET_DA</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">nodePos</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                               <span class="n">y</span><span class="o">=</span><span class="n">nodePos</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                               <span class="n">method</span><span class="o">=</span><span class="s2">"nearest"</span>
+                               <span class="p">)</span>
+        <span class="n">ET_DA_act_etra</span> <span class="o">=</span> <span class="n">ET_DA_node</span><span class="p">[</span><span class="s2">"ACT. ETRA"</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ET_DA_act_etra</span> <span class="o">=</span> <span class="n">ET_DA</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">])[</span><span class="s2">"ACT. ETRA"</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">unit</span><span class="o">==</span><span class="s1">'mm/day'</span><span class="p">:</span>
+        <span class="n">ET_DA_act_etra</span> <span class="o">=</span> <span class="n">ET_DA_act_etra</span><span class="o">*</span><span class="p">(</span><span class="mf">1e3</span><span class="o">*</span><span class="mi">86400</span><span class="p">)</span>
+
+    <span class="c1"># Plot each ensemble member in grey (one matplotlib call instead of xarray's</span>
+    <span class="c1"># hue machinery)</span>
+    <span class="n">members</span> <span class="o">=</span> <span class="n">ET_DA_act_etra</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="s2">"ensemble"</span><span class="p">)</span>
+    <span class="n">member_lines</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="n">members</span><span class="p">[</span><span class="s2">"assimilation"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="n">members</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"grey"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="n">alphaENS</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">member_lines</span><span class="p">:</span>  <span class="c1"># a single legend entry for all the members</span>
+        <span class="n">member_lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="s2">"ensemble members"</span><span class="p">)</span>
+
+    <span class="c1"># Plot the mean across ensembles in red</span>
+    <span class="n">ET_DA_mean</span> <span class="o">=</span> <span class="n">ET_DA_act_etra</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s2">"ensemble"</span><span class="p">)</span>
+    <span class="n">ET_DA_mean</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"assimilation"</span><span class="p">,</span> 
+                    <span class="n">color</span><span class="o">=</span><span class="n">meanETacolor</span><span class="p">,</span>
+                    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+                    <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="s2">"Mean pred."</span>
+                    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">observations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">nodePos</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">obs2plot_selecnode</span> <span class="o">=</span> <span class="n">observations</span><span class="o">.</span><span class="n">xs</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ETact</span><span class="si">{</span><span class="n">nodeIndice</span><span class="si">}</span><span class="s1">'</span><span class="p">)[[</span><span class="s1">'data'</span><span class="p">,</span><span class="s1">'data_err'</span><span class="p">,</span><span class="s1">'datetime'</span><span class="p">]]</span>
+            <span class="n">obs2plot</span> <span class="o">=</span> <span class="n">obs2plot_selecnode</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">ET_DA_mean</span><span class="p">)][[</span><span class="s1">'data'</span><span class="p">,</span><span class="s1">'datetime'</span><span class="p">]]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+            <span class="n">obs2plot</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">observations</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">unit</span><span class="o">==</span><span class="s1">'mm/day'</span><span class="p">:</span>
+            <span class="n">obs2plot</span><span class="p">[</span><span class="s1">'data'</span><span class="p">]</span> <span class="o">=</span> <span class="n">obs2plot</span><span class="p">[</span><span class="s1">'data'</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="mf">1e3</span><span class="o">*</span><span class="mi">86400</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+            <span class="n">obs2plot</span><span class="o">.</span><span class="n">datetime</span><span class="p">[:],</span>
+            <span class="n">obs2plot</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">obs2plot</span><span class="o">.</span><span class="n">datetime</span><span class="p">)],</span>
+            <span class="n">label</span><span class="o">=</span><span class="s2">"Observed"</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s1">'darkgreen'</span><span class="p">,</span>
+            <span class="n">s</span><span class="o">=</span><span class="mi">6</span>
+        <span class="p">)</span>
+    <span class="c1"># ax.set_title('')</span>
+    <span class="k">if</span> <span class="n">nodePos</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node at (</span><span class="si">{</span><span class="n">nodePos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">nodePos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ETa - </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="c1"># Function to calculate R² and p-value</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_r2_p_value</span><span class="p">(</span><span class="n">modelled_data</span><span class="p">,</span> <span class="n">observed_data</span><span class="p">):</span>
+    <span class="n">corr_coeff</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">modelled_data</span><span class="p">,</span> <span class="n">observed_data</span><span class="p">)</span>
+    <span class="n">r2</span> <span class="o">=</span> <span class="n">corr_coeff</span> <span class="o">**</span> <span class="mi">2</span>  <span class="c1"># R² value</span>
+    <span class="k">return</span> <span class="n">r2</span><span class="p">,</span> <span class="n">p_value</span>
+
+<span class="c1"># Function to annotate the plot with R² and p-value</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">annotate_r2_p_value</span><span class="p">(</span><span class="n">axi</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">p_value</span><span class="p">):</span>
+    <span class="c1"># annotation_text = f"R² = {r2:.2f}\np-value = {p_value:.2e}"</span>
+    <span class="n">annotation_text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"R² = </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">annotation_text</span><span class="p">,</span>
+                 <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">),</span>
+                 <span class="n">xycoords</span><span class="o">=</span><span class="s1">'axes fraction'</span><span class="p">,</span>
+                 <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+                 <span class="n">ha</span><span class="o">=</span><span class="s1">'left'</span><span class="p">,</span>
+                 <span class="n">va</span><span class="o">=</span><span class="s1">'top'</span><span class="p">,</span>
+                 <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.5"</span><span class="p">)</span>
+                 <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">DA_plot_ET_performance</span><span class="p">(</span><span class="n">ET_DA</span><span class="p">,</span>
+                            <span class="n">observations</span><span class="p">,</span>
+                            <span class="n">axi</span><span class="p">,</span>
+                            <span class="n">nodeposi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                            <span class="n">nodei</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                            <span class="n">unit</span><span class="o">=</span><span class="s1">'m/s'</span>
+                            <span class="p">):</span>
+
+    <span class="k">if</span> <span class="n">nodeposi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># Select data for the specific node</span>
+        <span class="n">ET_DA_node</span> <span class="o">=</span> <span class="n">ET_DA</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">nodeposi</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">nodeposi</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+        <span class="n">obs2plot_selecnode</span> <span class="o">=</span> <span class="n">observations</span><span class="o">.</span><span class="n">xs</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ETact</span><span class="si">{</span><span class="n">nodei</span><span class="si">}</span><span class="s1">'</span><span class="p">)[[</span><span class="s1">'data'</span><span class="p">,</span><span class="s1">'data_err'</span><span class="p">]]</span>
+        <span class="c1"># Extract the "ACT. ETRA" variable as a DataArray</span>
+        <span class="n">ET_DA_act_etra</span> <span class="o">=</span> <span class="n">ET_DA_node</span><span class="p">[</span><span class="s2">"ACT. ETRA"</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ET_DA_act_etra</span> <span class="o">=</span> <span class="n">ET_DA</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">])[</span><span class="s2">"ACT. ETRA"</span><span class="p">]</span>
+        <span class="n">obs2plot_selecnode</span> <span class="o">=</span> <span class="n">observations</span><span class="p">[[</span><span class="s1">'data'</span><span class="p">,</span><span class="s1">'data_err'</span><span class="p">]]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">unit</span> <span class="o">==</span> <span class="s1">'mm/day'</span><span class="p">:</span>
+        <span class="n">ET_DA_act_etra</span> <span class="o">=</span> <span class="n">ET_DA_act_etra</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e3</span> <span class="o">*</span> <span class="mi">86400</span><span class="p">)</span>
+    <span class="n">ET_DA_mean</span> <span class="o">=</span> <span class="n">ET_DA_act_etra</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s2">"ensemble"</span><span class="p">)</span>
+
+    <span class="c1"># observations matching the modelled time steps (same for every member)</span>
+    <span class="n">obs2plot</span> <span class="o">=</span> <span class="n">obs2plot_selecnode</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">ET_DA_mean</span><span class="p">)]</span><span class="o">.</span><span class="n">data</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="o">==</span> <span class="s1">'mm/day'</span><span class="p">:</span>
+        <span class="n">obs2plot</span> <span class="o">=</span> <span class="n">obs2plot</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e3</span> <span class="o">*</span> <span class="mi">86400</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">obs2plot</span><span class="p">))</span>
+
+    <span class="c1"># All ensemble members in a single scatter call</span>
+    <span class="n">members</span> <span class="o">=</span> <span class="n">ET_DA_act_etra</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="s2">"ensemble"</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>  <span class="c1"># (n_ens, n_times)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+        <span class="n">members</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">obs2plot</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">members</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"Ensemble 0"</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s1">'grey'</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">axi</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+        <span class="n">ET_DA_mean</span><span class="o">.</span><span class="n">values</span><span class="p">[:],</span>
+        <span class="n">obs2plot</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Add 1:1 line (same units for model and observations)</span>
+    <span class="n">min_val</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">members</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">obs2plot</span><span class="p">))</span>
+    <span class="n">max_val</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">members</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">obs2plot</span><span class="p">))</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">min_val</span><span class="p">,</span> <span class="n">max_val</span><span class="p">],</span> <span class="p">[</span><span class="n">min_val</span><span class="p">,</span> <span class="n">max_val</span><span class="p">],</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"1:1 Line"</span><span class="p">)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="n">min_val</span><span class="p">,</span> <span class="n">max_val</span><span class="p">])</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">([</span><span class="n">min_val</span><span class="p">,</span> <span class="n">max_val</span><span class="p">])</span>
+
+
+    <span class="c1"># Calculate R² and p-value using the separate function</span>
+    <span class="n">r2</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">calculate_r2_p_value</span><span class="p">(</span><span class="n">ET_DA_mean</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">obs2plot</span><span class="p">)</span>
+
+    <span class="c1"># Example usage</span>
+    <span class="c1"># rmse, nrmse = calculate_rmse_nrmse(ET_DA_mean.values, </span>
+    <span class="c1">#                                    obs2plot, </span>
+    <span class="c1">#                                    normalization="mean"</span>
+    <span class="c1">#                                    )</span>
+    <span class="c1"># print(f'RMSE:{rmse}')</span>
+    <span class="c1"># print(f'nrmse:{nrmse}')</span>
+
+
+    <span class="c1"># Annotate the plot with R² and p-value using the separate function</span>
+    <span class="n">annotate_r2_p_value</span><span class="p">(</span><span class="n">axi</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">p_value</span><span class="p">)</span>
+
+    <span class="c1"># Customize subplot</span>
+    <span class="k">if</span> <span class="n">nodeposi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">axi</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node at (</span><span class="si">{</span><span class="n">nodeposi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">nodeposi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Modelled ETa"</span><span class="p">)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Observed ETa"</span><span class="p">)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+    
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_stats_ensemble_ET</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="s2">"ACT. ETRA"</span><span class="p">,</span> <span class="n">output_fig</span><span class="o">=</span><span class="s2">"ensemble_ET_stats.png"</span><span class="p">,</span>
+                           <span class="n">time_unit</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Plot ensemble ET statistics:</span>
+<span class="sd">      1. Ensemble mean ET over time (spatial mean ± std)</span>
+<span class="sd">      2. Spatial map of ensemble mean at last time step</span>
+<span class="sd">      3. Spatial map of ensemble std at last time step</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ds : xr.Dataset</span>
+<span class="sd">    var : str</span>
+<span class="sd">        Variable to plot. Default is 'ACT. ETRA'.</span>
+<span class="sd">    output_fig : str</span>
+<span class="sd">        Output figure path.</span>
+<span class="sd">    time_unit : str</span>
+<span class="sd">        Time unit for x-axis when no origin is given.</span>
+<span class="sd">        One of 'seconds', 'minutes', 'hours', 'days'. Default 'hours'.</span>
+<span class="sd">    origin : str or datetime-like, optional</span>
+<span class="sd">        If provided (e.g. '2023-06-01 06:00'), timedeltas are converted to</span>
+<span class="sd">        absolute datetimes and displayed as calendar dates. Overrides time_unit.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">time_unit</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">get_UNIT_divisor</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"time_unit must be one of </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">get_UNIT_divisor</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">da</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span>
+    <span class="n">time_vals</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">values</span>  <span class="c1"># timedelta64[ns]</span>
+    <span class="n">origin_ts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">origin</span><span class="p">)</span> <span class="k">if</span> <span class="n">origin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="n">use_datetime</span> <span class="o">=</span> <span class="n">origin_ts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">use_datetime</span><span class="p">:</span>
+        <span class="n">time_axis</span> <span class="o">=</span> <span class="p">[</span><span class="n">origin_ts</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">time_vals</span><span class="p">]</span>
+        <span class="n">xlabel</span> <span class="o">=</span> <span class="s2">"Date / Time"</span>
+        <span class="n">last_time_label</span> <span class="o">=</span> <span class="n">time_axis</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">time_axis</span> <span class="o">=</span> <span class="n">time_vals</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"int64"</span><span class="p">)</span> <span class="o">/</span> <span class="n">get_UNIT_divisor</span><span class="p">()[</span><span class="n">time_unit</span><span class="p">]</span>
+        <span class="n">xlabel</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Time (</span><span class="si">{</span><span class="n">time_unit</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="n">last_time_label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time_axis</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">time_unit</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="c1"># Spatial mean across X, Y for each ensemble member and time</span>
+    <span class="n">da_spatial_mean</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">[</span><span class="s2">"X"</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">])</span>      <span class="c1"># (ensemble, time)</span>
+    <span class="n">ens_mean</span> <span class="o">=</span> <span class="n">da_spatial_mean</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">"ensemble"</span><span class="p">)</span>     <span class="c1"># (time,)</span>
+    <span class="n">ens_std</span>  <span class="o">=</span> <span class="n">da_spatial_mean</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="s2">"ensemble"</span><span class="p">)</span>      <span class="c1"># (time,)</span>
+
+    <span class="c1"># Last time step for spatial maps</span>
+    <span class="n">last_time</span> <span class="o">=</span> <span class="n">time_vals</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">da_last</span>  <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">last_time</span><span class="p">)</span>               <span class="c1"># (ensemble, Y, X)</span>
+    <span class="n">map_mean</span> <span class="o">=</span> <span class="n">da_last</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">"ensemble"</span><span class="p">)</span>             <span class="c1"># (Y, X)</span>
+    <span class="n">map_std</span>  <span class="o">=</span> <span class="n">da_last</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="s2">"ensemble"</span><span class="p">)</span>              <span class="c1"># (Y, X)</span>
+
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+    <span class="n">gs</span> <span class="o">=</span> <span class="n">gridspec</span><span class="o">.</span><span class="n">GridSpec</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figure</span><span class="o">=</span><span class="n">fig</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">wspace</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
+
+    <span class="c1"># --- 1. Time series: ensemble mean ± std ---</span>
+    <span class="n">ax1</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time_axis</span><span class="p">,</span> <span class="n">ens_mean</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="s2">"k-o"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Ensemble mean"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+        <span class="n">time_axis</span><span class="p">,</span>
+        <span class="n">ens_mean</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">ens_std</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="n">ens_mean</span><span class="o">.</span><span class="n">values</span> <span class="o">+</span> <span class="n">ens_std</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"±1 std"</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">use_datetime</span><span class="p">:</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">autofmt_xdate</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax1</span><span class="o">.</span><span class="n">get_xticklabels</span><span class="p">(),</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">var</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Ensemble mean ± std of spatial-mean '</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">' over time</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"(n=</span><span class="si">{</span><span class="n">ds</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="s1">'ensemble'</span><span class="p">]</span><span class="si">}</span><span class="s2"> members)"</span>
+    <span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="c1"># --- 2. Spatial map: ensemble mean at last time step ---</span>
+    <span class="n">ax2</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">im2</span> <span class="o">=</span> <span class="n">ax2</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span>
+        <span class="n">ds</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">ds</span><span class="o">.</span><span class="n">Y</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">map_mean</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="o">=</span><span class="s2">"YlGn"</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"auto"</span>
+    <span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im2</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">var</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ensemble mean</span><span class="se">\n</span><span class="s2">(t = </span><span class="si">{</span><span class="n">last_time_label</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"X"</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">)</span>
+
+    <span class="c1"># --- 3. Spatial map: ensemble std at last time step ---</span>
+    <span class="n">ax3</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="n">im3</span> <span class="o">=</span> <span class="n">ax3</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span>
+        <span class="n">ds</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">ds</span><span class="o">.</span><span class="n">Y</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">map_std</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="o">=</span><span class="s2">"OrRd"</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"auto"</span>
+    <span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im3</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"std(</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ensemble spread (std)</span><span class="se">\n</span><span class="s2">(t = </span><span class="si">{</span><span class="n">last_time_label</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"X"</span><span class="p">);</span> <span class="n">ax3</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">)</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ensemble ET Statistics  —  '</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output_fig</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Figure saved to: </span><span class="si">{</span><span class="n">output_fig</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="c1"># --- Usage examples ---</span>
+<span class="c1"># Relative time in hours (default):</span>
+<span class="c1">#   plot_stats_ensemble_ET(ds, var="ACT. ETRA", time_unit="hours")</span>
+<span class="c1">#</span>
+<span class="c1"># Relative time in days:</span>
+<span class="c1">#   plot_stats_ensemble_ET(ds, var="ACT. ETRA", time_unit="days")</span>
+<span class="c1">#</span>
+<span class="c1"># Absolute datetime (origin = simulation start):</span>
+<span class="c1">#   plot_stats_ensemble_ET(ds, var="ACT. ETRA", origin="2023-06-01 06:00")</span>
+
+
+
+<span class="c1">#%% ---------------------------------------------------------------------------</span>
+<span class="c1"># -----------------Plot PARMS DA ----------------------------------------------</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_update_keys</span><span class="p">(</span><span class="n">entry</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Keys of ``dict_parm_pert[parm]`` that hold the ensemble after each update, in update order.</span>
+
+<span class="sd">    Looks first for names like ``update_nb3`` / ``upd3`` / ``update3``; if none matches, returns an</span>
+<span class="sd">    empty list (the parameter has no analysed ensemble). Sorted by the trailing integer (not by dict order, not alphabetically).</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">entry</span> <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(upd|update)"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">re</span><span class="o">.</span><span class="n">I</span><span class="p">)]</span>
+    <span class="c1"># no fallback to other arrays: 'sampling' / 'ini_*_withLayers' are copies of the prior,</span>
+    <span class="c1"># not analysed ensembles. No update key -&gt; empty list (caller skips the parameter).</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_num</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)\s*$"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">_num</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="DA_plot_parm_dynamic_scatter">
+<a class="viewcode-back" href="../../../content/api/generated/plotters.cathy_plots.DA_plot_parm_dynamic_scatter.html#plotters.cathy_plots.DA_plot_parm_dynamic_scatter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">DA_plot_parm_dynamic_scatter</span><span class="p">(</span>
+    <span class="n">parm</span><span class="o">=</span><span class="s2">"ks"</span><span class="p">,</span> <span class="n">dict_parm_pert</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">list_assimilation_times</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">savefig</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Boxplot of a parameter ensemble after each update (one box per update).</span>
+
+<span class="sd">    Only the ``update_nb*`` entries of ``dict_parm_pert[parm]`` are plotted (the</span>
+<span class="sd">    initial perturbation is *not* a column), so ``list_assimilation_times`` must</span>
+<span class="sd">    hold the **dates (or numbers) of the updates**, one per update.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    parm : str</span>
+<span class="sd">        Key of ``dict_parm_pert`` (e.g. ``'ZROOT0'``).</span>
+<span class="sd">    dict_parm_pert : dict</span>
+<span class="sd">        ``results['dict_parm_pert']``.</span>
+<span class="sd">    list_assimilation_times : sequence</span>
+<span class="sd">        One entry per update. If it has one more entry than there are updates</span>
+<span class="sd">        the first one is assumed to be the initial time and is dropped (warning).</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        ``ax``, ``color``, ``log`` (log y-scale), ``date_fmt`` (strftime format of</span>
+<span class="sd">        the box labels, default adapts to the span), ``savename``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ax, df : the axis and the DataFrame (ensemble member x update) that was plotted;</span>
+<span class="sd">        ``(None, None)`` if the parameter has no update entries (nothing is drawn).</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span>  <span class="c1"># lazy: only needed here</span>
+
+    <span class="k">if</span> <span class="n">dict_parm_pert</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">dict_parm_pert</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="c1"># one column per update (keys like 'update_nb0', 'update_nb1', ...)</span>
+    <span class="n">upd_keys</span> <span class="o">=</span> <span class="n">_update_keys</span><span class="p">(</span><span class="n">dict_parm_pert</span><span class="p">[</span><span class="n">parm</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">upd_keys</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">parm</span><span class="si">}</span><span class="s2">: no update entries in dict_parm_pert (keys: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">dict_parm_pert</span><span class="p">[</span><span class="n">parm</span><span class="p">])</span><span class="si">}</span><span class="s2">) -&gt; skipped"</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ax"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">350</span><span class="p">)</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">()</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dict_parm_pert</span><span class="p">[</span><span class="n">parm</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">upd_keys</span><span class="p">})</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Ensemble_nb"</span>
+
+    <span class="n">times</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">list_assimilation_times</span><span class="p">)</span> <span class="k">if</span> <span class="n">list_assimilation_times</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span> <span class="o">==</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">parm</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span><span class="si">}</span><span class="s2"> times for </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> updates -&gt; dropping the first (initial) time"</span>
+        <span class="p">)</span>
+        <span class="n">times</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">parm</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> updates but </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span><span class="si">}</span><span class="s2"> times -&gt; using the first </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> times"</span>
+        <span class="p">)</span>
+        <span class="n">times</span> <span class="o">=</span> <span class="n">times</span><span class="p">[:</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span> <span class="o">!=</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">parm</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> updates in dict_parm_pert but </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span><span class="si">}</span><span class="s2"> times given; "</span>
+            <span class="s2">"pass one time per update"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># too many updates: keep one every 15</span>
+    <span class="k">if</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+        <span class="n">nii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">15</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="n">nii</span><span class="p">]</span>
+        <span class="n">times</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="n">nii</span><span class="p">]</span>
+
+    <span class="n">is_date</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_datetime64_any_dtype</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># positional, labels are set below</span>
+    <span class="n">boxplot</span> <span class="o">=</span> <span class="n">seaborn</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"color"</span><span class="p">,</span> <span class="s2">"grey"</span><span class="p">),</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">is_date</span><span class="p">:</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date_fmt"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sub_daily</span> <span class="o">=</span> <span class="p">(</span><span class="n">times</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span> <span class="o">!=</span> <span class="n">times</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="p">(</span><span class="n">times</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">times</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">&lt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+            <span class="n">fmt</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%d</span><span class="s2"> %b %H:%M"</span> <span class="k">if</span> <span class="n">sub_daily</span> <span class="k">else</span> <span class="s2">"</span><span class="si">%d</span><span class="s2"> %b"</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"assimilation date"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">])</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"assimilation #"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">parm</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"log"</span><span class="p">):</span>
+        <span class="n">boxplot</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">savefig</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"savename"</span><span class="p">,</span> <span class="s2">"showDA_parm"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">".png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">times</span>
+    <span class="k">return</span> <span class="n">ax</span><span class="p">,</span> <span class="n">df</span></div>
+
+
+
+
+<span class="c1">#%% ---------------------------------------------------------------------------</span>
+<span class="c1"># -----------------Plot ARCHIE DA ---------------------------------------------</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By B. Mary
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022, B. Mary.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 17, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

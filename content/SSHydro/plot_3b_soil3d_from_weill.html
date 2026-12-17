@@ -240,8 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -639,13 +639,8 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
 </span>                    <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="w">
 </span>                <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-pytb notranslate"><div class="highlight"><pre><span></span><span class="gt">Traceback (most recent call last):</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_3b_soil3d_from_weill.py"</span>, line <span class="m">110</span>, in <span class="n">&lt;module&gt;</span>
-<span class="w">    </span><span class="n">simu</span><span class="o">.</span><span class="n">update_soil</span><span class="p">(</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py"</span>, line <span class="m">3152</span>, in <span class="n">update_soil</span>
-<span class="w">    </span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s1">'nzone'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">SPP_map</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_level_values</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span>
-<span class="w">                                                 </span><span class="pm">^^^^^^^^^^^^^</span>
-<span class="gr">AttributeError</span>: <span class="n">'dict' object has no attribute 'index'</span>
+<img src="../../_images/sphx_glr_plot_3b_soil3d_from_weill_002.png" srcset="../../_images/sphx_glr_plot_3b_soil3d_from_weill_002.png" alt="plot 3b soil3d from weill" class = "sphx-glr-single-img"/><img src="../../_images/sphx_glr_plot_3b_soil3d_from_weill_003.png" srcset="../../_images/sphx_glr_plot_3b_soil3d_from_weill_003.png" alt="plot 3b soil3d from weill" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update soil
+🔄 Update dem_parameters file
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/DA.cathy_DA.CATHY.html#DA.cathy_DA.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="o">.</span><span class="n">update_zone</span><span class="p">(</span><span class="p">)</span><span class="w">
@@ -657,6 +652,11 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
 </span>                                  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">simu</span><span class="o">.</span><span class="n">dem_parameters</span></a><span class="w">
 </span>                                  <span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+</pre></div>
+</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">SPP_map</span></a> <span class="o">=</span> <span class="p">{</span><span class="w">
 </span>    <span class="s2">&quot;</span><span class="s2">PERMX</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.000188</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span><span class="w">
 </span>    <span class="s2">&quot;</span><span class="s2">PERMY</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.000188</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span><span class="w">
@@ -674,13 +674,24 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
 </span>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_3b_soil3d_from_weill_004.png" srcset="../../_images/sphx_glr_plot_3b_soil3d_from_weill_004.png" alt="plot 3b soil3d from weill" class = "sphx-glr-single-img"/><img src="../../_images/sphx_glr_plot_3b_soil3d_from_weill_005.png" srcset="../../_images/sphx_glr_plot_3b_soil3d_from_weill_005.png" alt="plot 3b soil3d from weill" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update soil
+🔄 Update dem_parameters file
+</pre></div>
+</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/DA.cathy_DA.CATHY.html#DA.cathy_DA.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="o">.</span><span class="n">run_processor</span><span class="p">(</span><span class="n">IPRT1</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
 </span>                   <span class="n">TRAFLAG</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
 </span>                   <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
 </span>                    <span class="n">VTKF</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
 </span>                   <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 13.079 seconds)</p>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update parm file
+🛠  Recompile src files [15s]
+🍳 gfortran compilation [22s]
+✅ Compilation successful!
+👟 Run processor
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (2 minutes 8.362 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-sshydro-plot-3b-soil3d-from-weill-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/cf06c771e323c827c68fbc214bf31ffd/plot_3b_soil3d_from_weill.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_3b_soil3d_from_weill.ipynb</span></code></a></p>

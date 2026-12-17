@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:00.284** total execution time for 8 files **from content/DA**:
+**07:50.580** total execution time for 8 files **from content/DA**:
 
 .. container::
 
@@ -32,27 +32,27 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_content_DA_plot_Weilletal_sensitivityAnalysis.py` (``plot_Weilletal_sensitivityAnalysis.py``)
-     - 00:43.653
+   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC.py` (``plot_3_run_sequentialDA_SMC.py``)
+     - 06:35.714
      - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_5_covariances.py` (``plot_5_covariances.py``)
-     - 00:13.112
+   * - :ref:`sphx_glr_content_DA_plot_Weilletal_sensitivityAnalysis.py` (``plot_Weilletal_sensitivityAnalysis.py``)
+     - 00:43.118
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_1_DA_NoUni_ic.py` (``plot_1_DA_NoUni_ic.py``)
-     - 00:00.904
+     - 00:15.245
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA.py` (``plot_2_prepare_SMC_obs4DA.py``)
-     - 00:00.891
+     - 00:14.525
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_1a_perturbate.py` (``plot_1a_perturbate.py``)
-     - 00:00.863
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC.py` (``plot_3_run_sequentialDA_SMC.py``)
-     - 00:00.857
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_4_EM_DA.py` (``plot_4_EM_DA.py``)
-     - 00:00.002
+     - 00:01.471
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_6_ESMDA_synthetic.py` (``plot_6_ESMDA_synthetic.py``)
-     - 00:00.001
+     - 00:00.242
+     - 0.0
+   * - :ref:`sphx_glr_content_DA_plot_4_localisation_domain.py` (``plot_4_localisation_domain.py``)
+     - 00:00.139
+     - 0.0
+   * - :ref:`sphx_glr_content_DA_plot_4_localisation.py` (``plot_4_localisation.py``)
+     - 00:00.125
      - 0.0

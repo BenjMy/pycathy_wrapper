@@ -239,8 +239,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -475,6 +475,56 @@
     <span class="k">return</span> <span class="n">_FORTRAN_EXP_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'E\1'</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
 
 
+<span class="c1"># One Fortran-written real: mantissa + optional exponent, where the exponent is</span>
+<span class="c1"># either "E+dd"/"D-dd"/... or the E-less 3-digit form ("-314").</span>
+<span class="n">_FORTRAN_NUM_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s1">'[+-]?(?:\d+\.\d*|\.\d+|\d+)(?:[EeDd][+-]?\d+|[+-]\d</span><span class="si">{3}</span><span class="s1">)?'</span>
+<span class="p">)</span>
+<span class="n">_FORTRAN_NOE_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'([+-]?(?:\d+\.\d*|\.\d+|\d+))([+-]\d</span><span class="si">{3}</span><span class="s1">)'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fortran_float</span><span class="p">(</span><span class="n">tok</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""float() that also accepts the D exponent and the E-less 3-digit exponent."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">tok</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"D"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="s2">"e"</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">_FORTRAN_NOE_RE</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"E"</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_fixed_width_row</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">ncols</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Parse one data line into ``ncols`` floats.</span>
+
+<span class="sd">    Returns ``(values, repaired)``; ``values`` is None if the line cannot be</span>
+<span class="sd">    parsed. ``repaired`` is True when plain whitespace splitting did not give</span>
+<span class="sd">    ``ncols`` floats but a numeric re-tokenisation did. This happens with</span>
+<span class="sd">    fixed-width Fortran fields that are exactly as wide as the number: e.g.</span>
+<span class="sd">    CATHY writes mbeconv with ``1PE10.3`` for VIN / CUM. VIN, so a negative</span>
+<span class="sd">    value fills the whole field and fuses with the previous column</span>
+<span class="sd">    ("1.234E+00-5.678E-01"), and 3-digit exponents lose their 'E'</span>
+<span class="sd">    ("2.12-314"). A truncated line still fails (too few numbers).</span>
+<span class="sd">    """</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="n">ncols</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">_fortran_float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">],</span> <span class="kc">False</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">toks</span> <span class="o">=</span> <span class="n">_FORTRAN_NUM_RE</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+    <span class="c1"># accept only if the numbers account for every character of the line</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">toks</span><span class="p">)</span> <span class="o">==</span> <span class="n">ncols</span> <span class="ow">and</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">toks</span><span class="p">)</span> <span class="o">==</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">_fortran_float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">toks</span><span class="p">],</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">False</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_read_fixed_width_block</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">skiprows</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="n">max_rows</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read a whitespace-delimited numeric block, tolerant of a run that</span>
@@ -517,21 +567,29 @@
     <span class="k">if</span> <span class="n">max_rows</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">data_lines</span> <span class="o">=</span> <span class="n">data_lines</span><span class="p">[:</span><span class="n">max_rows</span><span class="p">]</span>
 
-    <span class="n">rows</span><span class="p">,</span> <span class="n">n_bad</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">data_lines</span><span class="p">:</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">!=</span> <span class="n">ncols</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">parts</span><span class="p">:</span>  <span class="c1"># don't warn on genuinely blank trailing lines</span>
-                <span class="n">n_bad</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">bad_lines</span><span class="p">,</span> <span class="n">n_repaired</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data_lines</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="n">line</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
+            <span class="c1"># blank trailing lines and '#' comment lines are not data (mbeconv has 3 '#' header lines, callers skip 2)</span>
             <span class="k">continue</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">])</span>
-        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-            <span class="n">n_bad</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">values</span><span class="p">,</span> <span class="n">repaired</span> <span class="o">=</span> <span class="n">_parse_fixed_width_row</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">ncols</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">bad_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">skiprows</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># 1-based line number in the file</span>
+            <span class="k">continue</span>
+        <span class="n">n_repaired</span> <span class="o">+=</span> <span class="n">repaired</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">n_bad</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">n_bad</span><span class="si">}</span><span class="s2"> malformed row(s) skipped "</span>
-                       <span class="sa">f</span><span class="s2">"(run likely crashed mid-write / output truncated)."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n_repaired</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">n_repaired</span><span class="si">}</span><span class="s2"> row(s) had fused/E-less fixed-width "</span>
+                    <span class="sa">f</span><span class="s2">"fields and were re-parsed."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">bad_lines</span><span class="p">:</span>
+        <span class="n">shown</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">bad_lines</span><span class="p">[:</span><span class="mi">5</span><span class="p">]))</span> <span class="o">+</span> <span class="p">(</span><span class="s2">" ..."</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad_lines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">where</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"the last line of the file (truncated: run likely crashed mid-write)"</span>
+                 <span class="k">if</span> <span class="n">bad_lines</span> <span class="o">==</span> <span class="p">[</span><span class="n">skiprows</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_lines</span><span class="p">)]</span>
+                 <span class="k">else</span> <span class="sa">f</span><span class="s2">"line(s) </span><span class="si">{</span><span class="n">shown</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bad_lines</span><span class="p">)</span><span class="si">}</span><span class="s2"> malformed row(s) skipped "</span>
+                       <span class="sa">f</span><span class="s2">"-- </span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">: no valid data rows found "</span>

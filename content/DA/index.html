@@ -240,8 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -518,12 +518,12 @@
 </div><div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read SMC sensors dataset to be prepare for DA"><img alt="" src="../../_images/sphx_glr_plot_3_run_sequentialDA_SMC_thumb.png" />
 <p><a class="reference internal" href="plot_3_run_sequentialDA_SMC.html"><span class="doc">Assimilate SMC sensors observations</span></a></p>
   <div class="sphx-glr-thumbnail-title">Assimilate SMC sensors observations</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read EM sensors dataset to be prepare for DA"><img alt="" src="../../_images/sphx_glr_plot_4_EM_DA_thumb.png" />
-<p><a class="reference internal" href="plot_4_EM_DA.html"><span class="doc">Read EM dataset observations &amp; assimilate</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Read EM dataset observations & assimilate</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrates how to read an EM sensors dataset to prepare it for DA."><img alt="" src="../../_images/sphx_glr_plot_5_covariances_thumb.png" />
-<p><a class="reference internal" href="plot_5_covariances.html"><span class="doc">Observations covariances, Localisation matrix</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Observations covariances, Localisation matrix</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="With a small ensemble, the sample covariance between a state and a distant observation is noise. An EnKF without localisation uses this noise to update states that the data cannot constrain: they move by a random amount and their spread collapses. Localisation multiplies the state-observation covariance by a distance-dependent weight (Gaspari-Cohn) that vanishes beyond 2 L."><img alt="" src="../../_images/sphx_glr_plot_4_localisation_thumb.png" />
+<p><a class="reference internal" href="plot_4_localisation.html"><span class="doc">Covariance localisation in the EnKF: with and without</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Covariance localisation in the EnKF: with and without</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Covariance localisation (previous example) tapers the covariance with the distance. Domain localisation does something simpler and harder: the domain is cut into zones (``localisation=&#x27;zones&#x27;``), the analysis is run separately in each zone with only the observations of that zone, and the results are assembled on the mesh. A zone without observation is left at its prior. Nothing is tapered: the weight is 1 inside the zone and 0 outside."><img alt="" src="../../_images/sphx_glr_plot_4_localisation_domain_thumb.png" />
+<p><a class="reference internal" href="plot_4_localisation_domain.html"><span class="doc">Domain localisation in the EnKF: one analysis per zone</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Domain localisation in the EnKF: one analysis per zone</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Ensemble Smoother with Multiple Data Assimilation (ES-MDA, Emerick &amp; Reynolds, 2013) on a toy forward model, without running CATHY. It shows the pieces you also use on a CATHY ensemble (``DA.run_DA_esmda``): the alpha schedule, the forward-model callable, the result object and the diagnostic plots."><img alt="" src="../../_images/sphx_glr_plot_6_ESMDA_synthetic_thumb.png" />
 <p><a class="reference internal" href="plot_6_ESMDA_synthetic.html"><span class="doc">ES-MDA on a synthetic problem</span></a></p>
   <div class="sphx-glr-thumbnail-title">ES-MDA on a synthetic problem</div>

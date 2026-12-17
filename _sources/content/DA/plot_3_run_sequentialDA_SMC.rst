@@ -123,7 +123,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
  .. code-block:: none
 
-    (10, 5, 5)
+    (13, 3, 3)
 
 
 
@@ -157,7 +157,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
                                 ],
                  'sampling_type': ['normal'],
                  'transf_type':[None],
-                 'listUpdateParm': ['St. var.', 'ZROOT'],
+                 'listUpdateParm': ['St. var.', 'ZROOT0'],  # Feddes keys are indexed by row: ZROOT0
                  'listObAss': ['SMC'],
                  }
 
@@ -170,19 +170,29 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
 
 
+
+
 .. rst-class:: sphx-glr-script-out
 
-.. code-block:: pytb
+ .. code-block:: none
 
-    Traceback (most recent call last):
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_3_run_sequentialDA_SMC.py", line 80, in <module>
-        list_pert = perturbate.perturbate(simuWithDA,
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py", line 1067, in perturbate
-        check_update_parameters(list_pert, scenario.get("listUpdateParm", []))
-      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 345, in check_update_parameters
-        raise ScenarioError(
-    pyCATHY.DA.scenario.ScenarioError: listUpdateParm names that were not built: 'ZROOT' (did you mean 'ZROOT0'?). Perturbed keys: ['ZROOT0']
+    🔄 Update dem_parameters file 
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dem_parameters file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+
+                                The parm dictionnary is empty
+                                Falling back to defaults to update CATHYH
+                                This can have consequences !!
+                            
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update soil
+    homogeneous soil
 
 
 
@@ -223,6 +233,24 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
 
 
+
+
+.. image-sg:: /content/DA/images/sphx_glr_plot_3_run_sequentialDA_SMC_001.png
+   :alt: Histogram of ZROOT0
+   :srcset: /content/DA/images/sphx_glr_plot_3_run_sequentialDA_SMC_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update atmbc
+    🔄 Update parm file 
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 118-128
 
 .. code-block:: Python
@@ -239,9 +267,128 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
                                 )
 
 
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update parm file 
+    🛠  Recompile src files [1s]
+    🍳 gfortran compilation [9s]
+    ✅ Compilation successful!
+    ╭─ [DA-PARAM] parameter update settings ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+    │ out-of-bounds handling after analysis : CLIP                                                                                             │
+    │ parameters updated per cycle          : 1   (ensemble size 5)                                                                            │
+    ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    🔄 Update parm file 
+    🛠  Recompile src files [9s]
+    🍳 gfortran compilation [17s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
+
+
+    🍳 gfortran compilation
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [73s]
+    🍳 gfortran compilation [81s]
+    ✅ Compilation successful!
+    👟 Run processor
+    [DA-PARAM] cycle 1: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 2: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 3: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 4: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 5: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 6: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 7: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 8: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 9: parameter update                                            
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 10: parameter update                                           
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 11: parameter update                                           
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+    🔄 Update ic
+    [DA-PARAM] cycle 12: parameter update                                           
+    ┏━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+    ┃ parameter ┃ mean before ┃ mean after ┃ shift ┃ sd before ┃ sd after ┃ spread ┃
+    ┡━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+    │ ZROOT0    │           1 │          1 │ +0.0% │  5.09e-10 │ 5.09e-10 │  x1.00 │
+    └───────────┴─────────────┴────────────┴───────┴───────────┴──────────┴────────┘
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.857 seconds)
+   **Total running time of the script:** (6 minutes 35.714 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_3_run_sequentialDA_SMC.py:

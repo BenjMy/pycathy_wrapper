@@ -240,8 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
 </ul>
@@ -511,7 +511,8 @@ to download the full example code.</p>
 <span id="sphx-glr-content-da-plot-2-prepare-smc-obs4da-py"></span><h1>Read SMC sensors observations to assimilate<a class="headerlink" href="#read-smc-sensors-observations-to-assimilate" title="Link to this heading">#</a></h1>
 <p>The notebook illustrate how to read SMC sensors dataset to be prepare for DA</p>
 <p><em>Estimated time to run the notebook = 2min</em></p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class reference internal" href="../api/generated/DA.cathy_DA.CATHY.html#DA.cathy_DA.CATHY" title="pyCATHY.CATHY"><span class="nn">DA</span></a><span class="nn">.</span><span class="nn">cathy_DA</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class reference internal" href="../api/generated/DA.cathy_DA.CATHY.html#DA.cathy_DA.CATHY" title="pyCATHY.CATHY"><span class="n">DA</span></a><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
@@ -536,16 +537,16 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
 📥 Fetch cathy input files
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">date_range</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-function reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.date_range.html#pandas.date_range" title="pandas.date_range"><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span></a><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">'</span><span class="s1">2023-01-01</span><span class="s1">'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'</span><span class="s1">2023-01-03</span><span class="s1">'</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'</span><span class="s1">H</span><span class="s1">'</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">date_range</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-function reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.date_range.html#pandas.date_range" title="pandas.date_range"><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span></a><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">'</span><span class="s1">2023-01-01 00:00</span><span class="s1">'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'</span><span class="s1">2023-01-01 12:00</span><span class="s1">'</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'</span><span class="s1">h</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># Create smoother soil moisture data using cumulative sum of random changes</span><span class="w">
-</span><span class="n">sm_data</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s1">'</span><span class="s1">SM</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html#numpy.cumsum" title="numpy.cumsum"><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html#numpy.random.normal" title="numpy.random.normal"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">date_range</span><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">+</span> <span class="mi">10</span><span class="o">*</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">sm_data</span></a> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s1">'</span><span class="s1">SM</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="si">}</span><span class="s1">'</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html#numpy.cumsum" title="numpy.cumsum"><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html#numpy.random.normal" title="numpy.random.normal"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">date_range</span></a><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">+</span> <span class="mi">10</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">}</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># Create a dataframe with smoother data</span><span class="w">
-</span><span class="n">sm_smooth</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">(</span><span class="n">sm_data</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">date_range</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">sm_smooth</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">sm_data</span></a><span class="p">,</span> <span class="n">index</span><span class="o">=</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">date_range</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># Plot the smoother soil moisture data</span><span class="w">
-</span><span class="n">sm_smooth</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'</span><span class="s1">o</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">sm_smooth</span></a><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'</span><span class="s1">o</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.xlabel.html#matplotlib.pyplot.xlabel" title="matplotlib.pyplot.xlabel"><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">DateTime</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.ylabel.html#matplotlib.pyplot.ylabel" title="matplotlib.pyplot.ylabel"><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">Soil Moisture (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.title.html#matplotlib.pyplot.title" title="matplotlib.pyplot.title"><span class="n">plt</span><span class="o">.</span><span class="n">title</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">Soil Moisture Content from SMC Sensors (Smoothed Data)</span><span class="s1">'</span><span class="p">)</span><span class="w">
@@ -555,89 +556,701 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.tight_layout.html#matplotlib.pyplot.tight_layout" title="matplotlib.pyplot.tight_layout"><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">sm_smooth</span><span class="p">[</span><span class="s1">'</span><span class="s1">Seconds</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">sm_smooth</span><span class="o">.</span><span class="n">index</span> <span class="o">-</span> <span class="n">sm_smooth</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">sm_smooth</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">Seconds</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">sm_smooth</span><span class="o">.</span><span class="n">index</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">sm_smooth</span><span class="o">.</span><span class="n">index</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-pytb notranslate"><div class="highlight"><pre><span></span><span class="gt">Traceback (most recent call last):</span>
-  File <span class="nb">"/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_2_prepare_SMC_obs4DA.py"</span>, line <span class="m">30</span>, in <span class="n">&lt;module&gt;</span>
-<span class="w">    </span><span class="n">date_range</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">'2023-01-01'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'2023-01-03'</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'H'</span><span class="p">)</span>
-<span class="w">                 </span><span class="pm">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
-  File <span class="nb">"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/datetimes.py"</span>, line <span class="m">2727</span>, in <span class="n">date_range</span>
-<span class="w">    </span><span class="n">freq</span> <span class="o">=</span> <span class="n">to_offset</span><span class="p">(</span><span class="n">freq</span><span class="p">)</span>
-<span class="w">           </span><span class="pm">^^^^^^^^^^^^^^^</span>
-  File <span class="nb">"pandas/_libs/tslibs/offsets.pyx"</span>, line <span class="m">7903</span>, in <span class="n">pandas._libs.tslibs.offsets.to_offset</span>
-  File <span class="nb">"pandas/_libs/tslibs/offsets.pyx"</span>, line <span class="m">8048</span>, in <span class="n">pandas._libs.tslibs.offsets.to_offset</span>
-  File <span class="nb">"pandas/_libs/tslibs/offsets.pyx"</span>, line <span class="m">7809</span>, in <span class="n">pandas._libs.tslibs.offsets.raise_invalid_freq</span>
-<span class="gr">ValueError</span>: <span class="n">Invalid frequency: H. Failed to parse with error message: ValueError('Invalid frequency: H. Did you mean h?') Did you mean h?</span>
-</pre></div>
-</div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">simuWithDA</span><span class="o">.</span><span class="n">create_mesh_vtk</span><span class="p">(</span><span class="p">)</span><span class="w">
+<img src="../../_images/sphx_glr_plot_2_prepare_SMC_obs4DA_001.png" srcset="../../_images/sphx_glr_plot_2_prepare_SMC_obs4DA_001.png" alt="Soil Moisture Content from SMC Sensors (Smoothed Data)" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">simuWithDA</span><span class="o">.</span><span class="n">create_mesh_vtk</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">SMC_XY</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">]</span><span class="w">
-</span><span class="n">SMC_depths</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.75</span><span class="p">]</span> <span class="c1"># SMC depths</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_XY</span></a> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_depths</span></a> <span class="o">=</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.75</span><span class="p">]</span> <span class="c1"># SMC depths</span><span class="w">
 </span><span class="c1"># find the altitudes of the nodes at the mesh position x, y = (0.05,0.25)</span><span class="w">
-</span><span class="n">_</span> <span class="p">,</span> <span class="n">closest</span> <span class="o">=</span> <span class="n">simuWithDA</span><span class="o">.</span><span class="n">find_nearest_node</span><span class="p">(</span><span class="n">SMC_XY</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">_</span></a> <span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a> <span class="o">=</span> <span class="n">simuWithDA</span><span class="o">.</span><span class="n">find_nearest_node</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_XY</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">nodes_SMC</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
-</span><span class="n">closestPos</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
-</span><span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">SMC_depths</span><span class="p">:</span><span class="w">
-</span>    <span class="n">SMC_XYZi</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="n">closest</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="n">d</span><span class="p">]</span><span class="w">
-</span>    <span class="n">nodeId</span><span class="p">,</span> <span class="n">closest</span> <span class="o">=</span> <span class="n">simuWithDA</span><span class="o">.</span><span class="n">find_nearest_node</span><span class="p">(</span><span class="n">SMC_XYZi</span><span class="p">)</span><span class="w">
-</span>    <span class="n">nodes_SMC</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nodeId</span><span class="p">)</span><span class="w">
-</span>    <span class="n">closestPos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">closest</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closestPos</span></a> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">d</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_depths</span></a><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_XYZi</span></a> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">d</span></a><span class="p">]</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">nodeId</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a> <span class="o">=</span> <span class="n">simuWithDA</span><span class="o">.</span><span class="n">find_nearest_node</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_XYZi</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span><span class="o">.</span><span class="n">append</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">nodeId</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closestPos</span></a><span class="o">.</span><span class="n">append</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">nodes_SMC</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.hstack.html#numpy.hstack" title="numpy.hstack"><span class="n">np</span><span class="o">.</span><span class="n">hstack</span></a><span class="p">(</span><span class="n">nodes_SMC</span><span class="p">)</span><span class="w">
-</span><span class="n">SMC_XYZ</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.vstack.html#numpy.vstack" title="numpy.vstack"><span class="n">np</span><span class="o">.</span><span class="n">vstack</span></a><span class="p">(</span><span class="n">closestPos</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.hstack.html#numpy.hstack" title="numpy.hstack"><span class="n">np</span><span class="o">.</span><span class="n">hstack</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">SMC_XYZ</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.vstack.html#numpy.vstack" title="numpy.vstack"><span class="n">np</span><span class="o">.</span><span class="n">vstack</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closestPos</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="w">
-</span><span class="n">pl</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span></a><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
-</span><span class="n">mesh</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-function reference external" href="https://docs.pyvista.org/api/readers/_autosummary/pyvista.read.html#pyvista.read" title="pyvista.read"><span class="n">pv</span><span class="o">.</span><span class="n">read</span></a><span class="p">(</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span></a><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/core/_autosummary/pyvista.UnstructuredGrid.html#pyvista.UnstructuredGrid" title="pyvista.UnstructuredGrid"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-function reference external" href="https://docs.pyvista.org/api/readers/_autosummary/pyvista.read.html#pyvista.read" title="pyvista.read"><span class="n">pv</span><span class="o">.</span><span class="n">read</span></a><span class="p">(</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">)</span> <span class="o">/</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">/</span><span class="w">
 </span>    <span class="sa">f</span><span class="s1">'</span><span class="s1">vtk/</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a><span class="si">}</span><span class="s1">.vtk</span><span class="s1">'</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="n">pl</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_mesh.html#pyvista.Plotter.add_mesh" title="pyvista.Plotter.add_mesh"><span class="n">pl</span><span class="o">.</span><span class="n">add_mesh</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/core/_autosummary/pyvista.UnstructuredGrid.html#pyvista.UnstructuredGrid" title="pyvista.UnstructuredGrid"><span class="n">mesh</span></a><span class="p">,</span><span class="w">
 </span>           <span class="n">opacity</span><span class="o">=</span><span class="mf">0.7</span><span class="w">
 </span>           <span class="p">)</span><span class="w">
-</span><span class="n">pl</span><span class="o">.</span><span class="n">add_points</span><span class="p">(</span><span class="n">SMC_XYZ</span><span class="p">,</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_points.html#pyvista.Plotter.add_points" title="pyvista.Plotter.add_points"><span class="n">pl</span><span class="o">.</span><span class="n">add_points</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">SMC_XYZ</span></a><span class="p">,</span><span class="w">
 </span>             <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">red</span><span class="s1">'</span><span class="w">
 </span>             <span class="p">)</span><span class="w">
-</span><span class="n">pl</span><span class="o">.</span><span class="n">show_grid</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.show_grid.html#pyvista.Plotter.show_grid" title="pyvista.Plotter.show_grid"><span class="n">pl</span><span class="o">.</span><span class="n">show_grid</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.show.html#pyvista.Plotter.show" title="pyvista.Plotter.show"><span class="n">pl</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">abs_data_err</span> <span class="o">=</span> <span class="mf">1e-1</span> <span class="c1"># constant error does not vary with time</span><span class="w">
-</span><span class="n">dict_obs</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span> <span class="c1"># initiate the dictionnary</span><span class="w">
+<img src="../../_images/sphx_glr_plot_2_prepare_SMC_obs4DA_002.png" srcset="../../_images/sphx_glr_plot_2_prepare_SMC_obs4DA_002.png" alt="plot 2 prepare SMC obs4DA" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🍳 gfortran compilation
+👟 Run preprocessor
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting TMAX with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dem_parameters file
+🛠  Recompile src files [5s]
+🍳 gfortran compilation [13s]
+✅ Compilation successful!
+👟 Run processor
+/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_2_prepare_SMC_obs4DA.py:86: UserWarning: Using static image for notebook display.
+Install trame for interactive backends: pip install pyvista[jupyter]
+  pl.show()
+&lt;PIL.Image.Image image mode=RGB size=2048x1536 at 0x74B3C9789D90&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">abs_data_err</span></a> <span class="o">=</span> <span class="mf">1e-1</span> <span class="c1"># constant error does not vary with time</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a> <span class="o">=</span> <span class="p">{</span><span class="p">}</span> <span class="c1"># initiate the dictionnary</span><span class="w">
 </span><span class="w">
-</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sm_smooth</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">assimilation_time_sec</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sm_smooth</span><span class="p">[</span><span class="s1">'</span><span class="s1">Seconds</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>        <span class="n">dict_obs</span> <span class="o">=</span> <span class="n">read_observations</span><span class="p">(</span><span class="w">
-</span>                                        <span class="n">dict_obs</span><span class="p">,</span><span class="w">
-</span>                                        <span class="n">obs_2_add</span><span class="o">=</span><span class="n">sm_smooth</span><span class="p">[</span><span class="n">sm_smooth</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                        <span class="n">tA</span><span class="o">=</span><span class="n">assimilation_time_sec</span><span class="p">,</span><span class="w">
-</span>                                        <span class="n">mesh_nodes</span> <span class="o">=</span> <span class="n">nodes_SMC</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><span class="n">sm_smooth</span><span class="o">.</span><span class="n">columns</span></a><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">j</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">assimilation_time_sec</span></a> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">sm_smooth</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">Seconds</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a> <span class="o">=</span> <span class="n">read_observations</span><span class="p">(</span><span class="w">
+</span>                                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a><span class="p">,</span><span class="w">
+</span>                                        <span class="n">obs_2_add</span><span class="o">=</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">sm_smooth</span></a><span class="p">[</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><span class="n">sm_smooth</span><span class="o">.</span><span class="n">columns</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">j</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                        <span class="n">tA</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">assimilation_time_sec</span></a><span class="p">,</span><span class="w">
+</span>                                        <span class="n">mesh_nodes</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">]</span><span class="p">,</span><span class="w">
 </span>                                        <span class="n">data_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">swc</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                                        <span class="n">data_err</span><span class="o">=</span><span class="n">abs_data_err</span><span class="p">,</span><span class="w">
+</span>                                        <span class="n">data_err</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">abs_data_err</span></a><span class="p">,</span><span class="w">
 </span>                                        <span class="n">colname</span><span class="o">=</span><span class="s1">'</span><span class="s1"> m³/m³ Water Content</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                                        <span class="n">datetime</span><span class="o">=</span><span class="n">sm_smooth</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w">
+</span>                                        <span class="n">datetime</span><span class="o">=</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">sm_smooth</span><span class="o">.</span><span class="n">index</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">j</span></a><span class="p">]</span><span class="w">
 </span>                                        <span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">data_measure_df</span> <span class="o">=</span> <span class="n">dictObs_2pd</span><span class="p">(</span><span class="n">dict_obs</span><span class="p">)</span><span class="w">
-</span><span class="n">data_measure_df</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">data_measure_df</span></a> <span class="o">=</span> <span class="n">dictObs_2pd</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">data_measure_df</span></a><span class="w">
 </span></pre></div></div>
-<p>By default, there is no correlation between sensors
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>filename</th>
+      <th>data_type</th>
+      <th>units</th>
+      <th>data</th>
+      <th>data_err</th>
+      <th>mesh_nodes</th>
+      <th>assimilation_times</th>
+      <th>datetime</th>
+      <th>data_cov</th>
+      <th>dataPert</th>
+      <th>sensor_name</th>
+    </tr>
+    <tr>
+      <th>sensorNameidx</th>
+      <th>assimilation time</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="13" valign="top">swc</th>
+      <th>0.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>34.581379</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>0.0</td>
+      <td>2023-01-01 00:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>3600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>34.780375</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>3600.0</td>
+      <td>2023-01-01 01:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>7200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>35.234223</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>7200.0</td>
+      <td>2023-01-01 02:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>10800.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>34.512910</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>10800.0</td>
+      <td>2023-01-01 03:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>14400.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>36.003647</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>14400.0</td>
+      <td>2023-01-01 04:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>18000.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>36.482032</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>18000.0</td>
+      <td>2023-01-01 05:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>21600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>36.507053</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>21600.0</td>
+      <td>2023-01-01 06:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>25200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>35.855771</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>25200.0</td>
+      <td>2023-01-01 07:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>28800.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>34.216728</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>28800.0</td>
+      <td>2023-01-01 08:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>32400.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>35.249525</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>32400.0</td>
+      <td>2023-01-01 09:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>36000.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>34.685304</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>36000.0</td>
+      <td>2023-01-01 10:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>39600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>35.502632</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>39600.0</td>
+      <td>2023-01-01 11:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th>43200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>34.317964</td>
+      <td>0.1</td>
+      <td>1984</td>
+      <td>43200.0</td>
+      <td>2023-01-01 12:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc</td>
+    </tr>
+    <tr>
+      <th rowspan="13" valign="top">swc1</th>
+      <th>0.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>45.473232</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>0.0</td>
+      <td>2023-01-01 00:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>3600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>46.361777</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>3600.0</td>
+      <td>2023-01-01 01:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>7200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>46.542936</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>7200.0</td>
+      <td>2023-01-01 02:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>10800.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>47.179123</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>10800.0</td>
+      <td>2023-01-01 03:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>14400.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>47.409732</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>14400.0</td>
+      <td>2023-01-01 04:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>18000.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>49.464458</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>18000.0</td>
+      <td>2023-01-01 05:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>21600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>50.805121</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>21600.0</td>
+      <td>2023-01-01 06:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>25200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>49.790534</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>25200.0</td>
+      <td>2023-01-01 07:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>28800.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>48.889496</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>28800.0</td>
+      <td>2023-01-01 08:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>32400.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>50.533012</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>32400.0</td>
+      <td>2023-01-01 09:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>36000.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>50.361606</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>36000.0</td>
+      <td>2023-01-01 10:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>39600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>49.949296</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>39600.0</td>
+      <td>2023-01-01 11:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th>43200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>50.429506</td>
+      <td>0.1</td>
+      <td>3748</td>
+      <td>43200.0</td>
+      <td>2023-01-01 12:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc1</td>
+    </tr>
+    <tr>
+      <th rowspan="13" valign="top">swc2</th>
+      <th>0.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>54.759350</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>0.0</td>
+      <td>2023-01-01 00:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>3600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.369602</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>3600.0</td>
+      <td>2023-01-01 01:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>7200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.372695</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>7200.0</td>
+      <td>2023-01-01 02:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>10800.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>52.284084</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>10800.0</td>
+      <td>2023-01-01 03:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>14400.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.419547</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>14400.0</td>
+      <td>2023-01-01 04:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>18000.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.931385</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>18000.0</td>
+      <td>2023-01-01 05:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>21600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.662899</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>21600.0</td>
+      <td>2023-01-01 06:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>25200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.210403</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>25200.0</td>
+      <td>2023-01-01 07:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>28800.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>52.502277</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>28800.0</td>
+      <td>2023-01-01 08:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>32400.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.536227</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>32400.0</td>
+      <td>2023-01-01 09:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>36000.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.177446</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>36000.0</td>
+      <td>2023-01-01 10:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>39600.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>53.129315</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>39600.0</td>
+      <td>2023-01-01 11:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+    <tr>
+      <th>43200.0</th>
+      <td>None</td>
+      <td>swc</td>
+      <td>$m^{3}/m^{3}$</td>
+      <td>51.693295</td>
+      <td>0.1</td>
+      <td>5512</td>
+      <td>43200.0</td>
+      <td>2023-01-01 12:00:00</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>swc2</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>By default, there is no correlation between sensors
 Therefore, the covariance matrices are diagonal with the error values on the diagonals</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span><span class="p">,</span><span class="n">_</span><span class="p">,</span> <span class="n">stacked_data_cov</span> <span class="o">=</span> <span class="n">make_data_cov</span><span class="p">(</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">_</span></a><span class="p">,</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">_</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">stacked_data_cov</span></a> <span class="o">=</span> <span class="n">make_data_cov</span><span class="p">(</span><span class="w">
 </span>                                        <span class="n">simuWithDA</span><span class="p">,</span><span class="w">
-</span>                                        <span class="n">dict_obs</span><span class="p">,</span><span class="w">
+</span>                                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a><span class="p">,</span><span class="w">
 </span>                                        <span class="n">list_assimilated_obs</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">swc</span><span class="s1">'</span><span class="p">,</span><span class="w">
 </span>                                        <span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.shape.html#numpy.shape" title="numpy.shape"><span class="n">np</span><span class="o">.</span><span class="n">shape</span></a><span class="p">(</span><span class="n">stacked_data_cov</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="n">simuWithDA</span><span class="o">.</span><span class="n">stacked_data_cov</span> <span class="o">=</span> <span class="n">stacked_data_cov</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.shape.html#numpy.shape" title="numpy.shape"><span class="n">np</span><span class="o">.</span><span class="n">shape</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">stacked_data_cov</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">stacked_data_cov</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">stacked_data_cov</span></a><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>(13, 3, 3)
+</pre></div>
+</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span><span class="w">
-</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'</span><span class="s1">obs_prepared_SMC.pkl</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">wb</span><span class="s1">'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-pickle sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/pickle.html#pickle.dump" title="pickle.dump"><span class="n">pickle</span><span class="o">.</span><span class="n">dump</span></a><span class="p">(</span><span class="n">dict_obs</span><span class="p">,</span> <span class="n">fp</span><span class="p">)</span><span class="w">
+</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span> <span class="s1">'</span><span class="s1">obs_prepared_SMC.pkl</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">wb</span><span class="s1">'</span><span class="p">)</span> <span class="k">as</span> <a class="sphx-glr-backref-module-io sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/io.html#io.BufferedWriter" title="io.BufferedWriter"><span class="n">fp</span></a><span class="p">:</span>  <span class="c1"># read by plot_3</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pickle sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/pickle.html#pickle.dump" title="pickle.dump"><span class="n">pickle</span><span class="o">.</span><span class="n">dump</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-io sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/io.html#io.BufferedWriter" title="io.BufferedWriter"><span class="n">fp</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.891 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 14.525 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-da-plot-2-prepare-smc-obs4da-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/e1190ef384d67134e5b32219d356a1b1/plot_2_prepare_SMC_obs4DA.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_2_prepare_SMC_obs4DA.ipynb</span></code></a></p>
