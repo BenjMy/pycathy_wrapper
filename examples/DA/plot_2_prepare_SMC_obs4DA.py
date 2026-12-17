@@ -7,6 +7,7 @@ The notebook illustrate how to read SMC sensors dataset to be prepare for DA
 *Estimated time to run the notebook = 2min*
 
 """
+import os
 import numpy as np
 from pyCATHY.DA.cathy_DA import DA
 import pandas as pd
@@ -27,7 +28,8 @@ simuWithDA = DA(
 #%% Create synthetic SMC dataset
 # ------------------------------
 # Generate date range for two days at hourly intervals
-date_range = pd.date_range(start='2023-01-01', end='2023-01-03', freq='H')
+# 12 hours (13 observation times) keep the DA example (plot_3) short enough for the docs build
+date_range = pd.date_range(start='2023-01-01 00:00', end='2023-01-01 12:00', freq='h')
 
 # Create smoother soil moisture data using cumulative sum of random changes
 sm_data = {f'SM{i}': np.cumsum(np.random.normal(0, 1, len(date_range))) + 25 + 10*i for i in range(1, 4)}
@@ -118,5 +120,5 @@ simuWithDA.stacked_data_cov = stacked_data_cov
 
 #%% Save dict of observations
 import pickle
-with open('obs_prepared_SMC.pkl', 'wb') as fp:
+with open(os.path.join(simuWithDA.workdir, 'obs_prepared_SMC.pkl'), 'wb') as fp:  # read by plot_3
     pickle.dump(dict_obs, fp)

@@ -58,7 +58,7 @@ dem = np.ones(np.shape(dem_mat))
 dem[-1,-1] = 1-1e-3
 
 simu.update_prepo_inputs(
-    DEM=np.ones(np.shape(dem_mat)),
+    DEM=dem,  # flat DEM with a slightly lower corner, so the preprocessor finds an outlet
     nstr=nstr,
     zratio=zr,
     base=max(zb),
@@ -153,9 +153,15 @@ import copy
 simu_with_neubc = copy.copy(simu)
 
 #%%
+# Impose a flux of 1.2e-6 on the bottom nodes: mesh nodes are ordered by
+# node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
+nnod = int(simu_with_neubc.grid3d["nnod"])
+nnod3 = int(simu_with_neubc.grid3d["nnod3"])
+bottom_nodes = np.arange(nnod3 - nnod, nnod3)
 simu_with_neubc.update_nansfneubc(
-                                time = time,
-                                bot_bound=1.2e-6
+                                time=time,
+                                nodes=bottom_nodes,
+                                flux=1.2e-6,
                                 )
 
 

@@ -2009,11 +2009,12 @@ class DA(CATHY):
         fig, ax = plt.subplots()
         ax.boxplot(
             [data_valid.flatten(), prediction_valid.flatten()],
-            labels=["Observed", "Predicted"],
             showfliers=True,  # Show outliers
             notch=True,  # Optional: adds a notch for median confidence
             patch_artist=True,  # Optional: for filled boxes
         )
+        # tick labels set separately: boxplot(labels=...) was renamed tick_labels in matplotlib 3.9
+        ax.set_xticks([1, 2], ["Observed", "Predicted"])
         ax.set_title("Observed vs Predicted")
         fig.savefig(self._da_ensemble_file("Obs_Pred_hist") + ".png", dpi=300)
         plt.close(fig)

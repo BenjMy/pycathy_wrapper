@@ -33,3 +33,5 @@ doc/images/auto-generated/
 examples/*/*/
 !examples/DA/DA_with_swc/
 examples/DA/DA_with_swc/*/
+# figures saved by the DA examples (perturbate savefig)
+examples/DA/*.png

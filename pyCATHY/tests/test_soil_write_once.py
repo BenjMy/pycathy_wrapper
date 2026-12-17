@@ -34,7 +34,7 @@ class Stub(DA):
     def _update_states_from_analysis(self, *a, **k):
         pass
 
-    def _soil_tables_to_fill(self):
+    def _soil_tables_to_fill(self, update_cols=None):
         return [BASE.copy() for _ in range(NENS)]
 
     def _write_member_soil(self, df, ctl, shell, FP_map=None):
