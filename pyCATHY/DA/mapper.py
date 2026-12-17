@@ -38,7 +38,8 @@ def swc_mapper(state,obs2map_node,grid3d,dem_parameters,
                SPP_ensi,console): 
     # find porosity associated to mesh node position
     # ----------------------------------------------
-    xyz_swc = grid3d[obs2map_node[0]]
+    # obs2map_node is a single node id (int) or a list of node ids
+    xyz_swc = grid3d[np.atleast_1d(obs2map_node)[0]]
     ltop, lbot = mt.get_layer_depths(dem_parameters)
     idlayer_swc = np.where(abs(xyz_swc[2])>ltop)[0]
     

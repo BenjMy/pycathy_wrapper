@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from pyCATHY.DA.esmda import ESMDAConfig, compute_alphas, run_esmda
-from pyCATHY.DA.esmda_plots import plot_esmda_diagnostics
+from pyCATHY.plotters.esmda_plots import plot_esmda_diagnostics
 
 #%% Toy forward model
 # -------------------

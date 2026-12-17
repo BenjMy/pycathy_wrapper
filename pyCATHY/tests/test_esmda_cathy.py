@@ -198,6 +198,12 @@ class StubSim:
         return np.concatenate([base[1, NODES], base[2, NODES]])
 
 
+@pytest.fixture(autouse=True)
+def _stub_workdir(tmp_path, monkeypatch):
+    """The run writes its outputs under ``sim.workdir``: use a temporary folder."""
+    monkeypatch.setattr(StubSim, "workdir", str(tmp_path))
+
+
 def _problem(n_ens=40, seed=0, **stub_kw):
     sim = StubSim(n_ens=n_ens, seed=seed, **stub_kw)
     rng = np.random.default_rng(seed + 1)

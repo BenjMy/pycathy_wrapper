@@ -3220,7 +3220,11 @@ class CATHY:
 
         else:
             self.zone3d=zone3d
-            self.dem_parameters['nzone'] = len(np.unique(SPP_map.index.get_level_values(0)))
+            if isinstance(SPP_map, pd.DataFrame):
+                self.dem_parameters['nzone'] = len(np.unique(SPP_map.index.get_level_values(0)))
+            else:
+                # dict of lists (one entry per zone): count the zones of the 3D zone map
+                self.dem_parameters['nzone'] = len(np.unique(zone3d))
             self.update_dem_parameters()
             self.update_cathyH(MAXZON=self.dem_parameters['nzone'])
 
@@ -3476,6 +3480,9 @@ class CATHY:
             if scf_per_veg:
                 values["SCF"] = 1.0
             if nveg is None:
+                if not hasattr(self, "veg_map"):
+                    # no vegetation map set yet in this session: read root_map from disk
+                    self.update_veg_map()
                 nveg = len(np.unique(self.veg_map))
 
 

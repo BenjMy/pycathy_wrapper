@@ -3,7 +3,10 @@
 import importlib.util
 import pathlib
 import re
-import tomllib
+try:
+    import tomllib  # Python >= 3.11
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 
 import pytest
 

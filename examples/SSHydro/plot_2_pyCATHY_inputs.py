@@ -60,7 +60,7 @@ simu.show_input(prop="root_map")
 #%%
 veg_map = simu.veg_map
 veg_map[2:6, 5:14] = 2
-simu.update_veg_map(veg_map)
+simu.update_veg_map(veg_map, maxveg=2)  # two vegetation classes now
 simu.show_input(prop="root_map")
 
 #%% Update Feddes parameters

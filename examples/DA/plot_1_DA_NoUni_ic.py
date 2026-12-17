@@ -32,7 +32,7 @@ scenario = {
             'sampling_type': [['normal']*nlay],
             'transf_type':[[None]*nlay],
             'listUpdateParm': ['St. var.'],
-            'pert_control_name': ['layers']*nlay
+            'pert_control_name': ['layers'],  # one entry per perturbed parameter
             }
 
 
