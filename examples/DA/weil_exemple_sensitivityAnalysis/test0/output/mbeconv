@@ -1,4 +1,0 @@
-#INITIAL VOLUME OF WATER IN THE SUBSURFACE =   1.59990E+02
-#NSTEP       DELTAT         TIME  NLIN   AVG.LIN       STORE1       STORE2       DSTORE   CUM.DSTORE       VIN  CUM.VIN       VOUT    CUM.VOUT   VIN+VOUT   CUM. VIN  M.BAL.ERR   REL. MBE   CUM. MBE      CUM.
-#                                 ITER.    ITER.                             (>0 x inc)                                                                      + VOUT  (Vi+Vo-Ds)        (%)             ABS(MBE)
-     1 1.000000E-02 1.000000E-02    10 1.330E+01 1.599900E+02 1.599900E+02 -3.86805E-05 -3.86805E-05 0.000E+00 0.000E+00 -3.760E-06 -3.760E-06 -3.760E-06 -3.760E-06  3.492E-05 -9.287E+02  3.492E-05 3.492E-05
