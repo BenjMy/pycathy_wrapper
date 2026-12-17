@@ -1,0 +1,82 @@
+# Run every gallery example on its own, from a clean checkout, so each one
+# gets a pass/fail status and its own log. Weekly, on demand, and on pull
+# requests that touch the examples.
+name: Examples
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # every Monday 04:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "examples/**"
+      - ".github/workflows/examples.yml"
+
+concurrency:
+  group: examples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      examples: ${{ steps.find.outputs.examples }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: |
+          examples=$(ls examples/*/plot_*.py | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          echo "examples=$examples" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: list
+    name: ${{ matrix.example }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        example: ${{ fromJSON(needs.list.outputs.examples) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            setup.cfg
+            env/requirements_doc.txt
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb gfortran liblapack-dev libblas-dev
+          python -m pip install --upgrade pip
+          python -m pip install -r env/requirements_doc.txt
+          python -m pip install -e .
+
+      - name: Run example
+        env:
+          PYVISTA_OFF_SCREEN: "true"
+          MPLBACKEND: agg
+          EXAMPLE: ${{ matrix.example }}
+        run: |
+          cd "$(dirname "$EXAMPLE")"
+          xvfb-run -a python "$(basename "$EXAMPLE")" 2>&1 | tee "$GITHUB_WORKSPACE/example.log"
+          exit "${PIPESTATUS[0]}"
+
+      - name: Prepare log name
+        if: always()
+        id: name
+        env:
+          EXAMPLE: ${{ matrix.example }}
+        run: echo "name=$(echo "$EXAMPLE" | tr '/' '_')" >> "$GITHUB_OUTPUT"
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ steps.name.outputs.name }}
+          path: example.log
+          retention-days: 14

@@ -1,0 +1,59 @@
+# Unit tests and coverage on every push and pull request.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            setup.cfg
+            env/requirements_tests.txt
+
+      - name: Install gfortran (CATHY is compiled at run time)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran liblapack-dev libblas-dev
+
+      - name: Install pyCATHY and test requirements
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r env/requirements_tests.txt
+          python -m pip install -e .
+
+      - name: Run tests
+        env:
+          MPLBACKEND: agg
+        run: |
+          python -m pytest pyCATHY/tests \
+            --cov=pyCATHY --cov-report=term-missing:skip-covered --cov-report=xml \
+            -p no:cacheprovider
+
+      - name: Upload coverage report
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: ignore
