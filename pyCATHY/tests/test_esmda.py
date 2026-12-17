@@ -4,6 +4,7 @@ Reference: for a linear Gaussian problem ES-MDA with sum(1/alpha) = 1 must conve
 (large ensemble) to the analytical Kalman posterior.
 """
 import logging
+import os
 
 import numpy as np
 import pytest
@@ -453,3 +454,71 @@ def test_run_esmda_without_final_forward_logs_no_final_line(caplog):
     G, C0, m0, R, d, ens = _linear_problem(n_ens=20)
     run_esmda(ens, _forward_linear(G), d, R, ESMDAConfig(n_iter=2), final_forward=False)
     assert not [r for r in caplog.records if r.getMessage().startswith("ES-MDA final run")]
+
+
+# ---- checkpoint / resume
+def _toy_problem(seed=0, n_par=2, n_obs=30, n_ens=12):
+    rng = np.random.default_rng(seed)
+    G = rng.normal(size=(n_obs, n_par))
+    truth = rng.normal(size=n_par)
+    data = G @ truth + 0.05 * rng.normal(size=n_obs)
+    prior = rng.normal(size=(n_par, n_ens))
+    calls = []
+
+    def forward(param, valid):
+        calls.append(int(valid.sum()))
+        return G @ param, np.ones(param.shape[1], bool)
+
+    return prior, forward, data, np.full(n_obs, 0.05 ** 2), calls
+
+
+class _Killed(Exception):
+    pass
+
+
+def test_checkpoint_resume_matches_uninterrupted(tmp_path):
+    from pyCATHY.DA.esmda import ESMDAConfig, run_esmda
+    ck = str(tmp_path / "ck.npz")
+    cfg = ESMDAConfig(n_iter=4, seed=3)
+    prior, fwd, data, cov, calls = _toy_problem()
+    ref = run_esmda(prior, fwd, data, cov, config=cfg)
+    n_ref = len(calls)
+
+    prior, fwd, data, cov, calls = _toy_problem()
+    state = {"n": 0}
+
+    def dying(param, valid):                       # killed during the 3rd forward run
+        state["n"] += 1
+        if state["n"] == 3:
+            raise _Killed
+        return fwd(param, valid)
+
+    with pytest.raises(_Killed):
+        run_esmda(prior, dying, data, cov, config=cfg, checkpoint=ck)
+    assert os.path.exists(ck)
+    prior, fwd2, data, cov, calls2 = _toy_problem()
+    res = run_esmda(prior, fwd2, data, cov, config=cfg, checkpoint=ck)
+    assert len(calls2) == n_ref - 2                # only the missing passes are run again
+    np.testing.assert_allclose(res.param, ref.param)           # same random draws -> same posterior
+    np.testing.assert_allclose(res.misfit_history[-1], ref.misfit_history[-1])
+    assert len(res.param_history) == len(ref.param_history)
+    assert not os.path.exists(ck)                  # removed on completion
+
+
+def test_checkpoint_of_another_problem_is_ignored(tmp_path):
+    from pyCATHY.DA.esmda import ESMDAConfig, run_esmda
+    ck = str(tmp_path / "ck.npz")
+    prior, fwd, data, cov, _ = _toy_problem(seed=0)
+    st = {"n": 0}
+
+    def dying(param, valid):
+        st["n"] += 1
+        if st["n"] == 3:
+            raise _Killed
+        return fwd(param, valid)
+
+    with pytest.raises(_Killed):
+        run_esmda(prior, dying, data, cov, config=ESMDAConfig(n_iter=4, seed=3), checkpoint=ck)
+    prior2, fwd2, data2, cov2, calls2 = _toy_problem(seed=1)      # other data
+    run_esmda(prior2, fwd2, data2, cov2, config=ESMDAConfig(n_iter=4, seed=3), checkpoint=ck)
+    assert len(calls2) == 5                                        # 4 passes + final: started from scratch

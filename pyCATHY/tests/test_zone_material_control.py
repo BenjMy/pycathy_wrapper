@@ -107,8 +107,9 @@ def test_ks_legacy_scenarios_still_build():
 def test_validator():
     kw = dict(nlayers=NL, zone_raster=make_sim().read_inputs("zone")[0])
     errors, warns = validate_scenario(sc(), raise_on_error=False, **kw)
-    assert not errors
-    assert any("keep the base value" in w for w in warns)          # zone 2, layers 2-3 not controlled
+    assert any("belong to no group" in e for e in errors)          # zone 2, layers 2-3 not controlled: undefined
+    tied = sc(); tied["zone_material_layers"] = [[1, [0, 1]], [[1, 2], [2, 3]], [2, [0, 1]]]
+    assert not validate_scenario(tied, raise_on_error=False, **kw)[0]   # a group may span zones: no hole
     bad = sc(); bad["zone_material_layers"] = [[1, [0, 1]], [1, [1, 2]], [2, [0]]]
     assert any("several groups" in e for e in validate_scenario(bad, raise_on_error=False, **kw)[0])
     bad = sc(); bad["zone_material_layers"] = [[1, [0, 1]], [1, [2, 3]], [3, [0]]]

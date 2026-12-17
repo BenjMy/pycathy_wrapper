@@ -41,6 +41,13 @@ _SOIL_PARM_COLUMNS = {
 }
 
 
+def _as_zone_list(zone_id) -> List[int]:
+    """Zones of a ``zone_material`` group: ``2`` -> ``[2]``, ``[1, 2]`` -> ``[1, 2]``."""
+    if isinstance(zone_id, (list, tuple, np.ndarray)):
+        return [int(z) for z in zone_id]
+    return [int(zone_id)]
+
+
 def _assign_soil_value(
     df: pd.DataFrame,
     pert_control_name: str,
@@ -57,8 +64,8 @@ def _assign_soil_value(
     perturbation was built: ``"zone"`` (zone number ``index + 1``), ``"layers"``
     (layer ``index``), ``"root_map"`` (the zones of vegetation ``index + 1``,
     from ``veg_map`` and ``zone``), ``"material"`` (every layer of ``layer_groups[index]``, in
-    ALL zones), ``"zone_material"`` (``layer_groups[index] = [zone, [layers]]``: those layers of
-    that zone ONLY, so a compacted zone keeps its own parameters); anything else, or no
+    ALL zones), ``"zone_material"`` (``layer_groups[index] = [zone, [layers]]`` or ``[[zones], [layers]]``: those layers of
+    that zone (those zones) ONLY, so a compacted zone keeps its own parameters); anything else, or no
     ``index``: every row.
     """
     if pert_control_name == "zone" and index is not None:
@@ -73,7 +80,8 @@ def _assign_soil_value(
         if layer_groups is None:
             raise ValueError("the 'zone_material' control needs layer_groups (scenario 'zone_material_layers')")
         zone_id, layers = layer_groups[index]
-        df.loc[(int(zone_id), list(layers)), update_cols] = value
+        for z in _as_zone_list(zone_id):  # one zone, or several (e.g. B and C below a compacted band)
+            df.loc[(z, list(layers)), update_cols] = value
     elif pert_control_name == "root_map" and index is not None:
         zones_in_vegi = zone[index + 1 == veg_map]
         df.loc[zones_in_vegi, update_cols] = value

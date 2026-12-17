@@ -148,6 +148,26 @@ def make_console(verbose):
 
 # -----------------------------------------------------------------------------
 
+def _check_soil_table_complete(SPP_map):
+    """Raise if a soil table (DataFrame indexed by (zone, layer)) has a missing value.
+
+    A missing value would otherwise be written as 'nan' in the soil file (or silently skipped by the
+    caller): every (zone, layer) row needs the 8 soil properties.
+    """
+    if not isinstance(SPP_map, pd.DataFrame):
+        return
+    bad = SPP_map.isna()
+    if bad.any().any():
+        rows = bad.any(axis=1)
+        cols = list(SPP_map.columns[bad.any(axis=0)])
+        where = [tuple(int(i) for i in ix) if isinstance(ix, tuple) else ix for ix in SPP_map.index[rows]]
+        raise ValueError(
+            f"update_soil: the soil table has missing values in {cols} for (zone, layer) rows {where[:12]}"
+            f"{' ...' if len(where) > 12 else ''}. Every row needs a value: give it explicitly (a group of the "
+            "scenario, or the base table) instead of leaving it empty."
+        )
+
+
 class CATHY:
     """
     Main CATHY object.
@@ -2369,6 +2389,56 @@ class CATHY:
                     plt_CT.show_atmbc(time, VALUE, **kwargs)
         pass
 
+    def set_atmbc_components(self, time, rain, etp, HSPATM=1, IETO=1, **kwargs):
+        """
+        Homogeneous atmospheric forcing given as its two components, rain and ETp.
+
+        CATHY imposes the NET flux at the surface, ``rain - ETp``, so that is what is
+        written in ``input/atmbc`` (through :meth:`update_atmbc`). Declaring the two parts
+        as well keeps what the net flux hides, and two things need it:
+
+        - the ensemble perturbation of rain and ETp *separately*
+          (``scenario["atmbc_components"]`` of ``pyCATHY.DA.perturbate``): perturbing the
+          net flux multiplicatively is wrong as soon as it changes sign;
+        - the ETa operator of the DA (``DA.eta_patch_mode = "mass_balance"``): ``ACT. ETRA``
+          of ``fort.777`` is the extraction in excess of the rain, so the total actual
+          evapotranspiration needs the rain and ETp of the window.
+
+        Parameters
+        ----------
+        time : array_like
+            Atmbc times [s] (same convention as :meth:`update_atmbc`).
+        rain, etp : array_like
+            Rain and potential evapotranspiration [m/s], one value per time, both >= 0
+            (``abs`` is taken of ``etp``). ``rain - etp`` is the net flux written.
+        HSPATM : int
+            Only 1 (homogeneous in space) is supported.
+        IETO : int
+            1 = piecewise constant (default), 0 = linear interpolation.
+        **kwargs
+            Passed to :meth:`update_atmbc`.
+        """
+        if HSPATM != 1:
+            raise NotImplementedError("set_atmbc_components: only homogeneous atmbc (HSPATM=1)")
+        time = np.asarray(time, dtype=float).ravel()
+        rain = np.asarray(rain, dtype=float).ravel()
+        etp = np.abs(np.asarray(etp, dtype=float).ravel())
+        if not (time.size == rain.size == etp.size):
+            raise ValueError(
+                f"set_atmbc_components: time ({time.size}), rain ({rain.size}) and etp ({etp.size}) "
+                "must have the same length"
+            )
+        if np.any(rain < 0):
+            raise ValueError("set_atmbc_components: rain must be >= 0 [m/s]")
+        self.atmbc_components = {"time": time, "rain": rain, "etp": etp}
+        self.update_atmbc(
+            HSPATM=HSPATM,
+            IETO=IETO,
+            time=list(time),
+            netValue=list(rain - etp),
+            **kwargs,
+        )
+
     def _record_bc_in_mesh_bounds_df(self, BCtypName, time, nodes, values, no_flow):
         """
         Keep self.mesh_bound_cond_df (consumed by show_bc()/plot_mesh_bounds)
@@ -3133,6 +3203,7 @@ class CATHY:
         if len(FP_map) == 0:
             FP_map = self.set_SOIL_defaults(FP_map_default=True)
 
+        _check_soil_table_complete(SPP_map)
 
         # check size of the heteregeneity
         # -----------------------------------
@@ -4781,9 +4852,29 @@ class CATHY:
             zones_markers_3d = self.zone3d
 
         if zones_markers_3d is None:
-            zones_markers_3d = []
-            for l in range(self.dem_parameters['nstr']):
-                zones_markers_3d.append(np.ones([self.hapin["M"], self.hapin["N"]])*l)
+            nstr = int(self.dem_parameters['nstr'])
+            nzone = int(self.dem_parameters.get('nzone', 1))
+            zone2d = getattr(self, 'zone', None)
+            # zone x layer markers: only when the property map has one value
+            # per (zone, layer) row, ordered zone first then layer (as
+            # init_soil_SPP_map_df / fill_soil_df). Any other length keeps the
+            # layer-only markers (e.g. 'ic' with nstr values).
+            if (
+                nzone > 1
+                and zone2d is not None
+                and np.size(zone2d) > 0
+                and len(prop_map) == nzone * nstr
+            ):
+                zone2d = np.asarray(zone2d).astype(int)
+                zones_markers_3d = [
+                    (zone2d - 1) * nstr + l for l in range(nstr)
+                ]
+            else:
+                zones_markers_3d = []
+                for l in range(nstr):
+                    zones_markers_3d.append(
+                        np.ones([self.hapin["M"], self.hapin["N"]])*l
+                    )
 
         np.unique(zones_markers_3d)
 
@@ -4801,6 +4892,17 @@ class CATHY:
 
         # Get unique markers in the mesh
         unique_markers = np.unique(self.mesh_pv_attributes["cell_markers_zone3d"])
+
+        try:
+            _finite = np.isfinite(np.asarray(prop_map, dtype=float))
+        except (TypeError, ValueError):
+            _finite = None
+        if _finite is not None and not np.all(_finite):
+            raise ValueError(
+                f"prop_map for '{prop_name}' contains NaN/inf at positions "
+                f"{np.flatnonzero(~_finite).tolist()}: some (zone, layer) rows "
+                "are not defined in the soil table"
+            )
 
         # Check that the number of properties matches the number of unique markers
         # print('Skip Error Temporary!')
