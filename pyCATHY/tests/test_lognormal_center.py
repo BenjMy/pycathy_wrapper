@@ -102,7 +102,11 @@ def test_bad_value_and_mixed_zone_values_are_errors():
 
 
 def _scenario(name):
-    import pathlib, tomllib
+    import pathlib
+    try:
+        import tomllib  # Python >= 3.11
+    except ModuleNotFoundError:  # Python 3.10
+        import tomli as tomllib
     with open(pathlib.Path(__file__).parent / "scenario_ert_example.toml", "rb") as f:
         return tomllib.load(f)["scenario"][name]
 
