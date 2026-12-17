@@ -14,3 +14,22 @@ tmp-test-dir-with-unique-name
 Zanetti_WRR_2024
 jupyter_execute
 logs/
+
+# --- Generated files (not tracked) ---
+# Sphinx build and sphinx-gallery output
+doc/_build/
+doc/content/DA/
+doc/content/SSHydro/
+doc/content/EOdata/
+doc/api/generated/backreferences/
+doc/sg_execution_times.rst
+doc/errors.txt
+doc/images/auto-generated/
+.ipynb_checkpoints/
+*~
+# CATHY project folders created by running the gallery examples
+# (examples/<section>/<project>/...). Inputs that examples read live
+# directly in examples/<section>/; whitelist any extra input explicitly.
+examples/*/*/
+!examples/DA/DA_with_swc/
+examples/DA/DA_with_swc/*/
