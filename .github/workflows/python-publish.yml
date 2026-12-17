@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0       # fetch full history
-          tags: true           # ensure tags are fetched
+          fetch-tags: true     # ensure tags are fetched (setuptools_scm version)
     
       - name: Set up Python
         uses: actions/setup-python@v5
