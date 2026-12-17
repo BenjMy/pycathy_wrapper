@@ -12,7 +12,10 @@ forward model lives in ``cathy_DA.DA.run_DA_esmda``.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
+import os
 from dataclasses import dataclass
 from typing import Optional, Sequence
 
@@ -266,6 +269,7 @@ class ESMDAResult:
     misfit_history: np.ndarray
     valid_history: list
     param_names: Optional[list] = None
+    holdout: Optional[dict] = None   # validation period: scores on held-out observations (set by the CATHY adapter)
 
 
 def weighted_misfit(data, data_cov, prediction):
@@ -296,6 +300,40 @@ def _subset_cov(data_cov, rows):
     return R[rows] if R.ndim == 1 else R[np.ix_(rows, rows)]
 
 
+def _checkpoint_id(param, data, R, config):
+    """Fingerprint of the problem: a checkpoint of another problem must never be resumed."""
+    h = hashlib.sha1()
+    for a in (np.asarray(param.shape), np.asarray(data), np.asarray(R), np.asarray(config.alphas, float),
+              np.asarray([-1 if config.seed is None else config.seed])):
+        h.update(np.ascontiguousarray(a, dtype=float).tobytes())
+    return h.hexdigest()
+
+
+def _save_checkpoint(path, ck_id, n_done, param, valid, param_history, prediction_history, misfit_history, valid_history, rng):
+    tmp = f"{path}.tmp.npz"
+    np.savez(tmp, id=ck_id, n_done=n_done, param=param, valid=valid, param_history=np.array(param_history),
+             prediction_history=np.array(prediction_history), misfit_history=np.asarray(misfit_history, float),
+             valid_history=np.array(valid_history), rng=json.dumps(rng.bit_generator.state))
+    os.replace(tmp, path)                                      # atomic: a kill during the write keeps the previous one
+
+
+def loaded_rng_state(path):
+    with np.load(path, allow_pickle=False) as z:
+        return json.loads(str(z["rng"]))
+
+
+def _load_checkpoint(path, ck_id):
+    """(n_done, param, valid, histories...) or None if absent / of another problem."""
+    if not os.path.exists(path):
+        return None
+    with np.load(path, allow_pickle=False) as z:
+        if str(z["id"]) != ck_id:
+            logger.warning("ES-MDA checkpoint %s belongs to another problem (shapes, data, alphas or seed differ): ignored.", path)
+            return None
+        return (int(z["n_done"]), z["param"].copy(), z["valid"].astype(bool), list(z["param_history"]),
+                list(z["prediction_history"]), list(z["misfit_history"]), list(z["valid_history"].astype(bool)))
+
+
 def run_esmda(
     param,
     forward,
@@ -306,6 +344,7 @@ def run_esmda(
     callback=None,
     final_forward=True,
     min_members=2,
+    checkpoint=None,
 ):
     """Run the ES-MDA iterations around a user supplied forward model.
 
@@ -331,6 +370,11 @@ def run_esmda(
         Run the model once more with the final parameters (posterior predictions).
     min_members : int
         Raise ``RuntimeError`` if fewer members remain valid.
+    checkpoint : path or None
+        ``.npz`` written after every update. If it exists and belongs to the same problem (shapes, alphas,
+        data, seed) the run RESUMES after the last completed update instead of starting again (a killed
+        run then loses at most one pass). Iterations before the resume point are not replayed through
+        ``callback``. Removed when the run completes.
 
     Notes
     -----
@@ -362,6 +406,15 @@ def run_esmda(
     valid = np.ones(n_ens, dtype=bool)
     param_history = [param.copy()]
     prediction_history, misfit_history, valid_history = [], [], []
+    start = 0
+    ck_id = None
+    if checkpoint is not None:
+        ck_id = _checkpoint_id(param, data, R, config)
+        loaded = _load_checkpoint(checkpoint, ck_id)
+        if loaded is not None:
+            start, param, valid, param_history, prediction_history, misfit_history, valid_history = loaded
+            rng.bit_generator.state = loaded_rng_state(checkpoint)
+            logger.warning("ES-MDA RESUMED from %s after %d/%d completed update(s).", checkpoint, start, len(config.alphas))
 
     def _run(iteration, alpha):
         nonlocal valid
@@ -412,6 +465,8 @@ def run_esmda(
         return pred, obs_ok
 
     for i, alpha in enumerate(config.alphas):
+        if i < start:
+            continue
         pred, obs_ok = _run(i, float(alpha))
         valid_history.append(valid.copy())
         updated = esmda_update(
@@ -437,9 +492,14 @@ def run_esmda(
             "ES-MDA iteration %d/%d: updated parameters (mean +/- sd of the valid members): %s",
             i + 1, len(config.alphas), _param_summary(param[:, valid]),
         )
+        if checkpoint is not None:
+            _save_checkpoint(checkpoint, ck_id, i + 1, param, valid, param_history, prediction_history, misfit_history,
+                             valid_history, rng)
 
     if final_forward:
         _run(len(config.alphas), None)
+    if checkpoint is not None and os.path.exists(checkpoint):
+        os.remove(checkpoint)                                  # completed: nothing to resume
 
     return ESMDAResult(
         param=param,

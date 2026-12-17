@@ -352,6 +352,15 @@ _NEGATIVE_VALUES_ALLOWED = ("tensio",)
 
 
 class DA(CATHY):
+    #: ETa operator. "none": the raw ``ACT. ETRA`` of fort.777 (net extraction, in excess of the rain).
+    #: "mass_balance": total ETa = ACT. ETRA + min(rain, ETp) of the member and window; needs
+    #: ``set_atmbc_components`` (see ``_predict_ET``).
+    eta_patch_mode = "none"
+    #: which atmbc record the ETa patch reads for window ``i``: ``i + eta_patch_record_offset``. 0 = the record at the
+    #: start of the window (IETO=1 piecewise constant). Use 1 if CATHY's last step of a window is driven by the NEXT
+    #: record (the print at exactly the closing atmbc time, finding F8): check with a no-noise run at the true parameters.
+    eta_patch_record_offset = 0
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self._init_da_state()
@@ -697,6 +706,8 @@ class DA(CATHY):
         parallel=True,
         da_config=None,
         dry_run=False,
+        n_assimilate=None,
+        checkpoint=None,
         **kwargs,
     ):
         """Run ES-MDA (ensemble smoother with multiple data assimilation).
@@ -719,6 +730,12 @@ class DA(CATHY):
             Prepare and check everything (ensemble folders, printing times, observations,
             parameters) and return a ``dict`` summary of the run and its cost, without
             simulating anything.
+        checkpoint : str, optional
+            ``.npz`` written after every update; an existing one of the same problem is resumed (a killed run loses
+            at most one pass).
+        n_assimilate : int, optional
+            Validation period: assimilate only the first ``n_assimilate`` observation times, run the model through all of
+            them and score the posterior on the others (``ESMDAResult.holdout``; ERT only).
         **kwargs
             Passed to the CATHY processor (IPRT1, TRAFLAG, VTKF, ...).
 
@@ -745,6 +762,8 @@ class DA(CATHY):
                 parallel=parallel,
                 da_config=da_config,
                 dry_run=dry_run,
+                n_assimilate=n_assimilate,
+                checkpoint=checkpoint,
                 **kwargs,
             )
 
@@ -2492,7 +2511,7 @@ class DA(CATHY):
             raise ValueError(f"Unknown parameter '{param_name}'.")
 
         if len(df_SPP_2fill) == 0:
-            df_SPP_2fill.extend(self._soil_tables_to_fill(update_cols))
+            df_SPP_2fill.extend(self._soil_tables_to_fill(update_cols, dict_parm_pert, param_name))
             logger.info(
                 "\nAssuming that the dictionary of perturbed parameters is built "
                 "using 'pert_control_name', i.e. per layer or per zone like ks0, ks1, etc...\n"
@@ -2516,8 +2535,39 @@ class DA(CATHY):
 
         return df_SPP_2fill
 
-    def _soil_tables_to_fill(self, update_cols: List[str]) -> List[pd.DataFrame]:
-        """Soil table of every member, with the columns to update emptied (NaN)."""
+    def _soil_rows_of_family(self, df, dict_parm_pert, param_name, only_updated):
+        """Boolean array: rows of the soil table written by the keys of one parameter (e.g. ``Ks0..Ks3``).
+
+        ``only_updated``: only the keys listed for this update (``_soil_keys_to_update``); else every perturbed key.
+        """
+        keys = getattr(self, "_soil_keys_to_update", None) if only_updated else None
+        mask = pd.DataFrame(False, index=df.index, columns=["_m"])
+        for k, v in dict_parm_pert.items():
+            if keys is not None and k not in keys:
+                continue
+            if not isinstance(v, dict) or "pert_control_name" not in v:
+                continue
+            root = re.split(r"(\d+)", k)
+            if root[0] != param_name:
+                continue
+            if len(root) == 1:
+                root.append("0")
+            _assign_soil_value(
+                mask, v["pert_control_name"], int(root[1]), ["_m"], True,
+                self.veg_map if v["pert_control_name"] == "root_map" else None,
+                self.zone if v["pert_control_name"] == "root_map" else None,
+                v.get("layer_groups"),
+            )
+        return mask["_m"].to_numpy(dtype=bool)
+
+    def _soil_tables_to_fill(
+        self, update_cols: List[str], dict_parm_pert=None, param_name=None
+    ) -> List[pd.DataFrame]:
+        """Soil table of every member, with the columns to update emptied (NaN).
+
+        Every row must belong to a group of the scenario (else ValueError); rows of a perturbed key that
+        is not updated this time keep their current value.
+        """
         tables = []
         for i in range(self.NENS):
             df_SPP, _ = in_CT.read_soil(
@@ -2538,6 +2588,19 @@ class DA(CATHY):
                 with np.errstate(divide="ignore", invalid="ignore"):
                     df.attrs["kz_ratio"] = np.where(kx > 0, kz / kx, 1.0)
             df[update_cols] = np.nan
+            if dict_parm_pert is not None and param_name is not None:
+                in_scenario = self._soil_rows_of_family(df, dict_parm_pert, param_name, only_updated=False)
+                if not in_scenario.all():  # a hole of the layout: no group says what these rows are
+                    holes = [tuple(int(i) for i in ix) for ix in df.index[~in_scenario]]
+                    raise ValueError(
+                        f"{param_name}: the (zone, layer) soil rows {holes[:12]}{' ...' if len(holes) > 12 else ''} "
+                        "belong to no group of the scenario, so their value is undefined. Add them to a group "
+                        "(a group may span zones: [[1, 2], [layers]]) instead of leaving them out."
+                    )
+                # rows of a perturbed key that is not updated this time keep their current value
+                keep = ~self._soil_rows_of_family(df, dict_parm_pert, param_name, only_updated=True)
+                if keep.any():
+                    df.loc[keep, update_cols] = df_SPP.loc[keep, update_cols].to_numpy()
             tables.append(df)
         return tables
 
@@ -2634,7 +2697,31 @@ class DA(CATHY):
         self, cycle_nb, dict_parm_pert, ens_nb, key, shellprint_update
     ):
         """Update the initial pressure head of one ensemble member (cycle 0 only, or by layers)."""
-        if dict_parm_pert[key]["pert_control_name"] == "layers":
+        if dict_parm_pert[key]["pert_control_name"] == "material":
+            # one value per group of layers: ic0, ic1, ... share the ``layer_groups`` of the scenario.
+            # The prior (or the ES-MDA iterate, stored under ini_perturbation) applies at cycle 0 only;
+            # afterwards the analysed pressure head is the state.
+            if cycle_nb > 0:
+                return
+            groups = dict_parm_pert[key]["layer_groups"]
+            root = re.split(r"(\d+)", key)[0]
+            per_layer = np.full(max(max(g) for g in groups) + 1, np.nan)
+            for gi, layers in enumerate(groups):
+                per_layer[list(layers)] = dict_parm_pert[f"{root}{gi}"]["ini_perturbation"][ens_nb]
+            if np.isnan(per_layer).any():
+                raise ValueError(f"{root}: the 'material' groups {groups} do not cover every layer "
+                                 f"(layers without a value: {np.flatnonzero(np.isnan(per_layer)).tolist()})")
+            DApath = os.getcwd()
+            ic_nodes = self.map_prop_2mesh_markers(
+                "ic", per_layer, to_nodes=True,
+                saveMeshPath=os.path.join(DApath, "vtk", self.project_name + ".vtk"),
+            )
+            self.update_ic(
+                INDP=1, IPOND=0, pressure_head_ini=ic_nodes,
+                filename=os.path.join(DApath, "input/ic"),
+                backup=False, shellprint_update=shellprint_update,
+            )
+        elif dict_parm_pert[key]["pert_control_name"] == "layers":
             if cycle_nb > 0:
                 # the analysed pressure head was written just before (_update_states_from_analysis):
                 # re-applying the prior layers here used to overwrite it at every cycle
@@ -2731,14 +2818,18 @@ class DA(CATHY):
 
         # loop over dict of perturbated variables, then over the ensemble members
         # ----------------------------------------------------------------------
-        for key in list_parm2update:
-            key_root = re.split(r"(\d+)", key)
-            if len(key_root) == 1:
-                key_root.append("0")
+        self._soil_keys_to_update = list(list_parm2update)  # read by _soil_tables_to_fill
+        try:
+            for key in list_parm2update:
+                key_root = re.split(r"(\d+)", key)
+                if len(key_root) == 1:
+                    key_root.append("0")
 
-            for ens_nb in range(self.NENS):
-                with _working_directory(self._member_dir(ens_nb)):
-                    self._update_parameter_member(ctx, key, key_root, ens_nb)
+                for ens_nb in range(self.NENS):
+                    with _working_directory(self._member_dir(ens_nb)):
+                        self._update_parameter_member(ctx, key, key_root, ens_nb)
+        finally:
+            self._soil_keys_to_update = None
 
     def _member_dir(self, ens_nb: int) -> str:
         """Directory of the CATHY run of ensemble member ``ens_nb`` (0-based)."""
@@ -3092,7 +3183,7 @@ class DA(CATHY):
 
         Hx_stacked = []  # stacked predicted observation
         if self.isET:
-            Hx_stacked.append(self._predict_ET(path_fwd_CATHY, obs2map))
+            Hx_stacked.append(self._predict_ET(path_fwd_CATHY, obs2map, ens_nb=ens_nb))
 
         # Loop over observations to map
         # ---------------------------------------------------------------------
@@ -3224,11 +3315,38 @@ class DA(CATHY):
             return np.vstack([Hx_ens, Hx_ens_ERT])
         return Hx_ens_ERT
 
-    def _predict_ET(self, path_fwd_CATHY, obs2map):
+    def _window_rain_etp(self, ens_nb):
+        """Rain and ETp [m/s] of member ``ens_nb`` over the window being analysed.
+
+        The perturbed members (``scenario["atmbc_components"]``) carry their own rain / ETp
+        (``time_variable_rain`` / ``time_variable_etp``); otherwise the nominal forcing declared by
+        ``set_atmbc_components``. With IETO=1 the value at ``all_atmbc_times[i]`` holds over window ``i``
+        (``count_atmbc_cycle`` is incremented only after the analysis).
+        """
+        shift = int(getattr(self, "eta_patch_record_offset", 0))
+        for key, entry in getattr(self, "dict_parm_pert", {}).items():
+            if str(key).casefold().startswith("atmbc") and "time_variable_rain" in entry:
+                rain, etp = entry["time_variable_rain"][ens_nb], entry["time_variable_etp"][ens_nb]
+                i = min(self.count_atmbc_cycle + shift, len(rain) - 1)
+                return float(rain[i]), float(etp[i])
+        comps = getattr(self, "atmbc_components", None)
+        if comps is None:
+            raise ValueError(
+                'eta_patch_mode="mass_balance" needs the forcing declared with set_atmbc_components(time, rain, etp)'
+            )
+        i = min(self.count_atmbc_cycle + shift, len(comps["rain"]) - 1)
+        return float(comps["rain"][i]), float(comps["etp"][i])
+
+    def _predict_ET(self, path_fwd_CATHY, obs2map, ens_nb=None):
         """Predicted actual evapotranspiration of one ensemble member at the observed nodes.
 
         Reads ``fort.777`` of the member and returns the ``ACT. ETRA`` column of the
         last time step at the surface nodes of the ``ETact`` observations.
+
+        With ``self.eta_patch_mode == "mass_balance"`` the total ETa is returned instead:
+        CATHY imposes the net flux ``rain - ETp``, so ``ACT. ETRA`` is only the extraction in
+        excess of the rain; the rain that evaporates directly is ``min(rain, ETp)``, hence
+        ``ETa = ACT. ETRA + min(rain, ETp)`` (rain and ETp of this member and window, [m/s]).
         """
         df_fort777 = out_CT.read_fort777(os.path.join(path_fwd_CATHY, "fort.777"))
         df_fort777 = df_fort777.set_index("time_sec")
@@ -3237,7 +3355,16 @@ class DA(CATHY):
         nodes = [obs["mesh_nodes"] for obs in obs2map if obs["data_type"] == "ETact"]
         # flat integer positions (a list of arrays is an error with recent pandas)
         selected = df_fort777.loc[last_time]["ACT. ETRA"].iloc[np.hstack(nodes)]
-        return selected.values
+
+        mode = getattr(self, "eta_patch_mode", "none")
+        if mode in (None, "none"):
+            return selected.values
+        if mode != "mass_balance":
+            raise ValueError(f"eta_patch_mode must be 'none' or 'mass_balance', got {mode!r}")
+        if ens_nb is None:
+            raise ValueError("eta_patch_mode='mass_balance' needs the member index (ens_nb)")
+        rain, etp = self._window_rain_etp(ens_nb)
+        return selected.values + min(rain, etp)
 
     def _read_state_ensemble(self):
         # read grid to infer dimension of the ensemble X

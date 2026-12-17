@@ -1180,3 +1180,88 @@ def test_state_rows_accept_a_late_printed_time_only_within_the_lag_tolerance():
     with pytest.raises(ec.ESMDATimeError):
         ec.state_rows_at_times(df, [9240.0], lag_tol=100.0)       # printed 661 s late: refused
     assert ec.state_rows_at_times(df, [0.0]) == [0]
+
+
+# ---- validation period: assimilate the first n surveys, score the posterior on the others
+def test_split_plan_bounds_and_ert_only():
+    from pyCATHY.DA.esmda_cathy import split_plan
+    plan = observation_plan({3600.0: {"ERT": _ert_entry([10.0, 20.0, 30.0])}, 7200.0: {"ERT": _ert_entry([11.0, 21.0, 31.0])},
+                             10800.0: {"ERT": _ert_entry([12.0, 22.0, 32.0])}}, ["ERT"])
+    a, h = split_plan(plan, 2)
+    assert [p[0] for p in a] == [3600.0, 7200.0] and [p[0] for p in h] == [10800.0]
+    for bad in (0, 3, 5):
+        if bad:
+            with pytest.raises(ValueError, match="need 0 < n"):
+                split_plan(plan, bad)
+    mixed = observation_plan({3600.0: {"ERT": _ert_entry([10.0, 20.0, 30.0])},
+                              7200.0: {"tensio1": {"data": np.ones(2), "mesh_nodes": NODES}}}, ["all"])
+    with pytest.raises(NotImplementedError, match="ERT only"):
+        split_plan(mixed, 1)
+
+
+def test_holdout_scores_perfect_vs_biased_prediction(monkeypatch):
+    from pyCATHY.DA.esmda_cathy import holdout_scores
+    sim, dict_obs, parm, _, _ = _ert_problem(monkeypatch, n_ens=4)
+    sim.prepare_DA(dict_obs, parm, ["Ks"], ["ERT"], True)
+    plan_h = observation_plan(dict_obs, ["ERT"])[1:]                     # survey 2 held out
+    raw = np.asarray(dict_obs[7200.0]["ERT"]["data"]["rhoa"], float)
+
+    def perfect(sim_, plan, times, ok, time_offset=0.0):
+        return {(0, "ERT"): np.tile(raw[:, None], (1, len(ok)))}
+
+    def biased(sim_, plan, times, ok, time_offset=0.0):
+        return {(0, "ERT"): np.tile(raw[:, None] * 1.5, (1, len(ok)))}
+
+    ok = [0, 1, 2, 3]
+    good = holdout_scores(sim, plan_h, [7200.0], 0.0, ok, predict=perfect)
+    bad = holdout_scores(sim, plan_h, [7200.0], 0.0, ok, predict=biased)
+    assert good["times"] == [7200.0] and good["n_data"] == [raw.size]
+    assert good["misfit"][0] < 1e-6
+    assert bad["misfit"][0] > 10 * max(good["misfit"][0], 0.1)           # a 50 % bias at 2 % noise is far from chi2 = 1
+    assert bad["misfit_all"] == pytest.approx(bad["misfit"][0])
+
+
+def test_holdout_scores_wrong_number_of_data_raises(monkeypatch):
+    from pyCATHY.DA.esmda_cathy import holdout_scores
+    sim, dict_obs, parm, _, _ = _ert_problem(monkeypatch, n_ens=2)
+    sim.prepare_DA(dict_obs, parm, ["Ks"], ["ERT"], True)
+    plan_h = observation_plan(dict_obs, ["ERT"])[1:]
+    with pytest.raises(ValueError, match="forward gives"):
+        holdout_scores(sim, plan_h, [7200.0], 0.0, [0, 1],
+                       predict=lambda *a, **k: {(0, "ERT"): np.ones((2, 2))})
+
+
+def test_params_dataset_carries_holdout():
+    from pyCATHY.DA.esmda import ESMDAResult
+    from pyCATHY.DA.esmda_cathy import esmda_params_dataset
+    r = ESMDAResult(param=np.ones((1, 3)), valid=np.ones(3, bool), alphas=np.array([2.0, 2.0]),
+                    param_history=[np.ones((1, 3))] * 3, prediction_history=[], misfit_history=np.array([]),
+                    valid_history=[], holdout=dict(times=[1.0, 2.0], misfit=[1.1, 1.4], n_data=[5, 5], misfit_all=1.25))
+    ds = esmda_params_dataset(r, lambda a: {"Ks": a[0]}, ["Ks"])
+    assert ds["holdout_misfit"].values.tolist() == [1.1, 1.4] and ds["holdout_time"].values.tolist() == [1.0, 2.0]
+
+
+def test_validation_period_end_to_end(monkeypatch):
+    """n_assimilate=1 of 2 surveys: the update sees survey 1 only, survey 2 is printed and scored on the posterior run."""
+    sim, dict_obs, parm, _, calls = _ert_problem(monkeypatch, n_ens=24)
+    cfg = ESMDAConfig(n_iter=2, alpha_schedule="geometric", seed=0)
+    dry = run_esmda_on_cathy(sim, dict_obs, ["Ks", "porosity"], parm, ["ERT"], config=cfg, dry_run=True, n_assimilate=1)
+    assert dry["surveys"] == [(3600.0, 3600.0)] and dry["print_times"] == [0.0, 3600.0, 7200.0]
+    sim, dict_obs, parm, _, calls = _ert_problem(monkeypatch, n_ens=24)
+    res = run_esmda_on_cathy(sim, dict_obs, ["Ks", "porosity"], parm, ["ERT"], config=cfg, n_assimilate=1)
+    assert res.prediction_history[0].shape[0] == 3                       # training data: survey 1 only (3 quadrupoles)
+    assert res.holdout is not None and res.holdout["times"] == [7200.0] and res.holdout["n_data"] == [3]
+    assert np.isfinite(res.holdout["misfit_all"]) and res.holdout["misfit"][0] > 0
+    # without n_assimilate nothing is held out
+    sim2, d2, p2, _, _ = _ert_problem(monkeypatch, n_ens=24)
+    assert run_esmda_on_cathy(sim2, d2, ["Ks", "porosity"], p2, ["ERT"], config=cfg).holdout is None
+
+
+def test_state_rows_early_print_tolerance():
+    df = pd.DataFrame(np.zeros((3, 1)), index=[0.0, 14159.9646, 21238.0835])
+    with pytest.raises(ESMDATimeError):
+        state_rows_at_times(df, [14159.999])                       # printed 0.035 s early: refused by default
+    assert state_rows_at_times(df, [14159.999], early_tol=1.0) == [1]
+    with pytest.raises(ESMDATimeError):
+        state_rows_at_times(df, [14170.0], early_tol=1.0)           # 10 s early: still refused
+    assert state_rows_at_times(df, [14159.9646], early_tol=1.0) == [1]
