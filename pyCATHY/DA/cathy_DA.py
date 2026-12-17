@@ -222,9 +222,9 @@ class _EnsembleUpdate:
     update_key: str
     dict_parm_pert: dict
     zone3d: object
-    ks: list = field(default_factory=list)
-    porosity: list = field(default_factory=list)
-    vg: list = field(default_factory=list)
+    #: soil table of every member, shared by all soil parameters (Ks, porosity, VG) and
+    #: written once per member at the end of the update (`_write_soil_tables`)
+    soil: list = field(default_factory=list)
     feddes: list = field(default_factory=list)
 
 
@@ -2512,10 +2512,21 @@ class DA(CATHY):
 
         if len(df_SPP_2fill) == 0:
             df_SPP_2fill.extend(self._soil_tables_to_fill(update_cols, dict_parm_pert, param_name))
+            for table in df_SPP_2fill:
+                table.attrs["families"] = {param_name: pert_control_name}
             logger.info(
                 "\nAssuming that the dictionary of perturbed parameters is built "
                 "using 'pert_control_name', i.e. per layer or per zone like ks0, ks1, etc...\n"
             )
+        elif param_name not in df_SPP_2fill[0].attrs.get("families", {}):
+            # a second soil parameter (e.g. VG after Ks) in the same update: empty its columns
+            # in the shared tables (rows it does not update keep their value)
+            fresh = self._soil_tables_to_fill(update_cols, dict_parm_pert, param_name)
+            for table, new in zip(df_SPP_2fill, fresh):
+                table[update_cols] = new[update_cols].to_numpy()
+                if "kz_ratio" in new.attrs:
+                    table.attrs["kz_ratio"] = new.attrs["kz_ratio"]
+                table.attrs.setdefault("families", {})[param_name] = pert_control_name
 
         df = df_SPP_2fill[ens_nb]
         _assign_soil_value(
@@ -2529,11 +2540,24 @@ class DA(CATHY):
             dict_parm_pert[key].get("layer_groups"),
         )
 
-        # the soil file is only written when nothing is missing any more
-        if not df.isna().any().any():
-            self._write_member_soil(df, pert_control_name, shellprint_update)
-
+        # the soil file is written once per member, after every key (`_write_soil_tables`)
         return df_SPP_2fill
+
+    def _write_soil_tables(self, tables: List[pd.DataFrame]) -> None:
+        """Write the updated soil file of every member, once, after all the keys of the update."""
+        for ens_nb, df in enumerate(tables):
+            families = df.attrs.get("families", {})
+            # porosity drives the mesh mapping done for 'layers' (see _write_member_soil)
+            ctl = families.get("porosity", next(reversed(families.values()), None))
+            if df.isna().any().any():
+                cols = list(df.columns[df.isna().any(axis=0)])
+                logger.warning(
+                    "member %d: soil table still has missing values in %s, soil file not written",
+                    ens_nb + 1, cols,
+                )
+                continue
+            with _working_directory(self._member_dir(ens_nb)):
+                self._write_member_soil(df, ctl, ens_nb == 0)
 
     def _soil_rows_of_family(self, df, dict_parm_pert, param_name, only_updated):
         """Boolean array: rows of the soil table written by the keys of one parameter (e.g. ``Ks0..Ks3``).
@@ -2828,6 +2852,8 @@ class DA(CATHY):
                 for ens_nb in range(self.NENS):
                     with _working_directory(self._member_dir(ens_nb)):
                         self._update_parameter_member(ctx, key, key_root, ens_nb)
+            if ctx.soil:
+                self._write_soil_tables(ctx.soil)
         finally:
             self._soil_keys_to_update = None
 
@@ -2896,13 +2922,13 @@ class DA(CATHY):
 
         # saturated hydraulic conductivity update
         elif name.casefold() == "ks":
-            ctx.ks = self._update_soil_params_from_perturbations(
-                dict_parm_pert, ctx.ks, key_root, key, update_key, ens_nb, False
+            ctx.soil = self._update_soil_params_from_perturbations(
+                dict_parm_pert, ctx.soil, key_root, key, update_key, ens_nb, False
             )
 
         elif name.casefold() == "porosity":
-            ctx.porosity = self._update_soil_params_from_perturbations(
-                dict_parm_pert, ctx.porosity, key_root, key, update_key, ens_nb, False
+            ctx.soil = self._update_soil_params_from_perturbations(
+                dict_parm_pert, ctx.soil, key_root, key, update_key, ens_nb, False
             )
             self.update_archie_parameter(
                 _ARCHIE_PARM_NAMES, key_root, update_key, ens_nb, dict_parm_pert, key
@@ -2910,8 +2936,8 @@ class DA(CATHY):
 
         # VG parameters update
         elif name in _VG_PARM_NAMES:
-            ctx.vg = self._update_soil_params_from_perturbations(
-                dict_parm_pert, ctx.vg, key_root, key, update_key, ens_nb, False
+            ctx.soil = self._update_soil_params_from_perturbations(
+                dict_parm_pert, ctx.soil, key_root, key, update_key, ens_nb, False
             )
 
         # Feddes parameters update
