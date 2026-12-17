@@ -41,7 +41,6 @@ sphinx-gallery
 #sphinx-toolbox
 #sphinxcontrib-asciinema
 #sphinxcontrib-websupport
-typed-ast
 
 
 # pypi building requirements

@@ -3,7 +3,9 @@
 [![Upload Python Package](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/python-publish.yml/badge.svg)](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/python-publish.yml)
 [![PyPI](https://img.shields.io/pypi/v/pycathy)](https://pypi.org/project/pycathy/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/BenjMy/pycathy_wrapper/main)
-[![Test and Coverage](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/coverage.yml/badge.svg)](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/coverage.yml)
+[![Tests](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/tests.yml/badge.svg)](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/tests.yml)
+[![Docs](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/docs.yml/badge.svg)](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/docs.yml)
+[![Examples](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/examples.yml/badge.svg)](https://github.com/BenjMy/pycathy_wrapper/actions/workflows/examples.yml)
 
 ## Python package for hydrogeophysical data modeling
 
