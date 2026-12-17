@@ -82,6 +82,13 @@ This example shows how to use pyCATHY object to mesh from a DEM and run the hydr
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
+    /
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
 
 
 
@@ -159,6 +166,9 @@ the dimension of the mesh is squared (20,20)
     🔄 update zone file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update dem_parameters file 
     🍳 gfortran compilation
     👟 Run preprocessor
@@ -460,14 +470,19 @@ the dimension of the mesh is squared (20,20)
 
      writing file river_net.shp
 
-    Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+    Note: The following floating-point exceptions are signalling: 
+    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
-    🍳 gfortran compilation [8s]
-    b''
+    🛠  Recompile src files [5s]
+    🍳 gfortran compilation [13s]
+    ✅ Compilation successful!
     👟 Run processor
-    b'\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n'
+
+
+     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
+
+
 
 
 
@@ -500,7 +515,7 @@ the dimension of the mesh is squared (20,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.344 seconds)
+   **Total running time of the script:** (0 minutes 14.115 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_Camporese.py:

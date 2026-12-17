@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>matplotlib.ticker &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;v0.1.1&lt;/span&gt;</title>
+    <title>matplotlib.ticker &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.1.4&lt;/span&gt;</title>
   
   
   
@@ -15,20 +15,22 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
@@ -37,62 +39,59 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=6f89b0bb"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/documentation_options.js?v=23027dbc"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/thebelab-helper.js"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://unpkg.com/@jupyter-widgets/html-manager@^0.20.1/dist/embed-amd.js"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/matplotlib/ticker';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 06, 2026"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
       method="get">
@@ -100,7 +99,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -108,15 +106,55 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
     </header>
   
 
@@ -127,7 +165,8 @@
       
         
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -152,20 +191,16 @@
   
   
   
-    <p class="title logo__title">pyCATHY <span class="project-release">v0.1.1</span></p>
+    <p class="title logo__title">pyCATHY <span class="project-release">0.1.4</span></p>
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
@@ -183,28 +218,41 @@
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_2_pyCATHY_inputs.html">Input plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3a_create_soil_withzones.html">Soil 3d from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3b_soil3d_from_weill.html">Soil 3d from a Digital Elevation Model (DEM)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3c_spatial_atmbc_from_weill%20%28conflicted%20copy%202025-07-11%20172359%29.html">Weil et al example with spatially heterogeneous atmbc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Weil et al example with spatially heterogeneous atmbc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3d_spatial_atmbc_from_weill%20%28conflicted%20copy%202025-05-21%20112551%29.html">Update with spatially and temporally distributed atmospheric boundary conditions (bc)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3d_spatial_atmbc_from_weill.html">Update with spatially and temporally distributed atmospheric boundary conditions (bc)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../content/EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../content/EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../content/DA/index.html">Data Assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_1_DA_NoUni_ic%20%28conflicted%20copy%202025-05-21%20093615%29.html">DA with Random Initial Conditions on Soil Layers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_1_DA_NoUni_ic.html">DA with Random Initial Conditions on Soil Layers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_2_prepare_SMC_obs4DA%20%28conflicted%20copy%202025-05-21%20091532%29.html">Read SMC sensors observations to assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_3_run_sequentialDA_SMC%20%28conflicted%20copy%202025-05-21%20091513%29.html">Read SMC sensors observations to assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_3_run_sequentialDA_SMC.html">Read SMC sensors observations to assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_4_EM_DA.html">SyntaxError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../content/DA_guides/index.html">Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA_guides/perturbation.html">Perturbing and updating parameters by layer, zone and vegetation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA_guides/localisation.html">Localisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA_guides/esmda.html">ES-MDA (smoother)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/DA_guides/troubleshooting.html">Troubleshooting</a></li>
 </ul>
 </details></li>
 </ul>
@@ -243,9 +291,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -327,7 +380,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -341,24 +394,23 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
+</button>
 
 </div></div>
       
@@ -586,35 +638,89 @@ document.write(`
 <span class="k">class</span><span class="w"> </span><span class="nc">Formatter</span><span class="p">(</span><span class="n">TickHelper</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create a string based on a tick value and location.</span>
+
+<span class="sd">    The Formatter provides four formatting methods for different use cases:</span>
+
+<span class="sd">    - `format_ticks`: The public API for generating tick labels from a set of</span>
+<span class="sd">      tick values.</span>
+<span class="sd">    - `__call__`: The low-level primitive for formatting a single tick value,</span>
+<span class="sd">      potentially in the context of multiple values.</span>
+<span class="sd">    - `format_data`: Context-independent representation of a single value.</span>
+<span class="sd">      Used internally, e.g. for offset and scientific-notation strings.</span>
+<span class="sd">    - `format_data_short`: Concise plain-text representation of a single value</span>
+<span class="sd">      for the interactive mouseover tooltip.</span>
 <span class="sd">    """</span>
     <span class="c1"># some classes want to see all the locs to help format</span>
     <span class="c1"># individual ones</span>
-    <span class="n">locs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">_locs</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">locs</span> <span class="o">=</span> <span class="n">_api</span><span class="o">.</span><span class="n">deprecate_privatize_attribute</span><span class="p">(</span><span class="s2">"3.11"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the format for tick value *x* at position pos.</span>
-<span class="sd">        ``pos=None`` indicates an unspecified location.</span>
+<span class="sd">        Return the tick label strings for value *x* at tick index *pos*.</span>
+
+<span class="sd">        This is the low-level formatting primitive for a single tick in</span>
+<span class="sd">        the context of multiple ticks. Any context-dependent state</span>
+<span class="sd">        (e.g. locs, offset, order of magnitude) must already be configured,</span>
+<span class="sd">        typically by a prior call to ``format_ticks`` or ``set_locs``.</span>
+
+<span class="sd">        *pos* defines the index into ``self.locs`` so that the format can</span>
+<span class="sd">        depend on the location. ``pos=None`` indicates an unspecified</span>
+<span class="sd">        location.</span>
+
+<span class="sd">        The output may contain mathtext or LaTeX markup.</span>
+
+<span class="sd">        Subclasses must override this method.</span>
 <span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'Derived must override'</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">format_ticks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Return the tick labels for all the ticks at once."""</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the tick label strings for all *values*.</span>
+
+<span class="sd">        This is the public API for generating tick labels.  It calls</span>
+<span class="sd">        ``set_locs`` to configure context-dependent formatting state before</span>
+<span class="sd">        delegating to ``__call__`` for each individual value.</span>
+
+<span class="sd">        The output may contain mathtext or LaTeX markup.</span>
+
+<span class="sd">        Use this method (rather than ``__call__``) whenever formatting a</span>
+<span class="sd">        complete set of tick values, so that formatters which need to see</span>
+<span class="sd">        all tick locations (e.g. to determine precision, offsets, or which</span>
+<span class="sd">        date components to display) can work correctly.</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_locs</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">values</span><span class="p">)]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">format_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the full string representation of the value with the</span>
-<span class="sd">        position unspecified.</span>
+<span class="sd">        Return the context-independent string representation of a single *value*.</span>
+
+<span class="sd">        This is used internally, e.g. for constructing offset and</span>
+<span class="sd">        scientific-notation strings.  It always formats with ``pos=None``</span>
+<span class="sd">        and should return a context-independent representation</span>
+<span class="sd">        rather than a concise tick label.</span>
+
+<span class="sd">        The output may contain mathtext or LaTeX markup.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__call__</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">format_data_short</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return a short string version of the tick value.</span>
+<span class="sd">        Return a short string representation of *value* for the mouseover</span>
+<span class="sd">        tooltip (the coordinate display in the interactive figure window).</span>
 
-<span class="sd">        Defaults to the position-independent long value.</span>
+<span class="sd">        This should return concise, plain text (no mathtext / LaTeX).</span>
+<span class="sd">        The precision is typically adapted to the current axis resolution</span>
+<span class="sd">        so that neighbouring pixels produce distinguishable labels.</span>
+
+<span class="sd">        Defaults to `.Formatter.format_data`; subclasses should override</span>
+<span class="sd">        this to provide a plain-text representation that is independent</span>
+<span class="sd">        of the current tick locations.</span>
+
+<span class="sd">        Note: The mouseover text can be customized by setting the</span>
+<span class="sd">        ``Axes.fmt_xdata`` and ``Axes.fmt_ydata`` attributes.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
@@ -628,7 +734,7 @@ document.write(`
 <span class="sd">        This method is called before computing the tick labels because some</span>
 <span class="sd">        formatters need to know all tick locations to do so.</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">locs</span> <span class="o">=</span> <span class="n">locs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span> <span class="o">=</span> <span class="n">locs</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fix_minus</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
@@ -772,6 +878,12 @@ document.write(`
 <span class="sd">    It is typically unnecessary to explicitly construct `.StrMethodFormatter`</span>
 <span class="sd">    objects, as `~.Axis.set_major_formatter` directly accepts the format string</span>
 <span class="sd">    itself.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; formatter = StrMethodFormatter("{x} km")</span>
+<span class="sd">    &gt;&gt;&gt; formatter(10)</span>
+<span class="sd">    "10 km"</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fmt</span><span class="p">):</span>
@@ -842,17 +954,18 @@ document.write(`
 
 <span class="sd">    """</span>
 
+    <span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="n">_api</span><span class="o">.</span><span class="n">deprecate_privatize_attribute</span><span class="p">(</span><span class="s2">"3.11"</span><span class="p">)</span>
+    <span class="nb">format</span> <span class="o">=</span> <span class="n">_api</span><span class="o">.</span><span class="n">deprecate_privatize_attribute</span><span class="p">(</span><span class="s2">"3.11"</span><span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">useOffset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">useMathText</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">useLocale</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
                  <span class="n">usetex</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">useOffset</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">useOffset</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.formatter.useoffset'</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_offset_threshold</span> <span class="o">=</span> \
-            <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.formatter.offset_threshold'</span><span class="p">]</span>
+        <span class="n">useOffset</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">_val_or_rc</span><span class="p">(</span><span class="n">useOffset</span><span class="p">,</span> <span class="s1">'axes.formatter.useoffset'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_offset_threshold</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.formatter.offset_threshold'</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_useOffset</span><span class="p">(</span><span class="n">useOffset</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_usetex</span><span class="p">(</span><span class="n">usetex</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_useMathText</span><span class="p">(</span><span class="n">useMathText</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_format</span> <span class="o">=</span> <span class="s1">''</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_scientific</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_powerlimits</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.formatter.limits'</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_useLocale</span><span class="p">(</span><span class="n">useLocale</span><span class="p">)</span>
@@ -907,7 +1020,7 @@ document.write(`
 <span class="sd">        will be formatted as ``0, 2, 4, 6, 8`` plus an offset ``+1e5``, which</span>
 <span class="sd">        is written to the edge of the axis.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">val</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_useOffset</span> <span class="o">=</span> <span class="n">val</span>
         <span class="k">else</span><span class="p">:</span>
@@ -935,10 +1048,7 @@ document.write(`
 <span class="sd">        val : bool or None</span>
 <span class="sd">            *None* resets to :rc:`axes.formatter.use_locale`.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_useLocale</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.formatter.use_locale'</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_useLocale</span> <span class="o">=</span> <span class="n">val</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_useLocale</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">_val_or_rc</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="s1">'axes.formatter.use_locale'</span><span class="p">)</span>
 
     <span class="n">useLocale</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">fget</span><span class="o">=</span><span class="n">get_useLocale</span><span class="p">,</span> <span class="n">fset</span><span class="o">=</span><span class="n">set_useLocale</span><span class="p">)</span>
 
@@ -1004,13 +1114,13 @@ document.write(`
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the format for tick value *x* at position *pos*.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="s1">''</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">xp</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">10.</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span><span class="p">)</span>
+            <span class="n">xp</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">10.</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span><span class="p">:</span>
                 <span class="n">xp</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_maybe_minus_and_locale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_maybe_minus_and_locale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_format</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">set_scientific</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1104,20 +1214,20 @@ document.write(`
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return scientific notation, plus offset.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="s1">''</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">:</span>
             <span class="n">offsetStr</span> <span class="o">=</span> <span class="s1">''</span>
             <span class="n">sciNotStr</span> <span class="o">=</span> <span class="s1">''</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">:</span>
                 <span class="n">offsetStr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="n">offsetStr</span> <span class="o">=</span> <span class="s1">'+'</span> <span class="o">+</span> <span class="n">offsetStr</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span><span class="p">:</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_usetex</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_useMathText</span><span class="p">:</span>
-                    <span class="n">sciNotStr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span><span class="p">)</span>
+                    <span class="n">sciNotStr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">sciNotStr</span> <span class="o">=</span> <span class="s1">'1e</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span>
+                    <span class="n">sciNotStr</span> <span class="o">=</span> <span class="s1">'1e</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_useMathText</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_usetex</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">sciNotStr</span> <span class="o">!=</span> <span class="s1">''</span><span class="p">:</span>
                     <span class="n">sciNotStr</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'\times\mathdefault{</span><span class="si">%s</span><span class="s1">}'</span> <span class="o">%</span> <span class="n">sciNotStr</span>
@@ -1129,15 +1239,15 @@ document.write(`
 
     <span class="k">def</span><span class="w"> </span><span class="nf">set_locs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">locs</span><span class="p">):</span>
         <span class="c1"># docstring inherited</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">locs</span> <span class="o">=</span> <span class="n">locs</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span> <span class="o">=</span> <span class="n">locs</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_useOffset</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_compute_offset</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_set_order_of_magnitude</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_set_format</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_compute_offset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">locs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">locs</span>
+        <span class="n">locs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span>
         <span class="c1"># Restrict to visible ticks.</span>
         <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_view_interval</span><span class="p">())</span>
         <span class="n">locs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">locs</span><span class="p">)</span>
@@ -1180,19 +1290,19 @@ document.write(`
         <span class="c1"># if using a numerical offset, find the exponent after applying the</span>
         <span class="c1"># offset. When lower power limit = upper &lt;&gt; 0, use provided exponent.</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scientific</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">return</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_powerlimits</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_powerlimits</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># fixed scaling when lower power limit = upper &lt;&gt; 0.</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_powerlimits</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_powerlimits</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">return</span>
         <span class="c1"># restrict to visible ticks</span>
         <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_view_interval</span><span class="p">())</span>
-        <span class="n">locs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span>
+        <span class="n">locs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span>
         <span class="n">locs</span> <span class="o">=</span> <span class="n">locs</span><span class="p">[(</span><span class="n">vmin</span> <span class="o">&lt;=</span> <span class="n">locs</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">locs</span> <span class="o">&lt;=</span> <span class="n">vmax</span><span class="p">)]</span>
         <span class="n">locs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">locs</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">locs</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">return</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">:</span>
             <span class="n">oom</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">vmax</span> <span class="o">-</span> <span class="n">vmin</span><span class="p">))</span>
@@ -1203,20 +1313,20 @@ document.write(`
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">oom</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">oom</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_powerlimits</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="n">oom</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="n">oom</span>
         <span class="k">elif</span> <span class="n">oom</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_powerlimits</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="n">oom</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="n">oom</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_format</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># set the format string to format all the ticklabels</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="c1"># Temporarily augment the locations with the axis end points.</span>
-            <span class="n">_locs</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_view_interval</span><span class="p">()]</span>
+            <span class="n">_locs</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_view_interval</span><span class="p">()]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">_locs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">locs</span>
-        <span class="n">locs</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_locs</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span> <span class="o">/</span> <span class="mf">10.</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span>
+            <span class="n">_locs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span>
+        <span class="n">locs</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_locs</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span> <span class="o">/</span> <span class="mf">10.</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span>
         <span class="n">loc_range</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">locs</span><span class="p">)</span>
         <span class="c1"># Curvilinear coordinates can yield two identical points.</span>
         <span class="k">if</span> <span class="n">loc_range</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -1224,7 +1334,7 @@ document.write(`
         <span class="c1"># Both points might be zero.</span>
         <span class="k">if</span> <span class="n">loc_range</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">loc_range</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="c1"># We needed the end points only for the loc_range calculation.</span>
             <span class="n">locs</span> <span class="o">=</span> <span class="n">locs</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">loc_range_oom</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">loc_range</span><span class="p">)))</span>
@@ -1238,9 +1348,9 @@ document.write(`
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">break</span>
         <span class="n">sigfigs</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'%1.</span><span class="si">{</span><span class="n">sigfigs</span><span class="si">}</span><span class="s1">f'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_format</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'%1.</span><span class="si">{</span><span class="n">sigfigs</span><span class="si">}</span><span class="s1">f'</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_usetex</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_useMathText</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'$\mathdefault{</span><span class="si">%s</span><span class="s1">}$'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">format</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_format</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'$\mathdefault{</span><span class="si">%s</span><span class="s1">}$'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">LogFormatter</span><span class="p">(</span><span class="n">Formatter</span><span class="p">):</span>
@@ -1256,20 +1366,23 @@ document.write(`
 
 <span class="sd">    labelOnlyBase : bool, default: False</span>
 <span class="sd">        If True, label ticks only at integer powers of base.</span>
-<span class="sd">        This is normally True for major ticks and False for</span>
-<span class="sd">        minor ticks.</span>
+<span class="sd">        This is normally True for major ticks and False for minor ticks.</span>
 
 <span class="sd">    minor_thresholds : (subset, all), default: (1, 0.4)</span>
 <span class="sd">        If labelOnlyBase is False, these two numbers control</span>
 <span class="sd">        the labeling of ticks that are not at integer powers of</span>
-<span class="sd">        base; normally these are the minor ticks. The controlling</span>
-<span class="sd">        parameter is the log of the axis data range.  In the typical</span>
-<span class="sd">        case where base is 10 it is the number of decades spanned</span>
-<span class="sd">        by the axis, so we can call it 'numdec'. If ``numdec &lt;= all``,</span>
-<span class="sd">        all minor ticks will be labeled.  If ``all &lt; numdec &lt;= subset``,</span>
-<span class="sd">        then only a subset of minor ticks will be labeled, so as to</span>
-<span class="sd">        avoid crowding. If ``numdec &gt; subset`` then no minor ticks will</span>
-<span class="sd">        be labeled.</span>
+<span class="sd">        base; normally these are the minor ticks.</span>
+
+<span class="sd">        The first number (*subset*) is the largest number of major ticks for</span>
+<span class="sd">        which minor ticks are labeled; e.g., the default, 1, means that minor</span>
+<span class="sd">        ticks are labeled as long as there is no more than 1 major tick.  (It</span>
+<span class="sd">        is assumed that major ticks are at integer powers of *base*.)</span>
+
+<span class="sd">        The second number (*all*) is a threshold, in log-units of the axis</span>
+<span class="sd">        limit range, over which only a subset of the minor ticks are labeled,</span>
+<span class="sd">        so as to avoid crowding; e.g., with the default value (0.4) and the</span>
+<span class="sd">        usual ``base=10``, all minor ticks are shown only if the axis limit</span>
+<span class="sd">        range spans less than 0.4 decades.</span>
 
 <span class="sd">    linthresh : None or float, default: None</span>
 <span class="sd">        If a symmetric log scale is in use, its ``linthresh``</span>
@@ -1293,12 +1406,9 @@ document.write(`
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    To label a subset of minor ticks when the view limits span up</span>
-<span class="sd">    to 2 decades, and all of the ticks when zoomed in to 0.5 decades</span>
-<span class="sd">    or less, use ``minor_thresholds=(2, 0.5)``.</span>
-
-<span class="sd">    To label all minor ticks when the view limits span up to 1.5</span>
-<span class="sd">    decades, use ``minor_thresholds=(1.5, 1.5)``.</span>
+<span class="sd">    To label a subset of minor ticks when there are up to 2 major ticks,</span>
+<span class="sd">    and all of the ticks when zoomed in to 0.5 decades or less, use</span>
+<span class="sd">    ``minor_thresholds=(2, 0.5)``.</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">labelOnlyBase</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -1366,22 +1476,32 @@ document.write(`
             <span class="k">return</span>
 
         <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base</span>
+
         <span class="k">if</span> <span class="n">linthresh</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># symlog</span>
-            <span class="c1"># Only compute the number of decades in the logarithmic part of the</span>
-            <span class="c1"># axis</span>
-            <span class="n">numdec</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="c1"># Only count ticks and decades in the logarithmic part of the axis.</span>
+            <span class="n">numdec</span> <span class="o">=</span> <span class="n">numticks</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">if</span> <span class="n">vmin</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">linthresh</span><span class="p">:</span>
                 <span class="n">rhs</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">vmax</span><span class="p">,</span> <span class="o">-</span><span class="n">linthresh</span><span class="p">)</span>
-                <span class="n">numdec</span> <span class="o">+=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmin</span> <span class="o">/</span> <span class="n">rhs</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+                <span class="n">numticks</span> <span class="o">+=</span> <span class="p">(</span>
+                    <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">rhs</span><span class="p">),</span> <span class="n">b</span><span class="p">))</span>
+                    <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">nextafter</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">vmin</span><span class="p">),</span> <span class="n">b</span><span class="p">),</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">)))</span>
+                <span class="n">numdec</span> <span class="o">+=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmin</span> <span class="o">/</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">vmax</span> <span class="o">&gt;</span> <span class="n">linthresh</span><span class="p">:</span>
                 <span class="n">lhs</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">linthresh</span><span class="p">)</span>
-                <span class="n">numdec</span> <span class="o">+=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span> <span class="o">/</span> <span class="n">lhs</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+                <span class="n">numticks</span> <span class="o">+=</span> <span class="p">(</span>
+                    <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+                    <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">nextafter</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">)))</span>
+                <span class="n">numdec</span> <span class="o">+=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span> <span class="o">/</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">vmin</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmin</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
-            <span class="n">vmax</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
-            <span class="n">numdec</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">vmax</span> <span class="o">-</span> <span class="n">vmin</span><span class="p">)</span>
+            <span class="n">lmin</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+            <span class="n">lmax</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+            <span class="c1"># The nextafter call handles the case where vmin is exactly at a</span>
+            <span class="c1"># decade (e.g. there's one major tick between 1 and 5).</span>
+            <span class="n">numticks</span> <span class="o">=</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">lmax</span><span class="p">)</span>
+                        <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">nextafter</span><span class="p">(</span><span class="n">lmin</span><span class="p">,</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">)))</span>
+            <span class="n">numdec</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lmax</span> <span class="o">-</span> <span class="n">lmin</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">numdec</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">minor_thresholds</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">numticks</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">minor_thresholds</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
             <span class="c1"># Label only bases</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_sublabels</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">}</span>
         <span class="k">elif</span> <span class="n">numdec</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">minor_thresholds</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
@@ -1417,7 +1537,7 @@ document.write(`
             <span class="k">return</span> <span class="s1">''</span>
 
         <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_view_interval</span><span class="p">()</span>
-        <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+        <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
         <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_to_string</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fix_minus</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 
@@ -1622,7 +1742,7 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">_minor_number</span> <span class="o">=</span> <span class="n">minor_number</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">set_locs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">locs</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">locs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">locs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">locs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_labelled</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_minor</span><span class="p">:</span>
@@ -1648,7 +1768,7 @@ document.write(`
                 <span class="c1"># the previous, and between the ticks and the next one. Ticks</span>
                 <span class="c1"># with smallest minimum are chosen. As tiebreak, the ticks</span>
                 <span class="c1"># with smallest sum is chosen.</span>
-                <span class="n">diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">locs</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="n">diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
                 <span class="n">space_pessimistic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(((</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,),</span> <span class="n">diff</span><span class="p">)),</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">diff</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,))),</span>
@@ -1658,7 +1778,7 @@ document.write(`
                     <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">diff</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,)))</span>
                 <span class="p">)</span>
                 <span class="n">good_minor</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-                    <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)),</span>
+                    <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)),</span>
                     <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="n">space_pessimistic</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">space_sum</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
                 <span class="p">)[</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">_minor_number</span><span class="p">:]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_labelled</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">locs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">good_minor</span><span class="p">)</span>
@@ -1709,11 +1829,11 @@ document.write(`
             <span class="n">exponent</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">))</span>
             <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_one_minus</span><span class="p">(</span><span class="s2">"10^{</span><span class="si">%d</span><span class="s2">}"</span> <span class="o">%</span> <span class="n">exponent</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mf">0.1</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_value</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_value</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mf">0.9</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_one_minus</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_format_value</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">))</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_one_minus</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_format_value</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_value</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">,</span> <span class="n">sci_notation</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_value</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">,</span> <span class="n">sci_notation</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">return</span> <span class="sa">r</span><span class="s2">"$\mathdefault{</span><span class="si">%s</span><span class="s2">}$"</span> <span class="o">%</span> <span class="n">s</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">format_data_short</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
@@ -1819,18 +1939,18 @@ document.write(`
 <span class="sd">        If there is no currently offset in the data, it returns the best</span>
 <span class="sd">        engineering formatting that fits the given argument, independently.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fix_minus</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">xp</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">10.</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span><span class="p">)</span>
+            <span class="n">xp</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">10.</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span><span class="p">:</span>
                 <span class="n">xp</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_maybe_minus_and_locale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_maybe_minus_and_locale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_format</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">set_locs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">locs</span><span class="p">):</span>
         <span class="c1"># docstring inherited</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">locs</span> <span class="o">=</span> <span class="n">locs</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_locs</span> <span class="o">=</span> <span class="n">locs</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_view_interval</span><span class="p">())</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_useOffset</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_compute_offset</span><span class="p">()</span>
@@ -1844,17 +1964,17 @@ document.write(`
                     <span class="c1"># value:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="n">vmin</span> <span class="o">+</span> <span class="n">vmax</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
             <span class="c1"># Use log1000 to use engineers' oom standards</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span> <span class="o">-</span> <span class="n">vmin</span><span class="p">,</span> <span class="mi">1000</span><span class="p">))</span><span class="o">*</span><span class="mi">3</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span> <span class="o">-</span> <span class="n">vmin</span><span class="p">,</span> <span class="mi">1000</span><span class="p">))</span><span class="o">*</span><span class="mi">3</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_set_format</span><span class="p">()</span>
 
     <span class="c1"># Simplify a bit ScalarFormatter.get_offset: We always want to use</span>
     <span class="c1"># self.format_data. Also we want to return a non-empty string only if there</span>
-    <span class="c1"># is an offset, no matter what is self.orderOfMagnitude. If there _is_ an</span>
-    <span class="c1"># offset, self.orderOfMagnitude is consulted. This behavior is verified</span>
+    <span class="c1"># is an offset, no matter what is self._orderOfMagnitude. If there _is_ an</span>
+    <span class="c1"># offset, self._orderOfMagnitude is consulted. This behavior is verified</span>
     <span class="c1"># in `test_ticker.py`.</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_offset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># docstring inherited</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_locs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="s1">''</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">:</span>
             <span class="n">offsetStr</span> <span class="o">=</span> <span class="s1">''</span>
@@ -1862,7 +1982,7 @@ document.write(`
                 <span class="n">offsetStr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="n">offsetStr</span> <span class="o">=</span> <span class="s1">'+'</span> <span class="o">+</span> <span class="n">offsetStr</span>
-            <span class="n">sciNotStr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">orderOfMagnitude</span><span class="p">)</span>
+            <span class="n">sciNotStr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_data</span><span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">_orderOfMagnitude</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_useMathText</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_usetex</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">sciNotStr</span> <span class="o">!=</span> <span class="s1">''</span><span class="p">:</span>
                     <span class="n">sciNotStr</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'\times</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">sciNotStr</span>
@@ -2118,7 +2238,7 @@ document.write(`
 <span class="sd">          default view limits.</span>
 <span class="sd">        - Otherwise, ``(v0, v1)`` is returned without modification.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">.05</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">.05</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">view_limits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -2126,7 +2246,7 @@ document.write(`
 
 <span class="sd">        Subclasses should override this method to change locator behaviour.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">IndexLocator</span><span class="p">(</span><span class="n">Locator</span><span class="p">):</span>
@@ -2136,6 +2256,7 @@ document.write(`
 <span class="sd">    IndexLocator assumes index plotting; i.e., that the ticks are placed at integer</span>
 <span class="sd">    values in the range between 0 and len(data) inclusive.</span>
 <span class="sd">    """</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">offset</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Place ticks every *base* data point, starting at *offset*."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_base</span> <span class="o">=</span> <span class="n">base</span>
@@ -2154,8 +2275,11 @@ document.write(`
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tick_values</span><span class="p">(</span><span class="n">dmin</span><span class="p">,</span> <span class="n">dmax</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">tick_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">raise_if_exceeds</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">vmin</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base</span><span class="p">))</span>
+        <span class="c1"># We want tick values in the closed interval [vmin, vmax].</span>
+        <span class="c1"># Since np.arange(start, stop) returns values in the semi-open interval</span>
+        <span class="c1"># [start, stop), we add a minimal offset so that stop = vmax + eps</span>
+        <span class="n">tick_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">vmin</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">raise_if_exceeds</span><span class="p">(</span><span class="n">tick_values</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">FixedLocator</span><span class="p">(</span><span class="n">Locator</span><span class="p">):</span>
@@ -2188,9 +2312,7 @@ document.write(`
 
 <span class="sd">        .. note::</span>
 
-<span class="sd">            Because the values are fixed, vmin and vmax are not used in this</span>
-<span class="sd">            method.</span>
-
+<span class="sd">            Because the values are fixed, *vmin* and *vmax* are not used.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nbins</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">locs</span>
@@ -2205,7 +2327,7 @@ document.write(`
 
 <span class="k">class</span><span class="w"> </span><span class="nc">NullLocator</span><span class="p">(</span><span class="n">Locator</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    No ticks</span>
+<span class="sd">    Place no ticks.</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -2217,8 +2339,7 @@ document.write(`
 
 <span class="sd">        .. note::</span>
 
-<span class="sd">            Because the values are Null, vmin and vmax are not used in this</span>
-<span class="sd">            method.</span>
+<span class="sd">            Because there are no ticks, *vmin* and *vmax* are not used.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[]</span>
 
@@ -2227,12 +2348,11 @@ document.write(`
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Place ticks at evenly spaced values.</span>
 
-<span class="sd">    The first time this function is called it will try to set the</span>
-<span class="sd">    number of ticks to make a nice tick partitioning.  Thereafter, the</span>
-<span class="sd">    number of ticks will be fixed so that interactive navigation will</span>
-<span class="sd">    be nice</span>
-
+<span class="sd">    The first time this function is called, it will try to set the number of</span>
+<span class="sd">    ticks to make a nice tick partitioning.  Thereafter, the number of ticks</span>
+<span class="sd">    will be fixed to avoid jumping during interactive navigation.</span>
 <span class="sd">    """</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">numticks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">presets</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parameters</span>
@@ -2272,7 +2392,7 @@ document.write(`
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tick_values</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">tick_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">):</span>
-        <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+        <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">presets</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">presets</span><span class="p">[(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)]</span>
@@ -2301,7 +2421,7 @@ document.write(`
             <span class="n">vmin</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">scale</span> <span class="o">*</span> <span class="n">vmin</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span>
             <span class="n">vmax</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">scale</span> <span class="o">*</span> <span class="n">vmax</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span>
 
-        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MultipleLocator</span><span class="p">(</span><span class="n">Locator</span><span class="p">):</span>
@@ -2371,7 +2491,7 @@ document.write(`
             <span class="n">vmin</span> <span class="o">=</span> <span class="n">dmin</span>
             <span class="n">vmax</span> <span class="o">=</span> <span class="n">dmax</span>
 
-        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">scale_range</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
@@ -2392,6 +2512,7 @@ document.write(`
 <span class="sd">    Take floating-point precision limitations into account when calculating</span>
 <span class="sd">    tick locations as integer multiples of a step.</span>
 <span class="sd">    """</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">offset</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parameters</span>
@@ -2626,7 +2747,7 @@ document.write(`
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_symmetric</span><span class="p">:</span>
             <span class="n">vmax</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">vmin</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">vmax</span><span class="p">))</span>
             <span class="n">vmin</span> <span class="o">=</span> <span class="o">-</span><span class="n">vmax</span>
-        <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span>
+        <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span>
             <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">1e-13</span><span class="p">,</span> <span class="n">tiny</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)</span>
         <span class="n">locs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_ticks</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
 
@@ -2644,7 +2765,7 @@ document.write(`
             <span class="n">dmax</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">dmin</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dmax</span><span class="p">))</span>
             <span class="n">dmin</span> <span class="o">=</span> <span class="o">-</span><span class="n">dmax</span>
 
-        <span class="n">dmin</span><span class="p">,</span> <span class="n">dmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span>
+        <span class="n">dmin</span><span class="p">,</span> <span class="n">dmax</span> <span class="o">=</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span>
             <span class="n">dmin</span><span class="p">,</span> <span class="n">dmax</span><span class="p">,</span> <span class="n">expander</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">tiny</span><span class="o">=</span><span class="mf">1e-13</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.autolimit_mode'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'round_numbers'</span><span class="p">:</span>
@@ -2793,14 +2914,19 @@ document.write(`
         <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_view_interval</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tick_values</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_log_b</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># Use specialized logs if possible, as they can be more accurate; e.g.</span>
+        <span class="c1"># log(.001) / log(10) = -2.999... (whether math.log or np.log) due to</span>
+        <span class="c1"># floating point error.</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base</span> <span class="o">==</span> <span class="mi">10</span> <span class="k">else</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_base</span><span class="p">))</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">tick_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">):</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">numticks</span> <span class="o">==</span> <span class="s1">'auto'</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">numticks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_tick_space</span><span class="p">(),</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">numticks</span> <span class="o">=</span> <span class="mi">9</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">numticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">numticks</span>
+        <span class="n">n_request</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">numticks</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">numticks</span> <span class="o">!=</span> <span class="s2">"auto"</span> <span class="k">else</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="o">.</span><span class="n">get_tick_space</span><span class="p">(),</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span>
+            <span class="mi">9</span><span class="p">)</span>
 
         <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base</span>
         <span class="k">if</span> <span class="n">vmin</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
@@ -2809,19 +2935,19 @@ document.write(`
 
             <span class="k">if</span> <span class="n">vmin</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">vmin</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">"Data has no positive values, and therefore cannot be log-scaled."</span><span class="p">)</span>
-
-        <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'vmin </span><span class="si">%s</span><span class="s1"> vmax </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
+                    <span class="s2">"Data cannot be log-scaled because all values are &lt;= 0."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">vmax</span> <span class="o">&lt;</span> <span class="n">vmin</span><span class="p">:</span>
             <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">vmin</span>
-        <span class="n">log_vmin</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmin</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
-        <span class="n">log_vmax</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vmax</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
-
-        <span class="n">numdec</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">log_vmax</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">log_vmin</span><span class="p">)</span>
+        <span class="c1"># Min and max exponents, float and int versions; e.g., if vmin=10^0.3,</span>
+        <span class="c1"># vmax=10^6.9, then efmin=0.3, emin=1, emax=6, efmax=6.9, n_avail=6.</span>
+        <span class="n">efmin</span><span class="p">,</span> <span class="n">efmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_b</span><span class="p">([</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">])</span>
+        <span class="n">emin</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">efmin</span><span class="p">)</span>
+        <span class="n">emax</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">efmax</span><span class="p">)</span>
+        <span class="n">n_avail</span> <span class="o">=</span> <span class="n">emax</span> <span class="o">-</span> <span class="n">emin</span> <span class="o">+</span> <span class="mi">1</span>  <span class="c1"># Total number of decade ticks available.</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_subs</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">numdec</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">n_avail</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subs</span> <span class="o">==</span> <span class="s1">'auto'</span><span class="p">:</span>
                     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>  <span class="c1"># no minor or major ticks</span>
                 <span class="k">else</span><span class="p">:</span>
@@ -2832,41 +2958,87 @@ document.write(`
         <span class="k">else</span><span class="p">:</span>
             <span class="n">subs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subs</span>
 
-        <span class="c1"># Get decades between major ticks.</span>
-        <span class="n">stride</span> <span class="o">=</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">numdec</span> <span class="o">/</span> <span class="p">(</span><span class="n">numticks</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
-                  <span class="k">if</span> <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'_internal.classic_mode'</span><span class="p">]</span> <span class="k">else</span>
-                  <span class="n">numdec</span> <span class="o">//</span> <span class="n">numticks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># Get decades between major ticks.  Include an extra tick outside the</span>
+        <span class="c1"># lower and the upper limit: QuadContourSet._autolev relies on this.</span>
+        <span class="k">if</span> <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"_internal.classic_mode"</span><span class="p">]:</span>  <span class="c1"># keep historic formulas</span>
+            <span class="n">stride</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">((</span><span class="n">n_avail</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_request</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">decades</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">emin</span> <span class="o">-</span> <span class="n">stride</span><span class="p">,</span> <span class="n">emax</span> <span class="o">+</span> <span class="n">stride</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">stride</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># *Determine the actual number of ticks*: Find the largest number</span>
+            <span class="c1"># of ticks, no more than the requested number, that can actually</span>
+            <span class="c1"># be drawn (e.g., with 9 decades ticks, no stride yields 7</span>
+            <span class="c1"># ticks).  For a given value of the stride *s*, there are either</span>
+            <span class="c1"># floor(n_avail/s) or ceil(n_avail/s) ticks depending on the</span>
+            <span class="c1"># offset.  Pick the smallest stride such that floor(n_avail/s) &lt;</span>
+            <span class="c1"># n_request, i.e. n_avail/s &lt; n_request+1, then re-set n_request</span>
+            <span class="c1"># to ceil(...) if acceptable, else to floor(...) (which must then</span>
+            <span class="c1"># equal the original n_request, i.e. n_request is kept unchanged).</span>
+            <span class="n">stride</span> <span class="o">=</span> <span class="n">n_avail</span> <span class="o">//</span> <span class="p">(</span><span class="n">n_request</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">nr</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">n_avail</span> <span class="o">/</span> <span class="n">stride</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">nr</span> <span class="o">&lt;=</span> <span class="n">n_request</span><span class="p">:</span>
+                <span class="n">n_request</span> <span class="o">=</span> <span class="n">nr</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="n">nr</span> <span class="o">==</span> <span class="n">n_request</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">n_request</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># No tick in bounds; two ticks just outside.</span>
+                <span class="n">decades</span> <span class="o">=</span> <span class="p">[</span><span class="n">emin</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">emax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+                <span class="n">stride</span> <span class="o">=</span> <span class="n">decades</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">decades</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="n">n_request</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># A single tick close to center.</span>
+                <span class="n">mid</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="n">efmin</span> <span class="o">+</span> <span class="n">efmax</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+                <span class="n">stride</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">mid</span> <span class="o">-</span> <span class="p">(</span><span class="n">emin</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">emax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">mid</span><span class="p">)</span>
+                <span class="n">decades</span> <span class="o">=</span> <span class="p">[</span><span class="n">mid</span> <span class="o">-</span> <span class="n">stride</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">mid</span> <span class="o">+</span> <span class="n">stride</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># *Determine the stride*: Pick the largest stride that yields</span>
+                <span class="c1"># this actual n_request (e.g., with 15 decades, strides of</span>
+                <span class="c1"># 5, 6, or 7 *can* yield 3 ticks; picking a larger stride</span>
+                <span class="c1"># minimizes unticked space at the ends).  First try for</span>
+                <span class="c1">#     ceil(n_avail/stride) == n_request</span>
+                <span class="c1"># i.e.</span>
+                <span class="c1">#     n_avail/n_request &lt;= stride &lt; n_avail/(n_request-1)</span>
+                <span class="c1"># else fallback to</span>
+                <span class="c1">#     floor(n_avail/stride) == n_request</span>
+                <span class="c1"># i.e.</span>
+                <span class="c1">#     n_avail/(n_request+1) &lt; stride &lt;= n_avail/n_request</span>
+                <span class="c1"># One of these cases must have an integer solution (given the</span>
+                <span class="c1"># choice of n_request above).</span>
+                <span class="n">stride</span> <span class="o">=</span> <span class="p">(</span><span class="n">n_avail</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="p">(</span><span class="n">n_request</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">stride</span> <span class="o">&lt;</span> <span class="n">n_avail</span> <span class="o">/</span> <span class="n">n_request</span><span class="p">:</span>  <span class="c1"># fallback to second case</span>
+                    <span class="n">stride</span> <span class="o">=</span> <span class="n">n_avail</span> <span class="o">//</span> <span class="n">n_request</span>
+                <span class="c1"># *Determine the offset*: For a given stride *and offset*</span>
+                <span class="c1"># (0 &lt;= offset &lt; stride), the actual number of ticks is</span>
+                <span class="c1"># ceil((n_avail - offset) / stride), which must be equal to</span>
+                <span class="c1"># n_request.  This leads to olo &lt;= offset &lt; ohi, with the</span>
+                <span class="c1"># values defined below.</span>
+                <span class="n">olo</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_avail</span> <span class="o">-</span> <span class="n">stride</span> <span class="o">*</span> <span class="n">n_request</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">ohi</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">n_avail</span> <span class="o">-</span> <span class="n">stride</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_request</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">stride</span><span class="p">)</span>
+                <span class="c1"># Try to see if we can pick an offset so that ticks are at</span>
+                <span class="c1"># integer multiples of the stride while satisfying the bounds</span>
+                <span class="c1"># above; if not, fallback to the smallest acceptable offset.</span>
+                <span class="n">offset</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">emin</span><span class="p">)</span> <span class="o">%</span> <span class="n">stride</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">olo</span> <span class="o">&lt;=</span> <span class="n">offset</span> <span class="o">&lt;</span> <span class="n">ohi</span><span class="p">:</span>
+                    <span class="n">offset</span> <span class="o">=</span> <span class="n">olo</span>
+                <span class="n">decades</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">emin</span> <span class="o">+</span> <span class="n">offset</span> <span class="o">-</span> <span class="n">stride</span><span class="p">,</span> <span class="n">emax</span> <span class="o">+</span> <span class="n">stride</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">stride</span><span class="p">)</span>
 
-        <span class="c1"># if we have decided that the stride is as big or bigger than</span>
-        <span class="c1"># the range, clip the stride back to the available range - 1</span>
-        <span class="c1"># with a floor of 1.  This prevents getting axis with only 1 tick</span>
-        <span class="c1"># visible.</span>
-        <span class="k">if</span> <span class="n">stride</span> <span class="o">&gt;=</span> <span class="n">numdec</span><span class="p">:</span>
-            <span class="n">stride</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">numdec</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-
-        <span class="c1"># Does subs include anything other than 1?  Essentially a hack to know</span>
-        <span class="c1"># whether we're a major or a minor locator.</span>
-        <span class="n">have_subs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">subs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">subs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">)</span>
-
-        <span class="n">decades</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">log_vmin</span><span class="p">)</span> <span class="o">-</span> <span class="n">stride</span><span class="p">,</span>
-                            <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">log_vmax</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">stride</span><span class="p">,</span> <span class="n">stride</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">have_subs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">stride</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="n">ticklocs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
-                    <span class="p">[</span><span class="n">subs</span> <span class="o">*</span> <span class="n">decade_start</span> <span class="k">for</span> <span class="n">decade_start</span> <span class="ow">in</span> <span class="n">b</span> <span class="o">**</span> <span class="n">decades</span><span class="p">])</span>
+        <span class="c1"># Guess whether we're a minor locator, based on whether subs include</span>
+        <span class="c1"># anything other than 1.</span>
+        <span class="n">is_minor</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">subs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">subs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_minor</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">stride</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">n_avail</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="c1"># Minor ticks start in the decade preceding the first major tick.</span>
+                <span class="n">ticklocs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span>
+                    <span class="n">subs</span> <span class="o">*</span> <span class="n">b</span><span class="o">**</span><span class="n">decade</span> <span class="k">for</span> <span class="n">decade</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">emin</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">emax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">ticklocs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">ticklocs</span> <span class="o">=</span> <span class="n">b</span> <span class="o">**</span> <span class="n">decades</span>
+            <span class="n">ticklocs</span> <span class="o">=</span> <span class="n">b</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">decades</span><span class="p">)</span>
 
-        <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'ticklocs </span><span class="si">%r</span><span class="s1">'</span><span class="p">,</span> <span class="n">ticklocs</span><span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
                 <span class="ow">and</span> <span class="n">stride</span> <span class="o">==</span> <span class="mi">1</span>
-                <span class="ow">and</span> <span class="p">((</span><span class="n">vmin</span> <span class="o">&lt;=</span> <span class="n">ticklocs</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ticklocs</span> <span class="o">&lt;=</span> <span class="n">vmax</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="ow">and</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">decades</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span>  <span class="c1"># major</span>
+                     <span class="o">+</span> <span class="p">((</span><span class="n">vmin</span> <span class="o">&lt;=</span> <span class="n">ticklocs</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ticklocs</span> <span class="o">&lt;=</span> <span class="n">vmax</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>  <span class="c1"># minor</span>
+                     <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">):</span>
             <span class="c1"># If we're a minor locator *that expects at least two ticks per</span>
             <span class="c1"># decade* and the major locator stride is 1 and there's no more</span>
-            <span class="c1"># than one minor tick, switch to AutoLocator.</span>
+            <span class="c1"># than one major or minor tick, switch to AutoLocator.</span>
             <span class="k">return</span> <span class="n">AutoLocator</span><span class="p">()</span><span class="o">.</span><span class="n">tick_values</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">raise_if_exceeds</span><span class="p">(</span><span class="n">ticklocs</span><span class="p">)</span>
@@ -3057,7 +3229,7 @@ document.write(`
                 <span class="n">vmin</span> <span class="o">=</span> <span class="n">_decade_less</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
                 <span class="n">vmax</span> <span class="o">=</span> <span class="n">_decade_greater</span><span class="p">(</span><span class="n">vmax</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">mtransforms</span><span class="o">.</span><span class="n">_nonsingular</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">AsinhLocator</span><span class="p">(</span><span class="n">Locator</span><span class="p">):</span>
@@ -3428,7 +3600,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 06, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>
@@ -3446,8 +3618,8 @@ By B. Mary
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

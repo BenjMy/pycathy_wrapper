@@ -1,0 +1,1120 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ES-MDA (smoother) &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.1.4&lt;/span&gt;</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=23027dbc"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://unpkg.com/@jupyter-widgets/html-manager@^0.20.1/dist/embed-amd.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/DA_guides/esmda';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Troubleshooting" href="troubleshooting.html" />
+    <link rel="prev" title="Localisation" href="localisation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">pyCATHY <span class="project-release">0.1.4</span></p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">Citing pyCATHY</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gettingstarted.html">Getting Started</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Gallery of examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SSHydro/index.html">Surface subsurface hydrological model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_1_pyCATHY_weilletal.html">Weill et al example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_2_pyCATHY_inputs.html">Input plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3b_soil3d_from_weill.html">Soil 3d from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../DA/index.html">Data Assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1_DA_NoUni_ic.html">DA with Random Initial Conditions on Soil Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_EM_DA.html">Read EM dataset observations &amp; assimilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_5_covariances.html">Observations covariances, Localisation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Guides</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="perturbation.html">Perturbing and updating parameters by layer, zone and vegetation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="localisation.html">Localisation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">ES-MDA (smoother)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">From the literature</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../FromLiterature/LaCecilia2023_myst/LaCecilia2023_myst.html">D. La Cecilia and M. Camporese (2022)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FromLiterature/Zanetti_WRR_2024_myst/Zanetti_WRR_2024_myst.html">Zanetti, F., Botter, G., &amp; Camporese, M. (2024)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/api.html">API reference: The <code class="docutils literal notranslate"><span class="pre">pyCATHY</span></code> package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/cathy_tools.html">cathy_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/importers.cathy_outputs.html">importers.cathy_outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/importers.cathy_inputs.html">importers.cathy_inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/DA.cathy_DA.html">DA.cathy_DA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/ERT.petro_Archie.html">ERT.petro_Archie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/ERT.simulate_ERT.html">ERT.simulate_ERT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/sensitivity.html">sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/plotters.cathy_plots.html">plotters.cathy_plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.html">pyCATHY.cathy_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.html">pyCATHY.meshtools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cathy_list_citation.html">Who uses CATHY ?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting help and contributed</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../contribute.html">Contribute and support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/edit/main/doc/content/DA_guides/esmda.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/issues/new?title=Issue%20on%20page%20%2Fcontent/DA_guides/esmda.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/DA_guides/esmda.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>ES-MDA (smoother)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-method">The method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-without-cathy">Try it without CATHY</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-it-on-a-cathy-ensemble">Run it on a CATHY ensemble</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-parameters-are-estimated">Which parameters are estimated</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-setup-first-dry-run">Check the setup first: <code class="docutils literal notranslate"><span class="pre">dry_run</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-today">Supported today</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-convention">Time convention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ert-observations">ERT observations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#options">Options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-result">Reading the result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-run-tells-you">What the run tells you</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#console-log">Console log</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-check-on-a-first-run">What to check on a first run</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="es-mda-smoother">
+<h1>ES-MDA (smoother)<a class="headerlink" href="#es-mda-smoother" title="Link to this heading">#</a></h1>
+<p><em>Ensemble Smoother with Multiple Data Assimilation</em> (Emerick &amp; Reynolds, 2013) estimates
+<strong>parameters</strong> from all the observations of a period at once. Unlike the sequential filters
+(EnKF, PF), which update cycle after cycle and carry the analysed state forward, ES-MDA
+assimilates the same data <code class="docutils literal notranslate"><span class="pre">n_iter</span></code> times and <strong>re-runs the whole simulation from t = 0</strong>
+between iterations. It suits strongly non-linear parameter problems, where one Kalman update
+is not enough, and it never needs to restart CATHY from an analysed (possibly non-physical)
+state.</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#the-method" id="id1">The method</a></p></li>
+<li><p><a class="reference internal" href="#try-it-without-cathy" id="id2">Try it without CATHY</a></p></li>
+<li><p><a class="reference internal" href="#run-it-on-a-cathy-ensemble" id="id3">Run it on a CATHY ensemble</a></p>
+<ul>
+<li><p><a class="reference internal" href="#which-parameters-are-estimated" id="id4">Which parameters are estimated</a></p></li>
+<li><p><a class="reference internal" href="#check-the-setup-first-dry-run" id="id5">Check the setup first: <code class="docutils literal notranslate"><span class="pre">dry_run</span></code></a></p></li>
+<li><p><a class="reference internal" href="#supported-today" id="id6">Supported today</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#time-convention" id="id7">Time convention</a></p></li>
+<li><p><a class="reference internal" href="#ert-observations" id="id8">ERT observations</a></p></li>
+<li><p><a class="reference internal" href="#options" id="id9">Options</a></p></li>
+<li><p><a class="reference internal" href="#reading-the-result" id="id10">Reading the result</a></p></li>
+<li><p><a class="reference internal" href="#what-the-run-tells-you" id="id11">What the run tells you</a></p></li>
+<li><p><a class="reference internal" href="#console-log" id="id12">Console log</a></p></li>
+<li><p><a class="reference internal" href="#what-to-check-on-a-first-run" id="id13">What to check on a first run</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id14">Troubleshooting</a></p></li>
+<li><p><a class="reference internal" href="#references" id="id15">References</a></p></li>
+</ul>
+</nav>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The CATHY adapter (<code class="docutils literal notranslate"><span class="pre">DA.run_DA_esmda</span></code>) is <strong>experimental</strong>. It is unit tested against a
+stub of the simulation object but has not been validated on a real CATHY run yet: start
+with few members and a short period, and read <a class="reference internal" href="#what-to-check-on-a-first-run">What to check on a first run</a>.
+The numerics (<code class="docutils literal notranslate"><span class="pre">pyCATHY.DA.esmda</span></code>) are validated against the analytical Kalman posterior.</p>
+</div>
+<section id="the-method">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">The method</a><a class="headerlink" href="#the-method" title="Link to this heading">#</a></h2>
+<p>For member <span class="math notranslate nohighlight">\(j\)</span> at iteration <span class="math notranslate nohighlight">\(i = 1 \dots N_a\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}d_j = d_{obs} + \sqrt{\alpha_i}\, R^{1/2} z_j, \qquad z_j \sim \mathcal{N}(0, I)\\m_j^{i+1} = m_j^{i} + C_{MD}\,\left(C_{DD} + \alpha_i R\right)^{-1}\left(d_j - g(m_j^{i})\right)\end{aligned}\end{align} \]</div>
+<p>where <span class="math notranslate nohighlight">\(g\)</span> is the forward model run over the <strong>whole</strong> period, <span class="math notranslate nohighlight">\(C_{MD}\)</span> the
+covariance between parameters and predictions and <span class="math notranslate nohighlight">\(C_{DD}\)</span> the covariance of the
+predictions. The inflation coefficients must satisfy</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i=1}^{N_a} \frac{1}{\alpha_i} = 1\]</div>
+<p>so that, for a linear Gaussian problem, the result equals one Kalman update with the original
+error <span class="math notranslate nohighlight">\(R\)</span>. The observations are perturbed again at every iteration and for every member.</p>
+</section>
+<section id="try-it-without-cathy">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Try it without CATHY</a><a class="headerlink" href="#try-it-without-cathy" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">examples/DA/plot_6_ESMDA_synthetic.py</span></code> runs the whole workflow on a toy model: alpha
+schedule, forward-model callable, result object and plots. The generic loop is
+<code class="docutils literal notranslate"><span class="pre">pyCATHY.DA.esmda.run_esmda</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.DA.esmda</span><span class="w"> </span><span class="kn">import</span> <span class="n">ESMDAConfig</span><span class="p">,</span> <span class="n">run_esmda</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.plotters.esmda_plots</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_esmda_diagnostics</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">valid</span><span class="p">):</span>          <span class="c1"># param: (n_param, n_ens)</span>
+    <span class="n">prediction</span> <span class="o">=</span> <span class="n">my_model</span><span class="p">(</span><span class="n">param</span><span class="p">)</span>    <span class="c1"># (n_obs, n_ens), all observation times stacked</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>   <span class="c1"># False for a member that failed</span>
+    <span class="k">return</span> <span class="n">prediction</span><span class="p">,</span> <span class="n">ok</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">run_esmda</span><span class="p">(</span><span class="n">prior</span><span class="p">,</span> <span class="n">forward</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">data_var</span><span class="p">,</span>
+                   <span class="n">ESMDAConfig</span><span class="p">(</span><span class="n">n_iter</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha_schedule</span><span class="o">=</span><span class="s2">"geometric"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">plot_esmda_diagnostics</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ks"</span><span class="p">,</span> <span class="s2">"porosity"</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="run-it-on-a-cathy-ensemble">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Run it on a CATHY ensemble</a><a class="headerlink" href="#run-it-on-a-cathy-ensemble" title="Link to this heading">#</a></h2>
+<p>Prepare the observations and the perturbed parameters exactly as for the sequential DA
+(see <code class="docutils literal notranslate"><span class="pre">plot_3_run_sequentialDA_SMC.py</span></code>: <code class="docutils literal notranslate"><span class="pre">dict_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">stacked_data_cov</span></code>, the atmospheric
+boundary conditions over the <strong>full</strong> period, <code class="docutils literal notranslate"><span class="pre">perturbate</span></code>), then:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.DA.esmda</span><span class="w"> </span><span class="kn">import</span> <span class="n">ESMDAConfig</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">simuWithDA</span><span class="o">.</span><span class="n">run_DA_esmda</span><span class="p">(</span>
+    <span class="n">dict_obs</span><span class="o">=</span><span class="n">dict_obs</span><span class="p">,</span>
+    <span class="n">list_parm2update</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ks"</span><span class="p">],</span>                 <span class="c1"># exact keys or roots of numbered keys; "St. var." is ignored</span>
+    <span class="n">dict_parm_pert</span><span class="o">=</span><span class="n">var_per_dict_stacked</span><span class="p">,</span>
+    <span class="n">list_assimilated_obs</span><span class="o">=</span><span class="p">[</span><span class="s2">"tensio"</span><span class="p">],</span>         <span class="c1"># "tensio", "swc" and/or "ERT" (or "all")</span>
+    <span class="n">config</span><span class="o">=</span><span class="n">ESMDAConfig</span><span class="p">(</span><span class="n">n_iter</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha_schedule</span><span class="o">=</span><span class="s2">"geometric"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="c1"># posterior parameters: var_per_dict_stacked["Ks"]["update_nb1"]</span>
+<span class="c1"># prior is kept under "ini_perturbation"; history: simuWithDA.esmda_result</span>
+</pre></div>
+</div>
+<p>What it does each iteration: writes the current parameters in every member folder, runs the
+simulation from t = 0, reads the pressure head / saturation at <strong>every</strong> observation time,
+stacks the predictions in the order of the data and updates the parameters. After the last
+update the model is run once more, so <code class="docutils literal notranslate"><span class="pre">result.prediction_history[-1]</span></code> holds the posterior
+predictions.</p>
+<section id="which-parameters-are-estimated">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Which parameters are estimated</a><a class="headerlink" href="#which-parameters-are-estimated" title="Link to this heading">#</a></h3>
+<p>ES-MDA updates <strong>parameters only</strong>, so <code class="docutils literal notranslate"><span class="pre">list_parm2update</span></code> must name at least one. The <code class="docutils literal notranslate"><span class="pre">listUpdateParm</span></code> of a
+scenario written for the sequential filters is <code class="docutils literal notranslate"><span class="pre">&quot;St.</span> <span class="pre">var.&quot;</span></code> plus the parameters updated alongside the states, and
+it does <strong>not</strong> list the initial condition <code class="docutils literal notranslate"><span class="pre">ic</span></code> (the state update corrects it): used as is, a scenario such as
+<code class="docutils literal notranslate"><span class="pre">nc_ERT_ic_VGP_pert</span></code> leaves nothing to estimate for the smoother. Add <code class="docutils literal notranslate"><span class="pre">&quot;ic&quot;</span></code> (the homogeneous initial
+pressure head, written as a parameter at every iteration) to the list:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">list_parm2update</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">scenario</span><span class="p">[</span><span class="s2">"listUpdateParm"</span><span class="p">])</span>          <span class="c1"># ["St. var."]</span>
+<span class="n">list_parm2update</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"ic"</span><span class="p">)</span>                                <span class="c1"># ["St. var.", "ic"]: ic is estimated</span>
+</pre></div>
+</div>
+<p>Parameters that are perturbed but not listed keep their prior sample in every member (model uncertainty, not
+estimated). A <em>layered</em> initial condition (<code class="docutils literal notranslate"><span class="pre">pert_control_name</span> <span class="pre">=</span> <span class="pre">&quot;layers&quot;</span></code>) is not supported: the library writes it
+from another key than the one the smoother updates, so it raises instead of silently ignoring the updates.</p>
+</section>
+<section id="check-the-setup-first-dry-run">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Check the setup first: <code class="docutils literal notranslate"><span class="pre">dry_run</span></code></a><a class="headerlink" href="#check-the-setup-first-dry-run" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">run_DA_esmda(...,</span> <span class="pre">dry_run=True)</span></code> creates the ensemble folders, writes the printing times, stacks the
+observations (mask and log10 included), resolves the parameter names and runs the checks, then returns a
+summary <code class="docutils literal notranslate"><span class="pre">dict</span></code> <strong>without simulating anything</strong>: the parameters, the number of data (raw, kept, masked), for
+each survey the stamp and the state time it is compared with, the printing times, the alphas, and the cost
+(<code class="docutils literal notranslate"><span class="pre">n_model_runs</span></code>, <code class="docutils literal notranslate"><span class="pre">n_member_simulations</span></code>, <code class="docutils literal notranslate"><span class="pre">n_ert_forwards</span></code>). A wrong parameter name, an incomplete
+observation entry, a stamp that is not an atmbc time or a covariance of the wrong size shows up in seconds
+instead of after the first iteration. Run it first on any new setup.</p>
+</section>
+<section id="supported-today">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Supported today</a><a class="headerlink" href="#supported-today" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tensio</span></code> and <code class="docutils literal notranslate"><span class="pre">swc</span></code> observations</p></td>
+<td><p>supported</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERT</span></code> observations</p></td>
+<td><p>supported, see <a class="reference internal" href="#ert-observations">ERT observations</a> (needs <code class="docutils literal notranslate"><span class="pre">parallel=True</span></code> and the Archie parameters)</p></td>
+</tr>
+<tr class="row-even"><td><p>EM, ET observations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> (their operators read only the last state of a window)</p></td>
+</tr>
+<tr class="row-odd"><td><p>parameters</p></td>
+<td><p>any parameter <code class="docutils literal notranslate"><span class="pre">perturbate</span></code> builds, given by exact key (<code class="docutils literal notranslate"><span class="pre">&quot;ic&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;SATCELL_VG0&quot;</span></code>) or by the root of
+numbered keys (<code class="docutils literal notranslate"><span class="pre">&quot;Ks&quot;</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;Ks0&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Ks1&quot;</span></code>, …), never by substring (<code class="docutils literal notranslate"><span class="pre">&quot;ic&quot;</span></code> does not select
+<code class="docutils literal notranslate"><span class="pre">&quot;a_Archie&quot;</span></code>); an entry that matches nothing raises. Log transforms and the scenario bounds
+(<code class="docutils literal notranslate"><span class="pre">per_bounds</span></code>) are respected after every update (<code class="docutils literal notranslate"><span class="pre">param_bounds_mode</span> <span class="pre">=</span> <span class="pre">&quot;reflect&quot;</span></code> is honoured)</p></td>
+</tr>
+<tr class="row-even"><td><p>state update (<code class="docutils literal notranslate"><span class="pre">&quot;St.</span> <span class="pre">var.&quot;</span></code>)</p></td>
+<td><p>not done: the state is never updated, an initial-condition <em>parameter</em> (<code class="docutils literal notranslate"><span class="pre">ic</span></code>) is updated like any other</p></td>
+</tr>
+<tr class="row-odd"><td><p>localisation</p></td>
+<td><p>covariance localisation through <code class="docutils literal notranslate"><span class="pre">ESMDAConfig(localisation_matrix=...)</span></code> (parameters x observations)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="time-convention">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Time convention</a><a class="headerlink" href="#time-convention" title="Link to this heading">#</a></h2>
+<p>The smoother compares each observation with the state of one run over the whole period, so it
+must know <em>which time</em> an observation stamped <code class="docutils literal notranslate"><span class="pre">t</span></code> refers to. <code class="docutils literal notranslate"><span class="pre">run_DA_sequential</span></code> has used two
+conventions:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">obs_time_convention</span></code></p></th>
+<th class="head"><p>Stamp <code class="docutils literal notranslate"><span class="pre">t</span></code> is compared with the state at</p></th>
+<th class="head"><p>Matches <code class="docutils literal notranslate"><span class="pre">run_DA_sequential</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;state_time&quot;</span></code> (default)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t</span></code> itself</p></td>
+<td><p>since commit <code class="docutils literal notranslate"><span class="pre">d37036f9</span></code> (2026-10-19): the analysis is made when the window <strong>ends</strong> at <code class="docutils literal notranslate"><span class="pre">t</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;window_start&quot;</span></code></p></td>
+<td><p>the atmbc time that <strong>follows</strong> <code class="docutils literal notranslate"><span class="pre">t</span></code></p></td>
+<td><p>up to commit <code class="docutils literal notranslate"><span class="pre">083f0ac</span></code>: the analysis was made after the window that <strong>starts</strong> at <code class="docutils literal notranslate"><span class="pre">t</span></code>;
+also what notebook helpers such as <code class="docutils literal notranslate"><span class="pre">obs_window_start</span></code> assume (stamp = atmbc time just before
+the acquisition)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use the one your observations were stamped for. Stamped consistently, both pair a survey with the
+state at its acquisition time; stamped with the wrong one, every survey is compared with a state one
+model step off, and the misfit cannot be trusted. <code class="docutils literal notranslate"><span class="pre">pyCATHY.DA.time_alignment</span></code> still describes the
+older sequential pairing (<code class="docutils literal notranslate"><span class="pre">t</span></code> compared with the next time): it does not apply to the smoother.
+With <code class="docutils literal notranslate"><span class="pre">&quot;state_time&quot;</span></code> the stamps must be CATHY printing times; the adapter prints every state time.</p>
+</section>
+<section id="ert-observations">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">ERT observations</a><a class="headerlink" href="#ert-observations" title="Link to this heading">#</a></h2>
+<p>Each iteration maps the saturation of every member at every survey time through the Archie law and
+the pygimli forward (the sequential ERT operator, called with the row of the member <code class="docutils literal notranslate"><span class="pre">sw</span></code> output
+that belongs to the survey time instead of the last row). The data then follow the same steps as in
+the sequential analysis:</p>
+<ul class="simple">
+<li><p>unusable quadrupoles are dropped from data <strong>and</strong> predictions
+(<code class="docutils literal notranslate"><span class="pre">DAConfig.mask_bad_ert</span></code>, <code class="docutils literal notranslate"><span class="pre">ERT_checks.quadrupole_quality_mask</span></code>);</p></li>
+<li><p>data and predictions are put in log10 and R is propagated to log10
+(<code class="docutils literal notranslate"><span class="pre">DAConfig.use_log_transformed_obs</span></code> / <code class="docutils literal notranslate"><span class="pre">log_transform_cov</span></code>), so the misfit is in log10 units;</p></li>
+<li><p>predictions that are not finite (a member whose forward failed for a quadrupole) leave that
+quadrupole out of the update.</p></li>
+</ul>
+<p>Requirements: <code class="docutils literal notranslate"><span class="pre">parallel=True</span></code>; <code class="docutils literal notranslate"><span class="pre">set_Archie_parm</span></code> done; the printing of the vtk output
+(<code class="docutils literal notranslate"><span class="pre">VTKF=2</span></code> in <code class="docutils literal notranslate"><span class="pre">parm</span></code>, as in the sequential notebooks); the forward must return the same number
+of quadrupoles as the data file (otherwise <code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">the</span> <span class="pre">forward</span> <span class="pre">gives</span> <span class="pre">N</span> <span class="pre">data,</span> <span class="pre">the</span> <span class="pre">observations</span> <span class="pre">hold</span> <span class="pre">M</span></code>).
+The cost of one iteration is one simulation of every member over the whole period plus one ERT forward
+per member and survey.</p>
+</section>
+<section id="options">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Options</a><a class="headerlink" href="#options" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">ESMDAConfig</span></code> option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_iter</span></code></p></td>
+<td><p>Number of assimilations (default 4). More iterations = smaller, safer updates but more runs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_schedule</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;constant&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">n_iter</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;geometric&quot;</span></code> (large first, then smaller) or <code class="docutils literal notranslate"><span class="pre">&quot;user&quot;</span></code>
+with <code class="docutils literal notranslate"><span class="pre">user_alphas</span></code>. The constraint <code class="docutils literal notranslate"><span class="pre">sum(1/alpha)</span> <span class="pre">=</span> <span class="pre">1</span></code> is checked.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geometric_ratio</span></code></p></td>
+<td><p>Ratio between successive alphas of the geometric schedule (default 0.7).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p>Seed of the observation perturbations, for reproducible runs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inflation_params</span></code></p></td>
+<td><p>Multiplicative inflation of the parameter anomalies after each update (default 1: none).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">localisation_matrix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(n_param,</span> <span class="pre">n_obs)</span></code> taper on the parameter-observation covariance.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">obs_time_convention</span></code></p></td>
+<td><p>Which state a stamp <code class="docutils literal notranslate"><span class="pre">t</span></code> is compared with: <code class="docutils literal notranslate"><span class="pre">&quot;state_time&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;window_start&quot;</span></code>,
+see <a class="reference internal" href="#time-convention">Time convention</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_initial_conditions</span></code>, <code class="docutils literal notranslate"><span class="pre">cleanup_between_iterations</span></code></p></td>
+<td><p>Not supported yet: <code class="docutils literal notranslate"><span class="pre">True</span></code> raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="reading-the-result">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Reading the result</a><a class="headerlink" href="#reading-the-result" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ESMDAResult</span></code> (returned and kept as <code class="docutils literal notranslate"><span class="pre">simuWithDA.esmda_result</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">param</span></code>, <code class="docutils literal notranslate"><span class="pre">valid</span></code></p></td>
+<td><p>Final ensemble <code class="docutils literal notranslate"><span class="pre">(n_param,</span> <span class="pre">n_ens)</span></code> and the members still active</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">param_history</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_iter</span> <span class="pre">+</span> <span class="pre">1</span></code> snapshots: prior, then after every update</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">misfit_history</span></code></p></td>
+<td><p>Reduced chi-square of every forward run, about <strong>1</strong> when the data are fitted
+within their error; it should fall from the first to the last run</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prediction_history</span></code>, <code class="docutils literal notranslate"><span class="pre">valid_history</span></code>, <code class="docutils literal notranslate"><span class="pre">alphas</span></code></p></td>
+<td><p>Predictions of every run (NaN for unusable members), active members at every update,
+coefficients used</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Members that fail (rejected by the mass-balance check or unreadable output) are dropped for
+the rest of the run with a warning. Observations with a non-finite prediction are left out of
+that update. The run stops if fewer than two members remain.</p>
+</section>
+<section id="what-the-run-tells-you">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">What the run tells you</a><a class="headerlink" href="#what-the-run-tells-you" title="Link to this heading">#</a></h2>
+<p>Before the first model run (and also with <code class="docutils literal notranslate"><span class="pre">dry_run=True</span></code>) the strategy is printed and logged (INFO) as one block:</p>
+<ul class="simple">
+<li><p>the estimated parameters with their prior mean and standard deviation (physical units);</p></li>
+<li><p>the iterations: number of updates, the alphas with the schedule and the <code class="docutils literal notranslate"><span class="pre">sum(1/alpha)</span> <span class="pre">=</span> <span class="pre">1</span></code> check, inflation,
+localisation, seed;</p></li>
+<li><p>the members and the water-balance threshold above which a member is dropped, the bounds mode;</p></li>
+<li><p>the observations: sensors, number of assimilation windows, number of data (masked out of raw), log10;</p></li>
+<li><p>the time convention and the <strong>simulated period</strong> (first and last atmbc time in seconds, hours and days, the number
+of atmbc times and atmbc windows);</p></li>
+<li><p>the cost: model runs, member simulations, ERT forwards;</p></li>
+<li><p>a table of the <strong>assimilation windows</strong>: for each one the stamp, the state time it is compared with, where the window
+starts (the first atmbc time, then the previous state time), its length and the number of atmbc times in it.</p></li>
+</ul>
+<p>The model is <strong>not</strong> restarted at these windows, as it is in the sequential DA: the whole period is run from the start
+at every iteration, and the windows are the instants at which the state of that one run is compared with the data.
+The same information is returned by <code class="docutils literal notranslate"><span class="pre">dry_run=True</span></code> as a <code class="docutils literal notranslate"><span class="pre">dict</span></code> (<code class="docutils literal notranslate"><span class="pre">period</span></code>, <code class="docutils literal notranslate"><span class="pre">windows</span></code>, <code class="docutils literal notranslate"><span class="pre">n_atmbc_times</span></code>,
+<code class="docutils literal notranslate"><span class="pre">alphas</span></code>, <code class="docutils literal notranslate"><span class="pre">n_data</span></code>, …).</p>
+<p>During the run, one INFO line per iteration gives the number of valid members, the misfit (reduced chi-square) of the
+forward run and the alpha used for the update, then the mean and standard deviation of the first updated parameters;
+the last line gives the misfit of the final run with the posterior.</p>
+</section>
+<section id="console-log">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Console log</a><a class="headerlink" href="#console-log" title="Link to this heading">#</a></h2>
+<p>As <code class="docutils literal notranslate"><span class="pre">run_DA_sequential</span></code>, <code class="docutils literal notranslate"><span class="pre">run_DA_esmda</span></code> copies everything printed during the run (<code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">logging</span></code>
+messages including the INFO progress lines and the warnings about dropped members or excluded quadrupoles, and the
+rich console of the CATHY object) to <code class="docutils literal notranslate"><span class="pre">&lt;workdir&gt;/&lt;project&gt;/console_log.txt</span></code>, live, appending one
+<code class="docutils literal notranslate"><span class="pre">=====</span> <span class="pre">run</span> <span class="pre">started</span> <span class="pre">...</span> <span class="pre">=====</span></code> block per run. The output of the compiled Fortran processor itself and rich output
+inside Jupyter are not captured.</p>
+<p>That file only exists once the run starts: an error while the script prepares the model (setup, survey filtering,
+the pre-run checks) is not in it. To log the whole script, start the same tee at its top (the ERT notebook does it
+with <code class="docutils literal notranslate"><span class="pre">LOG_CONSOLE</span> <span class="pre">=</span> <span class="pre">True</span></code>, writing next to the project folder, which is deleted and recreated):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">atexit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.DA.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">_tee_run_output</span>
+
+<span class="n">tee</span> <span class="o">=</span> <span class="n">_tee_run_output</span><span class="p">(</span><span class="s2">"../simulations/console_log_my_script.txt"</span><span class="p">)</span>
+<span class="n">tee</span><span class="o">.</span><span class="fm">__enter__</span><span class="p">()</span>
+<span class="n">atexit</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">tee</span><span class="o">.</span><span class="fm">__exit__</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>   <span class="c1"># closes the log, also after an uncaught traceback</span>
+</pre></div>
+</div>
+</section>
+<section id="what-to-check-on-a-first-run">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">What to check on a first run</a><a class="headerlink" href="#what-to-check-on-a-first-run" title="Link to this heading">#</a></h2>
+<p>The adapter assumes, and a first real run should confirm, that:</p>
+<ul class="simple">
+<li><p>the observation times of <code class="docutils literal notranslate"><span class="pre">dict_obs</span></code> are on the same time axis as the atmospheric
+boundary conditions and are CATHY <strong>printing times</strong> (the adapter writes the printing times
+into every member’s <code class="docutils literal notranslate"><span class="pre">parm</span></code> file);</p></li>
+<li><p>the member folders hold the full period after <code class="docutils literal notranslate"><span class="pre">prepare_DA</span></code> and CATHY overwrites its
+<code class="docutils literal notranslate"><span class="pre">psi</span></code> / <code class="docutils literal notranslate"><span class="pre">sw</span></code> outputs on every run;</p></li>
+<li><p>the mass-balance check of a member uses the end of the window written in <code class="docutils literal notranslate"><span class="pre">parm</span></code>;</p></li>
+<li><p>for <code class="docutils literal notranslate"><span class="pre">swc</span></code> observations the 3d mesh is needed: if it is not loaded yet the adapter does the same
+dry run of CATHY (<code class="docutils literal notranslate"><span class="pre">IPRT1=3</span></code>) as the sequential DA before the first run (not done for <code class="docutils literal notranslate"><span class="pre">tensio</span></code>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">misfit_history</span></code> decreases. If it does not, start from a smaller <code class="docutils literal notranslate"><span class="pre">n_iter</span></code>, a larger
+prior spread, or check the data error.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 36.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sum(1/alpha)</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">1,</span> <span class="pre">got</span> <span class="pre">...</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_alphas</span></code> do not satisfy the constraint.</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">&quot;constant&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;geometric&quot;</span></code>, or correct the list (e.g. <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">4,</span> <span class="pre">4]</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">output</span> <span class="pre">at</span> <span class="pre">t=...:</span> <span class="pre">printed</span> <span class="pre">times</span> <span class="pre">are</span> <span class="pre">[...]</span></code></p></td>
+<td><p>An observation time is not a CATHY printing time.</p></td>
+<td><p>Make the observation times printing times (same time axis as the atmbc).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ES-MDA</span> <span class="pre">on</span> <span class="pre">CATHY</span> <span class="pre">supports</span> <span class="pre">only</span> <span class="pre">('tensio',</span> <span class="pre">'swc')</span> <span class="pre">observations,</span> <span class="pre">got</span> <span class="pre">'ERT1'</span></code></p></td>
+<td><p>An unsupported sensor is selected.</p></td>
+<td><p>Restrict <code class="docutils literal notranslate"><span class="pre">list_assimilated_obs</span></code> to <code class="docutils literal notranslate"><span class="pre">tensio</span></code> / <code class="docutils literal notranslate"><span class="pre">swc</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Observation</span> <span class="pre">'swc1'</span> <span class="pre">at</span> <span class="pre">t=...</span> <span class="pre">needs</span> <span class="pre">'data'</span> <span class="pre">and</span> <span class="pre">'mesh_nodes'</span></code></p></td>
+<td><p>The observation entry is incomplete (it was not prepared for the DA).</p></td>
+<td><p>Build <code class="docutils literal notranslate"><span class="pre">dict_obs</span></code> as in the observation preparation examples (each sensor needs <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh_nodes</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">member</span> <span class="pre">N:</span> <span class="pre">cannot</span> <span class="pre">read</span> <span class="pre">the</span> <span class="pre">output</span> <span class="pre">(...)</span></code> (warning)</p></td>
+<td><p>The output of a member is missing or truncated (CATHY stopped early); the member is dropped.</p></td>
+<td><p>Look at the CATHY log of that member. Other errors (<code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>) are not
+treated as a member failure and stop the run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">update</span> <span class="pre">for</span> <span class="pre">list_parm2update=['St.</span> <span class="pre">var.']:</span> <span class="pre">ES-MDA</span> <span class="pre">updates</span> <span class="pre">parameters</span></code></p></td>
+<td><p>The list only names the state (a scenario made for the sequential filters).</p></td>
+<td><p>Add the parameters to estimate, <code class="docutils literal notranslate"><span class="pre">&quot;ic&quot;</span></code> for the initial condition (see <a class="reference internal" href="#which-parameters-are-estimated">Which parameters are estimated</a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'ic':</span> <span class="pre">a</span> <span class="pre">layered</span> <span class="pre">initial</span> <span class="pre">condition</span> <span class="pre">(pert_control_name='layers')</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span> <span class="pre">by</span> <span class="pre">ES-MDA</span> <span class="pre">yet</span></code></p></td>
+<td><p>The layered ic writer reads <code class="docutils literal notranslate"><span class="pre">ini_ic_withLayers</span></code>, not the key the smoother rewrites.</p></td>
+<td><p>Use a global ic (<code class="docutils literal notranslate"><span class="pre">control</span> <span class="pre">=</span> <span class="pre">global</span></code> in the scenario table).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list_parm2update</span> <span class="pre">entries</span> <span class="pre">[...]</span> <span class="pre">are</span> <span class="pre">not</span> <span class="pre">perturbed</span> <span class="pre">parameters</span></code></p></td>
+<td><p>An entry is neither a key of <code class="docutils literal notranslate"><span class="pre">dict_parm_pert</span></code> nor the root of numbered keys (no substring match).</p></td>
+<td><p>Use the exact key (<code class="docutils literal notranslate"><span class="pre">&quot;ic&quot;</span></code>) or the root (<code class="docutils literal notranslate"><span class="pre">&quot;SATCELL_VG&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">SATCELL_VG0..</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">survey</span> <span class="pre">stamped</span> <span class="pre">...</span> <span class="pre">s:</span> <span class="pre">the</span> <span class="pre">state</span> <span class="pre">at</span> <span class="pre">...</span> <span class="pre">s</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">an</span> <span class="pre">atmbc</span> <span class="pre">time</span> <span class="pre">(nearest</span> <span class="pre">...</span> <span class="pre">s)</span></code></p></td>
+<td><p>The times of <code class="docutils literal notranslate"><span class="pre">sim.atmbc</span></code> are not those the stamps were built from. Typical cause:
+<code class="docutils literal notranslate"><span class="pre">sim.read_inputs('atmbc')</span></code> <strong>replaces</strong> <code class="docutils literal notranslate"><span class="pre">sim.atmbc</span></code> by the vector read back from the file, which is float32
+(9240.001 s comes back as 9240.0009765625 s, ~0.06 s off at 1e6 s); <code class="docutils literal notranslate"><span class="pre">prepare_DA</span></code> copies <code class="docutils literal notranslate"><span class="pre">sim.atmbc['time']</span></code>.</p></td>
+<td><p>Keep the exact vector and restore it after the call (<code class="docutils literal notranslate"><span class="pre">exact</span> <span class="pre">=</span> <span class="pre">sim.atmbc;</span> <span class="pre">sim.read_inputs('atmbc');</span> <span class="pre">sim.atmbc</span> <span class="pre">=</span> <span class="pre">exact</span></code>).
+<code class="docutils literal notranslate"><span class="pre">check_state_times</span></code> compares with a relative tolerance, so float32 rounding alone is not reported.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">obs_time_convention='window_start':</span> <span class="pre">t=...</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">an</span> <span class="pre">atmbc</span> <span class="pre">time</span></code></p></td>
+<td><p>Stamps meant as window starts are not atmbc times (or the last one).</p></td>
+<td><p>Stamp with atmbc times, or use <code class="docutils literal notranslate"><span class="pre">&quot;state_time&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERT</span> <span class="pre">...</span> <span class="pre">the</span> <span class="pre">forward</span> <span class="pre">gives</span> <span class="pre">N</span> <span class="pre">data,</span> <span class="pre">the</span> <span class="pre">observations</span> <span class="pre">hold</span> <span class="pre">M</span></code></p></td>
+<td><p>The ERT forward and the data file use different quadrupoles.</p></td>
+<td><p>Same sequence file for the data and the forward; check the quadrupole filtering of the data files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">update</span> <span class="pre">among</span> <span class="pre">[...]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list_parm2update</span></code> matches no key of <code class="docutils literal notranslate"><span class="pre">dict_parm_pert</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;St.</span> <span class="pre">var.&quot;</span></code> is ignored).</p></td>
+<td><p>Name at least one perturbed parameter.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">forward</span> <span class="pre">returned</span> <span class="pre">predictions</span> <span class="pre">of</span> <span class="pre">shape</span> <span class="pre">(a,</span> <span class="pre">b),</span> <span class="pre">expected</span> <span class="pre">(c,</span> <span class="pre">d)</span></code></p></td>
+<td><p>The stacked predictions do not match the stacked data (different sensors or nodes per time).</p></td>
+<td><p>Check that every selected sensor is present at every assimilation time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Only</span> <span class="pre">N</span> <span class="pre">valid</span> <span class="pre">member(s)</span> <span class="pre">left</span> <span class="pre">at</span> <span class="pre">iteration</span> <span class="pre">...</span></code></p></td>
+<td><p>Too many members failed.</p></td>
+<td><p>Check the rejection ledger (<code class="docutils literal notranslate"><span class="pre">&lt;project&gt;_rejections.json</span></code>), the prior ranges and the time step.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">usable</span> <span class="pre">observation</span> <span class="pre">at</span> <span class="pre">iteration</span> <span class="pre">...</span></code></p></td>
+<td><p>Every prediction is non-finite.</p></td>
+<td><p>The runs probably failed: read the CATHY logs of a member.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_initial_conditions=True</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span> <span class="pre">yet</span></code></p></td>
+<td><p>Option not implemented.</p></td>
+<td><p>Leave it <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="references">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">References</a><a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<p>Emerick, A. A., and Reynolds, A. C. (2013). Ensemble smoother with multiple data assimilation.
+<em>Computers &amp; Geosciences</em>, 55, 3-15.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content/DA_guides"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="localisation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Localisation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="troubleshooting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Troubleshooting</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-method">The method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-without-cathy">Try it without CATHY</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-it-on-a-cathy-ensemble">Run it on a CATHY ensemble</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-parameters-are-estimated">Which parameters are estimated</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-setup-first-dry-run">Check the setup first: <code class="docutils literal notranslate"><span class="pre">dry_run</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-today">Supported today</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-convention">Time convention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ert-observations">ERT observations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#options">Options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-result">Reading the result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-run-tells-you">What the run tells you</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#console-log">Console log</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-check-on-a-first-run">What to check on a first run</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By B. Mary
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022, B. Mary.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 17, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -29,23 +29,6 @@ Refs:
 
 .. only:: html
 
-  .. image:: /content/DA/images/thumb/sphx_glr_plot_1_DA_NoUni_ic (conflicted copy 2025-05-21 093615)_thumb.png
-    :alt:
-
-  :doc:`/content/DA/plot_1_DA_NoUni_ic (conflicted copy 2025-05-21 093615)`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">DA with Random Initial Conditions on Soil Layers</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This notebook demonstrates how to create an ensemble of models with varying initial conditions for different soil layers. By introducing randomness into the initial conditions, we can better simulate the natural variability in soil properties and improve the robustness of data assimilation (DA) processes.">
-
-.. only:: html
-
   .. image:: /content/DA/images/thumb/sphx_glr_plot_1_DA_NoUni_ic_thumb.png
     :alt:
 
@@ -80,44 +63,10 @@ Refs:
 
 .. only:: html
 
-  .. image:: /content/DA/images/thumb/sphx_glr_plot_2_prepare_SMC_obs4DA (conflicted copy 2025-05-21 091532)_thumb.png
-    :alt:
-
-  :doc:`/content/DA/plot_2_prepare_SMC_obs4DA (conflicted copy 2025-05-21 091532)`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Read SMC sensors observations to assimilate</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read SMC sensors dataset to be prepare for DA">
-
-.. only:: html
-
   .. image:: /content/DA/images/thumb/sphx_glr_plot_2_prepare_SMC_obs4DA_thumb.png
     :alt:
 
   :doc:`/content/DA/plot_2_prepare_SMC_obs4DA`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Read SMC sensors observations to assimilate</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read SMC sensors dataset to be prepare for DA">
-
-.. only:: html
-
-  .. image:: /content/DA/images/thumb/sphx_glr_plot_3_run_sequentialDA_SMC (conflicted copy 2025-05-21 091513)_thumb.png
-    :alt:
-
-  :doc:`/content/DA/plot_3_run_sequentialDA_SMC (conflicted copy 2025-05-21 091513)`
 
 .. raw:: html
 
@@ -138,13 +87,13 @@ Refs:
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Read SMC sensors observations to assimilate</div>
+      <div class="sphx-glr-thumbnail-title">Assimilate SMC sensors observations</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Example script with invalid Python syntax ">
+    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read EM sensors dataset to be prepare for DA">
 
 .. only:: html
 
@@ -155,13 +104,13 @@ Refs:
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">SyntaxError</div>
+      <div class="sphx-glr-thumbnail-title">Read EM dataset observations & assimilate</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read EM sensors dataset to be prepare for DA">
+    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrates how to read an EM sensors dataset to prepare it for DA.">
 
 .. only:: html
 
@@ -176,6 +125,40 @@ Refs:
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ensemble Smoother with Multiple Data Assimilation (ES-MDA, Emerick &amp; Reynolds, 2013) on a toy forward model, without running CATHY. It shows the pieces you also use on a CATHY ensemble (``DA.run_DA_esmda``): the alpha schedule, the forward-model callable, the result object and the diagnostic plots.">
+
+.. only:: html
+
+  .. image:: /content/DA/images/thumb/sphx_glr_plot_6_ESMDA_synthetic_thumb.png
+    :alt:
+
+  :doc:`/content/DA/plot_6_ESMDA_synthetic`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ES-MDA on a synthetic problem</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before running a Data Assimilation it is often necessary to evaluate the sensitivity of the model parameters with respect to a given scenario. Here we use the Weil et al dataset and generate 24 trajectories varying PERMX and POROS (hydraulic conductivity and porosity of the soil).">
+
+.. only:: html
+
+  .. image:: /content/DA/images/thumb/sphx_glr_plot_Weilletal_sensitivityAnalysis_thumb.png
+    :alt:
+
+  :doc:`/content/DA/plot_Weilletal_sensitivityAnalysis`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sensitivity analysis</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -186,15 +169,14 @@ Refs:
 .. toctree::
    :hidden:
 
-   /content/DA/plot_1_DA_NoUni_ic (conflicted copy 2025-05-21 093615)
    /content/DA/plot_1_DA_NoUni_ic
    /content/DA/plot_1a_perturbate
-   /content/DA/plot_2_prepare_SMC_obs4DA (conflicted copy 2025-05-21 091532)
    /content/DA/plot_2_prepare_SMC_obs4DA
-   /content/DA/plot_3_run_sequentialDA_SMC (conflicted copy 2025-05-21 091513)
    /content/DA/plot_3_run_sequentialDA_SMC
    /content/DA/plot_4_EM_DA
    /content/DA/plot_5_covariances
+   /content/DA/plot_6_ESMDA_synthetic
+   /content/DA/plot_Weilletal_sensitivityAnalysis
 
 
 

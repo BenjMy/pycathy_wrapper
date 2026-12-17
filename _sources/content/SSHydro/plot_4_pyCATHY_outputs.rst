@@ -82,15 +82,32 @@ if you add True to verbose, the processor log will be printed in the window shel
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/weil_exemp
+    le_outputs_plot1
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
     🍳 gfortran compilation
     👟 Run preprocessor
     🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [3s]
-    🍳 gfortran compilation [8s]
-    b''
+    🛠  Recompile src files [5s]
+    🍳 gfortran compilation [12s]
+    ✅ Compilation successful!
+    👟 Run processor
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:111: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x70421f9c4ca0>"
+      header = np.loadtxt(buf, max_rows=1)
+    🔄 Update parm file 
+    🛠  Recompile src files [33s]
+    🍳 gfortran compilation [41s]
+    ✅ Compilation successful!
     👟 Run processor
 
 
@@ -170,113 +187,7 @@ if you add True to verbose, the processor log will be printed in the window shel
           <th>37</th>
           <th>38</th>
           <th>39</th>
-          <th>40</th>
-          <th>41</th>
-          <th>42</th>
-          <th>43</th>
-          <th>44</th>
-          <th>45</th>
-          <th>46</th>
-          <th>47</th>
-          <th>48</th>
-          <th>49</th>
-          <th>50</th>
-          <th>51</th>
-          <th>52</th>
-          <th>53</th>
-          <th>54</th>
-          <th>55</th>
-          <th>56</th>
-          <th>57</th>
-          <th>58</th>
-          <th>59</th>
-          <th>60</th>
-          <th>61</th>
-          <th>62</th>
-          <th>63</th>
-          <th>64</th>
-          <th>65</th>
-          <th>66</th>
-          <th>67</th>
-          <th>68</th>
-          <th>69</th>
-          <th>70</th>
-          <th>71</th>
-          <th>72</th>
-          <th>73</th>
-          <th>74</th>
-          <th>75</th>
-          <th>76</th>
-          <th>77</th>
-          <th>78</th>
-          <th>79</th>
-          <th>80</th>
-          <th>81</th>
-          <th>82</th>
-          <th>83</th>
-          <th>84</th>
-          <th>85</th>
-          <th>86</th>
-          <th>87</th>
-          <th>88</th>
-          <th>89</th>
-          <th>90</th>
-          <th>91</th>
-          <th>92</th>
           <th>...</th>
-          <th>6963</th>
-          <th>6964</th>
-          <th>6965</th>
-          <th>6966</th>
-          <th>6967</th>
-          <th>6968</th>
-          <th>6969</th>
-          <th>6970</th>
-          <th>6971</th>
-          <th>6972</th>
-          <th>6973</th>
-          <th>6974</th>
-          <th>6975</th>
-          <th>6976</th>
-          <th>6977</th>
-          <th>6978</th>
-          <th>6979</th>
-          <th>6980</th>
-          <th>6981</th>
-          <th>6982</th>
-          <th>6983</th>
-          <th>6984</th>
-          <th>6985</th>
-          <th>6986</th>
-          <th>6987</th>
-          <th>6988</th>
-          <th>6989</th>
-          <th>6990</th>
-          <th>6991</th>
-          <th>6992</th>
-          <th>6993</th>
-          <th>6994</th>
-          <th>6995</th>
-          <th>6996</th>
-          <th>6997</th>
-          <th>6998</th>
-          <th>6999</th>
-          <th>7000</th>
-          <th>7001</th>
-          <th>7002</th>
-          <th>7003</th>
-          <th>7004</th>
-          <th>7005</th>
-          <th>7006</th>
-          <th>7007</th>
-          <th>7008</th>
-          <th>7009</th>
-          <th>7010</th>
-          <th>7011</th>
-          <th>7012</th>
-          <th>7013</th>
-          <th>7014</th>
-          <th>7015</th>
           <th>7016</th>
           <th>7017</th>
           <th>7018</th>
@@ -320,112 +231,6 @@ if you add True to verbose, the processor log will be printed in the window shel
         </tr>
         <tr>
           <th>Time</th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
           <th></th>
           <th></th>
           <th></th>
@@ -552,113 +357,7 @@ if you add True to verbose, the processor log will be printed in the window shel
           <td>1.000000</td>
           <td>1.000000</td>
           <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
           <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
@@ -742,113 +441,7 @@ if you add True to verbose, the processor log will be printed in the window shel
           <td>0.702768</td>
           <td>0.705330</td>
           <td>0.709040</td>
-          <td>0.716894</td>
-          <td>0.717059</td>
-          <td>0.693336</td>
-          <td>0.694128</td>
-          <td>0.697336</td>
-          <td>0.698355</td>
-          <td>0.699530</td>
-          <td>0.700637</td>
-          <td>0.701663</td>
-          <td>0.702629</td>
-          <td>0.703622</td>
-          <td>0.704609</td>
-          <td>0.705676</td>
-          <td>0.706831</td>
-          <td>0.708163</td>
-          <td>0.709748</td>
-          <td>0.711744</td>
-          <td>0.714316</td>
-          <td>0.717814</td>
-          <td>0.722730</td>
-          <td>0.729675</td>
-          <td>0.741142</td>
-          <td>0.741958</td>
-          <td>0.696547</td>
-          <td>0.696809</td>
-          <td>0.700912</td>
-          <td>0.702613</td>
-          <td>0.704555</td>
-          <td>0.706306</td>
-          <td>0.707994</td>
-          <td>0.709648</td>
-          <td>0.711287</td>
-          <td>0.712965</td>
-          <td>0.714762</td>
-          <td>0.716771</td>
-          <td>0.719100</td>
-          <td>0.721898</td>
-          <td>0.725429</td>
-          <td>0.729910</td>
-          <td>0.735602</td>
-          <td>0.742991</td>
-          <td>0.752818</td>
-          <td>0.768090</td>
-          <td>0.768884</td>
-          <td>0.700213</td>
-          <td>0.700223</td>
-          <td>0.705341</td>
-          <td>0.707992</td>
-          <td>0.710712</td>
-          <td>0.713329</td>
-          <td>0.715849</td>
-          <td>0.718337</td>
-          <td>0.720903</td>
           <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
@@ -932,113 +525,7 @@ if you add True to verbose, the processor log will be printed in the window shel
           <td>0.667943</td>
           <td>0.669838</td>
           <td>0.672429</td>
-          <td>0.678055</td>
-          <td>0.677979</td>
-          <td>0.660469</td>
-          <td>0.661455</td>
-          <td>0.663823</td>
-          <td>0.664342</td>
-          <td>0.665115</td>
-          <td>0.665848</td>
-          <td>0.666540</td>
-          <td>0.667205</td>
-          <td>0.667891</td>
-          <td>0.668590</td>
-          <td>0.669355</td>
-          <td>0.670204</td>
-          <td>0.671187</td>
-          <td>0.672381</td>
-          <td>0.673869</td>
-          <td>0.675779</td>
-          <td>0.678311</td>
-          <td>0.681742</td>
-          <td>0.686289</td>
-          <td>0.694210</td>
-          <td>0.695049</td>
-          <td>0.662682</td>
-          <td>0.663039</td>
-          <td>0.665959</td>
-          <td>0.666833</td>
-          <td>0.668044</td>
-          <td>0.669140</td>
-          <td>0.670217</td>
-          <td>0.671313</td>
-          <td>0.672449</td>
-          <td>0.673644</td>
-          <td>0.674947</td>
-          <td>0.676416</td>
-          <td>0.678133</td>
-          <td>0.680202</td>
-          <td>0.682767</td>
-          <td>0.685992</td>
-          <td>0.690094</td>
-          <td>0.695354</td>
-          <td>0.702232</td>
-          <td>0.713315</td>
-          <td>0.714188</td>
-          <td>0.665197</td>
-          <td>0.665172</td>
-          <td>0.668728</td>
-          <td>0.670142</td>
-          <td>0.671789</td>
-          <td>0.673433</td>
-          <td>0.675069</td>
-          <td>0.676728</td>
-          <td>0.678476</td>
           <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
@@ -1122,113 +609,7 @@ if you add True to verbose, the processor log will be printed in the window shel
           <td>0.634705</td>
           <td>0.636205</td>
           <td>0.638076</td>
-          <td>0.642171</td>
-          <td>0.642002</td>
-          <td>0.628964</td>
-          <td>0.629884</td>
-          <td>0.631583</td>
-          <td>0.631679</td>
-          <td>0.632113</td>
-          <td>0.632546</td>
-          <td>0.632980</td>
-          <td>0.633425</td>
-          <td>0.633911</td>
-          <td>0.634429</td>
-          <td>0.635021</td>
-          <td>0.635698</td>
-          <td>0.636498</td>
-          <td>0.637470</td>
-          <td>0.638664</td>
-          <td>0.640157</td>
-          <td>0.642032</td>
-          <td>0.644409</td>
-          <td>0.647318</td>
-          <td>0.652585</td>
-          <td>0.653190</td>
-          <td>0.630067</td>
-          <td>0.630599</td>
-          <td>0.632600</td>
-          <td>0.632933</td>
-          <td>0.633692</td>
-          <td>0.634397</td>
-          <td>0.635123</td>
-          <td>0.635894</td>
-          <td>0.636723</td>
-          <td>0.637620</td>
-          <td>0.638624</td>
-          <td>0.639760</td>
-          <td>0.641078</td>
-          <td>0.642626</td>
-          <td>0.644469</td>
-          <td>0.646707</td>
-          <td>0.649464</td>
-          <td>0.652893</td>
-          <td>0.657107</td>
-          <td>0.663861</td>
-          <td>0.664404</td>
-          <td>0.631466</td>
-          <td>0.631835</td>
-          <td>0.634278</td>
-          <td>0.635007</td>
-          <td>0.636074</td>
-          <td>0.637153</td>
-          <td>0.638266</td>
-          <td>0.639434</td>
-          <td>0.640683</td>
           <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
@@ -1312,113 +693,7 @@ if you add True to verbose, the processor log will be printed in the window shel
           <td>0.616137</td>
           <td>0.617280</td>
           <td>0.618644</td>
-          <td>0.621940</td>
-          <td>0.622089</td>
-          <td>0.611976</td>
-          <td>0.612768</td>
-          <td>0.614192</td>
-          <td>0.614132</td>
-          <td>0.614418</td>
-          <td>0.614695</td>
-          <td>0.614975</td>
-          <td>0.615266</td>
-          <td>0.615592</td>
-          <td>0.615948</td>
-          <td>0.616368</td>
-          <td>0.616859</td>
-          <td>0.617456</td>
-          <td>0.618191</td>
-          <td>0.619108</td>
-          <td>0.620269</td>
-          <td>0.621749</td>
-          <td>0.623652</td>
-          <td>0.625937</td>
-          <td>0.630286</td>
-          <td>0.631040</td>
-          <td>0.612705</td>
-          <td>0.613126</td>
-          <td>0.614744</td>
-          <td>0.614829</td>
-          <td>0.615337</td>
-          <td>0.615799</td>
-          <td>0.616285</td>
-          <td>0.616816</td>
-          <td>0.617403</td>
-          <td>0.618056</td>
-          <td>0.618809</td>
-          <td>0.619676</td>
-          <td>0.620709</td>
-          <td>0.621947</td>
-          <td>0.623454</td>
-          <td>0.625311</td>
-          <td>0.627606</td>
-          <td>0.630431</td>
-          <td>0.633753</td>
-          <td>0.639104</td>
-          <td>0.639579</td>
-          <td>0.613621</td>
-          <td>0.613888</td>
-          <td>0.615838</td>
-          <td>0.616201</td>
-          <td>0.616927</td>
-          <td>0.617664</td>
-          <td>0.618447</td>
-          <td>0.619293</td>
-          <td>0.620224</td>
           <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
           <td>1.0</td>
@@ -1591,14 +866,14 @@ if you add True to verbose, the processor log will be printed in the window shel
  .. code-block:: none
 
 
-    Text(22.472222222222214, 0.5, 'pressure head (m)')
+    Text(21.722222222222214, 0.5, 'pressure head (m)')
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 52.915 seconds)
+   **Total running time of the script:** (0 minutes 42.199 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4_pyCATHY_outputs.py:

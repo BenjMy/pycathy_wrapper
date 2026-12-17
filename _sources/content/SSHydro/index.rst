@@ -87,7 +87,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Create soil zones control">
 
 .. only:: html
 
@@ -98,7 +98,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Soil 3d from a Digital Elevation Model (DEM)</div>
+      <div class="sphx-glr-thumbnail-title">Create soil zones control</div>
     </div>
 
 
@@ -125,23 +125,6 @@ Surface subsurface hydrological model
 
 .. only:: html
 
-  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3c_spatial_atmbc_from_weill (conflicted copy 2025-07-11 172359)_thumb.png
-    :alt:
-
-  :doc:`/content/SSHydro/plot_3c_spatial_atmbc_from_weill (conflicted copy 2025-07-11 172359)`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Weil et al example with spatially heterogeneous atmbc</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ». Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref), https://doi.org/10.1016/j.advwatres.2010.10.001.">
-
-.. only:: html
-
   .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3c_spatial_atmbc_from_weill_thumb.png
     :alt:
 
@@ -149,41 +132,41 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Weil et al example with spatially heterogeneous atmbc</div>
+      <div class="sphx-glr-thumbnail-title">Spatially heterogeneous atmbc (Weil et al)</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This tutorial demonstrates how to update atmospheric boundary conditions (bc) using spatially and temporally distributed data in a hydrological model.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This tutorial demonstrates how to update atmospheric boundary conditions (bc) using spatially and temporally distributed data in a hydrological model with nodata areas.">
 
 .. only:: html
 
-  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3d_spatial_atmbc_from_weill (conflicted copy 2025-05-21 112551)_thumb.png
+  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3d_spatial_atmbc_from_weill_withnonodes_thumb.png
     :alt:
 
-  :doc:`/content/SSHydro/plot_3d_spatial_atmbc_from_weill (conflicted copy 2025-05-21 112551)`
+  :doc:`/content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Update with spatially and temporally distributed atmospheric boundary conditions (bc)</div>
+      <div class="sphx-glr-thumbnail-title">Atmbc update with no-data</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This tutorial demonstrates how to update atmospheric boundary conditions (bc) using spatially and temporally distributed data in a hydrological model.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Estimated time to run the notebook = 5min">
 
 .. only:: html
 
-  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3d_spatial_atmbc_from_weill_thumb.png
+  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3f_meshing_from_subCatchment_thumb.png
     :alt:
 
-  :doc:`/content/SSHydro/plot_3d_spatial_atmbc_from_weill`
+  :doc:`/content/SSHydro/plot_3f_meshing_from_subCatchment`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Update with spatially and temporally distributed atmospheric boundary conditions (bc)</div>
+      <div class="sphx-glr-thumbnail-title">Meshing from a Digital Elevation Model (DEM) .adf file</div>
     </div>
 
 
@@ -271,10 +254,9 @@ Surface subsurface hydrological model
    /content/SSHydro/plot_3_meshing_from_weill
    /content/SSHydro/plot_3a_create_soil_withzones
    /content/SSHydro/plot_3b_soil3d_from_weill
-   /content/SSHydro/plot_3c_spatial_atmbc_from_weill (conflicted copy 2025-07-11 172359)
    /content/SSHydro/plot_3c_spatial_atmbc_from_weill
-   /content/SSHydro/plot_3d_spatial_atmbc_from_weill (conflicted copy 2025-05-21 112551)
-   /content/SSHydro/plot_3d_spatial_atmbc_from_weill
+   /content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes
+   /content/SSHydro/plot_3f_meshing_from_subCatchment
    /content/SSHydro/plot_4_pyCATHY_outputs
    /content/SSHydro/plot_4b_pyCATHY_outputs
    /content/SSHydro/plot_4b_waterTable_from_weill

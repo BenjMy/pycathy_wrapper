@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:15.076** total execution time for 9 files **from content/DA**:
+**01:00.284** total execution time for 8 files **from content/DA**:
 
 .. container::
 
@@ -32,30 +32,27 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA (conflicted copy 2025-05-21 091532).py` (``plot_2_prepare_SMC_obs4DA (conflicted copy 2025-05-21 091532).py``)
-     - 00:06.745
+   * - :ref:`sphx_glr_content_DA_plot_Weilletal_sensitivityAnalysis.py` (``plot_Weilletal_sensitivityAnalysis.py``)
+     - 00:43.653
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_5_covariances.py` (``plot_5_covariances.py``)
-     - 00:06.564
+     - 00:13.112
+     - 0.0
+   * - :ref:`sphx_glr_content_DA_plot_1_DA_NoUni_ic.py` (``plot_1_DA_NoUni_ic.py``)
+     - 00:00.904
+     - 0.0
+   * - :ref:`sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA.py` (``plot_2_prepare_SMC_obs4DA.py``)
+     - 00:00.891
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_1a_perturbate.py` (``plot_1a_perturbate.py``)
-     - 00:01.708
+     - 00:00.863
      - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC (conflicted copy 2025-05-21 091513).py` (``plot_3_run_sequentialDA_SMC (conflicted copy 2025-05-21 091513).py``)
-     - 00:00.045
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_1_DA_NoUni_ic (conflicted copy 2025-05-21 093615).py` (``plot_1_DA_NoUni_ic (conflicted copy 2025-05-21 093615).py``)
-     - 00:00.012
+   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC.py` (``plot_3_run_sequentialDA_SMC.py``)
+     - 00:00.857
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_4_EM_DA.py` (``plot_4_EM_DA.py``)
      - 00:00.002
      - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_1_DA_NoUni_ic.py` (``plot_1_DA_NoUni_ic.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA.py` (``plot_2_prepare_SMC_obs4DA.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC.py` (``plot_3_run_sequentialDA_SMC.py``)
-     - 00:00.000
+   * - :ref:`sphx_glr_content_DA_plot_6_ESMDA_synthetic.py` (``plot_6_ESMDA_synthetic.py``)
+     - 00:00.001
      - 0.0

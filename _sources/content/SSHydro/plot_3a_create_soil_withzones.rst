@@ -18,18 +18,11 @@
 .. _sphx_glr_content_SSHydro_plot_3a_create_soil_withzones.py:
 
 
-Soil 3d from a Digital Elevation Model (DEM)
-============================================
-
-Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ». 
-Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref), 
-https://doi.org/10.1016/j.advwatres.2010.10.001.
-
-This example shows how to use pyCATHY object to build a 3d soil properties from a DEM and run the hydrological model.
-
+Create soil zones control
+=========================
 *Estimated time to run the notebook = 5min*
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-33
+.. GENERATED FROM PYTHON SOURCE LINES 9-26
 
 .. code-block:: Python
 
@@ -57,17 +50,17 @@ This example shows how to use pyCATHY object to build a 3d soil properties from 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-35
+.. GENERATED FROM PYTHON SOURCE LINES 27-28
 
 ------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-45
+.. GENERATED FROM PYTHON SOURCE LINES 28-38
 
 .. code-block:: Python
 
     path2prj = "../SSHydro/"  # add your local path here
-    simu = cathy_tools.CATHY(dirName=path2prj, 
-                             prj_name="soil_withzones", 
+    simu = cathy_tools.CATHY(dirName=path2prj,
+                             prj_name="soil_withzones",
                              clear_src=False
                              )
 
@@ -84,22 +77,36 @@ This example shows how to use pyCATHY object to build a 3d soil properties from 
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
+    /
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
     🍳 gfortran compilation
     👟 Run preprocessor
     🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [3s]
-    🍳 gfortran compilation [8s]
-    b''
+    🛠  Recompile src files [5s]
+    🍳 gfortran compilation [13s]
+    ✅ Compilation successful!
     👟 Run processor
-    b''
+
+
+     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-56
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 39-54
 
 .. code-block:: Python
 
@@ -111,7 +118,12 @@ This example shows how to use pyCATHY object to build a 3d soil properties from 
     zones[:,4:6] = 4
 
     simu.update_zone(zones)
-    simu.show_input('zone')
+
+
+    fig, ax = plt.subplots()
+    simu.show_input('zone',ax=ax)
+
+    simu.update_veg_map()
 
 
 
@@ -125,16 +137,56 @@ This example shows how to use pyCATHY object to build a 3d soil properties from 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
 
+    array([[1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.],
+           [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+            1., 1., 1., 1.]])
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-61
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
 
 .. code-block:: Python
 
 
     df_SPP_map = simu.init_soil_SPP_map_df(nzones=4,nstr=15)
-    SPP_map = simu.set_SOIL_defaults(SPP_map_default=True)
+    df_SPP_map = simu.set_SOIL_defaults(SPP_map_default=True)
 
 
 
@@ -143,14 +195,14 @@ This example shows how to use pyCATHY object to build a 3d soil properties from 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-66
+.. GENERATED FROM PYTHON SOURCE LINES 60-64
 
 .. code-block:: Python
 
 
-    simu.update_soil(SPP_map=SPP_map)
+    simu.update_soil(SPP_map=df_SPP_map)
 
-
+    print(df_SPP_map.head())
 
 
 
@@ -161,6 +213,15 @@ This example shows how to use pyCATHY object to build a 3d soil properties from 
 
     🔄 Update soil
     homogeneous soil
+                   PERMX     PERMY     PERMZ  ... VGNCELL VGRMCCELL VGPSATCELL
+    zone layer                                ...                             
+    1    1      0.000188  0.000188  0.000188  ...    1.46      0.15    0.03125
+         2      0.000188  0.000188  0.000188  ...    1.46      0.15    0.03125
+         3      0.000188  0.000188  0.000188  ...    1.46      0.15    0.03125
+         4      0.000188  0.000188  0.000188  ...    1.46      0.15    0.03125
+         5      0.000188  0.000188  0.000188  ...    1.46      0.15    0.03125
+
+    [5 rows x 8 columns]
 
 
 
@@ -168,7 +229,7 @@ This example shows how to use pyCATHY object to build a 3d soil properties from 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.929 seconds)
+   **Total running time of the script:** (0 minutes 13.316 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3a_create_soil_withzones.py:

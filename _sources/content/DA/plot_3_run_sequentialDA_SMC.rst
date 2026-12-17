@@ -18,23 +18,24 @@
 .. _sphx_glr_content_DA_plot_3_run_sequentialDA_SMC.py:
 
 
-Read SMC sensors observations to assimilate
-===========================================
+Assimilate SMC sensors observations 
+====================================
 
 The notebook illustrate how to read SMC sensors dataset to be prepare for DA
 
 *Estimated time to run the notebook = 2min*
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 10-18
 
 .. code-block:: Python
 
     import numpy as np
     from pyCATHY.DA.cathy_DA import DA
     from pyCATHY.DA.observations import make_data_cov
-    from pyCATHY.DA.cathy_DA import DA, dictObs_2pd
+    from pyCATHY.DA.cathy_DA import dictObs_2pd
     from pyCATHY.DA import perturbate
     import pickle
+    import os
 
 
 
@@ -43,11 +44,11 @@ The notebook illustrate how to read SMC sensors dataset to be prepare for DA
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-19
+.. GENERATED FROM PYTHON SOURCE LINES 19-20
 
 -----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-26
+.. GENERATED FROM PYTHON SOURCE LINES 20-27
 
 .. code-block:: Python
 
@@ -67,11 +68,17 @@ The notebook illustrate how to read SMC sensors dataset to be prepare for DA
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-34
+.. GENERATED FROM PYTHON SOURCE LINES 28-35
 
 .. code-block:: Python
 
@@ -89,12 +96,12 @@ The notebook illustrate how to read SMC sensors dataset to be prepare for DA
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-37
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 By default, there is no correlation between sensors
 Therefore, the covariance matrices are diagonal with the error values on the diagonals
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-47
+.. GENERATED FROM PYTHON SOURCE LINES 38-48
 
 .. code-block:: Python
 
@@ -116,12 +123,12 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
  .. code-block:: none
 
-    (49, 3, 3)
+    (10, 5, 5)
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-84
+.. GENERATED FROM PYTHON SOURCE LINES 49-85
 
 .. code-block:: Python
 
@@ -163,39 +170,27 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
 
 
-
-
 .. rst-class:: sphx-glr-script-out
 
- .. code-block:: none
+.. code-block:: pytb
 
-    🔄 Update dem_parameters file 
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
-    ─────────────────────────────────────────────────────────────────────────────── ⚠ warning messages above ⚠ ───────────────────────────────────────────────────────────────────────────────
-
-                                The parm dictionnary is empty
-                                Falling back to defaults to update CATHYH
-                                This can have consequences !!
-                            
-    ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-    🔄 Update parm file 
-    🔄 Update soil
-    homogeneous soil
+    Traceback (most recent call last):
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_3_run_sequentialDA_SMC.py", line 80, in <module>
+        list_pert = perturbate.perturbate(simuWithDA,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py", line 1067, in perturbate
+        check_update_parameters(list_pert, scenario.get("listUpdateParm", []))
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 345, in check_update_parameters
+        raise ScenarioError(
+    pyCATHY.DA.scenario.ScenarioError: listUpdateParm names that were not built: 'ZROOT' (did you mean 'ZROOT0'?). Perturbed keys: ['ZROOT0']
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-86
-
-stop
-
-.. GENERATED FROM PYTHON SOURCE LINES 86-111
+.. GENERATED FROM PYTHON SOURCE LINES 86-117
 
 .. code-block:: Python
 
-    import os
 
     var_per_dict_stacked = {}
     for dp in list_pert:
@@ -220,103 +215,33 @@ stop
                                                         )
 
 
-
-
-
-.. image-sg:: /content/DA/images/sphx_glr_plot_3_run_sequentialDA_SMC_001.png
-   :alt: Histogram of ZROOT0
-   :srcset: /content/DA/images/sphx_glr_plot_3_run_sequentialDA_SMC_001.png
-   :class: sphx-glr-single-img
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 112-115
-
-f
-simuWithDA.parm
-simuWithDA.read_inputs('atmbc')
-
-.. GENERATED FROM PYTHON SOURCE LINES 115-125
-
-.. code-block:: Python
-
     atmbc_times = data_measure_df.index.get_level_values(1).unique().to_list()
     simuWithDA.update_atmbc(HSPATM=1,IETO=0,
                             time=atmbc_times,
                             netValue=[0]*len(atmbc_times)
                             )
 
-    # simuWithDA.update_parm()
-    # simuWithDA.read_inputs('atmbc')
 
 
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update atmbc
-    🔄 Update parm file 
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 126-127
-
-simuWithDA.atmbc
-
-.. GENERATED FROM PYTHON SOURCE LINES 127-138
+.. GENERATED FROM PYTHON SOURCE LINES 118-128
 
 .. code-block:: Python
 
 
-    # simuWithDA.run_DA_smooth(
-    #                           VTKF=2,
-    #                           TRAFLAG=0,
-    #                           dict_obs= dict_obs,
-    #                           list_assimilated_obs='all', # default
-    #                           list_parm2update= ['St. var.', 'ZROOT0'],
-    #                           DA_type='enkf_Evensen2009',
-    #                           dict_parm_pert=var_per_dict_stacked,
-    #                         )
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 139-149
-
-.. code-block:: Python
-
-
-    # simuWithDA.run_DA_sequential(
-    #                               VTKF=2,
-    #                               TRAFLAG=0,
-    #                               dict_obs= dict_obs,
-    #                               list_assimilated_obs='all', # default
-    #                               list_parm2update= ['St. var.', 'ZROOT0'],
-    #                               DA_type='enkf_Evensen2009',
-    #                               dict_parm_pert=var_per_dict_stacked,
-    #                             )
-
-
-
-
-
-
+    simuWithDA.run_DA_sequential(
+                                  VTKF=2,
+                                  TRAFLAG=0,
+                                  dict_obs= dict_obs,
+                                  list_assimilated_obs='all', # default
+                                  list_parm2update= ['St. var.', 'ZROOT0'],
+                                  DA_type='enkf_Evensen2009',
+                                  dict_parm_pert=var_per_dict_stacked,
+                                )
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.184 seconds)
+   **Total running time of the script:** (0 minutes 0.857 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_3_run_sequentialDA_SMC.py:

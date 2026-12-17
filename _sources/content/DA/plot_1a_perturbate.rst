@@ -269,24 +269,25 @@ This step generates ensembles of perturbed parameters according to the scenario.
         )
 
 
+.. rst-class:: sphx-glr-script-out
 
-.. rst-class:: sphx-glr-horizontal
+.. code-block:: pytb
 
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
-         :alt: Histogram of ic0
-         :srcset: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1a_perturbate_002.png
-         :alt: Histogram of Ks0
-         :srcset: /content/DA/images/sphx_glr_plot_1a_perturbate_002.png
-         :class: sphx-glr-multi-img
-
+    Traceback (most recent call last):
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_1a_perturbate.py", line 97, in <module>
+        list_pert = perturbate.perturbate(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py", line 431, in perturbate
+        _, scenario_warnings = _validate(
+                               ^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 325, in validate_scenario
+        return _finish(errors, warnings, raise_on_error)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 330, in _finish
+        raise ScenarioError("invalid scenario:\n  - " + "\n  - ".join(errors))
+    pyCATHY.DA.scenario.ScenarioError: invalid scenario:
+      - ic: 2 entries in the lists but the model has 1 zones
+      - Ks: 2 entries in the lists but the model has 1 zones
 
 
 
@@ -294,7 +295,7 @@ This step generates ensembles of perturbed parameters according to the scenario.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.708 seconds)
+   **Total running time of the script:** (0 minutes 0.863 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1a_perturbate.py:

@@ -60,6 +60,13 @@ The notebook illustrate how to work interactively: execute single cell, see part
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
+    /
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
 
 
 
@@ -103,13 +110,30 @@ The notebook illustrate how to work interactively: execute single cell, see part
     🍳 gfortran compilation
     👟 Run preprocessor
     🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    [
+        'Adjusting NPRT with respect to time of interests requested\n',
+        'Adjusting TMAX with respect to time of interests requested\n'
+    ]
+    [
+        'Adjusting NPRT with respect to time of interests requested\n',
+        'Adjusting TMAX with respect to time of interests requested\n'
+    ]
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
-    🍳 gfortran compilation [7s]
-    b''
+    🛠  Recompile src files [10s]
+    🍳 gfortran compilation [18s]
+    ✅ Compilation successful!
+    👟 Run processor
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:111: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x70422f448940>"
+      header = np.loadtxt(buf, max_rows=1)
+    🔄 Update parm file 
+    🛠  Recompile src files [25s]
+    🍳 gfortran compilation [32s]
+    ✅ Compilation successful!
     👟 Run processor
 
 
@@ -179,18 +203,15 @@ The notebook illustrate how to work interactively: execute single cell, see part
  .. code-block:: none
 
     plot pressure
-    /home/z0272571a@CAMPUS.CSIC.ES/miniconda3/envs/myenv/lib/python3.10/site-packages/pyvista/jupyter/notebook.py:36: UserWarning: Failed to use notebook backend: 
-
-    cannot import name 'vtk' from 'trame.widgets' (/home/z0272571a@CAMPUS.CSIC.ES/miniconda3/envs/myenv/lib/python3.10/site-packages/trame/widgets/__init__.py)
-
-    Falling back to a static output.
-      warnings.warn(
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7FAA18B5BF70>
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_1_pyCATHY_weilletal.py:75: UserWarning: Using static image for notebook display.
+    Install trame for interactive backends: pip install pyvista[jupyter]
+      pl.show()
+    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x70422F429790>
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-92
+.. GENERATED FROM PYTHON SOURCE LINES 78-91
 
 .. code-block:: Python
 
@@ -204,7 +225,6 @@ The notebook illustrate how to work interactively: execute single cell, see part
                     clim = [0.55,0.70],
                     savefig=True,
                 )
-
 
 
 
@@ -227,17 +247,15 @@ The notebook illustrate how to work interactively: execute single cell, see part
     days
     plot pressure
     Time= [0.]
-    /home/z0272571a@CAMPUS.CSIC.ES/Nextcloud/BenCSIC/Codes/BenjMy/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/100.vtk
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/100.vtk
     [0.]
-    /home/z0272571a@CAMPUS.CSIC.ES/miniconda3/envs/myenv/lib/python3.10/site-packages/pyvista/plotting/plotter.py:4814: PyVistaDeprecationWarning: This method is deprecated and will be removed in a future version of PyVista. Directly modify the scalars of a mesh in-place instead.
-      warnings.warn(
-    /home/z0272571a@CAMPUS.CSIC.ES/Nextcloud/BenCSIC/Codes/BenjMy/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/101.vtk
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/101.vtk
     [1895.11582]
-    /home/z0272571a@CAMPUS.CSIC.ES/Nextcloud/BenCSIC/Codes/BenjMy/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/102.vtk
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/102.vtk
     [7200.]
-    /home/z0272571a@CAMPUS.CSIC.ES/Nextcloud/BenCSIC/Codes/BenjMy/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/103.vtk
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/103.vtk
     [7200.]
-    gif saved/home/z0272571a@CAMPUS.CSIC.ES/Nextcloud/BenCSIC/Codes/BenjMy/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/pressure.gif
+    gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/pressure.gif
 
 
 
@@ -245,7 +263,7 @@ The notebook illustrate how to work interactively: execute single cell, see part
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 26.127 seconds)
+   **Total running time of the script:** (0 minutes 44.208 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_1_pyCATHY_weilletal.py:

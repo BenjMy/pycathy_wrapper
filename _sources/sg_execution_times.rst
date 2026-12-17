@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:32.163** total execution time for 23 files **from all galleries**:
+**18:15.616** total execution time for 23 files **from all galleries**:
 
 .. container::
 
@@ -32,72 +32,72 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_content_SSHydro_plot_3c_spatial_atmbc_from_weill (conflicted copy 2025-07-11 172359).py` (``../examples/SSHydro/plot_3c_spatial_atmbc_from_weill (conflicted copy 2025-07-11 172359).py``)
-     - 00:10.483
+   * - :ref:`sphx_glr_content_EOdata_plot_4_map_from_ET_EO.py` (``../examples/EOdata/plot_4_map_from_ET_EO.py``)
+     - 07:15.781
      - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA (conflicted copy 2025-05-21 091532).py` (``../examples/DA/plot_2_prepare_SMC_obs4DA (conflicted copy 2025-05-21 091532).py``)
-     - 00:06.745
+   * - :ref:`sphx_glr_content_EOdata_plot_4b_map_from_coarse_ET_EO.py` (``../examples/EOdata/plot_4b_map_from_coarse_ET_EO.py``)
+     - 04:02.590
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_3d_spatial_atmbc_from_weill_withnonodes.py` (``../examples/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.py``)
+     - 01:11.400
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_3c_spatial_atmbc_from_weill.py` (``../examples/SSHydro/plot_3c_spatial_atmbc_from_weill.py``)
-     - 00:06.588
+     - 00:44.985
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_1_pyCATHY_weilletal.py` (``../examples/SSHydro/plot_1_pyCATHY_weilletal.py``)
+     - 00:44.208
+     - 0.0
+   * - :ref:`sphx_glr_content_DA_plot_Weilletal_sensitivityAnalysis.py` (``../examples/DA/plot_Weilletal_sensitivityAnalysis.py``)
+     - 00:43.653
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_4_pyCATHY_outputs.py` (``../examples/SSHydro/plot_4_pyCATHY_outputs.py``)
+     - 00:42.199
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_4b_waterTable_from_weill.py` (``../examples/SSHydro/plot_4b_waterTable_from_weill.py``)
+     - 00:41.572
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_3_meshing_from_weill.py` (``../examples/SSHydro/plot_3_meshing_from_weill.py``)
+     - 00:33.163
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_3f_meshing_from_subCatchment.py` (``../examples/SSHydro/plot_3f_meshing_from_subCatchment.py``)
+     - 00:19.480
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_3_meshing_from_Camporese.py` (``../examples/SSHydro/plot_3_meshing_from_Camporese.py``)
+     - 00:14.115
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_3a_create_soil_withzones.py` (``../examples/SSHydro/plot_3a_create_soil_withzones.py``)
+     - 00:13.316
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_5_covariances.py` (``../examples/DA/plot_5_covariances.py``)
-     - 00:06.564
+     - 00:13.112
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_3b_soil3d_from_weill.py` (``../examples/SSHydro/plot_3b_soil3d_from_weill.py``)
+     - 00:13.079
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_5a_infiltration_withBC.py` (``../examples/SSHydro/plot_5a_infiltration_withBC.py``)
+     - 00:12.918
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_4b_pyCATHY_outputs.py` (``../examples/SSHydro/plot_4b_pyCATHY_outputs.py``)
+     - 00:05.562
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_2_pyCATHY_inputs.py` (``../examples/SSHydro/plot_2_pyCATHY_inputs.py``)
+     - 00:00.966
+     - 0.0
+   * - :ref:`sphx_glr_content_DA_plot_1_DA_NoUni_ic.py` (``../examples/DA/plot_1_DA_NoUni_ic.py``)
+     - 00:00.904
+     - 0.0
+   * - :ref:`sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA.py` (``../examples/DA/plot_2_prepare_SMC_obs4DA.py``)
+     - 00:00.891
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_1a_perturbate.py` (``../examples/DA/plot_1a_perturbate.py``)
-     - 00:01.708
+     - 00:00.863
      - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC (conflicted copy 2025-05-21 091513).py` (``../examples/DA/plot_3_run_sequentialDA_SMC (conflicted copy 2025-05-21 091513).py``)
-     - 00:00.045
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_1_DA_NoUni_ic (conflicted copy 2025-05-21 093615).py` (``../examples/DA/plot_1_DA_NoUni_ic (conflicted copy 2025-05-21 093615).py``)
-     - 00:00.012
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_3d_spatial_atmbc_from_weill.py` (``../examples/SSHydro/plot_3d_spatial_atmbc_from_weill.py``)
-     - 00:00.009
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_3d_spatial_atmbc_from_weill (conflicted copy 2025-05-21 112551).py` (``../examples/SSHydro/plot_3d_spatial_atmbc_from_weill (conflicted copy 2025-05-21 112551).py``)
-     - 00:00.008
+   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC.py` (``../examples/DA/plot_3_run_sequentialDA_SMC.py``)
+     - 00:00.857
      - 0.0
    * - :ref:`sphx_glr_content_DA_plot_4_EM_DA.py` (``../examples/DA/plot_4_EM_DA.py``)
      - 00:00.002
      - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_1_DA_NoUni_ic.py` (``../examples/DA/plot_1_DA_NoUni_ic.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA.py` (``../examples/DA/plot_2_prepare_SMC_obs4DA.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_DA_plot_3_run_sequentialDA_SMC.py` (``../examples/DA/plot_3_run_sequentialDA_SMC.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_1_pyCATHY_weilletal.py` (``../examples/SSHydro/plot_1_pyCATHY_weilletal.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_2_pyCATHY_inputs.py` (``../examples/SSHydro/plot_2_pyCATHY_inputs.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_3_meshing_from_Camporese.py` (``../examples/SSHydro/plot_3_meshing_from_Camporese.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_3_meshing_from_weill.py` (``../examples/SSHydro/plot_3_meshing_from_weill.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_3a_create_soil_withzones.py` (``../examples/SSHydro/plot_3a_create_soil_withzones.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_3b_soil3d_from_weill.py` (``../examples/SSHydro/plot_3b_soil3d_from_weill.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_4_pyCATHY_outputs.py` (``../examples/SSHydro/plot_4_pyCATHY_outputs.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_4b_pyCATHY_outputs.py` (``../examples/SSHydro/plot_4b_pyCATHY_outputs.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_4b_waterTable_from_weill.py` (``../examples/SSHydro/plot_4b_waterTable_from_weill.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_5a_infiltration_withBC.py` (``../examples/SSHydro/plot_5a_infiltration_withBC.py``)
-     - 00:00.000
+   * - :ref:`sphx_glr_content_DA_plot_6_ESMDA_synthetic.py` (``../examples/DA/plot_6_ESMDA_synthetic.py``)
+     - 00:00.001
      - 0.0

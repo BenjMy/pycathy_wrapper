@@ -82,6 +82,13 @@ This example shows how to use pyCATHY object to plot inputs of the hydrological 
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
+    /
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
 
 
 
@@ -142,14 +149,17 @@ Add a new zone
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    ─────────────────────────────────────────────────────────────────────────────── ⚠ warning messages above ⚠ ───────────────────────────────────────────────────────────────────────────────
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
 
                                 The parm dictionnary is empty
                                 Falling back to defaults to update CATHYH
                                 This can have consequences !!
                             
-    ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 update zone file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
@@ -168,12 +178,18 @@ Add a new zone
 
 
 
+.. rst-class:: sphx-glr-script-out
 
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_002.png
-   :alt: view from top (before extruding)
-   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_002.png
-   :class: sphx-glr-single-img
+.. code-block:: pytb
 
+    Traceback (most recent call last):
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_2_pyCATHY_inputs.py", line 63, in <module>
+        simu.update_veg_map(veg_map)
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 3848, in update_veg_map
+        self.update_cathyH(MAXVEG=self.MAXVEG)
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 1181, in update_cathyH
+        raise ValueError(
+    ValueError: MAXVEG mismatch: CATHY.H is about to be written with MAXVEG=1, but root_map on disk (/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/weill_exemple_input_plots/input/root_map) requires NVEG=2 (max vegetation class id inside the valid DEM domain). Writing CATHY.H now would desync it from the SOIL table and crash the Fortran run at the IVGHU read. Call update_veg_map(..., maxveg=2) (or pass MAXVEG=2 explicitly here) before regenerating CATHY.H.
 
 
 
@@ -205,12 +221,6 @@ Feddes is a dictionnary with 6 entries, and for each a list
     # simu.show_input(prop='soil', yprop='ZROOT', layer_nb=12)
 
 
-
-
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 87-96
 
 .. code-block:: Python
@@ -225,57 +235,12 @@ Feddes is a dictionnary with 6 entries, and for each a list
     # Here we can imaging to get a more complexe vegetation map from remote sensing data instead
 
 
-
-
-.. rst-class:: sphx-glr-horizontal
-
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_003.png
-         :alt: plot 2 pyCATHY inputs
-         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_003.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_004.png
-         :alt: view from top (before extruding), layer nb4
-         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_004.png
-         :class: sphx-glr-multi-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update soil
-    homogeneous soil
-
-    <matplotlib.collections.QuadMesh object at 0x7fa9b131fd60>
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 97-100
 
 .. code-block:: Python
 
 
     simu.update_prepo_inputs()
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
-
-
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 101-103
@@ -290,20 +255,6 @@ error --> number of tretra in grid3d < n of tretra in the mesh (mission one elem
     simu.update_zone()
 
 
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 106-110
 
 .. code-block:: Python
@@ -311,35 +262,6 @@ error --> number of tretra in grid3d < n of tretra in the mesh (mission one elem
 
     simu.show_input(prop="soil", yprop="PERMX", layer_nb=1)
     simu.show_input(prop="soil", yprop="POROS", layer_nb=2)
-
-
-
-
-.. rst-class:: sphx-glr-horizontal
-
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_005.png
-         :alt: view from top (before extruding), layer nb1
-         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_005.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_006.png
-         :alt: view from top (before extruding), layer nb2
-         :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_006.png
-         :class: sphx-glr-multi-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <matplotlib.collections.QuadMesh object at 0x7fa9a9157df0>
-
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 111-112
@@ -354,23 +276,6 @@ Show layer number 10
     simu.show_input(prop="soil", yprop="VGNCELL", layer_nb=10)
 
 
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_007.png
-   :alt: view from top (before extruding), layer nb10
-   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_007.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <matplotlib.collections.QuadMesh object at 0x7fa9a90731f0>
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 116-120
 
 .. code-block:: Python
@@ -378,19 +283,6 @@ Show layer number 10
     simu.update_soil()
     df_soil, _ = simu.read_inputs("soil")
     df = simu.read_inputs("soil")
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update soil
-    homogeneous soil
-
-
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 121-127
@@ -402,23 +294,6 @@ Show layer number 10
     zones[5:14, 5:14] = 2
     simu.update_zone(zones)
     simu.show_input(prop="zone")
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-
-
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 128-130
@@ -439,41 +314,11 @@ or a panda dataframe
     simu.update_soil(SPP_map=SPP_map_2zones)
 
 
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update soil
-    homogeneous soil
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 139-141
 
 .. code-block:: Python
 
     simu.show_input(prop="soil", yprop="PERMX", layer_nb=2)
-
-
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_008.png
-   :alt: view from top (before extruding), layer nb2
-   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_008.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <matplotlib.collections.QuadMesh object at 0x7fa9a902a9e0>
-
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 142-143
@@ -483,26 +328,9 @@ or a panda dataframe
     simu.show_input(prop="soil", yprop="PERMX", layer_nb=12)
 
 
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_009.png
-   :alt: view from top (before extruding), layer nb12
-   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_009.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <matplotlib.collections.QuadMesh object at 0x7fa9a64d8f70>
-
-
-
-
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.827 seconds)
+   **Total running time of the script:** (0 minutes 0.966 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_2_pyCATHY_inputs.py:

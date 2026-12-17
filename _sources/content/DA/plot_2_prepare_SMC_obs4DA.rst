@@ -68,6 +68,12 @@ The notebook illustrate how to read SMC sensors dataset to be prepare for DA
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
 
 
 
@@ -104,12 +110,21 @@ Generate date range for two days at hourly intervals
 
 
 
+.. rst-class:: sphx-glr-script-out
 
-.. image-sg:: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_001.png
-   :alt: Soil Moisture Content from SMC Sensors (Smoothed Data)
-   :srcset: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_001.png
-   :class: sphx-glr-single-img
+.. code-block:: pytb
 
+    Traceback (most recent call last):
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_2_prepare_SMC_obs4DA.py", line 30, in <module>
+        date_range = pd.date_range(start='2023-01-01', end='2023-01-03', freq='H')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/datetimes.py", line 2727, in date_range
+        freq = to_offset(freq)
+               ^^^^^^^^^^^^^^^
+      File "pandas/_libs/tslibs/offsets.pyx", line 7903, in pandas._libs.tslibs.offsets.to_offset
+      File "pandas/_libs/tslibs/offsets.pyx", line 8048, in pandas._libs.tslibs.offsets.to_offset
+      File "pandas/_libs/tslibs/offsets.pyx", line 7809, in pandas._libs.tslibs.offsets.raise_invalid_freq
+    ValueError: Invalid frequency: H. Failed to parse with error message: ValueError('Invalid frequency: H. Did you mean h?') Did you mean h?
 
 
 
@@ -154,42 +169,6 @@ Generate date range for two days at hourly intervals
 
 
 
-
-
-
-.. image-sg:: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_002.png
-   :alt: plot 2 prepare SMC obs4DA
-   :srcset: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_002.png
-   :class: sphx-glr-single-img
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🍳 gfortran compilation
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
-    🛠  Recompile src files [3s]
-    🍳 gfortran compilation [8s]
-    b''
-    👟 Run processor
-    /home/z0272571a@CAMPUS.CSIC.ES/miniconda3/envs/myenv/lib/python3.10/site-packages/pyvista/jupyter/notebook.py:36: UserWarning: Failed to use notebook backend: 
-
-    cannot import name 'vtk' from 'trame.widgets' (/home/z0272571a@CAMPUS.CSIC.ES/miniconda3/envs/myenv/lib/python3.10/site-packages/trame/widgets/__init__.py)
-
-    Falling back to a static output.
-      warnings.warn(
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7F72277E8AF0>
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 88-107
 
 .. code-block:: Python
@@ -214,329 +193,6 @@ Generate date range for two days at hourly intervals
     data_measure_df
 
 
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-    already existing assimilation time
-
-
-.. raw:: html
-
-    <div class="output_subarea output_html rendered_html output_result">
-    <div>
-    <style scoped>
-        .dataframe tbody tr th:only-of-type {
-            vertical-align: middle;
-        }
-
-        .dataframe tbody tr th {
-            vertical-align: top;
-        }
-
-        .dataframe thead th {
-            text-align: right;
-        }
-    </style>
-    <table border="1" class="dataframe">
-      <thead>
-        <tr style="text-align: right;">
-          <th></th>
-          <th></th>
-          <th>filename</th>
-          <th>data_type</th>
-          <th>units</th>
-          <th>data</th>
-          <th>data_err</th>
-          <th>mesh_nodes</th>
-          <th>assimilation_times</th>
-          <th>datetime</th>
-          <th>data_cov</th>
-          <th>dataPert</th>
-          <th>sensor_name</th>
-        </tr>
-        <tr>
-          <th>sensorNameidx</th>
-          <th>assimilation time</th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th rowspan="5" valign="top">swc</th>
-          <th>0.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>34.096991</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>0.0</td>
-          <td>2023-01-01 00:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>3600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>35.983370</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>3600.0</td>
-          <td>2023-01-01 01:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>7200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>35.105069</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>7200.0</td>
-          <td>2023-01-01 02:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>10800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>34.701260</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>10800.0</td>
-          <td>2023-01-01 03:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>14400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>36.199053</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>14400.0</td>
-          <td>2023-01-01 04:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>...</th>
-          <th>...</th>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
-        </tr>
-        <tr>
-          <th rowspan="5" valign="top">swc2</th>
-          <th>158400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>49.600488</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>158400.0</td>
-          <td>2023-01-02 20:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>162000.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>49.839100</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>162000.0</td>
-          <td>2023-01-02 21:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>165600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>49.785269</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>165600.0</td>
-          <td>2023-01-02 22:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>169200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>49.715969</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>169200.0</td>
-          <td>2023-01-02 23:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>172800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>48.258614</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>172800.0</td>
-          <td>2023-01-03 00:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>147 rows × 11 columns</p>
-    </div>
-    </div>
-    <br />
-    <br />
-
 .. GENERATED FROM PYTHON SOURCE LINES 108-110
 
 By default, there is no correlation between sensors
@@ -556,18 +212,6 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
     simuWithDA.stacked_data_cov = stacked_data_cov
 
 
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    (49, 9, 9)
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 120-123
 
 .. code-block:: Python
@@ -577,15 +221,9 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
         pickle.dump(dict_obs, fp)
 
 
-
-
-
-
-
-
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.370 seconds)
+   **Total running time of the script:** (0 minutes 0.891 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_2_prepare_SMC_obs4DA.py:

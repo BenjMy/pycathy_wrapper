@@ -50,21 +50,24 @@ This notebook demonstrates how to create an ensemble of models with varying init
 
 -----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-35
+.. GENERATED FROM PYTHON SOURCE LINES 22-40
 
 .. code-block:: Python
 
     nlay = 6
     scenario = {
                 'per_name':['ic'],
-                'per_type': [[None]*nlay],
+                # 'per_type': [[None]*nlay],
+                'per_type': [['multiplicative']*nlay],
                 'per_nom':[[-15]*nlay],
-                'per_mean':[[-15]*nlay],
+                # 'per_mean':[[-15]*nlay],
+                'per_mean':[[1]*nlay],
                 'per_sigma': [[3.75]*nlay],
                 'per_bounds': [[None]*nlay],
                 'sampling_type': [['normal']*nlay],
                 'transf_type':[[None]*nlay],
-                'listUpdateParm': ['St. var.']
+                'listUpdateParm': ['St. var.'],
+                'pert_control_name': ['layers']*nlay
                 }
 
 
@@ -74,11 +77,13 @@ This notebook demonstrates how to create an ensemble of models with varying init
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-37
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 41-42
 
 -----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-54
+.. GENERATED FROM PYTHON SOURCE LINES 42-59
 
 .. code-block:: Python
 
@@ -108,6 +113,12 @@ This notebook demonstrates how to create an ensemble of models with varying init
  .. code-block:: none
 
     🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
@@ -115,11 +126,11 @@ This notebook demonstrates how to create an ensemble of models with varying init
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-56
+.. GENERATED FROM PYTHON SOURCE LINES 60-61
 
 ----------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-60
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
 
 .. code-block:: Python
 
@@ -136,25 +147,29 @@ This notebook demonstrates how to create an ensemble of models with varying init
  .. code-block:: none
 
     🔄 Update dem_parameters file 
-    ─────────────────────────────────────────────────────────────────────────────── ⚠ warning messages above ⚠ ───────────────────────────────────────────────────────────────────────────────
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
 
                                 The parm dictionnary is empty
                                 Falling back to defaults to update CATHYH
                                 This can have consequences !!
                             
-    ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update soil
+    Inconsistent number of zones/layers with respect to the number of soil lines: 15/6!Revise dem_parm file!
     homogeneous soil
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-62
+.. GENERATED FROM PYTHON SOURCE LINES 66-67
 
 ------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-87
+.. GENERATED FROM PYTHON SOURCE LINES 67-92
 
 .. code-block:: Python
 
@@ -185,122 +200,49 @@ This notebook demonstrates how to create an ensemble of models with varying init
 
 
 
-
-.. rst-class:: sphx-glr-horizontal
-
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_001.png
-         :alt: Histogram of ic0
-         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_001.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_002.png
-         :alt: Histogram of ic1
-         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_002.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_003.png
-         :alt: Histogram of ic2
-         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_003.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_004.png
-         :alt: Histogram of ic3
-         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_004.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_005.png
-         :alt: Histogram of ic4
-         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_005.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_006.png
-         :alt: Histogram of ic5
-         :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_006.png
-         :class: sphx-glr-multi-img
-
-
 .. rst-class:: sphx-glr-script-out
 
- .. code-block:: none
+.. code-block:: pytb
 
-    /home/z0272571a@CAMPUS.CSIC.ES/miniconda3/envs/myenv/lib/python3.10/site-packages/scipy/stats/_qmc.py:993: UserWarning: The balance properties of Sobol' points require n to be a power of 2.
-      sample = self._random(n, workers=workers)
+    Traceback (most recent call last):
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_1_DA_NoUni_ic.py", line 69, in <module>
+        list_pert = perturbate.perturbate(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/perturbate.py", line 431, in perturbate
+        _, scenario_warnings = _validate(
+                               ^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 122, in validate_scenario
+        return _finish(errors, warnings, raise_on_error)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/DA/scenario.py", line 330, in _finish
+        raise ScenarioError("invalid scenario:\n  - " + "\n  - ".join(errors))
+    pyCATHY.DA.scenario.ScenarioError: invalid scenario:
+      - 'pert_control_name' has 6 entries but per_name has 1: all lists are aligned with per_name
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 88-89
+.. GENERATED FROM PYTHON SOURCE LINES 93-94
 
 This in normally directly called when using run_DA_sequential()
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-96
+.. GENERATED FROM PYTHON SOURCE LINES 94-101
 
 .. code-block:: Python
 
 
+    simuWithDA.ens_valid =  list(np.arange(0, simuWithDA.NENS))
     simuWithDA._create_subfolders_ensemble()
-    simuWithDA.update_ENS_files(var_per_dict_stacked,
-                                var_per_dict_stacked.keys(),
-                                cycle_nb=0
-                                )
+    simuWithDA.apply_ensemble_updates(var_per_dict_stacked,
+                                      var_per_dict_stacked.keys(),
+                                      cycle_nb=0
+                                      )
 
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    😟 processor exe not found
-    🔄 Update ensemble
-    🍳 gfortran compilation
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [4s]
-    🍳 gfortran compilation [9s]
-    b''
-    👟 Run processor
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-    Single value detected for ic ==> assumming it homogeneous
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 97-98
+.. GENERATED FROM PYTHON SOURCE LINES 102-103
 
 -----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-119
+.. GENERATED FROM PYTHON SOURCE LINES 103-124
 
 .. code-block:: Python
 
@@ -327,30 +269,9 @@ This in normally directly called when using run_DA_sequential()
     pl.show()
 
 
-
-
-.. image-sg:: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_007.png
-   :alt: plot 1 DA NoUni ic
-   :srcset: /content/DA/images/sphx_glr_plot_1_DA_NoUni_ic_007.png
-   :class: sphx-glr-single-img
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    plot ic_nodes
-    plot ic_nodes
-
-
-
-
-
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.622 seconds)
+   **Total running time of the script:** (0 minutes 0.904 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1_DA_NoUni_ic.py:
