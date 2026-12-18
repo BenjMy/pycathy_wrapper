@@ -42,7 +42,11 @@ each list describes the *i*-th parameter.
        entry for soil parameters controlled by layer, zone or class.
    * - ``sampling_type``
      - ``"normal"``, ``"lognormal"``, ``"uniform"``
-     - Distribution of the draw.
+     - Distribution of the draw, honoured for every parameter and with or without
+       ``per_bounds`` (bounds truncate the chosen law). ``"lognormal"``: ``per_sigma`` is the
+       standard deviation of ln(x) and ``per_mean`` must be > 0. ``"uniform"``: on
+       ``per_mean`` +/- sqrt(3) ``per_sigma``, cut to the bounds. Without the key every
+       parameter is drawn from ``"normal"``. Ignored for ``atmbc``.
    * - ``transf_type``
      - ``"None"``, ``"log"``, ``"log-ratio"``, ``"hyperbolic"``
      - Transform applied before the analysis and inverted after it, to keep a parameter in its

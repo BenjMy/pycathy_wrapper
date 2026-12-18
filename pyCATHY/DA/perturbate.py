@@ -74,6 +74,43 @@ def _apply_lognormal_center(list_pert, scenario):
         entry["lognormal_center"] = _check_lognormal_center(value)
 
 
+def _apply_scenario_sampling(list_pert, scenario):
+    """Store the scenario ``sampling_type`` on every entry, whatever branch built it.
+
+    Most branches of ``perturbate`` wrote ``"normal"`` whatever the scenario said (only Ks read it), and
+    ``perturbate_parm`` then replaced the law by a truncated normal as soon as the entry had bounds. The key is
+    a list aligned with ``per_name``; an item may itself be a list (one law per layer / zone / class).
+    Absent: the entries keep the law their branch gave them (``"normal"``), as before.
+    """
+    spec = scenario.get("sampling_type")
+    if spec is None:
+        return
+    names = list(scenario.get("per_name", []))
+    for entry in list_pert:
+        root = re.match(r"^(.*?)(\d*)$", entry["type_parm"])
+        name, suffix = root.group(1), root.group(2)
+        if name not in names or name == "atmbc":  # atmbc has its own samplers
+            continue
+        i = names.index(name)
+        if not isinstance(spec, (list, tuple)) or i >= len(spec):
+            continue
+        value = spec[i]
+        if isinstance(value, (list, tuple)) and all(isinstance(v, (list, tuple)) and len(v) == 0 for v in value):
+            continue  # empty placeholders ([[], []]): nothing chosen, the entry keeps its law
+        if isinstance(value, (list, tuple)):
+            if not all(isinstance(v, str) for v in value):
+                raise ValueError(f"{entry['type_parm']}: cannot read sampling_type {value!r}")
+            if len(set(value)) == 1:
+                value = value[0]
+            else:
+                j = int(suffix) if suffix != "" else 0
+                if entry.get("pert_control_name") in LAYER_LIKE or j >= len(value):
+                    raise ValueError(f"{entry['type_parm']}: one sampling_type per layer is not supported with "
+                                     f"pert_control_name {entry.get('pert_control_name')!r}, got {value!r}")
+                value = value[j]
+        entry["sampling_type"] = _check_sampling_type(value, entry["type_parm"])
+
+
 def _apply_scenario_bounds(list_pert, scenario):
     """Store the scenario ``per_bounds`` on every entry, whatever branch built it.
 
@@ -1044,10 +1081,11 @@ def perturbate(simu_DA, scenario, NENS,
         scenario_mean = scenario["per_mean"][index]
         scenario_sd = scenario["per_sigma"][index]
 
+        # without the key: "normal", the law ZROOT was always drawn from (the "lognormal" stored here was ignored)
         if "sampling_type" in scenario:
             scenario_sampling = scenario["sampling_type"][index]
         else:
-            scenario_sampling = "lognormal"
+            scenario_sampling = "normal"
 
         clip_min = 0
         clip_max = simu_DA.dem_parameters['base']
@@ -1110,6 +1148,7 @@ def perturbate(simu_DA, scenario, NENS,
                                      for z, ls in zgroups]
             entry["nlayers"] = len(zgroups)  # one sampled value per (zone, material)
     _apply_scenario_bounds(list_pert, scenario)
+    _apply_scenario_sampling(list_pert, scenario)
     _apply_lognormal_center(list_pert, scenario)
 
     _n_lm = sum(e.get("pert_control_name") in LAYER_LIKE for e in list_pert)
@@ -1209,6 +1248,7 @@ def sampling_dist(sampling_type, mean, sd, ensemble_size, **kwargs):
     # draws (a rank-1 parameter ensemble). Call np.random.seed(n) once beforehand to reproduce.
     # kwargs: ``minmax_uni`` (uniform), ``center`` ("median" | "mean", lognormal; None = process default)
     if sampling_type == "lognormal":
+        _check_lognormal_mean(mean, kwargs.get("where", "parameter"))
         parm_sampling = np.random.lognormal(lognormal_log_location(mean, sd, kwargs.get("center")),
                                             sigma=sd, size=ensemble_size)
     elif sampling_type == "normal":
@@ -1221,7 +1261,84 @@ def sampling_dist(sampling_type, mean, sd, ensemble_size, **kwargs):
             half = np.sqrt(3.0) * sd
             minmax_uni = (mean - half, mean + half)
         parm_sampling = np.random.uniform(minmax_uni[0], minmax_uni[1], ensemble_size)
+    else:  # used to fall through and raise an UnboundLocalError
+        raise ValueError(f"unknown sampling_type {sampling_type!r}: use one of {SAMPLING_TYPES}")
     return parm_sampling
+
+
+SAMPLING_TYPES = ("normal", "lognormal", "uniform")
+
+
+def _check_sampling_type(sampling_type, where="parameter"):
+    """``None`` / ``"None"`` mean the historical default, ``"normal"``; anything else must be a known law."""
+    if sampling_type is None or (isinstance(sampling_type, str) and sampling_type.strip().lower() == "none"):
+        return "normal"
+    if sampling_type not in SAMPLING_TYPES:
+        raise ValueError(f"{where}: unknown sampling_type {sampling_type!r}: use one of {SAMPLING_TYPES}")
+    return sampling_type
+
+
+def _check_lognormal_mean(mean, where="parameter"):
+    """A lognormal prior needs a positive centre: ``log(mean)`` is NaN for mean <= 0 (e.g. a pressure head)."""
+    values = np.atleast_1d(np.asarray(mean, dtype=float))
+    if np.any(~np.isfinite(values)) or np.any(values <= 0):
+        raise ValueError(
+            f"{where}: sampling_type 'lognormal' needs a mean > 0, got {mean!r}; use 'normal' "
+            "(e.g. for a negative pressure head) or 'uniform'"
+        )
+
+
+def _uniform_limits(mean, sd, clip_min=None, clip_max=None, minmax_uni=None, where="parameter"):
+    """Limits of a uniform prior: ``minmax_uni`` if given, else the uniform law with this mean and sd
+    (half-width sqrt(3) sd), then cut to the bounds."""
+    if minmax_uni is None:
+        half = np.sqrt(3.0) * sd
+        lo, hi = mean - half, mean + half
+    else:
+        lo, hi = minmax_uni
+    if clip_min is not None:
+        lo = max(lo, clip_min)
+    if clip_max is not None:
+        hi = min(hi, clip_max)
+    if lo > hi:
+        raise ValueError(f"{where}: the uniform range [{lo}, {hi}] is empty once cut to the bounds "
+                         f"[{clip_min}, {clip_max}]")
+    return lo, hi
+
+
+def sample_prior(sampling_type, mean, sd, ensemble_size, clip_min=None, clip_max=None,
+                 center=None, minmax_uni=None, where="parameter"):
+    """Draw the prior of one scalar parameter: one sampler for every family.
+
+    ``sampling_type`` is honoured with or without bounds (it used to be replaced by a truncated
+    normal as soon as an entry had bounds):
+
+    - ``"normal"``: N(mean, sd), truncated to ``[clip_min, clip_max]`` when a side is set.
+      Same draws as before (``np.random.normal`` without bounds, ``truncnorm`` with bounds).
+    - ``"lognormal"``: ln(x) ~ N(mu, sd^2), so ``sd`` is the std of ln(x) (not of x) and
+      ``mean`` is the median (``center="median"``, default) or the mean (``center="mean"``).
+      Bounds are applied to x (a bound <= 0 is open). ``mean <= 0`` raises.
+    - ``"uniform"``: on ``minmax_uni`` if given, else on mean +/- sqrt(3) sd (same mean and sd),
+      cut to the bounds.
+
+    An open side is ``None``.
+    """
+    sampling_type = _check_sampling_type(sampling_type, where)
+    bounded = clip_min is not None or clip_max is not None
+    if sampling_type == "normal":
+        if not bounded:
+            return sampling_dist("normal", mean, sd, ensemble_size)
+        return sampling_dist_trunc(clip_min, clip_max, ensemble_size, loc=mean, scale=sd)
+    if sampling_type == "lognormal":
+        _check_lognormal_mean(mean, where)
+        if not bounded:
+            return sampling_dist("lognormal", mean, sd, ensemble_size, center=center)
+        lo = None if (clip_min is None or clip_min <= 0) else np.log(clip_min)
+        hi = None if (clip_max is None or clip_max <= 0) else np.log(clip_max)
+        return np.exp(sampling_dist_trunc(lo, hi, ensemble_size,
+                                          loc=lognormal_log_location(mean, sd, center), scale=sd))
+    lo, hi = _uniform_limits(mean, sd, clip_min, clip_max, minmax_uni, where)
+    return np.random.uniform(lo, hi, ensemble_size)
 
 
 # PERTUBATE distribution
@@ -1261,19 +1378,17 @@ def Archie_pert_rules(
     #     Saturation exponent. The default is [2.0].
 
     # default truncations, replaced side by side by the scenario bounds (per_bounds) of the entry
-    defaults = {"rFluid": (0, np.inf), "a": (0, 2.5), "m": (1.3, 3), "n": (1.3, 3)}
-    family = "rFluid" if type_parm.startswith("rFluid") else type_parm.split("_")[0]
-    if family in defaults:
-        lo, hi = defaults[family]
-        if parm.get("clip_min") is not None:
-            lo = parm["clip_min"]
-        if parm.get("clip_max") is not None:
-            hi = parm["clip_max"]
-        parm_sampling = sampling_dist_trunc(
-            myclip_a=lo, myclip_b=hi, ensemble_size=ensemble_size, loc=mean, scale=sd
-        )
-    else:
-        parm_sampling = sampling_dist(sampling_type, mean, sd, ensemble_size, center=parm.get("lognormal_center"))
+    # exact names (layer number stripped); the scenario bounds replace the defaults side by side
+    defaults = {"rFluid_Archie": (0, None), "a_Archie": (0, 2.5), "m_Archie": (1.3, 3), "n_Archie": (1.3, 3)}
+    lo, hi = defaults.get(parameter_root(type_parm), (None, None))
+    if parm.get("clip_min") is not None:
+        lo = parm["clip_min"]
+    if parm.get("clip_max") is not None:
+        hi = parm["clip_max"]
+    parm_sampling = sample_prior(
+        sampling_type, mean, sd, ensemble_size, clip_min=lo, clip_max=hi,
+        center=parm.get("lognormal_center"), minmax_uni=parm.get("minmax_uni"), where=type_parm,
+    )
 
     parm_per_array = perturbate_dist(parm, per_type, parm_sampling, ensemble_size)
     return parm_sampling, parm_per_array
@@ -1357,8 +1472,14 @@ def VG_pert_rules(
     #     **kwargs
     # )
 
-    if sampling_type == "lognormal":
+    sampling_type = _check_sampling_type(sampling_type, type_parm)
+    if sampling_type == "uniform":
+        parm_sampling = sample_prior("uniform", parm["mean"], sd, ensemble_size,
+                                     clip_min=parm.get("clip_min"), clip_max=parm.get("clip_max"),
+                                     minmax_uni=parm.get("minmax_uni"), where=type_parm)
+    elif sampling_type == "lognormal":
         # log-normal prior: ln(x) ~ N(ln(mean), sd^2) truncated to [ln(clip_min), ln(clip_max)]; sd = std of ln(x)
+        _check_lognormal_mean(parm["mean"], type_parm)
         lo, hi = parm.get("clip_min"), parm.get("clip_max")
         parm_sampling = np.exp(sampling_dist_trunc(
             myclip_a=None if (lo is None or lo <= 0) else np.log(lo),
@@ -1709,8 +1830,22 @@ def perturbate_parm_by_layers(type_parm,
         else:
             raise ValueError(f"unknown sampler '{sampler}' (use 'random' or 'sobol')")
         
+        sampling_type = _check_sampling_type(sampling_type, type_parm)
+
+        # uniform prior: the same uniform draws mapped onto the range (minmax = mean +/- sqrt(3) sd, cut to the bounds)
+        if sampling_type == "uniform":
+            lo_u, hi_u = _uniform_limits(mean, sd, clip_min, clip_max, where=type_parm)
+            values = lo_u + (hi_u - lo_u) * sobol_samples
+            parm_mat = np.ones(ensemble_size) * nominal
+            if per_type == "multiplicative":
+                values = parm_mat * values
+            elif per_type == "additive":
+                values = parm_mat + values
+            return values
+
         # log-normal prior: the (truncated) normal law of ln(x); mean = the median, sd = std of ln(x)
         if sampling_type == "lognormal":
+            _check_lognormal_mean(mean, type_parm)
             lo = None if (clip_min is None or clip_min <= 0) else np.log(clip_min)
             hi = None if (clip_max is None or clip_max <= 0) else np.log(clip_max)
             lmean = lognormal_log_location(mean, sd, lognormal_center)
@@ -1785,6 +1920,41 @@ def _apply_vgp_correlation_if_ready(var_per):
             var_per[k]["vgp_corr_mode"] = mode
     return var_per
 
+# Families of perturbate_parm, by EXACT parameter name (the digits of the layer / zone / class
+# are stripped first: "Ks0" -> "Ks", "a_Archie2" -> "a_Archie"). The dispatch used to test
+# substrings ("ic" in name, "VG" in name, "Archie" in name), so a new name could be routed to the
+# wrong sampler without any message.
+PARAMETER_FAMILIES = {
+    "ic": "ic",
+    "WTPOSITION": "generic",
+    "atmbc": "atmbc",
+    "ZROOT": "zroot",
+    "PCREF": "generic", "PCWLT": "generic", "OMGC": "generic", "PZ": "generic",
+    "Ks": "generic",
+    "porosity": "porosity",
+    "n_VG": "vg", "alpha_VG": "vg", "thetar_VG": "vg", "SATCELL_VG": "vg",
+    "rFluid_Archie": "archie", "a_Archie": "archie", "m_Archie": "archie", "n_Archie": "archie",
+    "pert_sigma_Archie": "archie",
+}
+_FAMILY_BY_FOLDED_NAME = {k.casefold(): v for k, v in PARAMETER_FAMILIES.items()}
+
+
+def parameter_root(type_parm):
+    """Name of a perturbed variable without its layer / zone / class number: ``"Ks0"`` -> ``"Ks"``."""
+    return re.match(r"^(.*?)(\d*)$", str(type_parm)).group(1)
+
+
+def parameter_family(type_parm):
+    """Sampler family of ``type_parm`` (exact name, case-insensitive); unknown names raise ``ValueError``."""
+    family = _FAMILY_BY_FOLDED_NAME.get(parameter_root(type_parm).casefold())
+    if family is None:
+        raise ValueError(
+            f"unknown parameter {type_parm!r}: perturbate_parm knows {sorted(PARAMETER_FAMILIES)} "
+            "(optionally followed by a layer / zone number, e.g. 'Ks0')"
+        )
+    return family
+
+
 def perturbate_parm(
     var_per,
     parm,
@@ -1792,7 +1962,7 @@ def perturbate_parm(
     mean=None,
     sd=None,
     per_type=None,
-    sampling_type="lognormal",
+    sampling_type=None,
     ensemble_size=128,
     seed=True,
     **kwargs,
@@ -1829,6 +1999,16 @@ def perturbate_parm(
     
     if per_type=='None':
         per_type = None
+
+    family = parameter_family(type_parm)
+    # sampling law: the argument, else the entry's own, else the historical default of this function
+    if sampling_type is None:
+        sampling_type = parm.get("sampling_type") if isinstance(parm, dict) else None
+        if sampling_type is None:
+            sampling_type = "lognormal"
+    if family != "atmbc":  # the atmbc samplers have their own laws
+        sampling_type = _check_sampling_type(sampling_type, type_parm)
+    center = parm.get("lognormal_center") if isinstance(parm, dict) else None
     
     # type_parm2check = 
     # match_withLayers = re.search(rf'{type_parm}\d+', type_parm)
@@ -1866,7 +2046,7 @@ def perturbate_parm(
         
     # Contrainsted perturbation (bounded)
     # --------------------------------------------------------------------
-    if "Archie" in type_parm:
+    if family == "archie":
         if parm.get('pert_control_name') in LAYER_LIKE:
             _require_nlayers(type_parm, nlayers)
             param_withLayers = perturbate_parm_by_layers(type_parm,
@@ -1877,7 +2057,9 @@ def perturbate_parm(
                                                         per_type=parm['per_type'],
                                                         nominal=parm['nominal'],
                                                         clip_min=parm.get('clip_min'),
-                                                        clip_max=parm.get('clip_max')     
+                                                        clip_max=parm.get('clip_max'),
+                                                        sampling_type=sampling_type,
+                                                        lognormal_center=center,
                                                         )
             parm_sampling = param_withLayers[parm_key_nb]
             parm_per_array = param_withLayers[parm_key_nb]
@@ -1886,7 +2068,7 @@ def perturbate_parm(
             parm_sampling, parm_per_array = Archie_pert_rules(
                 parm, type_parm, ensemble_size, mean, sd, per_type, sampling_type
             )
-    elif "porosity" in type_parm:
+    elif family == "porosity":
         if parm.get('pert_control_name') in LAYER_LIKE:
             _require_nlayers(type_parm, nlayers)
             param_withLayers = perturbate_parm_by_layers(type_parm,
@@ -1897,16 +2079,22 @@ def perturbate_parm(
                                                                   per_type=parm['per_type'],
                                                                   nominal=parm['nominal'],
                                                         clip_min=parm.get('clip_min'),
-                                                        clip_max=parm.get('clip_max')     
-                                                                  )
+                                                        clip_max=parm.get('clip_max'),
+                                                        sampling_type=sampling_type,
+                                                        lognormal_center=center,
+                                                        )
             key_root = re.split(r"(\d+)", type_parm)
             parm_sampling = param_withLayers[parm_key_nb]
             parm_per_array = param_withLayers[parm_key_nb]
             var_per_2add[type_parm][f'ini_{type_parm}_withLayers'] = param_withLayers
     
         else:
-            parm_sampling = sampling_dist_trunc(
-                myclip_a=0, myclip_b=1, ensemble_size=ensemble_size, loc=mean, scale=sd
+            # physical range [0, 1], narrowed side by side by the scenario bounds (they used to be ignored)
+            parm_sampling = sample_prior(
+                sampling_type, mean, sd, ensemble_size,
+                clip_min=0 if parm.get("clip_min") is None else parm["clip_min"],
+                clip_max=1 if parm.get("clip_max") is None else parm["clip_max"],
+                center=center, minmax_uni=parm.get("minmax_uni"), where=type_parm,
             )
             # parm_per_array = perturbate_dist(parm, per_type, parm_sampling, ensemble_size)
             
@@ -1926,20 +2114,18 @@ def perturbate_parm(
     
     
     
-    elif "zroot".casefold() in type_parm.casefold():
-        parm_sampling = sampling_dist_trunc(
-            myclip_a=var_per_2add[type_parm]["clip_min"],
-            myclip_b=var_per_2add[type_parm]["clip_max"],
-            ensemble_size=ensemble_size,
-            loc=mean,
-            scale=sd,
+    elif family == "zroot":
+        parm_sampling = sample_prior(
+            sampling_type, mean, sd, ensemble_size,
+            clip_min=parm.get("clip_min"), clip_max=parm.get("clip_max"),
+            center=center, minmax_uni=parm.get("minmax_uni"), where=type_parm,
         )
         parm_per_array = perturbate_dist(parm, per_type, parm_sampling, ensemble_size)
 
     # check if parameters in part of van Genuchten retention curves
     # ----------------------------------------------------------------------
     # if type_parm in ['Alpha', 'nVG', 'thethaR']: #van Genuchten retention curves
-    elif "VG" in type_parm:  # van Genuchten retention curves
+    elif family == "vg":  # van Genuchten retention curves
 
         if parm.get('pert_control_name') in LAYER_LIKE:
             _require_nlayers(type_parm, nlayers)
@@ -1952,8 +2138,8 @@ def perturbate_parm(
                                                         nominal=parm['nominal'],
                                                         clip_min=parm.get('clip_min'),
                                                         clip_max=parm.get('clip_max'),
-                                                        sampling_type=(sampling_type if sampling_type == 'lognormal' else 'normal'),
-                                                        lognormal_center=parm.get('lognormal_center'),
+                                                        sampling_type=sampling_type,
+                                                        lognormal_center=center,
                                                         )
             parm_sampling = param_withLayers[parm_key_nb]
             parm_per_array = param_withLayers[parm_key_nb]
@@ -1975,7 +2161,7 @@ def perturbate_parm(
 
     # Time dependant perturbation
     # --------------------------------------------------------------------
-    elif "atmbc" in type_parm and isinstance(parm, dict) and parm.get("atmbc_components"):
+    elif family == "atmbc" and isinstance(parm, dict) and parm.get("atmbc_components"):
         parm_sampling, parm_per_array = atmbc_components_pert_rules(
                                                         var_per_2add,
                                                         parm,
@@ -1985,8 +2171,7 @@ def perturbate_parm(
                                                         )
         savefig = False
 
-    elif "atmbc" in type_parm:
-    # elif any("atmbc" in item for item in type_parm):
+    elif family == "atmbc":
         parm_sampling, parm_per_array = atmbc_pert_rules(    
                                                         var_per_2add,
                                                         parm,
@@ -2000,7 +2185,7 @@ def perturbate_parm(
                                                         )
         savefig = False
 
-    elif "ic" in type_parm:
+    elif family == "ic":
 
         if parm.get('pert_control_name') in LAYER_LIKE:
             _require_nlayers(type_parm, nlayers)
@@ -2012,7 +2197,9 @@ def perturbate_parm(
                                                         per_type=parm['per_type'],
                                                         nominal=parm['nominal'],
                                                         clip_min=parm.get('clip_min'),
-                                                        clip_max=parm.get('clip_max')
+                                                        clip_max=parm.get('clip_max'),
+                                                        sampling_type=sampling_type,
+                                                        lognormal_center=center,
                                                         )
             key_root = re.split(r"(\d+)", type_parm)
     
@@ -2020,17 +2207,11 @@ def perturbate_parm(
             parm_per_array = param_withLayers[parm_key_nb]
             var_per_2add[type_parm][f'ini_{type_parm}_withLayers'] = param_withLayers
         else:
-            if _has_bounds(parm):  # bounded prior (scenario per_bounds)
-                parm_sampling = sampling_dist_trunc(
-                    myclip_a=parm["clip_min"],
-                    myclip_b=parm["clip_max"],
-                    ensemble_size=ensemble_size,
-                    loc=parm['mean'],
-                    scale=sd,
-                )
-            else:
-                parm_sampling = sampling_dist(sampling_type,  parm['mean'], sd, ensemble_size,
-                                              center=parm.get('lognormal_center'))
+            parm_sampling = sample_prior(
+                sampling_type, parm['mean'], sd, ensemble_size,
+                clip_min=parm.get("clip_min"), clip_max=parm.get("clip_max"),
+                center=center, minmax_uni=parm.get("minmax_uni"), where=type_parm,
+            )
             
             if len(key_root)>1:
                 # Case with different zones
@@ -2060,24 +2241,18 @@ def perturbate_parm(
                                                         nominal=parm['nominal'],
                                                         clip_min=parm.get('clip_min'),
                                                         clip_max=parm.get('clip_max'),
-                                                        sampling_type=(sampling_type if sampling_type == 'lognormal' else 'normal'),
-                                                        lognormal_center=parm.get('lognormal_center'),
+                                                        sampling_type=sampling_type,
+                                                        lognormal_center=center,
                                                         )
             parm_sampling = param_withLayers[parm_key_nb]
             parm_per_array = param_withLayers[parm_key_nb]
             var_per_2add[type_parm][f'ini_{type_parm}_withLayers'] = param_withLayers
         else:
-            if _has_bounds(var_per_2add[type_parm]):
-                parm_sampling = sampling_dist_trunc(
-                    myclip_a=var_per_2add[type_parm]["clip_min"],
-                    myclip_b=var_per_2add[type_parm]["clip_max"],
-                    ensemble_size=ensemble_size,
-                    loc= parm['mean'],
-                    scale=sd,
-                )
-            else:
-                parm_sampling = sampling_dist(sampling_type,  parm['mean'], sd, ensemble_size,
-                                              center=parm.get('lognormal_center'))
+            parm_sampling = sample_prior(
+                sampling_type, parm['mean'], sd, ensemble_size,
+                clip_min=parm.get("clip_min"), clip_max=parm.get("clip_max"),
+                center=center, minmax_uni=parm.get("minmax_uni"), where=type_parm,
+            )
             parm_per_array = perturbate_dist(parm, per_type, parm_sampling, ensemble_size)
     
                 
