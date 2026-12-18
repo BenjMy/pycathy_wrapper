@@ -265,6 +265,18 @@ def validate_scenario(
                 for item in (v if isinstance(v, list) else [v]):
                     if item not in allowed:
                         errors.append(f"{name}: {key} '{item}' not in {allowed}")
+        # a law perturbate cannot honour (P02/P03)
+        if "sampling_type" in scenario and i < len(scenario["sampling_type"]):
+            st = scenario["sampling_type"][i]
+            laws = set(st) if isinstance(st, list) and all(isinstance(x, str) for x in st) else {st}
+            if name == "atmbc" and laws - {"normal", None, "None"}:
+                warnings.append(f"{name}: sampling_type {st!r} is ignored, atmbc is perturbed by its own "
+                                "time-correlated sampler")
+            if "lognormal" in laws:
+                means = scenario["per_mean"][i]
+                if any(isinstance(m, (int, float)) and m <= 0 for m in (means if isinstance(means, list) else [means])):
+                    errors.append(f"{name}: sampling_type 'lognormal' needs per_mean > 0 (got {means!r}); "
+                                  "use 'normal' for a negative value such as a pressure head")
         # lognormal centring: a string for all parameters or a list aligned with per_name
         if "lognormal_center" in scenario:
             spec = scenario["lognormal_center"]
