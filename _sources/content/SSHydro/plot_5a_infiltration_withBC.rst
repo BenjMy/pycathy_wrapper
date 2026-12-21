@@ -459,8 +459,8 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [5s]
-    🍳 gfortran compilation [12s]
+    🛠  Recompile src files [7s]
+    🍳 gfortran compilation [17s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -643,7 +643,7 @@ This mesh is automatically created when updating with update_nansfneubc()
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x74b3cc30a810>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7ff15edd8590>
 
 
 
@@ -693,8 +693,8 @@ This mesh is automatically created when updating with update_nansfneubc()
     ['Adjusting DTMAX == 2*DELTAT\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [13s]
-    🍳 gfortran compilation [21s]
+    🛠  Recompile src files [19s]
+    🍳 gfortran compilation [29s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -5608,7 +5608,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x74b3be3fab50>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7ff15ea7ce90>
 
 
 
@@ -5629,8 +5629,8 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [28s]
-    🍳 gfortran compilation [36s]
+    🛠  Recompile src files [42s]
+    🍳 gfortran compilation [52s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -10499,7 +10499,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 43.559 seconds)
+   **Total running time of the script:** (1 minutes 4.771 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_5a_infiltration_withBC.py:

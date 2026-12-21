@@ -186,14 +186,14 @@ Generate date range for two days at hourly intervals
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [5s]
-    🍳 gfortran compilation [13s]
+    🛠  Recompile src files [7s]
+    🍳 gfortran compilation [17s]
     ✅ Compilation successful!
     👟 Run processor
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_2_prepare_SMC_obs4DA.py:86: UserWarning: Using static image for notebook display.
     Install trame for interactive backends: pip install pyvista[jupyter]
       pl.show()
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x74B3C9789D90>
+    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7FF13CC10250>
 
 
 
@@ -283,7 +283,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>34.581379</td>
+          <td>34.050330</td>
           <td>0.1</td>
           <td>1984</td>
           <td>0.0</td>
@@ -297,7 +297,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>34.780375</td>
+          <td>32.362381</td>
           <td>0.1</td>
           <td>1984</td>
           <td>3600.0</td>
@@ -311,7 +311,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>35.234223</td>
+          <td>31.623845</td>
           <td>0.1</td>
           <td>1984</td>
           <td>7200.0</td>
@@ -325,7 +325,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>34.512910</td>
+          <td>30.100724</td>
           <td>0.1</td>
           <td>1984</td>
           <td>10800.0</td>
@@ -339,7 +339,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>36.003647</td>
+          <td>28.927107</td>
           <td>0.1</td>
           <td>1984</td>
           <td>14400.0</td>
@@ -353,7 +353,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>36.482032</td>
+          <td>29.584571</td>
           <td>0.1</td>
           <td>1984</td>
           <td>18000.0</td>
@@ -367,7 +367,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>36.507053</td>
+          <td>30.249035</td>
           <td>0.1</td>
           <td>1984</td>
           <td>21600.0</td>
@@ -381,7 +381,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>35.855771</td>
+          <td>31.197397</td>
           <td>0.1</td>
           <td>1984</td>
           <td>25200.0</td>
@@ -395,7 +395,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>34.216728</td>
+          <td>31.734868</td>
           <td>0.1</td>
           <td>1984</td>
           <td>28800.0</td>
@@ -409,7 +409,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>35.249525</td>
+          <td>31.326863</td>
           <td>0.1</td>
           <td>1984</td>
           <td>32400.0</td>
@@ -423,7 +423,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>34.685304</td>
+          <td>30.947435</td>
           <td>0.1</td>
           <td>1984</td>
           <td>36000.0</td>
@@ -437,7 +437,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>35.502632</td>
+          <td>30.647711</td>
           <td>0.1</td>
           <td>1984</td>
           <td>39600.0</td>
@@ -451,7 +451,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>34.317964</td>
+          <td>29.390571</td>
           <td>0.1</td>
           <td>1984</td>
           <td>43200.0</td>
@@ -466,7 +466,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>45.473232</td>
+          <td>46.914199</td>
           <td>0.1</td>
           <td>3748</td>
           <td>0.0</td>
@@ -480,7 +480,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>46.361777</td>
+          <td>46.745730</td>
           <td>0.1</td>
           <td>3748</td>
           <td>3600.0</td>
@@ -494,7 +494,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>46.542936</td>
+          <td>47.238734</td>
           <td>0.1</td>
           <td>3748</td>
           <td>7200.0</td>
@@ -508,7 +508,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>47.179123</td>
+          <td>46.831348</td>
           <td>0.1</td>
           <td>3748</td>
           <td>10800.0</td>
@@ -522,7 +522,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>47.409732</td>
+          <td>46.451513</td>
           <td>0.1</td>
           <td>3748</td>
           <td>14400.0</td>
@@ -536,7 +536,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>49.464458</td>
+          <td>46.727773</td>
           <td>0.1</td>
           <td>3748</td>
           <td>18000.0</td>
@@ -550,7 +550,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>50.805121</td>
+          <td>49.148773</td>
           <td>0.1</td>
           <td>3748</td>
           <td>21600.0</td>
@@ -564,7 +564,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>49.790534</td>
+          <td>48.805874</td>
           <td>0.1</td>
           <td>3748</td>
           <td>25200.0</td>
@@ -578,7 +578,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>48.889496</td>
+          <td>47.766138</td>
           <td>0.1</td>
           <td>3748</td>
           <td>28800.0</td>
@@ -592,7 +592,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>50.533012</td>
+          <td>47.757780</td>
           <td>0.1</td>
           <td>3748</td>
           <td>32400.0</td>
@@ -606,7 +606,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>50.361606</td>
+          <td>48.160949</td>
           <td>0.1</td>
           <td>3748</td>
           <td>36000.0</td>
@@ -620,7 +620,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>49.949296</td>
+          <td>47.942164</td>
           <td>0.1</td>
           <td>3748</td>
           <td>39600.0</td>
@@ -634,7 +634,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>50.429506</td>
+          <td>47.238805</td>
           <td>0.1</td>
           <td>3748</td>
           <td>43200.0</td>
@@ -649,7 +649,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>54.759350</td>
+          <td>55.789987</td>
           <td>0.1</td>
           <td>5512</td>
           <td>0.0</td>
@@ -663,7 +663,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.369602</td>
+          <td>55.255628</td>
           <td>0.1</td>
           <td>5512</td>
           <td>3600.0</td>
@@ -677,7 +677,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.372695</td>
+          <td>54.182436</td>
           <td>0.1</td>
           <td>5512</td>
           <td>7200.0</td>
@@ -691,7 +691,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>52.284084</td>
+          <td>53.655066</td>
           <td>0.1</td>
           <td>5512</td>
           <td>10800.0</td>
@@ -705,7 +705,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.419547</td>
+          <td>54.401194</td>
           <td>0.1</td>
           <td>5512</td>
           <td>14400.0</td>
@@ -719,7 +719,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.931385</td>
+          <td>54.838627</td>
           <td>0.1</td>
           <td>5512</td>
           <td>18000.0</td>
@@ -733,7 +733,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.662899</td>
+          <td>55.550815</td>
           <td>0.1</td>
           <td>5512</td>
           <td>21600.0</td>
@@ -747,7 +747,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.210403</td>
+          <td>53.995557</td>
           <td>0.1</td>
           <td>5512</td>
           <td>25200.0</td>
@@ -761,7 +761,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>52.502277</td>
+          <td>52.287230</td>
           <td>0.1</td>
           <td>5512</td>
           <td>28800.0</td>
@@ -775,7 +775,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.536227</td>
+          <td>51.820380</td>
           <td>0.1</td>
           <td>5512</td>
           <td>32400.0</td>
@@ -789,7 +789,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.177446</td>
+          <td>51.020638</td>
           <td>0.1</td>
           <td>5512</td>
           <td>36000.0</td>
@@ -803,7 +803,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>53.129315</td>
+          <td>50.235162</td>
           <td>0.1</td>
           <td>5512</td>
           <td>39600.0</td>
@@ -817,7 +817,7 @@ Generate date range for two days at hourly intervals
           <td>None</td>
           <td>swc</td>
           <td>$m^{3}/m^{3}$</td>
-          <td>51.693295</td>
+          <td>49.890915</td>
           <td>0.1</td>
           <td>5512</td>
           <td>43200.0</td>
@@ -881,7 +881,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 14.525 seconds)
+   **Total running time of the script:** (0 minutes 19.424 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_2_prepare_SMC_obs4DA.py:

@@ -168,8 +168,8 @@ the dimension of the mesh is squared (20,20)
     🍳 gfortran compilation
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [5s]
-    🍳 gfortran compilation [12s]
+    🛠  Recompile src files [7s]
+    🍳 gfortran compilation [19s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -379,8 +379,8 @@ the dimension of the mesh is squared (20,20)
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [15s]
-    🍳 gfortran compilation [22s]
+    🛠  Recompile src files [23s]
+    🍳 gfortran compilation [34s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -390,7 +390,7 @@ the dimension of the mesh is squared (20,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 8.362 seconds)
+   **Total running time of the script:** (3 minutes 36.607 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3b_soil3d_from_weill.py:

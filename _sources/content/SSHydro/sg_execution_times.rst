@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**09:52.189** total execution time for 13 files **from content/SSHydro**:
+**15:00.744** total execution time for 13 files **from content/SSHydro**:
 
 .. container::
 
@@ -33,41 +33,41 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_content_SSHydro_plot_3b_soil3d_from_weill.py` (``plot_3b_soil3d_from_weill.py``)
-     - 02:08.362
+     - 03:36.607
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_3_meshing_from_weill.py` (``plot_3_meshing_from_weill.py``)
-     - 01:32.448
+     - 02:16.275
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_3d_spatial_atmbc_from_weill_withnonodes.py` (``plot_3d_spatial_atmbc_from_weill_withnonodes.py``)
-     - 01:08.851
+     - 01:45.248
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_4b_pyCATHY_outputs.py` (``plot_4b_pyCATHY_outputs.py``)
-     - 00:46.699
-     - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_5a_infiltration_withBC.py` (``plot_5a_infiltration_withBC.py``)
-     - 00:43.559
+     - 01:09.767
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_3c_spatial_atmbc_from_weill.py` (``plot_3c_spatial_atmbc_from_weill.py``)
-     - 00:42.283
+     - 01:05.069
      - 0.0
-   * - :ref:`sphx_glr_content_SSHydro_plot_4_pyCATHY_outputs.py` (``plot_4_pyCATHY_outputs.py``)
-     - 00:41.936
+   * - :ref:`sphx_glr_content_SSHydro_plot_5a_infiltration_withBC.py` (``plot_5a_infiltration_withBC.py``)
+     - 01:04.771
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_4b_waterTable_from_weill.py` (``plot_4b_waterTable_from_weill.py``)
-     - 00:40.706
+     - 01:01.715
+     - 0.0
+   * - :ref:`sphx_glr_content_SSHydro_plot_4_pyCATHY_outputs.py` (``plot_4_pyCATHY_outputs.py``)
+     - 01:01.623
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_1_pyCATHY_weilletal.py` (``plot_1_pyCATHY_weilletal.py``)
-     - 00:39.210
+     - 00:51.595
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_3f_meshing_from_subCatchment.py` (``plot_3f_meshing_from_subCatchment.py``)
-     - 00:19.864
+     - 00:26.469
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_3_meshing_from_Camporese.py` (``plot_3_meshing_from_Camporese.py``)
-     - 00:13.940
+     - 00:20.139
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_3a_create_soil_withzones.py` (``plot_3a_create_soil_withzones.py``)
-     - 00:12.565
+     - 00:18.957
      - 0.0
    * - :ref:`sphx_glr_content_SSHydro_plot_2_pyCATHY_inputs.py` (``plot_2_pyCATHY_inputs.py``)
-     - 00:01.767
+     - 00:02.510
      - 0.0

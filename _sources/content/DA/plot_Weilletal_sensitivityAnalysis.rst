@@ -104,15 +104,15 @@ PERMX and POROS (hydraulic conductivity and porosity of the soil).
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [5s]
-    🍳 gfortran compilation [12s]
+    🛠  Recompile src files [7s]
+    🍳 gfortran compilation [18s]
     ✅ Compilation successful!
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x74b3aa7fd900>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7ff1598a1900>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [31s]
-    🍳 gfortran compilation [38s]
+    🛠  Recompile src files [50s]
+    🍳 gfortran compilation [61s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -177,7 +177,7 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
  .. code-block:: none
 
 
-    [(array([5., 7., 7., 5.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), <BarContainer object of 4 artists>), (array([6., 6., 6., 6.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), <BarContainer object of 4 artists>)]
+    [(array([ 2., 10.,  4.,  8.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), <BarContainer object of 4 artists>), (array([4., 9., 5., 6.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), <BarContainer object of 4 artists>)]
 
 
 
@@ -335,30 +335,30 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
     rmse: [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
     max spread across samples: 0.0
     return codes: [CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr=''), CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPRT1=3: Program terminating after output of X, Y, Z coordinate values\n', stderr='')]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1 ['retctab', 'atmbc', 'parm', 'effraininp', 'nansfdirbc', 'transp', 'nansfneubc', 'transp_ic', 'mesh', 'grid', 'nudging', 'livelli_iniz_s', 'transp_dirbc', 'soil', 'posizione_serb', 'ic', 'transp_atmbc', 'dem_parameters', 'root_map', 'sfbc', 'base_map']
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1 ['ic', 'retctab', 'sfbc', 'soil', 'transp_dirbc', 'transp', 'effraininp', 'livelli_iniz_s', 'parm', 'posizione_serb', 'mesh', 'transp_ic', 'root_map', 'nudging', 'base_map', 'nansfneubc', 'transp_atmbc', 'grid', 'nansfdirbc', 'dem_parameters', 'atmbc']
     -5.0                              PMIN
     0   1.0                           IPEAT SCF
     0.4 0.225                         CBETA0,CANG
     0.0 -4.0 -150.0 1.0 1.0 1.0       PCANA,PCREF,PCWLT,ZROOT,PZ,OMGC
     0                                 IVGHU
     0.02 2 2 0 0.333                  HUALFA,HUBETA,HUGAMA,HUPSIA,HUS
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2 ['retctab', 'atmbc', 'parm', 'effraininp', 'nansfdirbc', 'transp', 'nansfneubc', 'transp_ic', 'mesh', 'grid', 'nudging', 'livelli_iniz_s', 'transp_dirbc', 'soil', 'posizione_serb', 'ic', 'transp_atmbc', 'dem_parameters', 'root_map', 'sfbc', 'base_map']
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2 ['ic', 'retctab', 'sfbc', 'soil', 'transp_dirbc', 'transp', 'effraininp', 'livelli_iniz_s', 'parm', 'posizione_serb', 'mesh', 'transp_ic', 'root_map', 'nudging', 'base_map', 'nansfneubc', 'transp_atmbc', 'grid', 'nansfdirbc', 'dem_parameters', 'atmbc']
     -5.0                              PMIN
     0   1.0                           IPEAT SCF
     0.4 0.225                         CBETA0,CANG
     0.0 -4.0 -150.0 1.0 1.0 1.0       PCANA,PCREF,PCWLT,ZROOT,PZ,OMGC
     0                                 IVGHU
     0.02 2 2 0 0.333                  HUALFA,HUBETA,HUGAMA,HUPSIA,HUS
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3 ['retctab', 'atmbc', 'parm', 'effraininp', 'nansfdirbc', 'transp', 'nansfneubc', 'transp_ic', 'mesh', 'grid', 'nudging', 'livelli_iniz_s', 'transp_dirbc', 'soil', 'posizione_serb', 'ic', 'transp_atmbc', 'dem_parameters', 'root_map', 'sfbc', 'base_map']
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3 ['ic', 'retctab', 'sfbc', 'soil', 'transp_dirbc', 'transp', 'effraininp', 'livelli_iniz_s', 'parm', 'posizione_serb', 'mesh', 'transp_ic', 'root_map', 'nudging', 'base_map', 'nansfneubc', 'transp_atmbc', 'grid', 'nansfdirbc', 'dem_parameters', 'atmbc']
     -5.0                              PMIN
     0   1.0                           IPEAT SCF
     0.4 0.225                         CBETA0,CANG
     0.0 -4.0 -150.0 1.0 1.0 1.0       PCANA,PCREF,PCWLT,ZROOT,PZ,OMGC
     0                                 IVGHU
     0.02 2 2 0 0.333                  HUALFA,HUBETA,HUGAMA,HUPSIA,HUS
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1797510654.6577249
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1797510654.6577249
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1797510654.6577249
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1797850799.0663698
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1797850799.0663698
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1797850799.0663698
 
 
 
@@ -414,7 +414,7 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
  .. code-block:: none
 
 
-    <matplotlib.collections.PathCollection object at 0x74b3a33452d0>
+    <matplotlib.collections.PathCollection object at 0x7ff15971a010>
 
 
 
@@ -450,7 +450,7 @@ a high std(EE) means nonlinear or interaction effects dominate
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 43.118 seconds)
+   **Total running time of the script:** (1 minutes 5.467 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_Weilletal_sensitivityAnalysis.py:

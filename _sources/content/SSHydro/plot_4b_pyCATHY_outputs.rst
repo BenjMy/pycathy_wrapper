@@ -99,8 +99,8 @@ if you add True to verbose, the processor log will be printed in the window shel
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [10s]
-    🍳 gfortran compilation [18s]
+    🛠  Recompile src files [14s]
+    🍳 gfortran compilation [25s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -158,8 +158,8 @@ if you add True to verbose, the processor log will be printed in the window shel
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [18s]
-    🍳 gfortran compilation [26s]
+    🛠  Recompile src files [25s]
+    🍳 gfortran compilation [36s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -349,14 +349,14 @@ cplt.show_vtk(
  .. code-block:: none
 
 
-    <matplotlib.image.AxesImage object at 0x74b3bf2b1e10>
+    <matplotlib.image.AxesImage object at 0x7ff1583c53d0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 46.699 seconds)
+   **Total running time of the script:** (1 minutes 9.767 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_pyCATHY_outputs.py:

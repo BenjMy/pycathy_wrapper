@@ -474,8 +474,8 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [5s]
-    🍳 gfortran compilation [13s]
+    🛠  Recompile src files [7s]
+    🍳 gfortran compilation [18s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -561,8 +561,8 @@ the dimension of the mesh is squared (20,20)
     🍳 gfortran compilation
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [18s]
-    🍳 gfortran compilation [26s]
+    🛠  Recompile src files [27s]
+    🍳 gfortran compilation [38s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -943,8 +943,8 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [31s]
-    🍳 gfortran compilation [39s]
+    🛠  Recompile src files [46s]
+    🍳 gfortran compilation [57s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1364,8 +1364,8 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [45s]
-    🍳 gfortran compilation [52s]
+    🛠  Recompile src files [66s]
+    🍳 gfortran compilation [76s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1756,8 +1756,8 @@ the new dimension of the mesh is rectangle (10,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [58s]
-    🍳 gfortran compilation [65s]
+    🛠  Recompile src files [85s]
+    🍳 gfortran compilation [95s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1867,8 +1867,8 @@ the new dimension of the mesh is rectangle (10,20)
     🍳 gfortran compilation
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [71s]
-    🍳 gfortran compilation [79s]
+    🛠  Recompile src files [104s]
+    🍳 gfortran compilation [115s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1945,8 +1945,8 @@ the new dimension of the mesh is rectangle (10,20)
     🍳 gfortran compilation
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [84s]
-    🍳 gfortran compilation [91s]
+    🛠  Recompile src files [124s]
+    🍳 gfortran compilation [135s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1997,7 +1997,7 @@ the new dimension of the mesh is rectangle (10,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 32.448 seconds)
+   **Total running time of the script:** (2 minutes 16.275 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_weill.py:
