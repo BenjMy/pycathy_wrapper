@@ -25,6 +25,19 @@ Data assimilation outputs (EnKF, PF and ES-MDA now share one layout):
   ensemble that collapsed (spread contracted by >= 95 %) or piled on a bound (>= 25 % of the members) is logged in the issue log.
 * ``load_backup`` prints one line per run instead of one error block per missing file.
 
+Parameter prior sampling (``perturbate_parm``), read before re-running an old scenario:
+
+* ``sampling_type`` is now honoured for every parameter and also when the entry has ``per_bounds``. It used to be
+  replaced by a truncated normal as soon as bounds existed, and ``perturbate()`` wrote ``"normal"`` for every
+  parameter but Ks. Scenarios with ``"normal"`` (or without the key) draw exactly the same values as before.
+* ``"lognormal"`` with a mean <= 0 raises a ``ValueError`` (it gave NaN); the scenario validator reports it.
+  ``"uniform"`` works in every path (scalar, layers, Archie, VG) and is cut to the bounds.
+* Scalar porosity honours ``per_bounds`` (it was always truncated to [0, 1] only).
+* Archie defaults and bounds are found by exact name (``a_Archie``, ``m_Archie``, ...).
+* ``perturbate_parm`` dispatches by exact parameter name (``perturbate.PARAMETER_FAMILIES``, layer / zone number
+  stripped, case-insensitive). An unknown name now raises a ``ValueError`` instead of being routed by substring.
+* ``perturbate_parm(sampling_type=None)`` (new default) uses the entry's ``sampling_type``, else ``"lognormal"`` as before.
+
 Behaviour changes (round S19), read before re-running an old script:
 
 * **``AnalysisConfig.perturb_obs`` now defaults to ``True``** (was ``False``). Every member assimilates the data plus a draw of
