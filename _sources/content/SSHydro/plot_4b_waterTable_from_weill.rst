@@ -144,14 +144,14 @@ if you add True to verbose, the processor log will be printed in the window shel
     👟 Run preprocessor
     🔄 Update parm file 
     🛠  Recompile src files [7s]
-    🍳 gfortran compilation [17s]
+    🍳 gfortran compilation [18s]
     ✅ Compilation successful!
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7ff161af6290>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fdc6a119750>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [50s]
-    🍳 gfortran compilation [60s]
+    🛠  Recompile src files [53s]
+    🍳 gfortran compilation [64s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -369,7 +369,7 @@ simu.show_input(prop="root_map")
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 1.715 seconds)
+   **Total running time of the script:** (1 minutes 5.554 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_waterTable_from_weill.py:

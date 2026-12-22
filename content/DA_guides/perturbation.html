@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -580,7 +580,11 @@ entry for soil parameters controlled by layer, zone or class.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sampling_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lognormal&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code></p></td>
-<td><p>Distribution of the draw.</p></td>
+<td><p>Distribution of the draw, honoured for every parameter and with or without
+<code class="docutils literal notranslate"><span class="pre">per_bounds</span></code> (bounds truncate the chosen law). <code class="docutils literal notranslate"><span class="pre">&quot;lognormal&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">per_sigma</span></code> is the
+standard deviation of ln(x) and <code class="docutils literal notranslate"><span class="pre">per_mean</span></code> must be &gt; 0. <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code>: on
+<code class="docutils literal notranslate"><span class="pre">per_mean</span></code> +/- sqrt(3) <code class="docutils literal notranslate"><span class="pre">per_sigma</span></code>, cut to the bounds. Without the key every
+parameter is drawn from <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>. Ignored for <code class="docutils literal notranslate"><span class="pre">atmbc</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;None&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;log&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;log-ratio&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hyperbolic&quot;</span></code></p></td>
@@ -963,7 +967,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

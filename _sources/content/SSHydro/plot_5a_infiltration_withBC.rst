@@ -460,7 +460,7 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
 
     🔄 Update parm file 
     🛠  Recompile src files [7s]
-    🍳 gfortran compilation [17s]
+    🍳 gfortran compilation [19s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -643,7 +643,7 @@ This mesh is automatically created when updating with update_nansfneubc()
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7ff15edd8590>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7fdc67db1b50>
 
 
 
@@ -693,8 +693,8 @@ This mesh is automatically created when updating with update_nansfneubc()
     ['Adjusting DTMAX == 2*DELTAT\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [19s]
-    🍳 gfortran compilation [29s]
+    🛠  Recompile src files [21s]
+    🍳 gfortran compilation [32s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -5608,7 +5608,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7ff15ea7ce90>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7fdc6782ab50>
 
 
 
@@ -5629,8 +5629,8 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [42s]
-    🍳 gfortran compilation [52s]
+    🛠  Recompile src files [45s]
+    🍳 gfortran compilation [56s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -10499,7 +10499,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 4.771 seconds)
+   **Total running time of the script:** (1 minutes 9.421 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_5a_infiltration_withBC.py:

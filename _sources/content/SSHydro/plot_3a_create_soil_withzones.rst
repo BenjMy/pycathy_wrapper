@@ -229,7 +229,7 @@ Create soil zones control
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 18.957 seconds)
+   **Total running time of the script:** (0 minutes 18.922 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3a_create_soil_withzones.py:

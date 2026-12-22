@@ -475,7 +475,7 @@ the dimension of the mesh is squared (20,20)
 
     🔄 Update parm file 
     🛠  Recompile src files [7s]
-    🍳 gfortran compilation [18s]
+    🍳 gfortran compilation [19s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -515,7 +515,7 @@ the dimension of the mesh is squared (20,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.139 seconds)
+   **Total running time of the script:** (0 minutes 20.552 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_Camporese.py:

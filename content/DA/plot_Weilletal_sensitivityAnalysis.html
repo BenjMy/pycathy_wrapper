@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -571,11 +571,11 @@ nsitivityAnalysis
 🍳 gfortran compilation [18s]
 ✅ Compilation successful!
 👟 Run processor
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "&lt;_io.StringIO object at 0x7ff1598a1900&gt;"
+/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "&lt;_io.StringIO object at 0x7fdc6a11a290&gt;"
   header = np.loadtxt(buf, max_rows=1)
 🔄 Update parm file
-🛠  Recompile src files [50s]
-🍳 gfortran compilation [61s]
+🛠  Recompile src files [53s]
+🍳 gfortran compilation [63s]
 ✅ Compilation successful!
 👟 Run processor
 </pre></div>
@@ -606,7 +606,7 @@ nsitivityAnalysis
 </span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.figure.html#matplotlib.pyplot.figure" title="matplotlib.pyplot.figure"><span class="n">plt</span><span class="o">.</span><span class="n">figure</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">mp</span><span class="o">.</span><span class="n">sample_histograms</span><span class="p">(</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sample</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">morris_problem</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_001.png" srcset="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_001.png" alt="PERMX, POROS" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[(array([ 2., 10.,  4.,  8.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), &lt;BarContainer object of 4 artists&gt;), (array([4., 9., 5., 6.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), &lt;BarContainer object of 4 artists&gt;)]
+<img src="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_001.png" srcset="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_001.png" alt="PERMX, POROS" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[(array([ 5.,  5.,  4., 10.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), &lt;BarContainer object of 4 artists&gt;), (array([9., 6., 6., 3.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), &lt;BarContainer object of 4 artists&gt;)]
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">pathexe_list</span></a> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
@@ -713,9 +713,9 @@ return codes: [CompletedProcess(args=['./cathy'], returncode=0, stdout='\n\n IPR
 0.0 -4.0 -150.0 1.0 1.0 1.0       PCANA,PCREF,PCWLT,ZROOT,PZ,OMGC
 0                                 IVGHU
 0.02 2 2 0 0.333                  HUALFA,HUBETA,HUGAMA,HUPSIA,HUS
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1797850799.0663698
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1797850799.0663698
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1797850799.0663698
+/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1797954441.8945382
+/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1797954441.8945382
+/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1797954441.8945382
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">Si</span> <span class="o">=</span> <span class="n">ma</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">morris_problem</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sample</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rmse</span></a><span class="p">,</span> <span class="n">print_to_console</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
@@ -737,7 +737,7 @@ POROS                     0.000      0.000      0.000
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">mp</span><span class="o">.</span><span class="n">covariance_plot</span><span class="p">(</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="p">,</span> <span class="n">Si</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_002.png" srcset="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_002.png" alt="plot Weilletal sensitivityAnalysis" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.PathCollection object at 0x7ff15971a010&gt;
+<img src="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_002.png" srcset="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_002.png" alt="plot Weilletal sensitivityAnalysis" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.PathCollection object at 0x7fdc66f13090&gt;
 </pre></div>
 </div>
 <p>The higher mean|EE|, the more important the factor;
@@ -752,7 +752,7 @@ a high std(EE) means nonlinear or interaction effects dominate</p>
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_003.png" srcset="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_003.png" alt="Distribution of Elementary effects" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 5.467 seconds)</p>
+<img src="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_003.png" srcset="../../_images/sphx_glr_plot_Weilletal_sensitivityAnalysis_003.png" alt="Distribution of Elementary effects" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 7.467 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-da-plot-weilletal-sensitivityanalysis-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/294055bd2c2729ed05d8129f23cce9e4/plot_Weilletal_sensitivityAnalysis.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_Weilletal_sensitivityAnalysis.ipynb</span></code></a></p>
@@ -850,7 +850,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

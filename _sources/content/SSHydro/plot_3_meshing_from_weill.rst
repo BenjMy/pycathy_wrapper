@@ -562,7 +562,7 @@ the dimension of the mesh is squared (20,20)
     👟 Run preprocessor
     🔄 Update parm file 
     🛠  Recompile src files [27s]
-    🍳 gfortran compilation [38s]
+    🍳 gfortran compilation [37s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -944,7 +944,7 @@ the dimension of the mesh is squared (20,20)
 
     🔄 Update parm file 
     🛠  Recompile src files [46s]
-    🍳 gfortran compilation [57s]
+    🍳 gfortran compilation [56s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1364,8 +1364,8 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [66s]
-    🍳 gfortran compilation [76s]
+    🛠  Recompile src files [65s]
+    🍳 gfortran compilation [75s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1756,7 +1756,7 @@ the new dimension of the mesh is rectangle (10,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [85s]
+    🛠  Recompile src files [84s]
     🍳 gfortran compilation [95s]
     ✅ Compilation successful!
     👟 Run processor
@@ -1997,7 +1997,7 @@ the new dimension of the mesh is rectangle (10,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 16.275 seconds)
+   **Total running time of the script:** (2 minutes 16.008 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_weill.py:

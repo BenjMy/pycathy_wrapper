@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -540,6 +540,19 @@ DA type is recorded in <code class="docutils literal notranslate"><span class="p
 ensemble that collapsed (spread contracted by &gt;= 95 %) or piled on a bound (&gt;= 25 % of the members) is logged in the issue log.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">load_backup</span></code> prints one line per run instead of one error block per missing file.</p></li>
 </ul>
+<p>Parameter prior sampling (<code class="docutils literal notranslate"><span class="pre">perturbate_parm</span></code>), read before re-running an old scenario:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sampling_type</span></code> is now honoured for every parameter and also when the entry has <code class="docutils literal notranslate"><span class="pre">per_bounds</span></code>. It used to be
+replaced by a truncated normal as soon as bounds existed, and <code class="docutils literal notranslate"><span class="pre">perturbate()</span></code> wrote <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> for every
+parameter but Ks. Scenarios with <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> (or without the key) draw exactly the same values as before.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;lognormal&quot;</span></code> with a mean &lt;= 0 raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (it gave NaN); the scenario validator reports it.
+<code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> works in every path (scalar, layers, Archie, VG) and is cut to the bounds.</p></li>
+<li><p>Scalar porosity honours <code class="docutils literal notranslate"><span class="pre">per_bounds</span></code> (it was always truncated to [0, 1] only).</p></li>
+<li><p>Archie defaults and bounds are found by exact name (<code class="docutils literal notranslate"><span class="pre">a_Archie</span></code>, <code class="docutils literal notranslate"><span class="pre">m_Archie</span></code>, …).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">perturbate_parm</span></code> dispatches by exact parameter name (<code class="docutils literal notranslate"><span class="pre">perturbate.PARAMETER_FAMILIES</span></code>, layer / zone number
+stripped, case-insensitive). An unknown name now raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> instead of being routed by substring.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">perturbate_parm(sampling_type=None)</span></code> (new default) uses the entry’s <code class="docutils literal notranslate"><span class="pre">sampling_type</span></code>, else <code class="docutils literal notranslate"><span class="pre">&quot;lognormal&quot;</span></code> as before.</p></li>
+</ul>
 <p>Behaviour changes (round S19), read before re-running an old script:</p>
 <ul class="simple">
 <li><p><strong>``AnalysisConfig.perturb_obs`` now defaults to ``True``</strong> (was <code class="docutils literal notranslate"><span class="pre">False</span></code>). Every member assimilates the data plus a draw of
@@ -669,7 +682,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>
