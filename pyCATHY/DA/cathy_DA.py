@@ -62,7 +62,6 @@ import shutil
 import subprocess
 import time
 import warnings
-import copy
 
 import matplotlib.pyplot as plt
 import xarray as xr
@@ -214,8 +213,8 @@ class _RunOptions:
 class _EnsembleUpdate:
     """What `apply_ensemble_updates` shares between its keys and members.
 
-    The lists are the ensembles of heterogeneous soil parameters (one entry per
-    member), built on first use and then filled member after member.
+    ``soil`` is the ensemble of heterogeneous soil tables (one entry per member),
+    built on first use and then filled member after member.
     """
 
     cycle_nb: int
@@ -225,7 +224,6 @@ class _EnsembleUpdate:
     #: soil table of every member, shared by all soil parameters (Ks, porosity, VG) and
     #: written once per member at the end of the update (`_write_soil_tables`)
     soil: list = field(default_factory=list)
-    feddes: list = field(default_factory=list)
 
 
 # Errors expected when a CATHY output file is missing, empty or malformed
@@ -2628,13 +2626,34 @@ class DA(CATHY):
             tables.append(df)
         return tables
 
+    def _read_member_soil(self, member_dir: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+        """Soil and Feddes tables of the soil file of one member.
+
+        The Feddes table is a copy of ``self.soil_FP["FP_map"]`` (which may hold more columns, e.g.
+        SCF) filled with the values of the file.
+        """
+        df_SPP, df_FP = in_CT.read_soil(
+            os.path.join(member_dir, "input/soil"),
+            self.dem_parameters,
+            self.cathyH["MAXVEG"],
+        )
+        feddes = pd.DataFrame(self.soil_FP["FP_map"]).copy()
+        for col in df_FP.columns:
+            feddes[col] = df_FP[col].to_numpy(dtype=float)
+        return df_SPP, feddes
+
     def _write_member_soil(
         self, df: pd.DataFrame, pert_control_name: str, shellprint_update: bool
     ) -> None:
-        """Write the soil file of the member (current directory); for layers, also map the porosity."""
+        """Write the soil file of the member (current directory); for layers, also map the porosity.
+
+        The Feddes parameters are those of the member (its own soil file), not ``self.soil_FP``: the
+        latter holds the table of the last member written, so a root depth updated or perturbed
+        together with a soil parameter was replaced by the one of the last member in every file.
+        """
         self.update_soil(
             SPP_map=df,
-            FP_map=self.soil_FP["FP_map"],
+            FP_map=self._read_member_soil(os.getcwd())[1],
             verbose=self.verbose,
             filename=os.path.join(os.getcwd(), "input/soil"),
             shellprint_update=shellprint_update,
@@ -2957,30 +2976,17 @@ class DA(CATHY):
     def _update_feddes_member(
         self, ctx: _EnsembleUpdate, key: str, key_root: List[str], ens_nb: int
     ) -> None:
-        """Set one Feddes parameter of one member and rewrite its `input/soil`."""
-        df_SPP, _ = in_CT.read_soil(
-            os.path.join(
-                self.workdir,
-                self.project_name,
-                f"DA_Ensemble/cathy_{ens_nb+1}",
-                "input/soil",
-            ),
-            self.dem_parameters,
-            self.cathyH["MAXVEG"],
-        )
+        """Set one Feddes parameter of one member and rewrite its `input/soil`.
 
-        if len(ctx.feddes) == 0:  # one Feddes table per member, built on first use
-            ctx.feddes = [
-                copy.deepcopy(feddes) for feddes in [self.soil_FP["FP_map"]] * self.NENS
-            ]
-
+        The other Feddes parameters keep the value of the member's soil file (they may have been
+        perturbed without being updated).
+        """
+        df_SPP, df_FP = self._read_member_soil(self._member_dir(ens_nb))
         new_Feddes_parm = ctx.dict_parm_pert[key][ctx.update_key]
-        _set_feddes_value(
-            ctx.feddes[ens_nb], key_root[0], int(key_root[1]), new_Feddes_parm[ens_nb]
-        )
+        _set_feddes_value(df_FP, key_root[0], int(key_root[1]), new_Feddes_parm[ens_nb])
 
         self.update_soil(
-            FP_map=ctx.feddes[ens_nb],
+            FP_map=df_FP,
             SPP_map=df_SPP,
             zone3d=ctx.zone3d,
             verbose=self.verbose,
