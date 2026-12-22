@@ -693,6 +693,18 @@ def ensure_grid3d(sim):
         )
 
 
+def reserve_print_times(sim, plan, convention):
+    """Ask the printing times of the run in the parm file of the project, before ``DA.prepare_DA`` compiles CATHY.
+
+    The number of printing times CATHY can hold (MAXPRT) is fixed when it is compiled, from the parm file of the
+    project (9 times by default). With more of them in the member parm files CATHY stops at once, for every member.
+    """
+    atm = np.asarray(sim.atmbc["time"], dtype=float)
+    when = read_times(plan, state_times(plan, atm, convention), atm)
+    times = sorted({0.0, *[float(t - atm[0]) for t in when.print_times(plan)]})
+    sim.update_parm(TIMPRTi=times, TMAX=float(atm[-1] - atm[0]), IPRT1=2, shellprint_update=False)
+
+
 def set_member_outputs(sim, print_times, t_end):
     """Print the state at ``print_times`` and run until ``t_end`` in every member folder."""
     for ens_nb in range(sim.NENS):
@@ -926,6 +938,7 @@ def run_esmda_on_cathy(
     if uses_ert(plan) and not parallel:
         raise NotImplementedError("ERT observations are only mapped with parallel=True.")
 
+    reserve_print_times(sim, plan + plan_h, config.obs_time_convention)
     callexe, all_atmbc_times, threshold_rejected, ens_times, _ = sim.prepare_DA(
         dict_obs,
         dict_parm_pert,

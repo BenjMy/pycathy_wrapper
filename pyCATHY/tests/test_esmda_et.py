@@ -30,6 +30,7 @@ class EtStub:
     dem_parameters, cathyH, grid3d, console = {}, {"MAXVEG": 1}, {"mesh3d_nodes": np.zeros((5, 3))}, None
     eta_patch_mode = "mass_balance"
     count_atmbc_cycle = 0
+    atmbc = {"time": ATM}
     use_log_transformed_obs = False
     _predict_ET = DA._predict_ET
     _window_rain_etp = DA._window_rain_etp
