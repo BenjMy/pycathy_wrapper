@@ -11,8 +11,15 @@ Every iteration runs the whole simulation from t = 0 (the initial condition is n
 updated as a *state*; an initial-condition *parameter* such as ``ic`` is updated like any
 other parameter), reads the state at **every** observation time and stacks the predictions
 in the order of the data. Supported observations: tensiometers (``tensio``), soil water
-content (``swc``) and ERT (``ERT``, apparent resistivities through the Archie operator).
-EM and ET observations raise ``NotImplementedError``.
+content (``swc``), actual evapotranspiration (``ETact``) and ERT (``ERT``, apparent
+resistivities through the Archie operator). EM observations raise ``NotImplementedError``.
+
+ET is a flux driven by the forcing of an atmbc window, not a state: CATHY prints at the first
+time step >= the requested time, so a value requested at the end of a window is usually printed
+in the next one, with the forcing of the next one. An ``ETact`` observation is therefore
+compared with the flux printed INSIDE the window that ends at its time (requested at
+``ET_PRINT_FRACTION`` of the window). The operator is the one of the sequential analysis
+(``DA._predict_ET``, with ``DA.eta_patch_mode``).
 
 For ERT the data go through the same steps as in the sequential analysis: unusable
 quadrupoles are dropped (``DAConfig.mask_bad_ert``, from ``ERT_checks.quadrupole_quality_mask``),
@@ -33,6 +40,7 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 import numpy as np
+import pandas as pd
 
 from pyCATHY.DA import esmda, mapper
 from pyCATHY.DA.param_tables import _update_key
@@ -42,7 +50,7 @@ from pyCATHY.importers import cathy_outputs as out_CT
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_OBSERVATIONS = ("tensio", "swc", "ERT")
+SUPPORTED_OBSERVATIONS = ("tensio", "swc", "ETact", "ERT")
 LOG_EPS = 1e-3  # offset added before log10: the value used by the sequential analysis
 # reading failures that mean "this member's output is unusable" (truncated or missing files).
 # KeyError / AttributeError are NOT here: they point to a configuration or code problem and
@@ -64,6 +72,9 @@ PRINT_LAG_TOL = 0.0
 # PRINT_LAG_TOL. CATHY can land a few hundredths of a second BEFORE the requested time (seen with perturbed van Genuchten
 # parameters: 14159.9646 for 14159.999), which is physically irrelevant. 0 (default) = off.
 PRINT_EARLY_TOL = 0.0
+# Where in its atmbc window the ET flux is printed (0 = start, 1 = end). The time steps must be shorter than the rest of
+# the window (DTMAX < (1 - ET_PRINT_FRACTION) * window), otherwise the first step after it is in the next window.
+ET_PRINT_FRACTION = 0.5
 
 
 def state_rows_at_times(df, times, atol=1e-6, lag_tol=None, early_tol=None):
@@ -71,13 +82,14 @@ def state_rows_at_times(df, times, atol=1e-6, lag_tol=None, early_tol=None):
 
     A row matches if its time is within ``atol`` (relative to 1 + |t|) of ``t`` or, when ``lag_tol`` (default
     ``PRINT_LAG_TOL``) is positive, if it is the first row printed in ``[t, t + lag_tol]`` (CATHY prints at the
-    first time step >= the requested time). Raises ``ESMDATimeError`` if a time has no such row.
+    first time step >= the requested time). ``lag_tol`` can be one value per time. Raises ``ESMDATimeError`` if a
+    time has no such row.
     """
-    lag_tol = PRINT_LAG_TOL if lag_tol is None else float(lag_tol)
+    lag_tols = np.broadcast_to(np.asarray(PRINT_LAG_TOL if lag_tol is None else lag_tol, dtype=float), (len(times),))
     early_tol = PRINT_EARLY_TOL if early_tol is None else float(early_tol)
     index = np.asarray(df.index, dtype=float)
     rows = []
-    for t in times:
+    for t, lag_tol in zip(times, lag_tols):
         hits = np.flatnonzero(np.abs(index - float(t)) <= atol * (1.0 + abs(float(t))))
         if hits.size == 0 and lag_tol > 0:
             late = np.flatnonzero((index >= float(t)) & (index <= float(t) + lag_tol))
@@ -300,6 +312,58 @@ def uses_swc(plan):
     return any("swc" in key for _, keys, _ in plan for key in keys)
 
 
+def uses_et(plan):
+    """True if the plan contains actual evapotranspiration observations."""
+    return any("ETact" in key for _, keys, _ in plan for key in keys)
+
+
+@dataclass
+class ReadTimes:
+    """When the outputs compared with each observation time are printed (absolute times, one per plan entry).
+
+    ``state`` is the printing time of the pressure head and saturation and ``state_lag`` how much later they may be
+    printed. ``et`` is the printing time of the ET flux, valid until ``window_end`` in the atmbc window number ``window``.
+    """
+
+    state: list
+    state_lag: list
+    et: list
+    window_end: list
+    window: list
+
+    def print_times(self, plan):
+        """Times CATHY has to print."""
+        out = set(self.state)
+        out.update(t for t, (_, keys, _) in zip(self.et, plan) if any("ETact" in key for key in keys))
+        return out
+
+
+def read_times(plan, times, atm_times):
+    """``ReadTimes`` of a plan whose observations refer to the states at ``times`` (see ``state_times``).
+
+    The states of an entry with ET only are read with the flux: no extra printing time is asked, the number of
+    printing times CATHY accepts (MAXPRT) being that of the atmbc times.
+    """
+    atm = np.asarray(atm_times, dtype=float)
+    out = ReadTimes([], [], [], [], [])
+    for (stamp, keys, _), t in zip(plan, times):
+        t = float(t)
+        has_et = ["ETact" in key for key in keys]
+        before = np.flatnonzero(atm < t - _tol(t))  # the windows started before t
+        if any(has_et) and before.size == 0:
+            raise ValueError(f"ETact observation at t={stamp}: no atmbc window ends at or contains t={t}.")
+        window = int(before[-1]) if before.size else 0
+        start = float(atm[window]) if before.size else t
+        flux = start + ET_PRINT_FRACTION * (t - start)
+        only_et = all(has_et)
+        out.et.append(flux)
+        out.window_end.append(t)
+        out.window.append(window)
+        out.state.append(flux if only_et else t)
+        out.state_lag.append(t - flux if only_et else PRINT_LAG_TOL)
+    return out
+
+
 def uses_ert(plan):
     """True if the plan contains ERT observations."""
     return any("ERT" in key for _, keys, _ in plan for key in keys)
@@ -408,7 +472,9 @@ def predict_member_blocks(sim, ens_nb, plan, times, time_offset=0.0):
     df_psi = sim.read_outputs(filename="psi", path=out_dir)
     df_sw, _ = sim.read_outputs(filename="sw", path=out_dir)
 
-    rel = [t - time_offset for t in times]
+    # only the entries that need a state: nothing is printed at the time of an ET-only entry
+    items = [i for i, (_, keys, _) in enumerate(plan) if any("tensio" in key or "swc" in key for key in keys)]
+    rel = [times[i] - time_offset for i in items]
     rows_psi = state_rows_at_times(df_psi, rel)
     rows_sw = state_rows_at_times(df_sw, rel)
 
@@ -421,7 +487,8 @@ def predict_member_blocks(sim, ens_nb, plan, times, time_offset=0.0):
         )
 
     blocks = {}
-    for i, ((_, keys, obs), r_psi, r_sw) in enumerate(zip(plan, rows_psi, rows_sw)):
+    for i, r_psi, r_sw in zip(items, rows_psi, rows_sw):
+        _, keys, obs = plan[i]
         state = [df_psi.iloc[r_psi], df_sw.iloc[r_sw].values]
         for key, entry in zip(keys, obs):
             if "tensio" in key:
@@ -436,6 +503,40 @@ def predict_member_blocks(sim, ens_nb, plan, times, time_offset=0.0):
                         SPP_ensi,
                         sim.console,
                     )
+                )
+    return blocks
+
+
+def predict_et_blocks(sim, ens_nb, plan, when, time_offset=0.0):
+    """ET predictions (``ETact``) of one member: ``{(i, key): 1-D array}``.
+
+    ``when``: ``ReadTimes`` of the plan. Same operator as ``DA._predict_member`` (``DA._predict_ET``), applied to the
+    flux printed inside the atmbc window of each observation instead of the last one.
+    """
+    items = [i for i, (_, keys, _) in enumerate(plan) if any("ETact" in key for key in keys)]
+    if not items:
+        return {}
+    path = _member_dir(sim, ens_nb)
+    df = out_CT.read_fort777(os.path.join(path, "fort.777"))
+    by_time = {float(t): group["ACT. ETRA"] for t, group in df.groupby("time_sec", sort=True)}
+    printed = list(by_time)
+    asked = [when.et[i] - time_offset for i in items]
+    lag = [when.window_end[i] - when.et[i] for i in items]
+    try:
+        rows = state_rows_at_times(pd.DataFrame(index=printed), asked, lag_tol=lag)
+    except ESMDATimeError as exc:
+        raise ESMDATimeError(
+            f"member {ens_nb + 1}: no ET flux printed inside the atmbc window of an observation. Reduce DTMAX below "
+            f"{1 - ET_PRINT_FRACTION:g} times the shortest atmbc window. ({exc})"
+        ) from exc
+    blocks = {}
+    for i, row in zip(items, rows):
+        _, keys, obs = plan[i]
+        for key, entry in zip(keys, obs):
+            if "ETact" in key:
+                blocks[(i, key)] = np.atleast_1d(
+                    sim._predict_ET(path, [{**entry, "data_type": "ETact"}], ens_nb=ens_nb,
+                                    window=when.window[i], etra=by_time[printed[row]])
                 )
     return blocks
 
@@ -592,6 +693,18 @@ def ensure_grid3d(sim):
         )
 
 
+def reserve_print_times(sim, plan, convention):
+    """Ask the printing times of the run in the parm file of the project, before ``DA.prepare_DA`` compiles CATHY.
+
+    The number of printing times CATHY can hold (MAXPRT) is fixed when it is compiled, from the parm file of the
+    project (9 times by default). With more of them in the member parm files CATHY stops at once, for every member.
+    """
+    atm = np.asarray(sim.atmbc["time"], dtype=float)
+    when = read_times(plan, state_times(plan, atm, convention), atm)
+    times = sorted({0.0, *[float(t - atm[0]) for t in when.print_times(plan)]})
+    sim.update_parm(TIMPRTi=times, TMAX=float(atm[-1] - atm[0]), IPRT1=2, shellprint_update=False)
+
+
 def set_member_outputs(sim, print_times, t_end):
     """Print the state at ``print_times`` and run until ``t_end`` in every member folder."""
     for ens_nb in range(sim.NENS):
@@ -607,29 +720,30 @@ def set_member_outputs(sim, print_times, t_end):
 
 # --------------------------------------------------------------------------- orchestration
 # --------------------------------------------------------------------------- outputs (same files as the sequential DA)
-def read_member_states(sim, ens_nb, times, time_offset=0.0):
+def read_member_states(sim, ens_nb, times, time_offset=0.0, lag_tol=None):
     """Pressure head and saturation of ALL nodes of one member at ``times`` (absolute): two [n_times, n_nodes] arrays."""
     out_dir = os.path.join(_member_dir(sim, ens_nb), sim.output_dirname)
     df_psi = sim.read_outputs(filename="psi", path=out_dir)
     df_sw, _ = sim.read_outputs(filename="sw", path=out_dir)
     rel = [t - time_offset for t in times]
-    psi = df_psi.iloc[state_rows_at_times(df_psi, rel)].values
-    sw = df_sw.iloc[state_rows_at_times(df_sw, rel)].values
+    psi = df_psi.iloc[state_rows_at_times(df_psi, rel, lag_tol=lag_tol)].values
+    sw = df_sw.iloc[state_rows_at_times(df_sw, rel, lag_tol=lag_tol)].values
     return np.asarray(psi, dtype=float), np.asarray(sw, dtype=float)
 
 
-def esmda_states_store(sim, result, times, t0, atm_times, da_config):
+def esmda_states_store(sim, result, times, t0, atm_times, da_config, when=None):
     """``StateStore`` of the POSTERIOR forward run (the last run, made with the final parameters), one chunk per state
     time, ``cycle`` = index of the matching atmbc time (as in the sequential DA); ``analysis`` is NaN (a smoother has
     no per-cycle analysis). Members that are invalid or whose output cannot be read are flagged ``rejected``."""
     from pyCATHY.DA.state_store import StateStore
 
     n_ens = int(sim.NENS)
+    at, lag_tol = (times, None) if when is None else (when.state, when.state_lag)  # when the states are printed
     psi_all = sw_all = None
     bad = ~np.asarray(result.valid, dtype=bool)
     for j in np.flatnonzero(~bad):
         try:
-            psi, sw = read_member_states(sim, int(j), times, t0)
+            psi, sw = read_member_states(sim, int(j), at, t0, lag_tol=lag_tol)
         except Exception as exc:  # one unreadable member must not lose the others
             logger.warning("member %d: states of the posterior run not read (%s: %s)", j + 1, type(exc).__name__, exc)
             bad[j] = True
@@ -695,7 +809,8 @@ def esmda_params_dataset(result, to_physical, names):
     return ds
 
 
-def record_esmda_outputs(sim, result, names, to_physical, times, t0, atm_times, list_assimilated_obs, da_config):
+def record_esmda_outputs(sim, result, names, to_physical, times, t0, atm_times, list_assimilated_obs, da_config,
+                         when=None):
     """Everything an ES-MDA run leaves next to the project, as the sequential DA does: issue log entries,
     ``_params.nc``, ``_states.nc`` (posterior run), and the standard backup (``dict_parm_pert``, ``df_obs``, ...).
     Each part is independent and guarded: a failure here must never lose a run that took hours."""
@@ -724,7 +839,7 @@ def record_esmda_outputs(sim, result, names, to_physical, times, t0, atm_times, 
     def states():
         if not getattr(da_config, "write_states", True):
             return
-        sim._state_store = esmda_states_store(sim, result, times, t0, atm_times, da_config)
+        sim._state_store = esmda_states_store(sim, result, times, t0, atm_times, da_config, when=when)
         sim.config = da_config if getattr(sim, "config", None) is None else sim.config
         sim._finalize_state_backup()
 
@@ -823,6 +938,7 @@ def run_esmda_on_cathy(
     if uses_ert(plan) and not parallel:
         raise NotImplementedError("ERT observations are only mapped with parallel=True.")
 
+    reserve_print_times(sim, plan + plan_h, config.obs_time_convention)
     callexe, all_atmbc_times, threshold_rejected, ens_times, _ = sim.prepare_DA(
         dict_obs,
         dict_parm_pert,
@@ -847,6 +963,12 @@ def run_esmda_on_cathy(
         if not isinstance(archie, dict) or "porosity" not in archie:
             raise ValueError("ERT observations need the Archie parameters (DA.set_Archie_parm).")
 
+    if uses_et(plan) and getattr(sim, "use_log_transformed_obs", False):
+        raise ValueError(
+            f"use_log_transformed_obs=True cannot be used with ETact: the offset of the transform ({LOG_EPS}) hides "
+            "fluxes in m/s (about 1e-8)."
+        )
+
     if uses_swc(plan):
         ensure_grid3d(sim)  # before the member parm files are written, as in selec_atmbc_window
 
@@ -854,7 +976,10 @@ def run_esmda_on_cathy(
     t_end = float(all_atmbc_times[-1]) - t0
     times_all = state_times(plan + plan_h, all_atmbc_times, config.obs_time_convention)
     times, times_h = times_all[: len(plan)], times_all[len(plan):]
-    print_times = sorted({0.0, *[t - t0 for t in times_all]})            # held-out times are printed too
+    when_all = read_times(plan + plan_h, times_all, all_atmbc_times)
+    when = read_times(plan, times, all_atmbc_times)
+    # held-out times are printed too
+    print_times = sorted({0.0, *[t - t0 for t in when_all.print_times(plan + plan_h)]})
     set_member_outputs(sim, print_times, t_end)
 
     obs = stack_data(sim, plan, list_assimilated_obs)
@@ -893,7 +1018,10 @@ def run_esmda_on_cathy(
         point = {}
         for j in np.flatnonzero(ok):
             try:
-                point[int(j)] = predict_member_blocks(sim, int(j), plan, times, time_offset=t0)
+                point[int(j)] = {
+                    **predict_member_blocks(sim, int(j), plan, times, time_offset=t0),
+                    **predict_et_blocks(sim, int(j), plan, when, time_offset=t0),
+                }
             except ESMDATimeError:
                 raise
             except _MEMBER_READ_ERRORS as exc:
@@ -953,5 +1081,5 @@ def run_esmda_on_cathy(
         result.holdout = holdout_scores(sim, plan_h, times_h, t0, sim.ens_valid)
     sim.esmda_result = result
     record_esmda_outputs(sim, result, names, to_physical, times_all, t0, all_atmbc_times, list_assimilated_obs,
-                         da_config if da_config is not None else getattr(sim, "config", None))
+                         da_config if da_config is not None else getattr(sim, "config", None), when=when_all)
     return result

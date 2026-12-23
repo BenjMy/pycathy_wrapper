@@ -715,7 +715,7 @@ class DA(CATHY):
         EXPERIMENTAL: not yet validated against the CATHY executable, see
         ``pyCATHY.DA.esmda_cathy``. Parameters are updated ``config.n_iter`` times; every
         iteration runs the whole simulation from t = 0 and compares the states at all
-        observation times (``tensio``, ``swc`` and ``ERT`` observations; EM and ET are not
+        observation times (``tensio``, ``swc``, ``ETact`` and ``ERT`` observations; EM is not
         supported) with the data, whose error covariance is inflated by ``config.alphas[i]``.
         ``config.obs_time_convention`` sets which state a stamp refers to (see ``ESMDAConfig``).
 
@@ -3341,8 +3341,8 @@ class DA(CATHY):
             return np.vstack([Hx_ens, Hx_ens_ERT])
         return Hx_ens_ERT
 
-    def _window_rain_etp(self, ens_nb):
-        """Rain and ETp [m/s] of member ``ens_nb`` over the window being analysed.
+    def _window_rain_etp(self, ens_nb, window=None):
+        """Rain and ETp [m/s] of member ``ens_nb`` over the window being analysed (or atmbc window ``window``).
 
         The perturbed members (``scenario["atmbc_components"]``) carry their own rain / ETp
         (``time_variable_rain`` / ``time_variable_etp``); otherwise the nominal forcing declared by
@@ -3350,20 +3350,21 @@ class DA(CATHY):
         (``count_atmbc_cycle`` is incremented only after the analysis).
         """
         shift = int(getattr(self, "eta_patch_record_offset", 0))
+        cycle = self.count_atmbc_cycle if window is None else int(window)
         for key, entry in getattr(self, "dict_parm_pert", {}).items():
             if str(key).casefold().startswith("atmbc") and "time_variable_rain" in entry:
                 rain, etp = entry["time_variable_rain"][ens_nb], entry["time_variable_etp"][ens_nb]
-                i = min(self.count_atmbc_cycle + shift, len(rain) - 1)
+                i = min(cycle + shift, len(rain) - 1)
                 return float(rain[i]), float(etp[i])
         comps = getattr(self, "atmbc_components", None)
         if comps is None:
             raise ValueError(
                 'eta_patch_mode="mass_balance" needs the forcing declared with set_atmbc_components(time, rain, etp)'
             )
-        i = min(self.count_atmbc_cycle + shift, len(comps["rain"]) - 1)
+        i = min(cycle + shift, len(comps["rain"]) - 1)
         return float(comps["rain"][i]), float(comps["etp"][i])
 
-    def _predict_ET(self, path_fwd_CATHY, obs2map, ens_nb=None):
+    def _predict_ET(self, path_fwd_CATHY, obs2map, ens_nb=None, window=None, etra=None):
         """Predicted actual evapotranspiration of one ensemble member at the observed nodes.
 
         Reads ``fort.777`` of the member and returns the ``ACT. ETRA`` column of the
@@ -3373,14 +3374,18 @@ class DA(CATHY):
         CATHY imposes the net flux ``rain - ETp``, so ``ACT. ETRA`` is only the extraction in
         excess of the rain; the rain that evaporates directly is ``min(rain, ETp)``, hence
         ``ETa = ACT. ETRA + min(rain, ETp)`` (rain and ETp of this member and window, [m/s]).
+
+        ES-MDA compares many times of one run: it gives the ``ACT. ETRA`` of the surface nodes at
+        the time to use (``etra``, a Series) and the atmbc window it belongs to (``window``).
         """
-        df_fort777 = out_CT.read_fort777(os.path.join(path_fwd_CATHY, "fort.777"))
-        df_fort777 = df_fort777.set_index("time_sec")
-        last_time = df_fort777.index.unique()[-1]
+        if etra is None:
+            df_fort777 = out_CT.read_fort777(os.path.join(path_fwd_CATHY, "fort.777"))
+            df_fort777 = df_fort777.set_index("time_sec")
+            etra = df_fort777.loc[df_fort777.index.unique()[-1]]["ACT. ETRA"]
 
         nodes = [obs["mesh_nodes"] for obs in obs2map if obs["data_type"] == "ETact"]
         # flat integer positions (a list of arrays is an error with recent pandas)
-        selected = df_fort777.loc[last_time]["ACT. ETRA"].iloc[np.hstack(nodes)]
+        selected = etra.iloc[np.hstack(nodes)]
 
         mode = getattr(self, "eta_patch_mode", "none")
         if mode in (None, "none"):
@@ -3389,7 +3394,7 @@ class DA(CATHY):
             raise ValueError(f"eta_patch_mode must be 'none' or 'mass_balance', got {mode!r}")
         if ens_nb is None:
             raise ValueError("eta_patch_mode='mass_balance' needs the member index (ens_nb)")
-        rain, etp = self._window_rain_etp(ens_nb)
+        rain, etp = self._window_rain_etp(ens_nb, window=window)
         return selected.values + min(rain, etp)
 
     def _read_state_ensemble(self):

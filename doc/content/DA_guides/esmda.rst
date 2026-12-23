@@ -133,8 +133,13 @@ Supported today
      - supported
    * - ``ERT`` observations
      - supported, see `ERT observations`_ (needs ``parallel=True`` and the Archie parameters)
-   * - EM, ET observations
-     - ``NotImplementedError`` (their operators read only the last state of a window)
+   * - ``ETact`` observations
+     - supported, with the operator of the sequential DA (``DA.eta_patch_mode``). The flux is read inside the
+       atmbc window that ends at the observation time (``esmda_cathy.ET_PRINT_FRACTION``), because CATHY prints at the
+       first time step after the requested time, usually with the forcing of the next window. ``DTMAX`` must be
+       shorter than half the shortest atmbc window. Not compatible with ``use_log_transformed_obs``
+   * - EM observations
+     - ``NotImplementedError`` (the operator reads only the last state of a window)
    * - parameters
      - any parameter ``perturbate`` builds, given by exact key (``"ic"``, ``"SATCELL_VG0"``) or by the root of
        numbered keys (``"Ks"`` -> ``"Ks0"``, ``"Ks1"``, ...), never by substring (``"ic"`` does not select
@@ -328,9 +333,12 @@ Troubleshooting
    * - ``No output at t=...: printed times are [...]``
      - An observation time is not a CATHY printing time.
      - Make the observation times printing times (same time axis as the atmbc).
-   * - ``ES-MDA on CATHY supports only ('tensio', 'swc') observations, got 'ERT1'``
+   * - ``ES-MDA on CATHY supports only ('tensio', 'swc', 'ETact', 'ERT') observations, got 'EM1'``
      - An unsupported sensor is selected.
-     - Restrict ``list_assimilated_obs`` to ``tensio`` / ``swc``.
+     - Restrict ``list_assimilated_obs`` to the supported sensors.
+   * - ``member N: no ET flux printed inside the atmbc window of an observation``
+     - The time steps of CATHY are too long to print the ET before the forcing changes.
+     - Reduce ``DTMAX`` below half the shortest atmbc window.
    * - ``Observation 'swc1' at t=... needs 'data' and 'mesh_nodes'``
      - The observation entry is incomplete (it was not prepared for the DA).
      - Build ``dict_obs`` as in the observation preparation examples (each sensor needs ``data`` and ``mesh_nodes``).
