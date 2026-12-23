@@ -107,7 +107,7 @@ The notebook illustrate how to work interactively: execute single cell, see part
 
  .. code-block:: none
 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
@@ -124,16 +124,14 @@ The notebook illustrate how to work interactively: execute single cell, see part
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🛠  Recompile src files [10s]
-    🍳 gfortran compilation [21s]
+    🛠  Recompile src files [4s]
     ✅ Compilation successful!
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fdc79d0d090>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7f9bcd5e95a0>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [32s]
-    🍳 gfortran compilation [43s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [14s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -206,7 +204,7 @@ The notebook illustrate how to work interactively: execute single cell, see part
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_1_pyCATHY_weilletal.py:75: UserWarning: Using static image for notebook display.
     Install trame for interactive backends: pip install pyvista[jupyter]
       pl.show()
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7FDC765E9390>
+    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7F9BCD524ED0>
 
 
 
@@ -263,7 +261,7 @@ The notebook illustrate how to work interactively: execute single cell, see part
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 54.975 seconds)
+   **Total running time of the script:** (0 minutes 22.499 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_1_pyCATHY_weilletal.py:

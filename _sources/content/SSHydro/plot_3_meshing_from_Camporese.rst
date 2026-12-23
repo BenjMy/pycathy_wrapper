@@ -170,7 +170,7 @@ the dimension of the mesh is squared (20,20)
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update dem_parameters file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -474,8 +474,7 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
-    🍳 gfortran compilation [19s]
+    🛠  Recompile src files [0s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -515,7 +514,7 @@ the dimension of the mesh is squared (20,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.552 seconds)
+   **Total running time of the script:** (0 minutes 5.935 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_Camporese.py:

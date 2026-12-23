@@ -138,7 +138,7 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update dem_parameters file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -459,9 +459,8 @@ This example shows how to use pyCATHY object to update a 3d BC properties from a
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
-    🍳 gfortran compilation [19s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [1s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -643,7 +642,7 @@ This mesh is automatically created when updating with update_nansfneubc()
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7fdc67db1b50>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f9bcb9e2a90>
 
 
 
@@ -693,8 +692,7 @@ This mesh is automatically created when updating with update_nansfneubc()
     ['Adjusting DTMAX == 2*DELTAT\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [21s]
-    🍳 gfortran compilation [32s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -5608,7 +5606,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7fdc6782ab50>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f9bb955b550>
 
 
 
@@ -5629,8 +5627,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [45s]
-    🍳 gfortran compilation [56s]
+    🛠  Recompile src files [13s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -10499,7 +10496,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 9.421 seconds)
+   **Total running time of the script:** (0 minutes 24.216 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_5a_infiltration_withBC.py:

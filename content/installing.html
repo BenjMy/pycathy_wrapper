@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -504,10 +504,10 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-the-environment">Set up the environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-pycathy">Install pyCATHY</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies">Dependencies</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-run-tests">How to run tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-installation">Check your installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fortran-compiler-and-build-options">Fortran compiler and build options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-libraries">Optional libraries</a></li>
 </ul>
             </nav>
         </div>
@@ -526,114 +526,121 @@
 <p class="admonition-title">Hint</p>
 <p>On all platforms, we recommend to install pyCATHY via the conda package manager contained in the Anaconda distribution. For details on how to install Anaconda, we refer to: (<a class="reference external" href="https://docs.anaconda.com/anaconda/install/">https://docs.anaconda.com/anaconda/install/</a>).</p>
 </div>
-<section id="set-up-the-environment">
-<h2>Set up the environment<a class="headerlink" href="#set-up-the-environment" title="Link to this heading">#</a></h2>
-<p>To avoid conflicts with other packages, we recommend to install pyCATHY in a separate environment. Here we call this environment pyCATHY, but you can give it any name. Note that this environment has to be created only once.</p>
-<p>Open a terminal (Linux &amp; Mac) or the Anaconda Prompt (Windows) and type:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">create</span> <span class="o">--</span><span class="n">name</span> <span class="n">pyCATHY</span> <span class="n">python</span><span class="o">=</span><span class="mf">3.10</span>
-<span class="n">conda</span> <span class="n">activate</span> <span class="n">pyCATHY</span>
-</pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>pyCATHY now runs <strong>natively on Windows</strong>: neither WSL nor a virtual machine is needed any more. The
+Fortran compiler is installed by conda, on Windows as on Linux and macOS.</p>
 </div>
-<p>Usage with Spyder or JupyterLab:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">spyder</span>
-</pre></div>
-</div>
-<p>Or alternatively, the web-based IDE JupyterLab (<a class="reference external" href="https://jupyterlab.readthedocs.io">https://jupyterlab.readthedocs.io</a>):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">jupyterlab</span>
-</pre></div>
-</div>
-</section>
 <section id="install-pycathy">
 <h2>Install pyCATHY<a class="headerlink" href="#install-pycathy" title="Link to this heading">#</a></h2>
-<p>Pin to the latest released pip version:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">pyCATHY</span>
-</pre></div>
-</div>
-<p>Staying up-to-date using setup.py:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">BenjMy</span><span class="o">/</span><span class="n">pycathy_wrapper</span>
-<span class="n">cd</span> <span class="n">pycathy_wrapper</span>
-<span class="n">python</span> <span class="n">setup</span><span class="o">.</span><span class="n">py</span> <span class="n">develop</span><span class="o">|</span><span class="n">install</span>
-</pre></div>
-</div>
-<div class="admonition hint">
-<p class="admonition-title">Hint</p>
-<p>pyCATHY already includes CATHY cores, and thus does not require a separate installation of CATHY before using pyCATHY</p>
-</div>
-</section>
-<section id="dependencies">
-<h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>NumPy, SciPy, and Matplotlib beyond default python packages</p></li>
-<li><p>Fortran and the algebra libraries BLAS and LAPACK.</p></li>
-</ul>
+<p>To avoid conflicts with other packages, we recommend to install pyCATHY in a separate environment. Here we call
+this environment pyCATHY, but you can give it any name. It has to be created only once.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
-Ubuntu 22</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
-sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>gfortran
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libopenblas-dev
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p>Open the <strong>Miniforge Prompt</strong> or the <strong>Anaconda Prompt</strong> and type:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>pyCATHY<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.10
+conda<span class="w"> </span>activate<span class="w"> </span>pyCATHY
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>git<span class="w"> </span>gfortran_win-64
+pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/BenjMy/pycathy_wrapper
 </pre></div>
+</div>
+<p>Install <code class="docutils literal notranslate"><span class="pre">gfortran_win-64</span></code> and not <code class="docutils literal notranslate"><span class="pre">fortran-compiler</span></code>: on Windows the latter is <em>flang</em>, which cannot
+compile the CATHY preprocessor.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Preprocessor and processor runs are tested automatically on Windows. <strong>Data assimilation has not
+been tested on Windows yet.</strong> If you try it with <code class="docutils literal notranslate"><span class="pre">parallel=True</span></code>, put the code of your script under
+<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code>, as Python requires on Windows for parallel processes.</p>
 </div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
-Ubuntu 20</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
-sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>gfortran
-sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>blas-dev<span class="w"> </span>lapack-dev
+Linux and macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p>Open a terminal and type:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>pyCATHY<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.10
+conda<span class="w"> </span>activate<span class="w"> </span>pyCATHY
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>git<span class="w"> </span>fortran-compiler
+pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/BenjMy/pycathy_wrapper
 </pre></div>
 </div>
-</div>
-<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
-Fedora</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dnf<span class="w"> </span>upgrade<span class="w"> </span>--refresh
-sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>gcc-gfortran
-sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>blas-devel
-sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>lapack-devel
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-3" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
-Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<p>We recommand to install a <strong>virtual machine</strong>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>install<span class="w"> </span>WSL<span class="w"> </span>from<span class="w"> </span>Microsoft<span class="w"> </span>Store<span class="w"> </span>app<span class="w"> </span><span class="o">(</span>search<span class="w"> </span>WSL<span class="o">)</span>
-install<span class="w"> </span>linux<span class="w"> </span>from<span class="w"> </span>Microsoft<span class="w"> </span>Store<span class="w"> </span>app<span class="w"> </span><span class="o">(</span>search<span class="w"> </span>ubuntu<span class="w"> </span>lts<span class="o">)</span>
-turn<span class="w"> </span>Windows<span class="w"> </span>features<span class="w"> </span>on<span class="w"> </span>or<span class="w"> </span>off:
-<span class="w">  </span>-<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>Windows<span class="w"> </span>subsystem<span class="w"> </span><span class="k">for</span><span class="w"> </span>Linux
-<span class="w">  </span>-<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>Virtual<span class="w"> </span>machine<span class="w"> </span>platform
-<span class="w"> </span>restart<span class="w"> </span>PC
+<p>This is tested automatically on Linux and on Intel Macs, not yet on Apple Silicon.</p>
+<p>To use the compiler of your system instead of the conda one, replace <code class="docutils literal notranslate"><span class="pre">fortran-compiler</span></code> by, for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>gfortran<span class="w">     </span><span class="c1"># Ubuntu</span>
+sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>gcc-gfortran<span class="w">     </span><span class="c1"># Fedora</span>
 </pre></div>
 </div>
 </div>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>pyCATHY for Data Assimilation relies on others libraries</p>
-<ul class="simple">
-<li><p>[pyDA](<a class="github reference external" href="https://github.com/hickmank/pyda">hickmank/pyda</a>) for the enkf and SIR algoritms</p></li>
-</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Install from GitHub as shown above. The versions currently on PyPI do not include the Windows
+support and the conda compiler lookup yet.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>pyCATHY for ERT Data Assimilation relies on others libraries</p>
-<ul class="simple">
-<li><p>[pyGIMLI](<a class="github reference external" href="https://github.com/gimli-org/gimli">gimli-org/gimli</a>)</p></li>
-<li><p>OR [Resipy](<a class="gitlab reference external" href="https://gitlab.com/hkex/resipy">hkex/resipy</a>)</p></li>
-</ul>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>pyCATHY fetches the CATHY Fortran sources (internet connection needed when a project is created) and
+compiles them: CATHY does not have to be installed separately. BLAS and LAPACK are not needed either.</p>
+</div>
+<p>To work with Spyder or JupyterLab (<a class="reference external" href="https://jupyterlab.readthedocs.io">https://jupyterlab.readthedocs.io</a>), install it in the same environment:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">spyder</span>
+<span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">jupyterlab</span>
+</pre></div>
+</div>
+<p>To modify pyCATHY itself, install it from a clone:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">BenjMy</span><span class="o">/</span><span class="n">pycathy_wrapper</span>
+<span class="n">cd</span> <span class="n">pycathy_wrapper</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">e</span> <span class="o">.</span>
+</pre></div>
 </div>
 </section>
-<section id="how-to-run-tests">
-<h2>How to run tests<a class="headerlink" href="#how-to-run-tests" title="Link to this heading">#</a></h2>
-<p>Start jupyterlab, select and exemple and run it.</p>
-<p>OR</p>
-<p>Download one of the exemple and <strong>run in the terminal</strong>:</p>
-<blockquote>
-<div><p>conda activate pyCATHY
-python myexemple.py</p>
-</div></blockquote>
+<section id="check-your-installation">
+<h2>Check your installation<a class="headerlink" href="#check-your-installation" title="Link to this heading">#</a></h2>
+<p>Save this script as <code class="docutils literal notranslate"><span class="pre">check_install.py</span></code> (<a class="reference download internal" download="" href="../_downloads/057d252318f6532f7a925e052907a3ea/check_install.py"><code class="xref download docutils literal notranslate"><span class="pre">download</span></code></a>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Check a pyCATHY installation: compile CATHY and run one hour of its default example."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_tools</span>
+
+<span class="n">simu</span> <span class="o">=</span> <span class="n">cathy_tools</span><span class="o">.</span><span class="n">CATHY</span><span class="p">(</span><span class="n">dirName</span><span class="o">=</span><span class="s2">"pycathy_check"</span><span class="p">,</span> <span class="n">prj_name</span><span class="o">=</span><span class="s2">"check"</span><span class="p">)</span>
+<span class="n">simu</span><span class="o">.</span><span class="n">run_preprocessor</span><span class="p">()</span>
+<span class="n">simu</span><span class="o">.</span><span class="n">update_parm</span><span class="p">(</span><span class="n">TIMPRTi</span><span class="o">=</span><span class="p">[</span><span class="mi">1800</span><span class="p">,</span> <span class="mi">3600</span><span class="p">])</span>  <span class="c1"># output times in seconds</span>
+<span class="n">simu</span><span class="o">.</span><span class="n">run_processor</span><span class="p">(</span><span class="n">IPRT1</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">TRAFLAG</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">psi</span> <span class="o">=</span> <span class="n">simu</span><span class="o">.</span><span class="n">read_outputs</span><span class="p">(</span><span class="s2">"psi"</span><span class="p">)</span>  <span class="c1"># pressure heads: one row per output time</span>
+<span class="k">if</span> <span class="n">psi</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">3600</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"CATHY stopped before the end, see the messages above."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pyCATHY is correctly installed"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>and run it in the pyCATHY environment:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">activate</span> <span class="n">pyCATHY</span>
+<span class="n">python</span> <span class="n">check_install</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>It compiles CATHY, runs one hour of its default example in a new folder <code class="docutils literal notranslate"><span class="pre">pycathy_check</span></code> and ends with
+<code class="docutils literal notranslate"><span class="pre">pyCATHY</span> <span class="pre">is</span> <span class="pre">correctly</span> <span class="pre">installed</span></code>. You can then download and run any example of the gallery.</p>
+</section>
+<section id="fortran-compiler-and-build-options">
+<h2>Fortran compiler and build options<a class="headerlink" href="#fortran-compiler-and-build-options" title="Link to this heading">#</a></h2>
+<p>pyCATHY looks for the compiler in this order: <code class="docutils literal notranslate"><span class="pre">$PYCATHY_FC</span></code>, <code class="docutils literal notranslate"><span class="pre">$FC</span></code>, the compiler of the active
+conda environment, then <code class="docutils literal notranslate"><span class="pre">gfortran</span></code> / <code class="docutils literal notranslate"><span class="pre">flang</span></code> on the <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. If you get <em>No Fortran compiler found</em>, check that
+the pyCATHY environment is activated.</p>
+<p>The compiled CATHY executables are cached: CATHY is compiled again only when the Fortran sources, <code class="docutils literal notranslate"><span class="pre">CATHY.H</span></code>, the
+compiler or the flags change, not when you change input files such as the vegetation parameters.</p>
+<p>These environment variables change the defaults:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PYCATHY_FC</span></code>: path of the Fortran compiler</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PYCATHY_CACHE</span></code>: folder of the cached executables</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PYCATHY_FFLAGS</span></code>: compiler flags, replacing the default ones</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PYCATHY_BLAS=system</span></code>: link the BLAS/LAPACK libraries of the system instead of the built-in routines</p></li>
+</ul>
+</section>
+<section id="optional-libraries">
+<h2>Optional libraries<a class="headerlink" href="#optional-libraries" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Data assimilation (EnKF and SIR algorithms): <a class="reference external" href="https://github.com/hickmank/pyda">pyDA</a></p></li>
+<li><p>ERT data assimilation: <a class="reference external" href="https://github.com/gimli-org/gimli">pyGIMLI</a> or <a class="reference external" href="https://gitlab.com/hkex/resipy">ResIPy</a></p></li>
+</ul>
 </section>
 </section>
 
@@ -703,10 +710,10 @@ python myexemple.py</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-the-environment">Set up the environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-pycathy">Install pyCATHY</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies">Dependencies</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-run-tests">How to run tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-installation">Check your installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fortran-compiler-and-build-options">Fortran compiler and build options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-libraries">Optional libraries</a></li>
 </ul>
   </nav></div>
 
@@ -740,7 +747,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 23, 2026.
   <br/>
 </p>
   </div>

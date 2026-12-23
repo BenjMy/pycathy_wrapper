@@ -194,7 +194,7 @@ Mapping atmbc from Earth Observation xarray dataset
 
  .. code-block:: none
 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -500,9 +500,8 @@ Mapping atmbc from Earth Observation xarray dataset
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [8s]
-    🍳 gfortran compilation [19s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [1s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -828,8 +827,7 @@ Mapping atmbc from Earth Observation xarray dataset
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [38s]
-    🍳 gfortran compilation [49s]
+    🛠  Recompile src files [14s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -81025,7 +81023,7 @@ Mapping atmbc from Earth Observation xarray dataset
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (11 minutes 5.980 seconds)
+   **Total running time of the script:** (6 minutes 14.726 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4_map_from_ET_EO.py:

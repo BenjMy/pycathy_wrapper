@@ -188,7 +188,7 @@ Meshing from a Digital Elevation Model (DEM) .adf file
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update dem_parameters file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -494,8 +494,7 @@ Meshing from a Digital Elevation Model (DEM) .adf file
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [8s]
-    🍳 gfortran compilation [19s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -597,7 +596,7 @@ meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
 
  .. code-block:: none
 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
@@ -671,7 +670,7 @@ meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 27.875 seconds)
+   **Total running time of the script:** (0 minutes 5.088 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3f_meshing_from_subCatchment.py:

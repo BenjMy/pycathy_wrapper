@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -477,6 +477,7 @@
 <span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">stat</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -486,6 +487,21 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyCATHY.meshtools</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="w"> </span><span class="kn">import</span> <span class="n">fortran_build</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rmtree</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``shutil.rmtree`` that also removes read-only files (git packs on Windows)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handler</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">_exc</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chmod</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IWRITE</span><span class="p">)</span>
+        <span class="n">func</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">):</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">onexc</span><span class="o">=</span><span class="n">_handler</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">onerror</span><span class="o">=</span><span class="n">_handler</span><span class="p">)</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_inputs</span> <span class="k">as</span> <span class="n">in_CT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_outputs</span> <span class="k">as</span> <span class="n">out_CT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.plotters</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_plots</span> <span class="k">as</span> <span class="n">plt_CT</span>
@@ -509,10 +525,13 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_clone_cathy_src</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="n">CATHY_SRC_URL</span><span class="p">,</span> <span class="n">commit</span><span class="o">=</span><span class="n">CATHY_SRC_COMMIT</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Fetch exactly ``commit`` of the CATHY sources into ``dest`` (shallow, no history)."""</span>
     <span class="n">repo</span> <span class="o">=</span> <span class="n">Repo</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span>
-    <span class="n">repo</span><span class="o">.</span><span class="n">create_remote</span><span class="p">(</span><span class="s2">"origin"</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
-    <span class="n">repo</span><span class="o">.</span><span class="n">git</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"--depth"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"origin"</span><span class="p">,</span> <span class="n">commit</span><span class="p">)</span>
-    <span class="n">repo</span><span class="o">.</span><span class="n">git</span><span class="o">.</span><span class="n">checkout</span><span class="p">(</span><span class="s2">"FETCH_HEAD"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">repo</span><span class="o">.</span><span class="n">head</span><span class="o">.</span><span class="n">commit</span><span class="o">.</span><span class="n">hexsha</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">repo</span><span class="o">.</span><span class="n">create_remote</span><span class="p">(</span><span class="s2">"origin"</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
+        <span class="n">repo</span><span class="o">.</span><span class="n">git</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"--depth"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"origin"</span><span class="p">,</span> <span class="n">commit</span><span class="p">)</span>
+        <span class="n">repo</span><span class="o">.</span><span class="n">git</span><span class="o">.</span><span class="n">checkout</span><span class="p">(</span><span class="s2">"FETCH_HEAD"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">repo</span><span class="o">.</span><span class="n">head</span><span class="o">.</span><span class="n">commit</span><span class="o">.</span><span class="n">hexsha</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">repo</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>  <span class="c1"># release git's file handles (a directory cannot be deleted otherwise on Windows)</span>
 
 
 
@@ -551,7 +570,7 @@
 
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x= </span><span class="si">{</span><span class="n">pathexe_list</span><span class="si">}</span><span class="s2">, PID = </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">pathexe_list</span><span class="p">)</span>
-    <span class="n">callexe</span> <span class="o">=</span> <span class="s2">"./"</span> <span class="o">+</span> <span class="s2">"cathy"</span>
+    <span class="n">callexe</span> <span class="o">=</span> <span class="s2">"./"</span> <span class="o">+</span> <span class="s2">"cathy"</span> <span class="o">+</span> <span class="n">fortran_build</span><span class="o">.</span><span class="n">exe_suffix</span><span class="p">()</span>
 
     <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
@@ -680,7 +699,7 @@
 
         <span class="c1"># convention for directory tree</span>
         <span class="c1"># ---------------------------------------------------------------------</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">processor_name</span> <span class="o">=</span> <span class="s2">"cathy"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">processor_name</span> <span class="o">=</span> <span class="s2">"cathy"</span> <span class="o">+</span> <span class="n">fortran_build</span><span class="o">.</span><span class="n">exe_suffix</span><span class="p">()</span>  <span class="c1"># "cathy.exe" on Windows</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">input_dirname</span> <span class="o">=</span> <span class="s2">"input"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">output_dirname</span> <span class="o">=</span> <span class="s2">"output"</span>
 
@@ -716,13 +735,13 @@
                         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"src"</span><span class="p">)</span>
                     <span class="p">):</span>
                         <span class="nb">print</span><span class="p">(</span><span class="s2">"clear src files"</span><span class="p">)</span>
-                        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span>
+                        <span class="n">_rmtree</span><span class="p">(</span>
                             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"src"</span><span class="p">)</span>
                         <span class="p">)</span>
-                        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span>
+                        <span class="n">_rmtree</span><span class="p">(</span>
                             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">)</span>
                         <span class="p">)</span>
-                        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span>
+                        <span class="n">_rmtree</span><span class="p">(</span>
                             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"prepro"</span><span class="p">)</span>
                         <span class="p">)</span>
 
@@ -786,12 +805,13 @@
                 <span class="n">dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">)</span>
             
                 <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
-                    <span class="n">Repo</span><span class="o">.</span><span class="n">clone_from</span><span class="p">(</span>
+                    <span class="n">scf_repo</span> <span class="o">=</span> <span class="n">Repo</span><span class="o">.</span><span class="n">clone_from</span><span class="p">(</span>
                         <span class="s2">"https://github.com/CATHY-Org/CATHY_SCF_LAI.git"</span><span class="p">,</span>
                         <span class="n">tmp</span><span class="p">,</span>
                         <span class="n">branch</span><span class="o">=</span><span class="s2">"main"</span><span class="p">,</span>
                         <span class="n">depth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
                     <span class="p">)</span>
+                    <span class="n">scf_repo</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>  <span class="c1"># release git's file handles (Windows)</span>
                     <span class="n">shutil</span><span class="o">.</span><span class="n">copytree</span><span class="p">(</span>
                         <span class="n">tmp</span><span class="p">,</span>
                         <span class="n">dest</span><span class="p">,</span>
@@ -835,7 +855,7 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">)):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">create_output</span><span class="p">(</span><span class="n">output_dirname</span><span class="o">=</span><span class="s2">"output"</span><span class="p">)</span>
 
-                <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span>
+                <span class="n">_rmtree</span><span class="p">(</span>
                     <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"tmp_src"</span><span class="p">)</span>
                 <span class="p">)</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"readme.txt"</span><span class="p">))</span>
@@ -850,10 +870,10 @@
                     <span class="p">):</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">create_output</span><span class="p">(</span><span class="n">output_dirname</span><span class="o">=</span><span class="s2">"output"</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span>
+                        <span class="n">_rmtree</span><span class="p">(</span>
                             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">)</span>
                         <span class="p">)</span>
-                        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span>
+                        <span class="n">_rmtree</span><span class="p">(</span>
                             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"vtk"</span><span class="p">)</span>
                         <span class="p">)</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">create_output</span><span class="p">(</span><span class="n">output_dirname</span><span class="o">=</span><span class="s2">"output"</span><span class="p">)</span>
@@ -875,43 +895,26 @@
 <span class="sd">        files describing physiographic features of the drainage system, as shown in Table 2.</span>
 <span class="sd">        """</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">":cooking: [b]gfortran compilation[/b]"</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">loopi</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>  <span class="c1"># run it twice (to avoid the first error)</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"prepro/src/"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">":cooking: [b]Fortran compilation (preprocessor)[/b]"</span><span class="p">)</span>
+        <span class="n">prepro_src</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span> <span class="o">/</span> <span class="s2">"prepro"</span> <span class="o">/</span> <span class="s2">"src"</span>
+        <span class="n">build</span> <span class="o">=</span> <span class="n">fortran_build</span><span class="o">.</span><span class="n">build_preprocessor</span><span class="p">(</span><span class="n">prepro_src</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">build</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"Preprocessor compilation failed:</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">build</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+            <span class="p">)</span>
 
-            <span class="c1"># clean all files compiled</span>
-            <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.o"</span><span class="p">):</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
-
-            <span class="c1"># if self.notebook==False:</span>
-            <span class="c1"># bashCommand = "gfortran -O -o pycppp mpar.f90 mbbio.f90 wbb_sr.f90 csort.f90 qsort.f90 depit.f90 cca.f90 smean.f90 dsf.f90 facet.f90 hg.f90 mrbb_sr.f90 bb2shp_sr.f90 shape.f90 dbase.f90 streamer.f90 cppp.f90"</span>
-            <span class="c1"># bashCommand = "gfortran -O -mcmodel=large -o pycppp mpar.f90 mbbio.f90 wbb_sr.f90 csort.f90 qsort.f90 depit.f90 cca.f90 smean.f90 dsf.f90 facet.f90 hg.f90 mrbb_sr.f90 bb2shp_sr.f90 shape.f90 dbase.f90 streamer.f90 cppp.f90"</span>
-            <span class="n">bashCommand</span> <span class="o">=</span> <span class="s2">"gfortran -O -mcmodel=large -fPIC -o pycppp mpar.f90 mbbio.f90 wbb_sr.f90 csort.f90 qsort.f90 depit.f90 cca.f90 smean.f90 dsf.f90 facet.f90 hg.f90 mrbb_sr.f90 bb2shp_sr.f90 shape.f90 dbase.f90 streamer.f90 cppp.f90"</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">p</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="n">bashCommand</span> <span class="o">+</span> <span class="s2">"&gt; /dev/null 2&gt;&amp;1"</span><span class="p">)</span>
-                <span class="c1"># run it twice (to avoid the first error)</span>
-                <span class="n">p</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="n">bashCommand</span> <span class="o">+</span> <span class="s2">"&gt; /dev/null 2&gt;&amp;1"</span><span class="p">)</span>
-
-            <span class="k">except</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">"bash cmd not recognized"</span><span class="p">)</span>
-
-            <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">)</span>
-        <span class="c1"># move to the directory where the source FORTRAN files are contained (cathy_main.f)</span>
-        <span class="c1"># shutil.move(</span>
-        <span class="c1">#     os.path.join(self.workdir, self.project_name, "prepro/src/pycppp"),</span>
-        <span class="c1">#     os.path.join(self.workdir, self.project_name, "prepro/pycppp"),</span>
-        <span class="c1"># )</span>
-        <span class="n">src</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span> <span class="o">/</span> <span class="s2">"prepro/src/pycppp"</span>
-        <span class="n">dst</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span> <span class="o">/</span> <span class="s2">"prepro/pycppp"</span>
-
+        <span class="n">src</span> <span class="o">=</span> <span class="n">build</span><span class="o">.</span><span class="n">exe</span>
+        <span class="n">dst</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span> <span class="o">/</span> <span class="s2">"prepro"</span> <span class="o">/</span> <span class="p">(</span>
+            <span class="s2">"pycppp"</span> <span class="o">+</span> <span class="n">fortran_build</span><span class="o">.</span><span class="n">exe_suffix</span><span class="p">()</span>
+        <span class="p">)</span>
         <span class="k">if</span> <span class="n">dst</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="n">dst</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>  <span class="c1"># Delete the existing destination file</span>
-        <span class="n">src</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span>
+        <span class="n">src</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">":athletic_shoe: [b]Run preprocessor[/b]"</span><span class="p">)</span>
         <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"prepro"</span><span class="p">))</span>
 
-        <span class="n">bashcmd</span> <span class="o">=</span> <span class="s2">"./pycppp"</span>
+        <span class="n">bashcmd</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span>
         <span class="n">my_data</span> <span class="o">=</span> <span class="s2">"2</span><span class="se">\n</span><span class="s2">0</span><span class="se">\n</span><span class="s2">1</span><span class="se">\n</span><span class="s2">"</span>  <span class="c1"># user input data</span>
         <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
@@ -1045,9 +1048,22 @@
     <span class="c1">#     pass</span>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">recompileSrc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">recompileSrc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Compile the CATHY sources and place the executable in the project root.</span>
+
 <span class="sd">        Other option is self.run_processor(runProcess=False)</span>
+
+<span class="sd">        The executable is cached (content hash of the ``*.f`` files, ``CATHY.H``,</span>
+<span class="sd">        compiler and flags): nothing is recompiled when none of them changed, e.g.</span>
+<span class="sd">        when only input files (soil, vegetation parameters...) are updated.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        verbose : bool, optional</span>
+<span class="sd">            Print the compiler diagnostics on failure.</span>
+<span class="sd">        force : bool, optional</span>
+<span class="sd">            Ignore the build cache and recompile. The default is False.</span>
 <span class="sd">        """</span>
         <span class="n">ti</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span>
@@ -1056,69 +1072,29 @@
             <span class="o">+</span> <span class="s2">"s]"</span>
         <span class="p">)</span>
 
-        <span class="c1"># clean all files previously compiled</span>
-        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.o"</span><span class="p">):</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+        <span class="n">src_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span> <span class="o">/</span> <span class="s2">"src"</span>
+        <span class="n">build</span> <span class="o">=</span> <span class="n">fortran_build</span><span class="o">.</span><span class="n">build_cathy</span><span class="p">(</span>
+            <span class="n">src_dir</span><span class="p">,</span> <span class="n">exe_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">processor_name</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="n">force</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last_build</span> <span class="o">=</span> <span class="n">build</span>  <span class="c1"># failures stay inspectable (pipeline reports)</span>
 
-        <span class="c1"># Step 1: compile each .f file to .o WITH large memory model flags</span>
-        <span class="n">compile_errors</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.f"</span><span class="p">):</span>
-            <span class="n">filepath</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
-            <span class="n">bashCommand</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"gfortran -O -mcmodel=large -fPIC -c </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2">"</span>
-            <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-                <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
-                <span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">(</span>
-                    <span class="n">bashCommand</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span> <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span>
-                <span class="p">)</span>
-                <span class="n">output</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">communicate</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">process</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="n">compile_errors</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">filepath</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">decode</span><span class="p">()))</span>
-                    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">":x: [red]Error compiling </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2">[/red]"</span><span class="p">)</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
-
-        <span class="k">if</span> <span class="n">compile_errors</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">":x: [red]</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">compile_errors</span><span class="p">)</span><span class="si">}</span><span class="s2"> file(s) failed to compile[/red]"</span>
-            <span class="p">)</span>
-            <span class="k">for</span> <span class="n">fname</span><span class="p">,</span> <span class="n">err</span> <span class="ow">in</span> <span class="n">compile_errors</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">fname</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">build</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">":x: [red]Compilation failed[/red]"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="n">build</span><span class="o">.</span><span class="n">report</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">build</span><span class="o">.</span><span class="n">report</span><span class="p">())</span>
             <span class="k">return</span>
 
-        <span class="c1"># Step 2: link all .o files WITH the same flags</span>
-        <span class="n">files</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.o"</span><span class="p">))</span>
-        <span class="n">bashCommand</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"gfortran -mcmodel=large -fPIC </span><span class="si">{</span><span class="n">files</span><span class="si">}</span><span class="s2"> "</span>
-            <span class="sa">f</span><span class="s2">"-llapack -lblas -o </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">processor_name</span><span class="si">}</span><span class="s2">"</span>
-        <span class="p">)</span>
-
-        <span class="n">ti</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span>
-            <span class="s2">":cooking: [b]gfortran compilation[/b] ["</span>
-            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">ti</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span><span class="p">)))</span>
-            <span class="o">+</span> <span class="s2">"s]"</span>
-        <span class="p">)</span>
-
-        <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
-            <span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">(</span>
-                <span class="n">bashCommand</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span> <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span>
-            <span class="p">)</span>
-            <span class="n">output</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">communicate</span><span class="p">()</span>
-
-        <span class="k">if</span> <span class="n">process</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">":x: [red]Linker error:[/red]"</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
-            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">build</span><span class="o">.</span><span class="n">from_cache</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">":white_check_mark: [green]Executable reused from build cache[/green]"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">":white_check_mark: [green]Compilation successful![/green]"</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
 
         <span class="k">try</span><span class="p">:</span>
+            <span class="n">exe_name</span> <span class="o">=</span> <span class="n">fortran_build</span><span class="o">.</span><span class="n">exe_filename</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">processor_name</span><span class="p">)</span>
             <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="s2">"src"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">processor_name</span><span class="p">),</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">processor_name</span><span class="p">),</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">src_dir</span> <span class="o">/</span> <span class="n">exe_name</span><span class="p">),</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span> <span class="n">exe_name</span><span class="p">),</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span>
@@ -6476,7 +6452,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 23, 2026.
   <br/>
 </p>
   </div>

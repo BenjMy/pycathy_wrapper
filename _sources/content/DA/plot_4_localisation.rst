@@ -187,7 +187,7 @@ the observations of each cycle. ``L`` is half of the support: nothing is updated
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.203 seconds)
+   **Total running time of the script:** (0 minutes 0.121 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_4_localisation.py:

@@ -170,7 +170,7 @@ the dimension of the mesh is squared (20,20)
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update dem_parameters file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -474,9 +474,8 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
-    🍳 gfortran compilation [18s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [0s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -558,11 +557,10 @@ the dimension of the mesh is squared (20,20)
     🔄 Update dem_parameters file 
     🔄 Update parm file 
     🔄 Update dem_parameters file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [27s]
-    🍳 gfortran compilation [37s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -639,7 +637,7 @@ the dimension of the mesh is squared (20,20)
     🔄 Update parm file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -943,9 +941,8 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [46s]
-    🍳 gfortran compilation [56s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [5s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -1060,7 +1057,7 @@ the dimension of the mesh is squared (20,20)
     🔄 update zone file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -1364,9 +1361,8 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [65s]
-    🍳 gfortran compilation [75s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [5s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -1452,7 +1448,7 @@ the new dimension of the mesh is rectangle (10,20)
     🔄 update zone file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -1756,8 +1752,7 @@ the new dimension of the mesh is rectangle (10,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [84s]
-    🍳 gfortran compilation [95s]
+    🛠  Recompile src files [6s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1864,12 +1859,11 @@ the new dimension of the mesh is rectangle (10,20)
     🔄 update zone file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [104s]
-    🍳 gfortran compilation [115s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [10s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -1942,12 +1936,11 @@ the new dimension of the mesh is rectangle (10,20)
     🔄 update zone file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [124s]
-    🍳 gfortran compilation [135s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [11s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -1997,7 +1990,7 @@ the new dimension of the mesh is rectangle (10,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 16.008 seconds)
+   **Total running time of the script:** (0 minutes 11.773 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_weill.py:

@@ -84,7 +84,7 @@ Create soil zones control
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
@@ -93,8 +93,7 @@ Create soil zones control
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [7s]
-    🍳 gfortran compilation [18s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -229,7 +228,7 @@ Create soil zones control
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 18.922 seconds)
+   **Total running time of the script:** (0 minutes 4.220 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3a_create_soil_withzones.py:

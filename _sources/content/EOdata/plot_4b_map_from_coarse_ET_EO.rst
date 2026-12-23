@@ -182,7 +182,7 @@ Mapping atmbc from coarse EO
 
  .. code-block:: none
 
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -488,9 +488,8 @@ Mapping atmbc from coarse EO
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
-    🍳 gfortran compilation [18s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [1s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -765,9 +764,8 @@ Mapping atmbc from coarse EO
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [37s]
-    🍳 gfortran compilation [48s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [14s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
          nsf  (# of seepage faces)               =      0
@@ -73606,28 +73604,28 @@ Mapping atmbc from coarse EO
     Fortran runtime error: End of file
 
     Error termination. Backtrace:
-    #0  0x7f4b6042a454 in ???
-    #1  0x7f4b6042b1f1 in ???
-    #2  0x7f4b60747a2b in ???
-    #3  0x7f4b6073f382 in ???
-    #4  0x7f4b607402a8 in ???
-    #5  0x55cf3702ad58 in sfvnxt_
-    #6  0x55cf37019c07 in MAIN__
-    #7  0x55cf3702321b in main
+    #0  0x7fab39e2a454 in ???
+    #1  0x7fab39e2b1f1 in ???
+    #2  0x7fab3a147a2b in ???
+    #3  0x7fab3a13f382 in ???
+    #4  0x7fab3a1402a8 in ???
+    #5  0x561b82a508d8 in sfvnxt_
+    #6  0x561b82a02f07 in MAIN__
+    #7  0x561b82a0c51b in main
 
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py:834: UserWarning: CATHY processor exited with code 2:
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py:810: UserWarning: CATHY processor exited with code 2:
     At line 60 of file sfvnxt.f (unit = 16, file = './input/sfbc')
     Fortran runtime error: End of file
 
     Error termination. Backtrace:
-    #0  0x7f4b6042a454 in ???
-    #1  0x7f4b6042b1f1 in ???
-    #2  0x7f4b60747a2b in ???
-    #3  0x7f4b6073f382 in ???
-    #4  0x7f4b607402a8 in ???
-    #5  0x55cf3702ad58 in sfvnxt_
-    #6  0x55cf37019c07 in MAIN__
-    #7  0x55cf3702321b in main
+    #0  0x7fab39e2a454 in ???
+    #1  0x7fab39e2b1f1 in ???
+    #2  0x7fab3a147a2b in ???
+    #3  0x7fab3a13f382 in ???
+    #4  0x7fab3a1402a8 in ???
+    #5  0x561b82a508d8 in sfvnxt_
+    #6  0x561b82a02f07 in MAIN__
+    #7  0x561b82a0c51b in main
 
       warnings.warn(
 
@@ -73637,7 +73635,7 @@ Mapping atmbc from coarse EO
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (5 minutes 48.420 seconds)
+   **Total running time of the script:** (3 minutes 14.582 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4b_map_from_coarse_ET_EO.py:

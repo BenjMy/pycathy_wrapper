@@ -95,7 +95,7 @@ PERMX and POROS (hydraulic conductivity and porosity of the soil).
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
@@ -104,16 +104,14 @@ PERMX and POROS (hydraulic conductivity and porosity of the soil).
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [7s]
-    🍳 gfortran compilation [18s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [0s]
+    ✅ Executable reused from build cache
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fdc6a11a290>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7f9bb61be170>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [53s]
-    🍳 gfortran compilation [63s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [20s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -177,7 +175,7 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
  .. code-block:: none
 
 
-    [(array([ 5.,  5.,  4., 10.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), <BarContainer object of 4 artists>), (array([9., 6., 6., 3.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), <BarContainer object of 4 artists>)]
+    [(array([7., 7., 5., 5.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), <BarContainer object of 4 artists>), (array([7., 5., 8., 4.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), <BarContainer object of 4 artists>)]
 
 
 
@@ -356,9 +354,9 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
     0.0 -4.0 -150.0 1.0 1.0 1.0       PCANA,PCREF,PCWLT,ZROOT,PZ,OMGC
     0                                 IVGHU
     0.02 2 2 0 0.333                  HUALFA,HUBETA,HUGAMA,HUPSIA,HUS
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1797954441.8945382
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1797954441.8945382
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1797954441.8945382
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1798030022.3643255
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1798030022.3643255
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1798030022.3643255
 
 
 
@@ -414,7 +412,7 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
  .. code-block:: none
 
 
-    <matplotlib.collections.PathCollection object at 0x7fdc66f13090>
+    <matplotlib.collections.PathCollection object at 0x7f9b9c737110>
 
 
 
@@ -450,7 +448,7 @@ a high std(EE) means nonlinear or interaction effects dominate
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 7.467 seconds)
+   **Total running time of the script:** (0 minutes 23.926 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_Weilletal_sensitivityAnalysis.py:

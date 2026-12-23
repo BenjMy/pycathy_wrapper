@@ -302,7 +302,7 @@ This step generates ensembles of perturbed parameters according to the scenario.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.589 seconds)
+   **Total running time of the script:** (0 minutes 1.418 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1a_perturbate.py:

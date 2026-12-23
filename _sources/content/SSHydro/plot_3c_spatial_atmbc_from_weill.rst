@@ -89,7 +89,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
-    🍳 gfortran compilation
+    🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
 
      wbb...
@@ -399,9 +399,8 @@ This example shows how to use pyCATHY object to create spatially and temporally 
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [7s]
-    🍳 gfortran compilation [18s]
-    ✅ Compilation successful!
+    🛠  Recompile src files [0s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
@@ -483,8 +482,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [19s]
-    🍳 gfortran compilation [30s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -575,7 +573,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 9.436 seconds)
+   **Total running time of the script:** (0 minutes 27.402 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3c_spatial_atmbc_from_weill.py:
