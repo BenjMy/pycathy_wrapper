@@ -9,114 +9,111 @@ Installing
 .. hint:: On all platforms, we recommend to install pyCATHY via the conda package manager contained in the Anaconda distribution. For details on how to install Anaconda, we refer to: (https://docs.anaconda.com/anaconda/install/). 
 
 
-Set up the environment
-----------------------
+.. note:: pyCATHY now runs **natively on Windows**: neither WSL nor a virtual machine is needed any more. The
+   Fortran compiler is installed by conda, on Windows as on Linux and macOS.
 
-To avoid conflicts with other packages, we recommend to install pyCATHY in a separate environment. Here we call this environment pyCATHY, but you can give it any name. Note that this environment has to be created only once.
 
-Open a terminal (Linux & Mac) or the Anaconda Prompt (Windows) and type::
-
-	conda create --name pyCATHY python=3.10
-	conda activate pyCATHY
-
-Usage with Spyder or JupyterLab::
-
-	conda install -c conda-forge spyder
-	
-Or alternatively, the web-based IDE JupyterLab (https://jupyterlab.readthedocs.io)::
-
-	conda install -c conda-forge jupyterlab
-
-	
 Install pyCATHY
 ---------------
 
-Pin to the latest released pip version::
-
-    pip install pyCATHY
-	
-Staying up-to-date using setup.py::
-
-    git clone https://github.com/BenjMy/pycathy_wrapper
-    cd pycathy_wrapper
-    python setup.py develop|install
-
-
-.. hint::  pyCATHY already includes CATHY cores, and thus does not require a separate installation of CATHY before using pyCATHY
- 
-Dependencies
-------------
-- NumPy, SciPy, and Matplotlib beyond default python packages
-
-- A Fortran compiler. **It is installed in the conda/mamba environment: nothing has to be installed
-  system-wide** (no ``apt install gfortran``, no WSL on Windows). BLAS and LAPACK are **not**
-  needed: the few routines CATHY uses (``dcopy``, ``dgetrf``, ``dgetrs``) are compiled with it.
-
-Linux and macOS (conda or mamba)::
-
-    conda create --name pyCATHY python=3.10
-    conda activate pyCATHY
-    conda install -c conda-forge fortran-compiler
-    pip install pyCATHY
-
-Windows (Anaconda/Miniforge prompt)::
-
-    conda create --name pyCATHY python=3.10
-    conda activate pyCATHY
-    conda install -c conda-forge gfortran_win-64
-    pip install pyCATHY
-
-On Windows ``fortran-compiler`` installs *flang*, which does not accept the gfortran extensions
-used by the CATHY preprocessor sources: install ``gfortran_win-64`` instead.
-
-or, from the repository, ``conda env create -f environment.yml`` (``environment-windows.yml`` on Windows).
-
-pyCATHY looks for the compiler in this order: ``$PYCATHY_FC``, ``$FC``, the compiler of the active
-conda environment, then ``gfortran`` / ``flang`` on the ``PATH``. The compiled CATHY executables are
-cached (content hash of the Fortran sources, ``CATHY.H``, compiler and flags): changing input files
-such as the vegetation parameters does not trigger a recompilation. Environment variables:
-``$PYCATHY_CACHE`` (cache directory), ``$PYCATHY_FFLAGS`` (replaces the default compiler flags) and
-``$PYCATHY_BLAS=system`` (link the real BLAS/LAPACK, ``-llapack -lblas``, instead of the built-in routines).
+To avoid conflicts with other packages, we recommend to install pyCATHY in a separate environment. Here we call
+this environment pyCATHY, but you can give it any name. It has to be created only once.
 
 .. tab-set::
 
-    .. tab-item:: System compiler (advanced)
+    .. tab-item:: Windows
 
-        If you prefer a compiler installed by your system, make sure ``gfortran`` is on the ``PATH``,
-        for example:
+        Open the **Miniforge Prompt** or the **Anaconda Prompt** and type:
 
         .. code:: bash
 
-           sudo apt-get install gfortran     # Ubuntu
-           sudo dnf install gcc-gfortran     # Fedora
+            conda create --name pyCATHY python=3.10
+            conda activate pyCATHY
+            conda install -c conda-forge git gfortran_win-64
+            pip install git+https://github.com/BenjMy/pycathy_wrapper
 
-    .. tab-item:: Windows
+        Install ``gfortran_win-64`` and not ``fortran-compiler``: on Windows the latter is *flang*, which cannot
+        compile the CATHY preprocessor.
 
-        Install Miniforge/Anaconda for Windows and follow the Windows conda instructions above.
+        .. note:: Preprocessor and processor runs are tested automatically on Windows. **Data assimilation has not
+           been tested on Windows yet.** If you try it with ``parallel=True``, put the code of your script under
+           ``if __name__ == "__main__":``, as Python requires on Windows for parallel processes.
+
+    .. tab-item:: Linux and macOS
+
+        Open a terminal and type:
+
+        .. code:: bash
+
+            conda create --name pyCATHY python=3.10
+            conda activate pyCATHY
+            conda install -c conda-forge git fortran-compiler
+            pip install git+https://github.com/BenjMy/pycathy_wrapper
+
+        This is tested automatically on Linux and on Intel Macs, not yet on Apple Silicon.
+
+        To use the compiler of your system instead of the conda one, replace ``fortran-compiler`` by, for example:
+
+        .. code:: bash
+
+            sudo apt-get install gfortran     # Ubuntu
+            sudo dnf install gcc-gfortran     # Fedora
+
+.. important:: Install from GitHub as shown above. The versions currently on PyPI do not include the Windows
+   support and the conda compiler lookup yet.
+
+.. hint:: pyCATHY fetches the CATHY Fortran sources (internet connection needed when a project is created) and
+   compiles them: CATHY does not have to be installed separately. BLAS and LAPACK are not needed either.
+
+To work with Spyder or JupyterLab (https://jupyterlab.readthedocs.io), install it in the same environment::
+
+    conda install -c conda-forge spyder
+    conda install -c conda-forge jupyterlab
+
+To modify pyCATHY itself, install it from a clone::
+
+    git clone https://github.com/BenjMy/pycathy_wrapper
+    cd pycathy_wrapper
+    pip install -e .
 
 
-.. warning:: pyCATHY for Data Assimilation relies on others libraries 
+Check your installation
+-----------------------
 
-   - [pyDA](https://github.com/hickmank/pyda) for the enkf and SIR algoritms
+Save this script as ``check_install.py`` (:download:`download <check_install.py>`):
 
+.. literalinclude:: check_install.py
+   :language: python
 
-.. warning:: pyCATHY for ERT Data Assimilation relies on others libraries 
-
-   - [pyGIMLI](https://github.com/gimli-org/gimli) 
-   - OR [Resipy](https://gitlab.com/hkex/resipy)
-		
-
-
-How to run tests
-----------------
-
-Start jupyterlab, select and exemple and run it. 
-
-OR 
-
-Download one of the exemple and **run in the terminal**:
+and run it in the pyCATHY environment::
 
     conda activate pyCATHY
-    python myexemple.py
+    python check_install.py
+
+It compiles CATHY, runs one hour of its default example in a new folder ``pycathy_check`` and ends with
+``pyCATHY is correctly installed``. You can then download and run any example of the gallery.
 
 
+Fortran compiler and build options
+----------------------------------
+
+pyCATHY looks for the compiler in this order: ``$PYCATHY_FC``, ``$FC``, the compiler of the active
+conda environment, then ``gfortran`` / ``flang`` on the ``PATH``. If you get *No Fortran compiler found*, check that
+the pyCATHY environment is activated.
+
+The compiled CATHY executables are cached: CATHY is compiled again only when the Fortran sources, ``CATHY.H``, the
+compiler or the flags change, not when you change input files such as the vegetation parameters.
+
+These environment variables change the defaults:
+
+- ``PYCATHY_FC``: path of the Fortran compiler
+- ``PYCATHY_CACHE``: folder of the cached executables
+- ``PYCATHY_FFLAGS``: compiler flags, replacing the default ones
+- ``PYCATHY_BLAS=system``: link the BLAS/LAPACK libraries of the system instead of the built-in routines
+
+
+Optional libraries
+------------------
+
+- Data assimilation (EnKF and SIR algorithms): `pyDA <https://github.com/hickmank/pyda>`__
+- ERT data assimilation: `pyGIMLI <https://github.com/gimli-org/gimli>`__ or `ResIPy <https://gitlab.com/hkex/resipy>`__

@@ -3,6 +3,7 @@ name: Fortran build (conda)
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -33,15 +34,24 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             # conda-forge's `fortran-compiler` is flang on win-64, which rejects the
             # gfortran extensions used by the CATHY sources (ACCESS='transparent').
-            conda install -y gfortran_win-64 pytest
+            conda install -y git gfortran_win-64
           else
-            conda install -y fortran-compiler pytest
+            conda install -y git fortran-compiler
           fi
-          pip install -r env/requirements.txt
+          # same steps as doc/content/installing.rst: only the dependencies declared by pyCATHY
           pip install .
+          python -m pip check
+
+      - name: Installation check of the documentation
+        env:
+          PYCATHY_CACHE: ${{ runner.temp }}/pycathy-cache-doc
+        run: |
+          mkdir -p "$RUNNER_TEMP/doc-check" && cd "$RUNNER_TEMP/doc-check"
+          python "$GITHUB_WORKSPACE/doc/content/check_install.py"
 
       - name: Fortran build tests
         run: |
+          pip install pytest
           mkdir -p tmp-fortran-test && cd tmp-fortran-test
           MPLBACKEND=agg pytest --pyargs pyCATHY.tests.test_fortran_build -v
 

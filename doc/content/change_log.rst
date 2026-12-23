@@ -11,7 +11,7 @@ Version 0.1.2
 Documentation:
 
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
-* New instruction to install a virtual machine for Windows
+* pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
 
 This release contains contributions from:
 
