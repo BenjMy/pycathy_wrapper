@@ -48,51 +48,51 @@ Dependencies
 ------------
 - NumPy, SciPy, and Matplotlib beyond default python packages
 
-- Fortran and the algebra libraries BLAS and LAPACK.
+- A Fortran compiler. **It is installed in the conda/mamba environment: nothing has to be installed
+  system-wide** (no ``apt install gfortran``, no WSL on Windows). BLAS and LAPACK are **not**
+  needed: the few routines CATHY uses (``dcopy``, ``dgetrf``, ``dgetrs``) are compiled with it.
+
+Linux and macOS (conda or mamba)::
+
+    conda create --name pyCATHY python=3.10
+    conda activate pyCATHY
+    conda install -c conda-forge fortran-compiler
+    pip install pyCATHY
+
+Windows (Anaconda/Miniforge prompt)::
+
+    conda create --name pyCATHY python=3.10
+    conda activate pyCATHY
+    conda install -c conda-forge gfortran_win-64
+    pip install pyCATHY
+
+On Windows ``fortran-compiler`` installs *flang*, which does not accept the gfortran extensions
+used by the CATHY preprocessor sources: install ``gfortran_win-64`` instead.
+
+or, from the repository, ``conda env create -f environment.yml`` (``environment-windows.yml`` on Windows).
+
+pyCATHY looks for the compiler in this order: ``$PYCATHY_FC``, ``$FC``, the compiler of the active
+conda environment, then ``gfortran`` / ``flang`` on the ``PATH``. The compiled CATHY executables are
+cached (content hash of the Fortran sources, ``CATHY.H``, compiler and flags): changing input files
+such as the vegetation parameters does not trigger a recompilation. Environment variables:
+``$PYCATHY_CACHE`` (cache directory), ``$PYCATHY_FFLAGS`` (replaces the default compiler flags) and
+``$PYCATHY_BLAS=system`` (link the real BLAS/LAPACK, ``-llapack -lblas``, instead of the built-in routines).
 
 .. tab-set::
 
+    .. tab-item:: System compiler (advanced)
 
-
-
-    .. tab-item:: Ubuntu 22
-
-        .. code:: bash
-
-           sudo apt-get update
-           sudo apt-get install gfortran
-           sudo apt install libopenblas-dev
-           
-    .. tab-item:: Ubuntu 20
+        If you prefer a compiler installed by your system, make sure ``gfortran`` is on the ``PATH``,
+        for example:
 
         .. code:: bash
 
-           sudo apt-get update
-           sudo apt-get install gfortran
-           sudo apt-get install blas-dev lapack-dev
-
-    .. tab-item:: Fedora
-
-        .. code:: bash
-
-            sudo dnf upgrade --refresh
-            sudo dnf install gcc-gfortran
-	    sudo dnf install blas-devel
-	    sudo dnf install lapack-devel
-
+           sudo apt-get install gfortran     # Ubuntu
+           sudo dnf install gcc-gfortran     # Fedora
 
     .. tab-item:: Windows
 
-        We recommand to install a **virtual machine**:
-
-        .. code:: bash
-
-            install WSL from Microsoft Store app (search WSL)
-	    install linux from Microsoft Store app (search ubuntu lts)
-	    turn Windows features on or off:
-	      - enable Windows subsystem for Linux
-	      - enable Virtual machine platform
-	     restart PC 
+        Install Miniforge/Anaconda for Windows and follow the Windows conda instructions above.
 
 
 .. warning:: pyCATHY for Data Assimilation relies on others libraries 
