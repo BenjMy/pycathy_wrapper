@@ -83,6 +83,23 @@ CATHY_SRC_URL = "https://github.com/CATHY-Org/CATHY_src_org.git"
 CATHY_SRC_COMMIT = "ef54607df776dbb6f7d974329e5f72a276403d5c"
 
 
+def _warn_if_air_entry_curves(soil):
+    """
+    Warn if the soil parameters switch on the van Genuchten curves with air entry.
+
+    CATHY versions from December 2026 read ``HUPSIA`` as the air-entry pressure head (m) if
+    ``IVGHU = 0`` and ``-1 < HUPSIA < 0``. Older versions ignore ``HUPSIA`` if ``IVGHU = 0``.
+    """
+    ivghu, hupsia = soil.get("IVGHU"), soil.get("HUPSIA")
+    # same bounds as datin.f
+    if ivghu == 0 and hupsia is not None and -1 < hupsia < -1e-12:
+        warnings.warn(
+            f"IVGHU = 0 and HUPSIA = {hupsia}: CATHY versions from December 2026 use HUPSIA as "
+            "the air-entry pressure head (m) of the van Genuchten curves (older versions "
+            "ignore it). Set HUPSIA = 0 to keep the classic curves."
+        )
+
+
 def _clone_cathy_src(dest, url=CATHY_SRC_URL, commit=CATHY_SRC_COMMIT):
     """Fetch exactly ``commit`` of the CATHY sources into ``dest`` (shallow, no history)."""
     repo = Repo.init(dest)
@@ -3301,6 +3318,7 @@ class CATHY:
 
         # write soil file
         # --------------------------------------------------------------------
+        _warn_if_air_entry_curves(self.soil)
         self._write_SOIL_file(self.soil_SPP["SPP"],
                               FeddesParam,
                               SCFParam,

@@ -801,11 +801,27 @@ def read_hgsfdet(filename):
 
 
 def read_hgatmsf(filename):
-    
-    # Processes HGATMSF and creates graph:
-    # Time (day) - Overland flow (m3/day)
-    # Time (day) - Return Flow (m3/day)
+    """
+    Read the ``hgatmsf`` output file (surface fluxes, one row per time step).
 
+    Parameters
+    ----------
+    filename : str
+        Path to the hgatmsf file.
+
+    Returns
+    -------
+    pd.DataFrame
+        One column per flux. The meaning of ``RET. FLUX`` depends on the version of the
+        CATHY Fortran sources, although the header of the file is the same:
+
+        - up to February 2022: the return flow (from the subsurface to the surface),
+          positive;
+        - from September 2025: the infiltration at the saturated or ponded surface nodes
+          minus the return flow. Return flow is therefore negative.
+
+        ``OVL. FLUX`` is the difference between ``POT. FLUX`` and ``ACT. FLUX``.
+    """
 
     hgatmsf_file = open(filename, "r")
     hgatmsf = np.loadtxt(hgatmsf_file)
@@ -820,7 +836,7 @@ def read_hgatmsf(filename):
      'POT. FLUX',
      'ACT. FLUX',
      'OVL. FLUX', # The superficial flow, that is the difference between POT.FLUX and ACT.FLUX;
-     'RET. FLUX', # flusso che dal sotterraneo va al superficiale (return flux);  
+     'RET. FLUX', # return flux; its sign depends on the CATHY version (see the docstring)
      'SEEP FLUX',   
      'REC. FLUX',   
      'REC.VOL.',
