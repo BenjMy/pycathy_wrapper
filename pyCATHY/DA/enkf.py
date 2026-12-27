@@ -111,50 +111,45 @@ def _sample_obs_noise(data_cov, n_samples, center=False):
 
 
 def enkf_analysis(data, data_cov, param, ensemble, predict_obs, **kwargs):
-    """
-    Ensemble Kalman Filter (EnKF) analysis step with detailed math,
-    physical meaning, and debug prints.
+    """Ensemble Kalman filter (EnKF) analysis step.
 
-    -----
-    Theory
-    -----
-    EnKF approximates the Kalman analysis step by operating directly
-    on an ensemble of states and parameters.
+    Parameters
+    ----------
+    data : np.ndarray
+        Observations.
+    data_cov : np.ndarray
+        Covariance of the observation errors.
+    param : np.ndarray
+        Parameters to update (parameters, members). Empty for the states only.
+    ensemble : np.ndarray
+        States (nodes, members).
+    predict_obs : np.ndarray
+        Predicted observations (observations, members).
+    **kwargs
+        Options, for example ``Sakov`` and ``alpha`` (covariance inflation).
 
-    **Kalman analysis equation**:
+    Returns
+    -------
+    list
+        Intermediate matrices, then the analysed states and the analysed parameters (the last
+        two items).
+
+    Notes
+    -----
+    The states and the parameters are corrected together::
 
         x_a = x_f + K (y - H x_f)
+        K = P_f H^T (H P_f H^T + R)^(-1)
 
-    where:
-        - x_f : forecast state (prior)
-        - x_a : analysis state (posterior)
-        - y   : observations
-        - H   : observation operator
-        - K   : Kalman gain
+    - ``x_f``, ``x_a``: states before (forecast) and after (analysis) the correction
+    - ``y``: observations, ``R`` the covariance of their errors
+    - ``H``: observation operator. It can be nonlinear, because only the predicted
+      observations of each member are used
+    - ``P_f``: covariance of the forecast, estimated from the ensemble
+    - ``K``: Kalman gain, the balance between the model and the observations
 
-    **Kalman gain**:
-
-        K = P^f H^T (H P^f H^T + R)^(-1)
-
-    where:
-        - P^f : forecast error covariance
-        - R   : measurement error covariance
-
-    In EnKF:
-        - P^f is approximated from ensemble statistics.
-        - H can be nonlinear → we use ensemble-predicted observations.
-
-    -----
-    Physical meaning of key terms
-    -----
-    - Innovation:   (y - H x_f) = mismatch between observations and model predictions.
-    - P^f:          spread of ensemble (uncertainty in forecast).
-    - H P^f H^T:    uncertainty of predictions in observation space.
-    - Cross-cov:    correlation between errors in states and errors in observations.
-                    This term tells the filter *how changes in states affect obs*.
-    - Gain K:       balance between trusting model vs. trusting observations.
-    - Analysis:     updated states/params nudged toward observations,
-                    with correction proportional to cross-correlation.
+    The correction is proportional to the correlation, in the ensemble, between a state (or a
+    parameter) and the predicted observations.
     """
 
     # --- Options ---
@@ -464,6 +459,29 @@ def enkf_analysis_localized_with_inflation(
 
 
 def enkf_dual_analysis(data, data_cov, param, ensemble, observation, **kwargs):
+    """EnKF analysis in two steps: the result of a first analysis is assimilated in a second one.
+
+    Parameters
+    ----------
+    data : np.ndarray
+        Observations.
+    data_cov : np.ndarray
+        Covariance of the observation errors.
+    param : np.ndarray
+        Parameters to update (parameters, members).
+    ensemble : np.ndarray
+        States (nodes, members).
+    observation : np.ndarray
+        Predicted observations (observations, members).
+    **kwargs
+        Options of :func:`enkf_analysis`.
+
+    Returns
+    -------
+    list
+        Same content as :func:`enkf_analysis`: the last two items are the analysed states and
+        the analysed parameters.
+    """
     
     # 1st step update state but not parameters
     # -----------------------------------------
@@ -513,6 +531,30 @@ def enkf_dual_analysis(data, data_cov, param, ensemble, observation, **kwargs):
 
 
 def enkf_analysis_inflation(data, data_cov, param, ensemble, observation, **kwargs):
+    """EnKF analysis with covariance inflation, on the states and the parameters together.
+
+    Parameters
+    ----------
+    data : np.ndarray
+        Observations.
+    data_cov : np.ndarray
+        Covariance of the observation errors.
+    param : np.ndarray
+        Parameters to update (parameters, members).
+    ensemble : np.ndarray
+        States (nodes, members).
+    observation : np.ndarray
+        Predicted observations (observations, members).
+    **kwargs
+        ``alpha`` : float
+            Covariance inflation, usually 1 or more. The default is 1 (none).
+
+    Returns
+    -------
+    list
+        Same content as :func:`enkf_analysis`: the last two items are the analysed states and
+        the analysed parameters.
+    """
 
     Sakov = False
     if 'Sakov' in kwargs:
@@ -609,6 +651,30 @@ def enkf_analysis_inflation(data, data_cov, param, ensemble, observation, **kwar
 
 
 def enkf_analysis_inflation_multiparm(data, data_cov, param, ensemble, observation, **kwargs):
+    """EnKF analysis with covariance inflation, for several parameters.
+
+    Parameters
+    ----------
+    data : np.ndarray
+        Observations.
+    data_cov : np.ndarray
+        Covariance of the observation errors.
+    param : np.ndarray
+        Parameters to update (parameters, members).
+    ensemble : np.ndarray
+        States (nodes, members).
+    observation : np.ndarray
+        Predicted observations (observations, members).
+    **kwargs
+        ``alpha`` : float
+            Covariance inflation, usually 1 or more. The default is 1 (none).
+
+    Returns
+    -------
+    list
+        Same content as :func:`enkf_analysis`: the last two items are the analysed states and
+        the analysed parameters.
+    """
 
     alpha = 1  # <alpha> = (scalar) covariance inflation parameter. Usually alpha >= 1.
 

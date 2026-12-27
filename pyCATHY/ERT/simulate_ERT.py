@@ -80,6 +80,19 @@ def create_ERT_survey_pg(pathERT,
                          mesh,
                          **kwargs
                          ):
+    """Simulate an ERT survey with pyGIMLi.
+
+    Parameters
+    ----------
+    pathERT : str
+        Folder of the survey.
+    sequence : str
+        File with the electrodes and the quadrupoles.
+    mesh : str
+        File of the forward mesh (``.msh``, ``.bms`` or ``.vtk``).
+    **kwargs
+        ``fwdNoiseLevel`` (noise in %, default 5) and ``verbose``.
+    """
 
     verbose = False
     if "verbose" in kwargs:
@@ -302,6 +315,14 @@ def fwd_ERT_survey(ERT, noise, show=False, dump=None):
 
 
 def invert_ERT_survey(ERT, show=False):
+    """Invert an ERT survey with ResIPy.
+
+    Parameters
+    ----------
+    ERT : resipy.Project
+    show : bool, optional
+        Plot the initial and the inverted models. The default is False.
+    """
 
     # ---------------------------------------------------------#
     # inversion

@@ -34,6 +34,21 @@ LEGACY_COLUMNS = ["time", "Ensemble_nb", "psi_bef_update", "sw_bef_update_", "an
 
 
 class StateStore:
+    """States of the ensemble at every cycle, stored as compact arrays.
+
+    Parameters
+    ----------
+    nens : int
+        Number of members.
+    dtype : str, optional
+        The default is ``"float32"``.
+    nodes : list of int, optional
+        Nodes to keep. The default is all.
+    full : {"all", "analysis"}, optional
+        ``"analysis"`` keeps every node only at the cycles with an analysis. It needs ``nodes``.
+    chunk_dir : str, optional
+        Folder where each cycle is also saved.
+    """
     def __init__(self, nens, dtype="float32", nodes=None, full="all", chunk_dir=None):
         if full not in ("all", "analysis"):
             raise ValueError(f"store_full must be 'all' or 'analysis', got {full!r}")

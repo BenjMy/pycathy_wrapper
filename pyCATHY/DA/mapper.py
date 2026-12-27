@@ -28,6 +28,15 @@ logger = logging.getLogger(__name__)
 #%%
 
 def tensio_mapper(state,obs2map_node):
+    """Predict tensiometer data: pressure head at the observed nodes.
+
+    Parameters
+    ----------
+    state : list
+        ``[pressure head, saturation]`` at the mesh nodes.
+    obs2map_node : int or list of int
+        Observed nodes.
+    """
     # case: pressure head assimilation (Hx_PH)
     # -------------------------------------------------------------
     Hx_PH = state[0][obs2map_node]
@@ -36,6 +45,25 @@ def tensio_mapper(state,obs2map_node):
 
 def swc_mapper(state,obs2map_node,grid3d,dem_parameters,
                SPP_ensi,console): 
+    """Predict the soil water content: saturation multiplied by the porosity of the layer.
+
+    The porosity is the one of soil zone 1: other zones are not supported.
+
+    Parameters
+    ----------
+    state : list
+        ``[pressure head, saturation]`` at the mesh nodes.
+    obs2map_node : int or list of int
+        Observed nodes.
+    grid3d : np.ndarray
+        Coordinates of the mesh nodes.
+    dem_parameters : dict
+        ``simu.dem_parameters``.
+    SPP_ensi : pd.DataFrame
+        Soil properties of the member.
+    console
+        Not used.
+    """
     # find porosity associated to mesh node position
     # ----------------------------------------------
     # obs2map_node is a single node id (int) or a list of node ids
@@ -60,6 +88,17 @@ def ET_mapper(obs2map_node,
               console,
               path_fwd_CATHY
               ):
+    """Predict the actual evapotranspiration at the observed nodes, at the last output time.
+
+    Parameters
+    ----------
+    obs2map_node : int or list of int
+        Observed surface nodes.
+    console
+        Not used.
+    path_fwd_CATHY : str
+        Folder of the member, with its ``fort.777`` file.
+    """
     # Atmact-vf(13) : Actual infiltration (+ve) or exfiltration (-ve) at atmospheric BC nodes as a volumetric flux [L^3/T]
     # Atmact-v (14) : Actual infiltration (+ve) or exfiltration (-ve) volume [L^3]
     # Atmact-r (15) : Actual infiltration (+ve) or exfiltration (-ve) rate [L/T]

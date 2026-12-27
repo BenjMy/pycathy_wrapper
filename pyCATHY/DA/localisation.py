@@ -13,6 +13,26 @@ logger = logging.getLogger(__name__)
 
 
 def create_mask_localisation(localisation,veg_map,zones,hapin,grid3d,DEM):
+    """Split the mesh nodes in groups that are updated separately.
+
+    Parameters
+    ----------
+    localisation : {"veg_map", "zones", "nodes"}
+        Group the nodes by vegetation class, by soil zone, or treat each surface node alone.
+    veg_map, zones : np.ndarray
+        Maps of the vegetation classes and of the soil zones.
+    hapin, grid3d : dict
+        Attributes of the ``DA`` object with the same names.
+    DEM : np.ndarray
+        Elevation (m).
+
+    Returns
+    -------
+    mesh_nodes_valid : np.ndarray
+        Group of each mesh node, see :func:`mesh_nodes_local_valid`.
+    map_surface_nodes : np.ndarray
+        Group of each surface node.
+    """
     # Determine the map nodes based on the localisation type
     if localisation == 'veg_map':
         map_surface_nodes = mt.map_cells_to_nodes(veg_map, (hapin['M'] + 1, 

@@ -67,94 +67,60 @@ SUPPORTED_DATA_TYPES = ("discharge", "scale", "swc", "tensio*", "ETact", "EM", "
 
 def read_observations(dict_obs, obs_2_add, data_type, data_err, show=False, 
                       **kwargs):
-    """
-    read measures (real observations) from file
-    and prepare for DA analysis (covariance matrice and perturbation)
-    Uses `pyCATHY.importers`, `sensors_measures` to read files with common standards
-    Need to be call for each time/ each observation
+    """Add one observation to the dictionary used by the data assimilation.
+
+    Call it once per sensor and per time.
 
     Parameters
     ----------
     dict_obs : dict
-        existing observation dictionnary (or empty one)
-    obs_2_add : str or dataframe
-        filename (or data) of the observation dataset.
+        Observations already read. Start with an empty dict.
+    obs_2_add : str, float or pd.DataFrame
+        The data, or the path of a file for the types that have a reader.
     data_type : str
-        key tring to identify what type of measure is to read.
+        Type of sensor, for example ``"swc"``, ``"tensio"``, ``"ETact"`` or ``"ERT"``. No digits.
     data_err : float
-        % of error for a given measurement dataset.
-    show : Bool
-        plot measure graph. The default is False.
+        Error of the data: standard deviation, or percentage if ``meta`` has
+        ``data_err_unit="percent"``.
+    show : bool, optional
+        Plot the data. The default is False.
     **kwargs
-        ``tA`` (required): assimilation time, ONE number (s). ``mesh_nodes``, ``datetime``, ``meta`` (dict merged into the
-        entry, e.g. ``data_format``, ``data_err_unit``), ``obs_cov_type``, ``elecs``, ``units`` ('$kPa$' for tensiometers).
-
-    Notes
-    -----
-    A second observation of the same ``data_type`` at the same ``tA`` is stored as ``<type>1``, ``<type>2`` ...
-    (first free number); an observation is never replaced. The DA loop selects sensors by their name WITHOUT digits
-    (``swc12`` -> ``swc``), so a ``data_type`` should not contain digits.
-    Raises ``ValueError`` for an unknown ``data_type`` or a missing ``tA``, ``NotImplementedError`` when a file is given
-    for a type that has no reader (pass the data itself then).
+        ``tA`` : float
+            Assimilation time (s). Required.
+        ``mesh_nodes`` : list of int
+            Mesh nodes of the sensor.
+        ``meta`` : dict
+            Other entries, for example ``data_format`` or ``data_err_unit``.
+        ``datetime``, ``obs_cov_type``, ``elecs``, ``units``
+            Other information on the data.
 
     Returns
     -------
-    dict_obs : dict
-        dict merging all observations + metadatas.
-        First key level is data assimilation time
-        Loop over data assimilation times means:
-        for ti in self.dict_obs:
-            print(ti)
+    dict
+        ``{time: {sensor: entry}}``. An entry has the keys ``data``, ``data_err``, ``data_type``,
+        ``units``, ``mesh_nodes``, ``assimilation_times``, ...
 
+    Raises
+    ------
+    ValueError
+        If ``data_type`` is unknown or ``tA`` is missing.
+    NotImplementedError
+        If a file is given for a type that has no reader.
 
-    OrderedDict([(0.0,
-                  {'swc': {'filename': None,
-                           'data_type': 'swc',
-                           'units': '$m^{3}/m^{3}$',
-                           'data': 0.3391464625,
-                           'data_err': 0.01,
-                           'mesh_nodes': [159],
-                           'assimilation_times': 0.0,
-                           'data_cov': [],
-                           'dataPert': [],
-                           'sensor_name': 'swc'},
-                   'swc1': {'filename': None,
-                            'data_type': 'swc',
-                            'units': '$m^{3}/m^{3}$',
-                            'data': 0.3391464625,
-                            'data_err': 0.01,
-                            'mesh_nodes': [159],
-                            'assimilation_times': 0.0,
-                            'data_cov': [],
-                            'dataPert': [],
-                            'sensor_name': 'swc'},
-                   }
-                 3600,
-                  {'swc': {'filename': None,
-                           'data_type': 'swc',
-                           'units': '$m^{3}/m^{3}$',
-                           'data': 0.3391464625,
-                           'data_err': 0.01,
-                           'mesh_nodes': [159],
-                           'assimilation_times': 0.0,
-                           'data_cov': [],
-                           'dataPert': [],
-                           'sensor_name': 'swc'},
-                   'swc1': {'filename': None,
-                            'data_type': 'swc',
-                            'units': '$m^{3}/m^{3}$',
-                            'data': 0.3391464625,
-                            'data_err': 0.01,
-                            'mesh_nodes': [159],
-                            'assimilation_times': 0.0,
-                            'data_cov': [],
-                            'dataPert': [],
-                            'sensor_name': 'swc'},
-                   .
-                   .
-                   .
-                 )])
+    Notes
+    -----
+    A second sensor of the same type at the same time is named ``swc1``, the next ``swc2``, and
+    so on. The name without its digits gives the type of the sensor.
 
+    Examples
+    --------
+    A water content of 0.34, with an error of 0.01, at two times:
+
+    >>> dict_obs = {}
+    >>> for t in [0, 3600]:
+    ...     dict_obs = read_observations(
+    ...         dict_obs, 0.34, data_type="swc", data_err=0.01, tA=t, mesh_nodes=[159]
+    ...     )
     """
 
     mesh_nodes = kwargs.get("mesh_nodes", [])

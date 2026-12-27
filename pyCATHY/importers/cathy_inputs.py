@@ -14,12 +14,26 @@ logger = logging.getLogger(__name__)
 
 
 def read_atmbc(filename, grid=None, show=False, **kwargs):
-    """
-    read atmbc file
+    """Read the ``atmbc`` file (rain and evapotranspiration).
+
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
+    grid : dict, optional
+        Mesh (see :func:`pyCATHY.importers.cathy_outputs.read_grid3d`), needed when the forcing
+        varies in space.
+    show : bool, optional
+        The default is False.
 
     Returns
     -------
-    atmbc dataframe, HSPATM, IETO
+    pd.DataFrame
+        Times (s) and net fluxes (m/s).
+    HSPATM : int
+        0 if the forcing varies in space.
+    IETO : int
+        0 if the values are interpolated between the times.
     """
 
     with open(filename, "r") as atmbc_file:
@@ -105,15 +119,17 @@ def read_atmbc(filename, grid=None, show=False, **kwargs):
 
 
 def read_parm(filename, **kwargs):
-    '''
-    read parm file
+    """Read the ``parm`` file (time steps, output times, solver options).
 
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
 
     Returns
     -------
-    parm dict
-
-    '''
+    dict
+    """
 
 
     # parm_header = [
@@ -246,6 +262,17 @@ def read_parm(filename, **kwargs):
 
 
 def read_dem_parameters(dem_parametersfile):
+    """Read the ``dem_parameters`` file (number, thickness and shape of the layers).
+
+    Parameters
+    ----------
+    dem_parametersfile : str
+        Path of the file.
+
+    Returns
+    -------
+    dict
+    """
 
     # header_fmt = [1, 1, 1, 1, 3, 3]  # nb of values per lines
     dem_parameters = [
@@ -292,45 +319,31 @@ def read_dem_parameters(dem_parametersfile):
 
 
 def read_soil(soilfile, dem_parm, MAXVEG, scf_per_veg=False):
-    """
-    Read soil file
+    """Read the ``soil`` file (soil properties and Feddes parameters).
 
-
-    This is an example of 3 layers and  2 zones; The inner reading cycle is by zone, and the outer one by layers, i.e.:
-
-    PERMX_z1_str1 PERMY_z1_str1  PERMZ_z1_str1  ELSTOR_z1_str1 POROS_z1_str1 VGNCELL_z1_str1 VGRMCCELL__z1_str1 VGPSATCELL__z1_str1
-    PERMX_z2_str1 PERMY_z2_str1  PERMZ_z2_str1  ELSTOR_z2_str1 POROS_z2_str1 VGNCELL_z2_str1 VGRMCCELL__z2_str1 VGPSATCELL__z2_str1
-    PERMX_z1_str2 PERMY_z1_str2  PERMZ_z1_str2  ELSTOR_z1_str2 POROS_z1_str2 VGNCELL_z1_str2 VGRMCCELL__z1_str2 VGPSATCELL__z1_str2
-    PERMX_z2_str2 PERMY_z2_str2  PERMZ_z2_str2  ELSTOR_z2_str2 POROS_z2_str2 VGNCELL_z2_str2 VGRMCCELL__z2_str2 VGPSATCELL__z2_str2
-    PERMX_z1_str3 PERMY_z1_str3  PERMZ_z1_str3  ELSTOR_z1_str3 POROS_z1_str3 VGNCELL_z1_str3 VGRMCCELL__z1_str3 VGPSATCELL__z1_str3
-    PERMX_z2_str3 PERMY_z2_str3  PERMZ_z2_str3  ELSTOR_z2_str3 POROS_z2_str3 VGNCELL_z2_str3 VGRMCCELL__z2_str3  VGPSATCELL__z2_str3
-
-
-    Zone indexing starts from 1 while layers indexing starts from 0!
     Parameters
     ----------
     soilfile : str
-        filename (including abs path).
+        Path of the file.
     dem_parm : dict
-        dict of dem parameters (from read_dem_parameters)
+        From :func:`read_dem_parameters`.
     MAXVEG : int
-        number of vegetation types.
+        Number of vegetation classes.
     scf_per_veg : bool, optional
-        SCF-VEG: must match the "scf_per_veg" flag the file was written
-        with (see cathy_tools.py's version_config.py / CATHY_SOIL_FORMAT,
-        keyed by version -- "SCF_variable" uses True, everything else
-        False). When True, expects an extra per-vegetation-type SCF
-        block of MAXVEG lines right after the 6-column Feddes table and
-        before IVGHU, and returns it as an 'SCF' column in df_FP. When
-        False (default), the file format -- and this function's
-        behavior -- is exactly what it was before SCF-VEG existed.
+        True for the files of the CATHY version ``"SCF_variable"``, which have one soil cover
+        fraction per vegetation class. The default is False.
+
     Returns
     -------
-    dataframe
-        df containing soil properties
-    dict
-        Header of the dem file
+    pd.DataFrame
+        Soil properties, one row per zone and layer.
+    pd.DataFrame
+        Feddes parameters, one row per vegetation class.
 
+    Notes
+    -----
+    In the file, the zones vary first and then the layers: all the zones of layer 1, all the
+    zones of layer 2, and so on. See ``CATHY.update_soil`` for the meaning of the properties.
     """
 
     # Read FP parameters
