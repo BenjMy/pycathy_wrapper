@@ -3,3 +3,4 @@ pytest-cov
 pytest-mpl
 coverage
 matplotlib 
+emagpy

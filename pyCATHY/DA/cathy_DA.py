@@ -13,7 +13,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Any, List, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 import contextlib
 import copy
 import glob
@@ -41,6 +41,7 @@ from pyCATHY.cathy_tools import CATHY, subprocess_run_multi
 from pyCATHY.DA.observations import select_sensors
 from pyCATHY.DA import mapper, localisation
 from pyCATHY.ERT import ERT_checks
+from pyCATHY.ERT.petro_Archie import check_archie_lengths
 from pyCATHY.importers import cathy_inputs as in_CT
 from pyCATHY.importers import cathy_outputs as out_CT
 from pyCATHY.plotters import cathy_plots as plt_CT
@@ -274,7 +275,7 @@ def build_obs_node_mask(
     surface_nodes_mask: np.ndarray,
     mesh_nodes_observed: np.ndarray,
     zone_nodes: np.ndarray,
-    n_repeat: Optional[int] = None,
+    by_node: bool = False,
 ) -> np.ndarray:
     """Boolean mask over the observation vector selecting the observations of one zone.
 
@@ -286,23 +287,19 @@ def build_obs_node_mask(
         Mesh node of every observation.
     zone_nodes : np.ndarray of int
         Mesh nodes (all depths) of the zone.
-    n_repeat : int, optional
-        Number of consecutive sets of surface nodes in the observation vector (EM:
-        one set per coil); None for a single set.
+    by_node : bool, optional
+        Always select by the mesh node of the observations (EM: the data have their own order).
 
     Returns
     -------
     np.ndarray of bool, shape (n_obs,)
         When the observations are one value per surface node (maps) the surface mask
-        is used as is; otherwise (point sensors) an observation belongs to the zone if
+        is used as is; otherwise (point sensors, EM) an observation belongs to the zone if
         its mesh node is one of ``zone_nodes``.
     """
-    mask = surface_nodes_mask
-    if n_repeat is not None:
-        mask = np.tile(surface_nodes_mask, n_repeat)
-    if len(mesh_nodes_observed) != len(mask):
-        mask = np.isin(mesh_nodes_observed, zone_nodes)
-    return mask
+    if by_node or len(mesh_nodes_observed) != len(surface_nodes_mask):
+        return np.isin(mesh_nodes_observed, zone_nodes)
+    return surface_nodes_mask
 
 
 # observation types whose predictions may be negative (pressure heads)
@@ -701,8 +698,8 @@ class DA(CATHY):
         EXPERIMENTAL: not yet validated against the CATHY executable, see
         ``pyCATHY.DA.esmda_cathy``. Parameters are updated ``config.n_iter`` times; every
         iteration runs the whole simulation from t = 0 and compares the states at all
-        observation times (``tensio``, ``swc``, ``ETact`` and ``ERT`` observations; EM is not
-        supported) with the data, whose error covariance is inflated by ``config.alphas[i]``.
+        observation times (``tensio``, ``swc``, ``ETact``, ``ERT`` and ``EM`` observations)
+        with the data, whose error covariance is inflated by ``config.alphas[i]``.
         ``config.obs_time_convention`` sets which state a stamp refers to (see ``ESMDAConfig``).
 
         Parameters
@@ -757,19 +754,16 @@ class DA(CATHY):
         mesh_mask_nodes_observed = np.zeros(int(self.grid3d["nnod3"]), dtype=bool)
         obskey2map, obs2map = self._obs_key_select(list_assimilated_obs)
         mesh_nodes_observed = []
-        if obskey2map[0] == "ERT":
+        if any("ERT" in key for key in obskey2map):
             raise ValueError("Cannot localise with apparent resistivity data.")
-        elif obskey2map[0] == "EM":
-            nbofcoils = len(obs2map[0]["coils"])
-            for node_nb in obs2map[0]["data"]["mesh_node"]:
-                mesh_mask_nodes_observed[int(node_nb)] = True
-                mesh_nodes_observed.append(int(node_nb))
-            mesh_mask_nodes_observed = [mesh_mask_nodes_observed] * nbofcoils
-            mesh_nodes_observed = [mesh_nodes_observed] * nbofcoils
-        else:
-            for obsi in obs2map:
-                mesh_mask_nodes_observed[obsi["mesh_nodes"]] = True
-                mesh_nodes_observed.append(obsi["mesh_nodes"])
+        for key, obsi in zip(obskey2map, obs2map):
+            if "EM" in key:  # one node per datum: all the coils of a position are together in the data
+                positions = mapper.em_surface_nodes(obsi["data"], self.grid3d["mesh3d_nodes"])
+                nodes = np.repeat(positions, len(obsi["coils"]))
+            else:
+                nodes = obsi["mesh_nodes"]
+            mesh_mask_nodes_observed[nodes] = True
+            mesh_nodes_observed.append(nodes)
         return mesh_nodes_observed, mesh_mask_nodes_observed
 
     @_restores_cwd
@@ -1544,12 +1538,8 @@ class DA(CATHY):
             self.get_mesh_mask_nodes_observed(list_assimilated_obs)
         )
         mesh_nodes_observed = np.hstack(mesh_nodes_observed)
-        # EM: one set of surface nodes per coil
-        n_repeat = (
-            np.shape(mesh_mask_nodes_observed)[0]
-            if "EM" in list_assimilated_obs
-            else None
-        )
+        obskey2map, _ = self._obs_key_select(list_assimilated_obs)
+        with_EM = any("EM" in key for key in obskey2map)
 
         analysis_with_localisation = []
         analysis_param = []
@@ -1570,7 +1560,7 @@ class DA(CATHY):
                 obs_surface_nodes_bool,
                 mesh_nodes_observed,
                 mesh3d_nodes_valid[loci],
-                n_repeat=n_repeat,
+                by_node=with_EM,
             )
             # if None of the observation are within the localisation area:
             #     continue without analysis
@@ -2432,6 +2422,10 @@ class DA(CATHY):
                 "pert_sigma_Archie": [0],
             }
 
+        elif any("ERT" in str(k) or "EM" in str(k) for obs in self.dict_obs.values() for k in obs):
+            # stop before the first ensemble run, not at the first ERT / EM prediction
+            check_archie_lengths(self.Archie_parms, self.NENS)
+
         # check if VGN parameters exists
         # ---------------------------------
         if self.VGN_parms is None:
@@ -2661,29 +2655,39 @@ class DA(CATHY):
     ):
         """
         Update a single Archie parameter for a given ensemble member.
+
+        A NaN value is not applied: the member keeps its previous value.
         """
         logger.debug("Update Archie parameters")
 
+        name = key_root[0]
+        if name != "porosity" and len(key_root) > 1 and int(key_root[1]) > 0:
+            # (a porosity per layer is applied through the soil file)
+            raise NotImplementedError(
+                f"{key}: an Archie parameter has one value per member, not one per layer or zone. "
+                f"Perturb {name} without pert_control_name."
+            )
         idArchie = Archie_p_names.index(key_root[0])
 
         if len(self.Archie_parms_mat_ens) == 0:
+            check_archie_lengths(self.Archie_parms, self.NENS)
             for p in Archie_p_names:
-                if len(self.Archie_parms[p]) != self.NENS:
-                    self.Archie_parms[p] = list(
-                        self.Archie_parms[p] * np.ones(self.NENS)
-                    )
+                values = np.ravel(self.Archie_parms[p])
+                if values.size not in (1, self.NENS):  # porosity only: replaced by the soil files
+                    values = np.mean(values)
+                self.Archie_parms[p] = list(values * np.ones(self.NENS))
             self.Archie_parms_mat_ens = np.zeros([len(Archie_p_names), self.NENS])
             self.Archie_parms_mat_ens[:] = np.nan
 
-        self.Archie_parms_mat_ens[idArchie, ens_nb] = dict_parm_pert[key][update_key][
-            ens_nb
-        ]
-
-        if np.isnan(self.Archie_parms_mat_ens[idArchie, :]).any() == False:
-            self.Archie_parms[key_root[0]] = list(
-                self.Archie_parms_mat_ens[idArchie, :]
+        value = dict_parm_pert[key][update_key][ens_nb]
+        self.Archie_parms_mat_ens[idArchie, ens_nb] = value
+        if np.isnan(value):
+            logger.warning(
+                "%s of member %d is NaN: the previous value (%.4g) is kept",
+                name, ens_nb + 1, self.Archie_parms[name][ens_nb],
             )
-            logger.debug(f"New Archie parm: {self.Archie_parms[key_root[0]]}ˇ")
+        else:
+            self.Archie_parms[name][ens_nb] = value
 
     def _update_atmbc_member(self, dict_parm_pert, ens_nb, key):
         """Update the atmbc of one ensemble member (only the first perturbed node updates the stacked parameters)."""
@@ -3020,7 +3024,7 @@ class DA(CATHY):
                 data2add.append(
                     np.hstack(
                         items_dict[time_ass][1][sensor]["data"][
-                            obs2map[0]["coils"]
+                            items_dict[time_ass][1][sensor]["coils"]
                         ].to_numpy()
                     )
                 )
@@ -3061,6 +3065,10 @@ class DA(CATHY):
                     if str_sensor_rootname in list_assimilated_obs:
                         data2add = extract_data(sensor, time_ass, data)
                         data.append(data2add)
+
+        if any("EM" in key for key in items_dict[time_ass][1]) and len(data) > 1:
+            # EM with other sensors: the lengths differ, np.squeeze cannot stack them
+            return np.concatenate([np.ravel(np.hstack(d)) for d in data]), obskey2map
 
         # atleast_1d: a single observation must stay a vector of length 1, not a 0-d array
         return np.atleast_1d(np.squeeze(data)), obskey2map
@@ -3143,9 +3151,16 @@ class DA(CATHY):
         obskey2map, obs2map = self._obs_key_select(list_assimilated_obs)
         self.isET = any("ETact" in item for item in obskey2map)
 
+        # EM is computed for the whole ensemble at once: {observation key: {member: prediction}}
+        em = {
+            "em_predictions": {key: self._map_EM(key, entry, parallel) for key, entry in zip(obskey2map, obs2map)
+                               if "EM" in key}
+        }
+        em = em if em["em_predictions"] else {}
+
         Hx_ens = []  # matrice of predicted observation for each ensemble realisation
         for ens_nb in self.ens_valid:  # loop over ensemble files
-            Hx_stacked = self._predict_member(ens_nb, obskey2map, obs2map)
+            Hx_stacked = self._predict_member(ens_nb, obskey2map, obs2map, **em)
             if len(Hx_stacked) > 0:
                 Hx_ens.append(np.hstack(Hx_stacked))
 
@@ -3168,7 +3183,8 @@ class DA(CATHY):
         return Hx_ens  # meas_size * ens_size
 
     def _predict_member(
-        self, ens_nb: int, obskey2map: Sequence[str], obs2map: Sequence[dict]
+        self, ens_nb: int, obskey2map: Sequence[str], obs2map: Sequence[dict],
+        em_predictions: Optional[dict] = None,
     ) -> list:
         """Predicted observations of one ensemble member (list of arrays, one per observation).
 
@@ -3238,24 +3254,28 @@ class DA(CATHY):
                 logger.warning("Not yet implemented")
 
             if "EM" in obs_key:
-                # Electromagnetic surveys
-                Hx_EM, _ = mapper._map_EM(
-                    self.dict_obs,
-                    self.project_name,
-                    self.Archie_parms,
-                    self.count_DA_cycle,
-                    path_fwd_CATHY,
-                    ens_nb,
-                    POROS_mesh_nodes_ensi,
-                    self.grid3d,
-                    verbose=True,
-                )
-                Hx_stacked.append(Hx_EM)
+                # Electromagnetic surveys, computed for the whole ensemble before
+                Hx_stacked.append(em_predictions[obs_key][ens_nb])
 
         return Hx_stacked
 
+    def _map_EM(self, obs_key: str, entry: dict, parallel: bool) -> Dict[int, np.ndarray]:
+        """Predicted EM survey of the valid members, from their last state: ``{member: array}``."""
+        paths, porosity = self._ert_ensemble_inputs()
+        predictions, _ = mapper.map_EM_ensemble(
+            [(int(j), path, porosity[j], None) for j, path in zip(self.ens_valid, paths)],
+            entry,
+            self.project_name,
+            self.Archie_parms,
+            self.grid3d,
+            count_DA_cycle=self.count_DA_cycle,
+            parallel=parallel,
+        )
+        logger.info("Mapped the states to EM apparent conductivities (%s)", obs_key)
+        return dict(zip((int(j) for j in self.ens_valid), predictions))
+
     def _ert_ensemble_inputs(self) -> Tuple[List[str], np.ndarray]:
-        """Paths and mesh-node porosities of the valid members, for the parallel ERT forward model."""
+        """Paths and mesh-node porosities of the valid members, for the ERT and EM forward models."""
         ensemble_fwd_paths = []  # list of ensemble paths
         ensemble_porosity_arrays = (
             np.ones(self.NENS, dtype=object) * self.Archie_parms["porosity"]
@@ -3893,7 +3913,9 @@ class DA(CATHY):
     ):
         """Set the parameters of Archie's law, used to predict the resistivity.
 
-        Each parameter is a list with one value per soil type.
+        Each parameter is a list with one value, or with one value per ensemble member. One value per
+        soil is not supported yet: a list is always read as one value per member. The porosity can
+        vary in 3D, since the one of the soil file of each member is used.
 
         Parameters
         ----------

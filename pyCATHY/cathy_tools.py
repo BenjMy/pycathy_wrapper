@@ -54,6 +54,7 @@ from pyCATHY.mesh_properties import (
 )
 from pyCATHY.config_manager import VersionConfigManager
 from pyCATHY import light as light_run
+from pyCATHY.soil3d import SoilModel
 
 # Fortran sources of the CATHY processor, fetched on first use of a project.
 # Pinned to a commit so that two projects created on different days run the same
@@ -3187,6 +3188,7 @@ class CATHY:
         SPP_map=[],
         zone3d=[],
         show=False,
+        soil=None,
         **kwargs,
     ):
         """Write the ``soil`` file: hydraulic properties of the soil and root water uptake.
@@ -3215,10 +3217,16 @@ class CATHY:
             Soil properties (see *Notes*). A dict has one value per zone. A dataframe, indexed by
             zone and layer, is given by :meth:`set_SOIL_defaults`.
         zone3d : np.ndarray, optional
-            Soil unit of each cell and layer (layers, rows, columns), for example from
-            :func:`pyCATHY.meshtools.map_layers_2_DEM`. ``SPP_map`` then has one value per unit.
+            Older way to give a 3D soil: unit numbers from 1 (layers, rows, columns), for example from
+            :func:`pyCATHY.meshtools.map_layers_2_DEM`. ``SPP_map`` is then a dict with one value
+            per unit, in order. Use ``soil`` instead.
         show : bool, optional
             Plot the properties. The default is False.
+        soil : SoilModel, optional
+            Soil in layers or in 3D, with named units (see :class:`pyCATHY.soil3d.SoilModel`).
+            It gives the zone map and the soil table, and replaces ``SPP_map``, ``SPP`` and
+            ``zone3d``. Later calls without soil properties keep this soil, unless the zones have
+            changed.
         **kwargs
             Other variables of the ``soil`` file, for example ``PMIN`` or ``HUPSIA``.
 
@@ -3276,6 +3284,29 @@ class CATHY:
             except:
                 pass
 
+        # 3D soil: work out the zone map and the soil table
+        # --------------------------------------------------------------------
+        if soil is not None:
+            if len(SPP_map) > 0 or len(SPP) > 0 or len(zone3d) > 0:
+                raise ValueError("update_soil: give either soil, or SPP_map / SPP / zone3d")
+            if hasattr(self, "zone3d"):
+                del self.zone3d
+        elif len(SPP_map) == 0 and len(SPP) == 0:
+            soil = self._soil_model_in_use()
+        elif isinstance(SPP_map, dict) and (len(zone3d) > 0 or hasattr(self, "zone3d")):
+            if len(zone3d) > 0:
+                self.zone3d = zone3d
+                warnings.warn(
+                    "update_soil(zone3d=...) is replaced by update_soil(soil=SoilModel(...)), "
+                    "with named soil units: see pyCATHY.soil3d",
+                    FutureWarning, stacklevel=2,
+                )
+            soil = SoilModel.from_zone3d(self, self.zone3d, SPP_map)
+        self.soil_model = soil
+        if soil is not None:
+            self._soil_model_zone, SPP_map = soil.to_cathy()
+            self.update_zone(self._soil_model_zone)
+
         if len(SPP_map) == 0:
             SPP_map = self.set_SOIL_defaults(SPP_map_default=True)
 
@@ -3286,7 +3317,9 @@ class CATHY:
 
         # check size of the heteregeneity
         # -----------------------------------
-        if len(zone3d) == 0:
+        if soil is not None:
+            pass
+        elif len(zone3d) == 0:
             # echo only once (DA calls update_soil for every ensemble member)
             if not getattr(self, "_homogeneous_soil_echoed", False):
                 print("homogeneous soil")
@@ -3299,11 +3332,7 @@ class CATHY:
 
         else:
             self.zone3d=zone3d
-            if isinstance(SPP_map, pd.DataFrame):
-                self.dem_parameters['nzone'] = len(np.unique(SPP_map.index.get_level_values(0)))
-            else:
-                # dict of lists (one entry per zone): count the zones of the 3D zone map
-                self.dem_parameters['nzone'] = len(np.unique(zone3d))
+            self.dem_parameters['nzone'] = len(np.unique(SPP_map.index.get_level_values(0)))
             self.update_dem_parameters()
             self.update_cathyH(MAXZON=self.dem_parameters['nzone'])
 
@@ -3325,31 +3354,22 @@ class CATHY:
                 SPP_map[k] = [SPP_map[k]]
 
         if isinstance(SPP_map, dict):
-            SPP_map_dict = SPP_map
-            if hasattr(self, 'zone3d'):
-                num_rows, num_cols = np.shape(self.zone3d)[0],(np.shape(self.zone3d)[1] * np.shape(self.zone3d)[2])
-                df_SPP_map = self.init_soil_SPP_map_df(num_cols, num_rows)
+            nzones, nstr = int(self.dem_parameters["nzone"]), int(self.dem_parameters["nstr"])
+            df_SPP_map = self.init_soil_SPP_map_df(nzones, nstr)
 
-                for i, layersi_zones in enumerate(self.zone3d):
-                    layersi_zones = np.hstack(layersi_zones)
-                    unique_zones = np.unique(layersi_zones)
-                    layersi_zones_prop = np.zeros(np.shape(layersi_zones))
-                    for c in SPP_map_dict.keys():
-                        for zi in unique_zones:
-                            layersi_zones_prop[layersi_zones == zi] = SPP_map_dict[c][int(zi-1)]
-
-                        df_SPP_map.loc[(slice(None), i + 1), c] = layersi_zones_prop
-            else:
-                nzones, nstr = self.dem_parameters["nzone"], self.dem_parameters["nstr"]
-                df_SPP_map = self.init_soil_SPP_map_df(nzones, nstr)
-
-                for key, values in SPP_map.items():
-                    if len(values) == 1:
-                        values_all_layers = values*nstr
-                        self.console.rule(
-                            ":warning: Assuming that soil is homogeneous with depth :warning:", style="yellow"
-                        )
-                    df_SPP_map[key] = values_all_layers
+            for key, values in SPP_map.items():
+                values = np.atleast_1d(values)
+                if len(values) == 1:
+                    df_SPP_map[key] = values[0]
+                elif len(values) == nzones:  # one value per zone, for all layers
+                    df_SPP_map[key] = np.repeat(values, nstr)
+                elif nzones == 1 and len(values) == nstr:  # one value per layer
+                    df_SPP_map[key] = values
+                else:
+                    raise ValueError(
+                        f"update_soil: {key} has {len(values)} values, but the project has "
+                        f"{nzones} zone(s) and {nstr} layers"
+                    )
 
             SPP_map = df_SPP_map
 
@@ -3414,6 +3434,9 @@ class CATHY:
         # map SPP to the mesh
         # --------------------------------------------------------------------
 
+        if soil is not None and not self.DAFLAG and "filename" not in kwargs:
+            soil.check_files(self)
+
         dem, dem_header = self.read_inputs('dem')
 
         if len(zone3d) > 0:
@@ -3437,6 +3460,13 @@ class CATHY:
                                 saveMeshPath=saveMeshPath,
                             )
         pass
+
+    def _soil_model_in_use(self):
+        """Soil model of the last ``update_soil``, or None if the zones have changed since."""
+        soil = getattr(self, "soil_model", None)
+        if soil is None or not np.array_equal(getattr(self, "zone", None), self._soil_model_zone):
+            return None
+        return soil
 
     def _get_soil_SPP_columnsNames(self):
 

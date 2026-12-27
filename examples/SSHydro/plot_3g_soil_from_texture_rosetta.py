@@ -136,7 +136,7 @@ axs[1].set(title="Water added to the soil", ylabel="mm")
 axs[2].set(title="Water table, middle of the hillslope", ylabel="depth (m)")
 axs[2].invert_yaxis()
 axs[0].legend()
-axs[1].legend()
+axs[1].legend(loc="center right")
 plt.show()
 
 balance = pd.DataFrame(balance)

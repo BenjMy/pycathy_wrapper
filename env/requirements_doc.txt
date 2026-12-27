@@ -60,3 +60,5 @@ pyvista
 vtk>=9
 trame
 imageio
+
+emagpy

@@ -11,8 +11,9 @@ Every iteration runs the whole simulation from t = 0 (the initial condition is n
 updated as a *state*; an initial-condition *parameter* such as ``ic`` is updated like any
 other parameter), reads the state at **every** observation time and stacks the predictions
 in the order of the data. Supported observations: tensiometers (``tensio``), soil water
-content (``swc``), actual evapotranspiration (``ETact``) and ERT (``ERT``, apparent
-resistivities through the Archie operator). EM observations raise ``NotImplementedError``.
+content (``swc``), actual evapotranspiration (``ETact``), ERT (``ERT``, apparent
+resistivities through the Archie operator) and EM (``EM``, apparent conductivities through the
+Archie operator and the 1D forward model of emagpy, ``mapper.map_EM_ensemble``).
 
 ET is a flux driven by the forcing of an atmbc window, not a state: CATHY prints at the first
 time step >= the requested time, so a value requested at the end of a window is usually printed
@@ -50,7 +51,7 @@ from pyCATHY.importers import cathy_outputs as out_CT
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_OBSERVATIONS = ("tensio", "swc", "ETact", "ERT")
+SUPPORTED_OBSERVATIONS = ("tensio", "swc", "ETact", "ERT", "EM")
 LOG_EPS = 1e-3  # offset added before log10: the value used by the sequential analysis
 # reading failures that mean "this member's output is unusable" (truncated or missing files).
 # KeyError / AttributeError are NOT here: they point to a configuration or code problem and
@@ -205,6 +206,9 @@ def _entry_problem(key, entry):
     if "ERT" in key:
         if "data_format" not in entry:
             return "needs 'data' and 'data_format' (build it with read_observations(data_type='ERT'))"
+    elif "EM" in key:
+        if "coils" not in entry:
+            return "needs 'data' and 'coils' (build it with read_observations(data_type='EM'))"
     elif "mesh_nodes" not in entry:
         return "needs 'data' and 'mesh_nodes' (the observed mesh nodes)"
     return None
@@ -369,6 +373,11 @@ def uses_ert(plan):
     return any("ERT" in key for _, keys, _ in plan for key in keys)
 
 
+def uses_em(plan):
+    """True if the plan contains EM observations."""
+    return any("EM" in key for _, keys, _ in plan for key in keys)
+
+
 # --------------------------------------------------------------------------- observations
 @dataclass
 class ObsStack:
@@ -395,6 +404,8 @@ def _entry_values(key, entry):
     if "ERT" in key:
         col = "rhoa" if "pygimli" in str(entry.get("data_format")) else "resist"
         return np.asarray(data[col], dtype=float).ravel()
+    if "EM" in key:  # row by row, all the coils of a position together
+        return np.asarray(data[list(entry["coils"])], dtype=float).ravel()
     return np.atleast_1d(np.asarray(data, dtype=float)).ravel()
 
 
@@ -585,6 +596,39 @@ def predict_ert_blocks(sim, plan, times, ok_members, time_offset=0.0):
             if reports is not None:
                 reports.append({"stage": "forward", "plan_index": i, **rep})
     return blocks
+
+
+def predict_em_blocks(sim, plan, times, ok_members, time_offset=0.0, parallel=True):
+    """EM predictions of the ensemble: ``{(i, key): (n_data, len(ok_members)) array}``.
+
+    Same operator as the sequential analysis (``mapper.map_EM_ensemble``), applied to the saturation of each member at the
+    state time of every survey. Columns follow ``ok_members`` (the members listed in ``sim.ens_valid``).
+    """
+    items = [(i, key, entry) for i, (_, keys, obs) in enumerate(plan) for key, entry in zip(keys, obs) if "EM" in key]
+    if not items:
+        return {}
+    index_of = {float(t): i for i, t in enumerate(sim.dict_obs)}
+    paths, porosity = sim._ert_ensemble_inputs()  # paths of sim.ens_valid, soil read per member
+    saturation = []  # [member][item]
+    for path in paths:
+        df_sw, _ = sim.read_outputs(filename="sw", path=os.path.join(path, sim.output_dirname))
+        rows = state_rows_at_times(df_sw, [times[i] - time_offset for i, _, _ in items])
+        saturation.append([df_sw.iloc[row].values for row in rows])
+    blocks = {}
+    for n, (i, key, entry) in enumerate(items):
+        members = [(int(j), path, porosity[j], sw[n]) for j, path, sw in zip(ok_members, paths, saturation)]
+        predictions, _ = mapper.map_EM_ensemble(
+            members, entry, sim.project_name, sim.Archie_parms, sim.grid3d,
+            count_DA_cycle=index_of[plan[i][0]], parallel=parallel,
+        )
+        blocks[(i, key)] = np.column_stack(predictions)
+    return blocks
+
+
+def predict_survey_blocks(sim, plan, times, ok_members, time_offset=0.0, parallel=True):
+    """ERT and EM predictions of the ensemble (``predict_ert_blocks`` and ``predict_em_blocks``)."""
+    return {**predict_ert_blocks(sim, plan, times, ok_members, time_offset=time_offset),
+            **predict_em_blocks(sim, plan, times, ok_members, time_offset=time_offset, parallel=parallel)}
 
 
 def _tol(t, rtol=1e-6):
@@ -859,8 +903,8 @@ def split_plan(plan, n_assimilate):
     if not 0 < n < len(plan):
         raise ValueError(f"n_assimilate={n_assimilate}: need 0 < n < {len(plan)} (number of observation times).")
     held = plan[n:]
-    if any("ERT" not in key for _, keys, _ in held for key in keys):
-        raise NotImplementedError("held-out (validation) observations: ERT only.")
+    if any("ERT" not in key and "EM" not in key for _, keys, _ in held for key in keys):
+        raise NotImplementedError("held-out (validation) observations: ERT and EM only.")
     return plan[:n], held
 
 
@@ -871,7 +915,7 @@ def holdout_scores(sim, plan_h, times_h, t0, ok_members, predict=None):
     log transform as ``ESMDAResult.misfit_history``, so it is comparable with the final training misfit) and the number
     of data. Needs the member folders to hold the posterior forward run. Returns a dict (lists, one entry per survey).
     """
-    predict = predict_ert_blocks if predict is None else predict
+    predict = predict_survey_blocks if predict is None else predict
     ok_members = [int(j) for j in ok_members]
     blocks = predict(sim, plan_h, times_h, ok_members, time_offset=t0)
     times, misfit, n_data = [], [], []
@@ -959,10 +1003,10 @@ def run_esmda_on_cathy(
                 f"{n!r}: a layered initial condition (pert_control_name='layers') is not supported by ES-MDA "
                 "yet (DA._update_ic_member reads 'ini_ic_withLayers'); use a global ic."
             )
-    if uses_ert(plan):
+    if uses_ert(plan) or uses_em(plan):
         archie = getattr(sim, "Archie_parms", None)
         if not isinstance(archie, dict) or "porosity" not in archie:
-            raise ValueError("ERT observations need the Archie parameters (DA.set_Archie_parm).")
+            raise ValueError("ERT and EM observations need the Archie parameters (DA.set_Archie_parm).")
 
     if uses_et(plan) and getattr(sim, "use_log_transformed_obs", False):
         raise ValueError(
@@ -970,7 +1014,7 @@ def run_esmda_on_cathy(
             "fluxes in m/s (about 1e-8)."
         )
 
-    if uses_swc(plan):
+    if uses_swc(plan) or uses_em(plan + plan_h):
         ensure_grid3d(sim)  # before the member parm files are written, as in selec_atmbc_window
 
     t0 = float(all_atmbc_times[0])
@@ -1033,17 +1077,18 @@ def run_esmda_on_cathy(
             raise RuntimeError("ES-MDA: no member produced a usable prediction.")
         sim.ens_valid = ok_members  # as _run_window: the ERT forward runs on the valid members
 
-        ert = predict_ert_blocks(sim, plan, times, ok_members, time_offset=t0)
+        surveys = predict_ert_blocks(sim, plan, times, ok_members, time_offset=t0)
+        surveys.update(predict_em_blocks(sim, plan, times, ok_members, time_offset=t0, parallel=parallel))
 
         rows = []
         for i, key, n in obs.layout:
             block = np.full((n, n_ens), np.nan)
-            if (i, key) in ert:
-                got = ert[(i, key)]
+            if (i, key) in surveys:
+                got = surveys[(i, key)]
                 if got.shape[0] != n:
                     raise ValueError(
                         f"{key} at t={plan[i][0]}: the forward gives {got.shape[0]} data, the "
-                        f"observations hold {n} (different quadrupole sequence?)."
+                        f"observations hold {n} (different quadrupole sequence or coils?)."
                     )
                 block[:, ok_members] = got
             else:

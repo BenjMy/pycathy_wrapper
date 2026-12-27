@@ -6,6 +6,22 @@ Changelog
 Unreleased
 ----------
 
+EM observations (ECa):
+
+* ES-MDA assimilates EM surveys, alone or with ERT, soil moisture, tension and ET (``run_DA_esmda``).
+* **Results change:** the conductivity of a node now holds halfway to its neighbours. It was given to the whole layer
+  below the node, so on a soil that is wetter with depth the predicted ECa was 1 to 4 % too low.
+* **Results change:** with ``localisation="veg_map"`` (or ``"zones"``, ``"nodes"``), a group is updated with the data of its
+  own nodes. The data and the groups were in a different order, so a group also received data of other groups.
+* **Results change:** the predictions follow the rows of the survey (``mesh_node`` column, or nearest node to ``x`` and
+  ``y``). The survey had to hold every surface node sorted by x then y, and another order was paired wrongly without a
+  warning. A survey can now cover a part of the nodes.
+* **Results change:** no noise is added to the predictions unless ``fwdEMnoise`` is given.
+* ``read_observations(..., EMforwardModel="FSlin" | "FSeq" | "CS")`` chooses the forward model of ``emagpy``.
+* EM can be assimilated together with other sensors by the sequential filters.
+* ``pip install pycathy-wrapper[em]`` installs ``emagpy``.
+* New example ``plot_7_EM_roots_grass_trees.py``: root depth of grass and trees from EM surveys.
+
 Light runs, for machines that limit the number of files (HPC):
 
 * ``CATHY(..., light=True)`` / ``DA(..., light=True)`` (default ``False``): no CATHY ``.vtk`` files (``VTKF`` forced to 0) and

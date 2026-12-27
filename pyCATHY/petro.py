@@ -204,10 +204,45 @@ def Archie_sat2rho(eff_sat, rho_sat, n):
     return rho
 
 
+def Archie_resistivity(sat, rFluid, porosity, a=1.0, m=2.0, n=2.0):
+    """Resistivity from the saturation, with Archie's law.
+
+    ``rho = a * rFluid * porosity**(-m) * sat**(-n)``
+
+    The arguments are numbers or arrays that broadcast together, for example one value per mesh node.
+    :func:`Archie_rho2sat` is the inverse.
+
+    Parameters
+    ----------
+    sat : float or np.ndarray
+        Saturation, between 0 and 1.
+    rFluid : float or np.ndarray
+        Resistivity of the pore water (ohm.m).
+    porosity : float or np.ndarray
+    a : float or np.ndarray, optional
+        Tortuosity factor. The default is 1.
+    m : float or np.ndarray, optional
+        Cementation exponent. The default is 2.
+    n : float or np.ndarray, optional
+        Saturation exponent. The default is 2.
+
+    Returns
+    -------
+    float or np.ndarray
+        Resistivity (ohm.m).
+
+    Examples
+    --------
+    >>> round(Archie_resistivity(sat=0.5, rFluid=10, porosity=0.4, a=0.8), 3)
+    200.0
+    """
+    return a * rFluid * porosity ** (-m) * sat ** (-n)
+
+
 def Archie_rho2sat(rho, rFluid, porosity, a=1.0, m=2.0, n=2.0):
     """Saturation from the resistivity, with Archie's law.
 
-    ``S = (rho / (rFluid * porosity**(-m)))**(-1 / n)``
+    ``S = (rho / (a * rFluid * porosity**(-m)))**(-1 / n)``, the inverse of :func:`Archie_resistivity`.
 
     Parameters
     ----------
@@ -217,7 +252,7 @@ def Archie_rho2sat(rho, rFluid, porosity, a=1.0, m=2.0, n=2.0):
         Resistivity of the pore water (ohm.m).
     porosity : float
     a : float, optional
-        Tortuosity factor. **It is not used by the calculation**, which assumes 1.
+        Tortuosity factor. The default is 1.
     m : float, optional
         Cementation exponent. The default is 2.
     n : float, optional
@@ -232,8 +267,10 @@ def Archie_rho2sat(rho, rFluid, porosity, a=1.0, m=2.0, n=2.0):
     --------
     >>> round(Archie_rho2sat(rho=100, rFluid=10, porosity=0.4), 3)
     0.791
+    >>> round(Archie_rho2sat(rho=200, rFluid=10, porosity=0.4, a=0.8), 3)
+    0.5
     """
-    return (rho / rFluid / porosity ** (-m)) ** ((-1 / n))
+    return (rho / (a * rFluid * porosity ** (-m))) ** (-1 / n)
 
 
 #%% ---------------------------------------------------------------------------

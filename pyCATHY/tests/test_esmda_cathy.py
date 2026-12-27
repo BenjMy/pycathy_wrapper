@@ -102,8 +102,8 @@ def test_observation_plan_selection_and_order():
 
 def test_observation_plan_rejects_unsupported_and_empty():
     obs = _dict_obs()
-    obs[3600.0]["EM1"] = {"data": {}}
-    with pytest.raises(NotImplementedError, match="EM1"):
+    obs[3600.0]["scale1"] = {"data": {}}
+    with pytest.raises(NotImplementedError, match="scale1"):
         observation_plan(obs, ["all"])
     assert observation_plan(obs, ["tensio"])  # not selected -> fine
     with pytest.raises(ValueError, match="No observation selected"):
@@ -347,8 +347,8 @@ def test_prior_restored_even_if_run_fails():
 
 def test_unsupported_observation_fails_before_touching_the_simulation():
     sim, dict_obs, parm, _ = _problem()
-    dict_obs[3600.0]["EM1"] = {"data": {}}
-    with pytest.raises(NotImplementedError, match="EM1"):
+    dict_obs[3600.0]["scale1"] = {"data": {}}
+    with pytest.raises(NotImplementedError, match="scale1"):
         run_esmda_on_cathy(sim, dict_obs, ["Ks"], parm, ["all"], config=ESMDAConfig(n_iter=2))
     assert sim.prepare_called is False
 
@@ -1204,7 +1204,7 @@ def test_split_plan_bounds_and_ert_only():
                 split_plan(plan, bad)
     mixed = observation_plan({3600.0: {"ERT": _ert_entry([10.0, 20.0, 30.0])},
                               7200.0: {"tensio1": {"data": np.ones(2), "mesh_nodes": NODES}}}, ["all"])
-    with pytest.raises(NotImplementedError, match="ERT only"):
+    with pytest.raises(NotImplementedError, match="ERT and EM only"):
         split_plan(mixed, 1)
 
 

@@ -89,6 +89,10 @@ def read_observations(dict_obs, obs_2_add, data_type, data_err, show=False,
             Other entries, for example ``data_format`` or ``data_err_unit``.
         ``datetime``, ``obs_cov_type``, ``elecs``, ``units``
             Other information on the data.
+        ``EMforwardModel`` : str
+            EM: ``"FSlin"`` (default), ``"FSeq"`` or ``"CS"``, see ``mapper.em_forward``.
+        ``fwdEMnoise`` : float
+            EM: random noise of the predictions (%). Default 0.
 
     Returns
     -------
@@ -165,7 +169,8 @@ def read_observations(dict_obs, obs_2_add, data_type, data_err, show=False,
 
         if data_type == "EM":
             df, k = in_meas.read_EM(obs_2_add, data_format)
-            dict_obs_2add.update(coils=k.coils, k_emagpy=k)
+            dict_obs_2add.update(coils=k.coils, k_emagpy=k, fwdEMnoise=kwargs.get("fwdEMnoise", 0),
+                                 EMforwardModel=kwargs.get("EMforwardModel", "FSlin"))
             units = "$mS/m$"
         else:
             elecs = kwargs.get("elecs", [])

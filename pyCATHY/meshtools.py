@@ -632,12 +632,11 @@ def get_zone3d_layer_depths(zone_raster, dem_parameters):
 
     zone3d_top = []
     zone3d_bot = []
-    zone3d_raster = np.array([zone_raster] * dem_parameters["nstr"])
 
     for li in range(dem_parameters["nstr"]):
         top, bot = get_layer_depth(dem_parameters, li)
-        zone3d_top.append(zone3d_raster[li] * top)
-        zone3d_bot.append(zone3d_raster[li] * bot)
+        zone3d_top.append(np.full(np.shape(zone_raster), float(top)))
+        zone3d_bot.append(np.full(np.shape(zone_raster), float(bot)))
 
     return np.array(zone3d_top), np.array(zone3d_bot)
 
