@@ -6,7 +6,7 @@
 set -euo pipefail
 
 BASE="${PYCATHY_BASE:-$HOME/pycathy}"          # Lustre home: /lustre/home/<centro>/<usuario>/pycathy
-BRANCH="${PYCATHY_BRANCH:-refactor/no-gfortran-install}"
+BRANCH="${PYCATHY_BRANCH:-main}"
 mkdir -p "$BASE"
 
 if command -v conda >/dev/null 2>&1; then

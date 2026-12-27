@@ -69,6 +69,7 @@ import numpy as np
 import pandas as pd
 from rich.progress import track
 
+from pyCATHY import light as light_run
 from pyCATHY.cathy_utils import dictObs_2pd  # noqa: F401  (re-exported, see __all__)
 from pyCATHY.cathy_tools import CATHY, subprocess_run_multi
 from pyCATHY.DA.observations import select_sensors
@@ -2157,7 +2158,8 @@ class DA(CATHY):
                     logger.debug("%s", p.stdout)
                     logger.debug("%s", p.stderr)
 
-        pass
+        for ens_i in range(self.NENS):
+            light_run.remove_dropped_outputs(self._member_dir(ens_i), self.light, self.light_keep)
 
     def _check_before_analysis(
         self, ens_valid: Optional[Sequence[int]] = None, threshold_rejected: float = 10
@@ -3332,6 +3334,7 @@ class DA(CATHY):
             DA_cnb=self.count_DA_cycle,
             savefig=True,
             verbose=True,
+            light=self.light,
         )
         self.df_Archie = mapper._add_2_ensemble_Archie(self.df_Archie, df_Archie)
         for rep in mapper.pop_ert_reports():
@@ -3808,7 +3811,7 @@ class DA(CATHY):
                 )
             )
 
-            # copy input, output and vtk dir
+            # copy input, output and vtk dir (a light run leaves out what it does not write)
             for dir2copy in enumerate(["input", "output", "vtk"]):
                 shutil.copytree(
                     os.path.join(self.workdir, self.project_name, dir2copy[1]),
@@ -3818,6 +3821,7 @@ class DA(CATHY):
                         "DA_Ensemble/cathy_origin",
                         dir2copy[1],
                     ),
+                    ignore=self._light_copy_ignore(dir2copy[1]),
                 )
 
         try:
@@ -3847,6 +3851,7 @@ class DA(CATHY):
                 os.path.join(
                     self.workdir, self.project_name, "DA_Ensemble/cathy_origin/prepro"
                 ),
+                ignore=self._light_copy_ignore("prepro"),
             )
 
         except OSError as exc:  # FileNotFoundError, FileExistsError, shutil.Error
@@ -3864,6 +3869,19 @@ class DA(CATHY):
 
             if not os.path.exists(path_nudn_i):
                 shutil.copytree(path_origin, path_nudn_i)
+            self._apply_light_files(path_nudn_i)
+
+    def _light_copy_ignore(self, subfolder):
+        """``ignore`` of ``shutil.copytree`` for the member folders of a light run (else None)."""
+        if not self.light:
+            return None
+        if subfolder == "output":
+            return shutil.ignore_patterns(*light_run.dropped_outputs(True, self.light_keep))
+        if subfolder == "prepro":
+            return shutil.ignore_patterns("src")
+        if subfolder == "vtk" and self._drop_vtk:
+            return lambda _, names: [n for n in names if n != self.project_name + ".vtk"]
+        return None
 
     def set_Archie_parm(
         self,
