@@ -341,32 +341,22 @@ def invert_ERT_survey(ERT, show=False):
         ERT.showResults(index=1, sens=False)  # show the inverted model
 
 
-def Archie_ERT(ERT, rFluid, porosity, m, n):
-    """
-    Archie transformation
-    (only possible on inverted values)
+def Archie_ERT(ERT, rFluid, porosity, m, n, a=1.0):
+    """Add the saturation to an inverted ResIPy project, with Archie's law.
+
+    Adds the attribute ``saturation`` to the inverted meshes (see ``pyCATHY.petro.Archie_rho2sat``).
 
     Parameters
     ----------
-    ERT : TYPE
-        DESCRIPTION.
-
-    Returns
-    -------
-    None.
-
+    ERT : resipy.Project
+        Inverted project.
+    rFluid : float
+        Resistivity of the pore water (ohm.m).
+    porosity : float
+    m, n : float
+        Cementation and saturation exponents.
+    a : float, optional
+        Tortuosity factor. The default is 1.
     """
-
-    # (rho/rFluid/porosity^-m)^(-1/n)
-    rFluid = 1
-    porosity = 0.55
-    m = 1
-    n = 1
-
-    str_formula = f"(x['Resistivity']* {rFluid} * {porosity} **(-m))**(-1/ {n})"
-    # print(str_formula)
-
-    # only possible on inverted mesh (meshResults)
-    ERT.computeAttribute(str_formula, name="saturation")
-
-    pass
+    formula = f"(x['Resistivity'] / ({a} * {rFluid} * {porosity} ** (-{m}))) ** (-1 / {n})"
+    ERT.computeAttribute(formula, name="saturation")

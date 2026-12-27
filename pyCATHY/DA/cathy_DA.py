@@ -40,6 +40,7 @@ from pyCATHY.cathy_tools import CATHY, subprocess_run_multi
 from pyCATHY.DA.observations import select_sensors
 from pyCATHY.DA import mapper, localisation
 from pyCATHY.ERT import ERT_checks
+from pyCATHY.ERT.petro_Archie import check_archie_lengths
 from pyCATHY.importers import cathy_inputs as in_CT
 from pyCATHY.importers import cathy_outputs as out_CT
 from pyCATHY.plotters import cathy_plots as plt_CT
@@ -2418,6 +2419,10 @@ class DA(CATHY):
                 "pert_sigma_Archie": [0],
             }
 
+        elif any("ERT" in str(k) or "EM" in str(k) for obs in self.dict_obs.values() for k in obs):
+            # stop before the first ensemble run, not at the first ERT / EM prediction
+            check_archie_lengths(self.Archie_parms, self.NENS)
+
         # check if VGN parameters exists
         # ---------------------------------
         if self.VGN_parms is None:
@@ -2647,29 +2652,39 @@ class DA(CATHY):
     ):
         """
         Update a single Archie parameter for a given ensemble member.
+
+        A NaN value is not applied: the member keeps its previous value.
         """
         logger.debug("Update Archie parameters")
 
+        name = key_root[0]
+        if name != "porosity" and len(key_root) > 1 and int(key_root[1]) > 0:
+            # (a porosity per layer is applied through the soil file)
+            raise NotImplementedError(
+                f"{key}: an Archie parameter has one value per member, not one per layer or zone. "
+                f"Perturb {name} without pert_control_name."
+            )
         idArchie = Archie_p_names.index(key_root[0])
 
         if len(self.Archie_parms_mat_ens) == 0:
+            check_archie_lengths(self.Archie_parms, self.NENS)
             for p in Archie_p_names:
-                if len(self.Archie_parms[p]) != self.NENS:
-                    self.Archie_parms[p] = list(
-                        self.Archie_parms[p] * np.ones(self.NENS)
-                    )
+                values = np.ravel(self.Archie_parms[p])
+                if values.size not in (1, self.NENS):  # porosity only: replaced by the soil files
+                    values = np.mean(values)
+                self.Archie_parms[p] = list(values * np.ones(self.NENS))
             self.Archie_parms_mat_ens = np.zeros([len(Archie_p_names), self.NENS])
             self.Archie_parms_mat_ens[:] = np.nan
 
-        self.Archie_parms_mat_ens[idArchie, ens_nb] = dict_parm_pert[key][update_key][
-            ens_nb
-        ]
-
-        if np.isnan(self.Archie_parms_mat_ens[idArchie, :]).any() == False:
-            self.Archie_parms[key_root[0]] = list(
-                self.Archie_parms_mat_ens[idArchie, :]
+        value = dict_parm_pert[key][update_key][ens_nb]
+        self.Archie_parms_mat_ens[idArchie, ens_nb] = value
+        if np.isnan(value):
+            logger.warning(
+                "%s of member %d is NaN: the previous value (%.4g) is kept",
+                name, ens_nb + 1, self.Archie_parms[name][ens_nb],
             )
-            logger.debug(f"New Archie parm: {self.Archie_parms[key_root[0]]}ˇ")
+        else:
+            self.Archie_parms[name][ens_nb] = value
 
     def _update_atmbc_member(self, dict_parm_pert, ens_nb, key):
         """Update the atmbc of one ensemble member (only the first perturbed node updates the stacked parameters)."""
@@ -3879,7 +3894,9 @@ class DA(CATHY):
     ):
         """Set the parameters of Archie's law, used to predict the resistivity.
 
-        Each parameter is a list with one value per soil type.
+        Each parameter is a list with one value, or with one value per ensemble member. One value per
+        soil is not supported yet: a list is always read as one value per member. The porosity can
+        vary in 3D, since the one of the soil file of each member is used.
 
         Parameters
         ----------
