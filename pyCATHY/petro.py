@@ -245,17 +245,22 @@ def predict_unsat_soil_hydr_param(data=[[20, 20, 60]]):
     Parameters
     ----------
     data : list of list
-        Sand, silt and clay (%). The default is ``[[20, 20, 60]]``.
+        Sand, silt and clay (%), optionally followed by the bulk density (g/cm3) and the water
+        contents at 33 and 1500 kPa. The default is ``[[20, 20, 60]]``. Only the first soil is used.
 
     Returns
     -------
     dict
-        ``POROS``, ``VGNCELL`` (n), ``VGRMCCELL`` (residual water content), ``VGPSATCELL``,
-        ``PERMX``, ``PERMY``, ``PERMZ`` (m/s) and ``ELSTOR``.
+        ``POROS``, ``VGNCELL`` (n), ``VGRMCCELL`` (residual water content), ``VGPSATCELL``
+        (1/alpha, in m), ``PERMX``, ``PERMY``, ``PERMZ`` (m/s) and ``ELSTOR`` (1/m, a typical value).
+        These are the names and units of the ``soil`` file, see
+        :meth:`~pyCATHY.cathy_tools.CATHY.update_soil`.
 
-        .. warning::
-            ``VGPSATCELL`` is returned as alpha (1/m), while the ``soil`` file of CATHY expects
-            1/alpha (m).
+    Examples
+    --------
+    >>> soil = predict_unsat_soil_hydr_param([[40, 40, 20]])  # a loam
+    >>> round(soil["VGNCELL"], 2), round(soil["VGPSATCELL"], 2)
+    (1.42, 1.5)
 
     Notes
     -----
@@ -269,9 +274,13 @@ def predict_unsat_soil_hydr_param(data=[[20, 20, 60]]):
 
     from rosetta import rosetta, SoilData
 
-    # Prepare soil data
-    soildata = SoilData.from_array(data)
-    mean, stdev, codes = rosetta(3, soildata)  # Rosetta version 3
+    # alpha, n and Ksat are read as log10 below
+    if hasattr(SoilData, "from_array"):  # older rosetta-soil: always returns log10
+        mean, stdev, codes = rosetta(3, SoilData.from_array(data))
+    else:  # recent rosetta-soil: returns the values themselves by default
+        mean, stdev, codes = rosetta(3, SoilData.from_iter(data), estimate_type="log")
+    if codes[0] == -1:
+        raise ValueError(f"Rosetta cannot use this soil: {data[0]} (sand, silt and clay must sum to 100 %)")
 
     if mean.shape[0] > 1:
         logger.warning(f"Warning: Rosetta returned {mean.shape[0]} rows. Only the first sample will be used.")
@@ -288,9 +297,7 @@ def predict_unsat_soil_hydr_param(data=[[20, 20, 60]]):
     VGP_predict_CATHY = {}
     VGP_predict_CATHY["VGNCELL"] = n              # Van Genuchten n
     VGP_predict_CATHY["VGRMCCELL"] = theta_r         # residual water content
-    # VGP_predict_CATHY["VGPSATCELL"] = -1 / alpha / 100.0  # convert from cm to m
-    # VGP_predict_CATHY["VGPSATCELL"] = -1 / alpha / 100.0  # convert from cm to m
-    VGP_predict_CATHY["VGPSATCELL"] =  alpha*100.0  # convert from cm-1 to m-1
+    VGP_predict_CATHY["VGPSATCELL"] = 1 / (alpha * 100.0)  # CATHY uses psi/VGPSAT: 1/alpha, in m
     
     VGP_predict_CATHY["POROS"] = theta_s          # use theta_s as effective porosity
     # Convert Ksat from cm/day to m/s: 1 cm/day = 1e-2 m / 86400 s

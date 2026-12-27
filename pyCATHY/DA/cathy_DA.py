@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any, List, Optional, Sequence, Tuple, Union
 import contextlib
+import copy
 import glob
 
 import multiprocessing
@@ -1196,7 +1197,10 @@ class DA(CATHY):
         if self.backupfort777:
             self.backup_fort777()
         self.backup_results_DA(meta_DA)
-        self.backup_simu()
+        try:
+            self.backup_simu()
+        except Exception as error:  # the results are saved above: do not lose the end of the run
+            logger.warning(f"the DA object was not saved ({type(error).__name__}: {error})")
         self._save_ert_check_reports()
         if self.config.save_results:
             self._save_results_to_disk()
@@ -1380,6 +1384,16 @@ class DA(CATHY):
     def df_DA(self, value) -> None:
         self._df_DA_legacy = value
         self._state_store = None
+
+    def backup_simu(self) -> str:
+        """Save the object in ``<project>/<project>.pkl``, without the states of the ensemble.
+
+        The states can be very large, and ``backup_results_DA`` and the state files already hold them:
+        read them with :meth:`~pyCATHY.cathy_tools.CATHY.load_backup`.
+        """
+        light_copy = copy.copy(self)
+        light_copy.df_DA = pd.DataFrame()  # also drops the state store of the copy
+        return CATHY.backup_simu(light_copy)
 
     def _compact_states_on(self) -> bool:
         cfg = getattr(self, "config", None)

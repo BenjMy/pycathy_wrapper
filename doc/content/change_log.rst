@@ -21,6 +21,14 @@ Changes that affect the results:
 
 * Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see `#PR48 <https://github.com/BenjMy/pycathy_wrapper/pull/48>`__)
 * Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
+* ``petro.predict_unsat_soil_hydr_param`` (Rosetta) now returns ``VGPSATCELL`` as 1/alpha (m), as CATHY expects. It returned alpha (1/m) before: runs that used this value need repeating
+* ``read_wtdepth`` names its column ``water table elevation (m)``: CATHY writes the elevation of the water table in the file ``wtdepth``, not its depth. The values do not change
+
+Bugs corrected:
+
+* ``petro.predict_unsat_soil_hydr_param`` works with the recent versions of ``rosetta-soil``
+* ``read_outputs("wtdepth")`` returns the table, so ``show("wtdepth")`` works, also with several output nodes
+* ``backup_simu`` saves the simulation object, which can be loaded again with ``pickle``. It saved an empty reference before
 
 Enhancements made:
 
@@ -36,6 +44,7 @@ Enhancements made:
 Documentation:
 
 * Two examples of domain and covariance localisation in data assimilation
+* New example: soil parameters from the texture with Rosetta, compared with Carsel and Parrish (1988)
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
