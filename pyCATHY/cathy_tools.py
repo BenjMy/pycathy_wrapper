@@ -3302,7 +3302,8 @@ class CATHY:
                     FutureWarning, stacklevel=2,
                 )
             soil = SoilModel.from_zone3d(self, self.zone3d, SPP_map)
-        self.soil_model = soil
+        if soil is not None or "filename" not in kwargs:  # the file of an ensemble member keeps it
+            self.soil_model = soil
         if soil is not None:
             self._soil_model_zone, SPP_map = soil.to_cathy()
             self.update_zone(self._soil_model_zone)

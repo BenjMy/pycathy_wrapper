@@ -39,7 +39,7 @@ def check_distribution(parm2check):
     #     Saturation exponent. The default is [2.0].
 
 
-LAYER_LIKE = ("layers", "material", "zone_material")  # controls sampled as one value per list entry
+LAYER_LIKE = ("layers", "material", "zone_material", "unit")  # controls sampled as one value per list entry
 
 
 def _require_nlayers(type_parm, nlayers):
@@ -1147,6 +1147,13 @@ def perturbate(simu_DA, scenario, NENS,
             entry["layer_groups"] = [[[int(i) for i in z] if isinstance(z, (list, tuple)) else int(z), [int(l) for l in ls]]
                                      for z, ls in zgroups]
             entry["nlayers"] = len(zgroups)  # one sampled value per (zone, material)
+        elif entry.get("pert_control_name") == "unit":
+            units = scenario.get("unit_layers")
+            if units is None:
+                raise ValueError("pert_control_name 'unit' needs the scenario key 'unit_layers': "
+                                 "use SoilModel.unit_layers()")
+            entry["layer_groups"] = [[[int(z), [int(l) for l in ls]] for z, ls in rows] for rows in units.values()]
+            entry["nlayers"] = len(units)  # one sampled value per unit
     _apply_scenario_bounds(list_pert, scenario)
     _apply_scenario_sampling(list_pert, scenario)
     _apply_lognormal_center(list_pert, scenario)

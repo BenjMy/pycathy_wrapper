@@ -580,7 +580,10 @@ class DA(CATHY):
         mode = getattr(self, "param_bounds_mode", "clip")
         mat = []
         for key, val in (self.dict_parm_pert or {}).items():
-            if isinstance(val, dict) and val.get("pert_control_name") in ("material", "zone_material"):
+            if isinstance(val, dict) and val.get("pert_control_name") == "unit":
+                rows = val["layer_groups"][int(re.search(r"(\d+)$", key).group(1))]
+                mat.append(f"{key} -> soil unit, {sum(len(layers) for _, layers in rows)} (zone, layer) rows")
+            elif isinstance(val, dict) and val.get("pert_control_name") in ("material", "zone_material"):
                 idx = int(re.search(r"(\d+)$", key).group(1))
                 mat.append(f"{key} -> " + (f"zone {val['layer_groups'][idx][0]}, layers {val['layer_groups'][idx][1]}"
                                            if val["pert_control_name"] == "zone_material"

@@ -46,7 +46,7 @@ SUPPORTED_CONTROLS = {
     "porosity": (None, "layers", "zone"),
 }
 LIST_KEYS = ("per_type", "per_name", "per_nom", "per_mean", "per_sigma", "sampling_type", "transf_type")
-CONTROLS = (None, "None", "layers", "zone", "root_map", "material", "zone_material")
+CONTROLS = (None, "None", "layers", "zone", "root_map", "material", "zone_material", "unit")
 MATERIAL_PARAMETERS = ("SATCELL_VG", "n_VG", "thetar_VG", "Ks")  # the ones with a per-material write
 IC_MATERIAL = ("ic",)  # initial pressure head: one value per group of layers (DA._update_ic_member)
 SAMPLING = ("normal", "lognormal", "uniform")
@@ -197,6 +197,23 @@ def validate_scenario(
                         errors.append(f"zone_material_layers: {n_free} (zone, layer) soil rows belong to no group, "
                                       "so their value is undefined: add them to a group (a group may span zones: "
                                       "[[1, 2], [layers]])")
+        if control == "unit":
+            units = scenario.get("unit_layers")
+            if name not in MATERIAL_PARAMETERS:
+                errors.append(f"{name}: pert_control_name 'unit' is only supported for {MATERIAL_PARAMETERS}")
+            if not isinstance(units, dict):
+                errors.append(f"{name}: 'unit' needs the scenario key 'unit_layers': use SoilModel.unit_layers()")
+            else:
+                rows = [(int(z), int(l)) for groups in units.values() for z, ls in groups for l in ls]
+                if listed and len(units) != len(nom):
+                    errors.append(f"{name}: {len(nom)} entries but the soil has {len(units)} units {list(units)}")
+                if len(rows) != len(set(rows)):
+                    errors.append("unit_layers: a (zone, layer) belongs to several units")
+                if nlayers is not None and n_zone_classes is not None:
+                    table = {(z, l) for z in range(1, n_zone_classes + 1) for l in range(nlayers)}
+                    if set(rows) != table:
+                        errors.append(f"unit_layers does not match the {n_zone_classes} zones and {nlayers} layers of "
+                                      "the project: write the soil with update_soil(soil=...) first")
         feddes = name in FEDDES_LIST + FEDDES_SCALAR
 
         if feddes:
@@ -230,13 +247,13 @@ def validate_scenario(
             elif control is not None and not listed:
                 errors.append(
                     f"{name}: pert_control_name '{control}' needs one entry per "
-                    f"{'layer' if control == 'layers' else 'zone' if control == 'zone' else 'material' if control in ('material', 'zone_material') else 'class'} "
+                    f"{'layer' if control == 'layers' else 'zone' if control == 'zone' else 'material' if control in ('material', 'zone_material') else 'unit' if control == 'unit' else 'class'} "
                     "(a list) in per_nom, per_mean and per_sigma"
                 )
             elif control is None and listed:
                 errors.append(
                     f"{name}: per_nom is a list but pert_control_name is not set: a list needs "
-                    "'layers', 'material', 'zone_material', 'zone' or 'root_map' (otherwise it fails inside numpy)"
+                    "'layers', 'material', 'zone_material', 'unit', 'zone' or 'root_map' (otherwise it fails inside numpy)"
                 )
         if listed and not feddes:
             expected = {"layers": nlayers, "zone": n_zone_classes, "root_map": n_veg_classes}.get(control)
