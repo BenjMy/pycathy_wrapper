@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -501,7 +501,6 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
@@ -653,8 +652,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">_EnsembleUpdate</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""What `apply_ensemble_updates` shares between its keys and members.</span>
 
-<span class="sd">    The lists are the ensembles of heterogeneous soil parameters (one entry per</span>
-<span class="sd">    member), built on first use and then filled member after member.</span>
+<span class="sd">    ``soil`` is the ensemble of soil tables (one entry per member), built on first</span>
+<span class="sd">    use and then filled member after member.</span>
 <span class="sd">    """</span>
 
     <span class="n">cycle_nb</span><span class="p">:</span> <span class="nb">int</span>
@@ -664,7 +663,6 @@
     <span class="c1">#: soil table of every member, shared by all soil parameters (Ks, porosity, VG) and</span>
     <span class="c1">#: written once per member at the end of the update (`_write_soil_tables`)</span>
     <span class="n">soil</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-    <span class="n">feddes</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
 
 
 <span class="c1"># Errors expected when a CATHY output file is missing, empty or malformed</span>
@@ -3075,12 +3073,18 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_write_member_soil</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pert_control_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">shellprint_update</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Write the soil file of the member (current directory); for layers, also map the porosity."""</span>
+<span class="w">        </span><span class="sd">"""Write the soil file of the member (current directory); for layers, also map the porosity.</span>
+
+<span class="sd">        The Feddes table is the one of the member's own file: ``self.soil_FP`` is shared by the</span>
+<span class="sd">        ensemble and holds the table of the last file written.</span>
+<span class="sd">        """</span>
+        <span class="n">soil_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s2">"input/soil"</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">df_FP</span> <span class="o">=</span> <span class="n">in_CT</span><span class="o">.</span><span class="n">read_soil</span><span class="p">(</span><span class="n">soil_file</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cathyH</span><span class="p">[</span><span class="s2">"MAXVEG"</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update_soil</span><span class="p">(</span>
             <span class="n">SPP_map</span><span class="o">=</span><span class="n">df</span><span class="p">,</span>
-            <span class="n">FP_map</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">soil_FP</span><span class="p">[</span><span class="s2">"FP_map"</span><span class="p">],</span>
+            <span class="n">FP_map</span><span class="o">=</span><span class="n">df_FP</span><span class="p">,</span>
             <span class="n">verbose</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">,</span>
-            <span class="n">filename</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s2">"input/soil"</span><span class="p">),</span>
+            <span class="n">filename</span><span class="o">=</span><span class="n">soil_file</span><span class="p">,</span>
             <span class="n">shellprint_update</span><span class="o">=</span><span class="n">shellprint_update</span><span class="p">,</span>
             <span class="n">backup</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
@@ -3402,7 +3406,9 @@
         <span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">_EnsembleUpdate</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">key_root</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">ens_nb</span><span class="p">:</span> <span class="nb">int</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Set one Feddes parameter of one member and rewrite its `input/soil`."""</span>
-        <span class="n">df_SPP</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">in_CT</span><span class="o">.</span><span class="n">read_soil</span><span class="p">(</span>
+        <span class="c1"># both tables come from the member's own file, so the Feddes parameters that this key</span>
+        <span class="c1"># does not set keep the value of the member (`self.soil_FP` is shared by the ensemble)</span>
+        <span class="n">df_SPP</span><span class="p">,</span> <span class="n">df_FP</span> <span class="o">=</span> <span class="n">in_CT</span><span class="o">.</span><span class="n">read_soil</span><span class="p">(</span>
             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span><span class="p">,</span>
@@ -3413,18 +3419,11 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">cathyH</span><span class="p">[</span><span class="s2">"MAXVEG"</span><span class="p">],</span>
         <span class="p">)</span>
 
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">feddes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># one Feddes table per member, built on first use</span>
-            <span class="n">ctx</span><span class="o">.</span><span class="n">feddes</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">feddes</span><span class="p">)</span> <span class="k">for</span> <span class="n">feddes</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">soil_FP</span><span class="p">[</span><span class="s2">"FP_map"</span><span class="p">]]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span>
-            <span class="p">]</span>
-
         <span class="n">new_Feddes_parm</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dict_parm_pert</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="n">ctx</span><span class="o">.</span><span class="n">update_key</span><span class="p">]</span>
-        <span class="n">_set_feddes_value</span><span class="p">(</span>
-            <span class="n">ctx</span><span class="o">.</span><span class="n">feddes</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">],</span> <span class="n">key_root</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">key_root</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">new_Feddes_parm</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">]</span>
-        <span class="p">)</span>
+        <span class="n">_set_feddes_value</span><span class="p">(</span><span class="n">df_FP</span><span class="p">,</span> <span class="n">key_root</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">key_root</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">new_Feddes_parm</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">])</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">update_soil</span><span class="p">(</span>
-            <span class="n">FP_map</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">feddes</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">],</span>
+            <span class="n">FP_map</span><span class="o">=</span><span class="n">df_FP</span><span class="p">,</span>
             <span class="n">SPP_map</span><span class="o">=</span><span class="n">df_SPP</span><span class="p">,</span>
             <span class="n">zone3d</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">zone3d</span><span class="p">,</span>
             <span class="n">verbose</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">,</span>
@@ -4495,7 +4494,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 23, 2026.
+  Last updated on Dec 27, 2026.
   <br/>
 </p>
   </div>

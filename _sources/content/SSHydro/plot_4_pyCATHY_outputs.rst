@@ -98,13 +98,13 @@ if you add True to verbose, the processor log will be printed in the window shel
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [0s]
     ✅ Executable reused from build cache
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7f9bbb2dadd0>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fb221182050>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [21s]
+    🛠  Recompile src files [28s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -871,7 +871,7 @@ if you add True to verbose, the processor log will be printed in the window shel
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.827 seconds)
+   **Total running time of the script:** (0 minutes 29.111 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4_pyCATHY_outputs.py:

@@ -146,10 +146,10 @@ if you add True to verbose, the processor log will be printed in the window shel
     🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7f9bbb2d9a20>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fb2101b08b0>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [20s]
+    🛠  Recompile src files [29s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -367,7 +367,7 @@ simu.show_input(prop="root_map")
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.401 seconds)
+   **Total running time of the script:** (0 minutes 29.651 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_waterTable_from_weill.py:

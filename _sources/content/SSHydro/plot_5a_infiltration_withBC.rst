@@ -642,7 +642,7 @@ This mesh is automatically created when updating with update_nansfneubc()
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f9bcb9e2a90>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7fb221391250>
 
 
 
@@ -5606,7 +5606,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f9bb955b550>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7fb220bcdd10>
 
 
 
@@ -5627,7 +5627,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [13s]
+    🛠  Recompile src files [16s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -10496,7 +10496,7 @@ node-layer, so the bottom layer is the last ``nnod`` nodes of the mesh.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 24.216 seconds)
+   **Total running time of the script:** (0 minutes 30.555 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_5a_infiltration_withBC.py:
