@@ -258,7 +258,7 @@ Baseline note: 10 tests fail and 15 modules error at collection on the untouched
   `apply_ensemble_updates(cycle_nb=0)`; the prior is restored afterwards and the posterior stored as `update_nb1`.
 - `_check_before_analysis` (mass-balance check) uses `self.parm[...TIMPRT...][-1]` as the expected end time: verify it
   reflects the window set by `update_parm`.
-- Not supported yet (raise `NotImplementedError`): EM / ET observations, `update_initial_conditions`,
+- Not supported yet (raise `NotImplementedError`): EM observations, `update_initial_conditions`,
   `cleanup_between_iterations`.
 
 ---
