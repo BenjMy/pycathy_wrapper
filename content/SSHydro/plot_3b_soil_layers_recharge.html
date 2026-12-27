@@ -1,0 +1,1322 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Soil layering changes the recharge &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.2.0&lt;/span&gt;</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=7f7c277e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://unpkg.com/@jupyter-widgets/html-manager@^0.20.1/dist/embed-amd.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/SSHydro/plot_3b_soil_layers_recharge';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Spatially heterogeneous atmbc (Weil et al)" href="plot_3c_spatial_atmbc_from_weill.html" />
+    <link rel="prev" title="Create soil zones control" href="plot_3a_create_soil_withzones.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">pyCATHY <span class="project-release">0.2.0</span></p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">Citing pyCATHY</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gettingstarted.html">Getting Started</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Gallery of examples</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Surface subsurface hydrological model</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_1_pyCATHY_weilletal.html">Weill et al example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_2_pyCATHY_inputs.html">Input plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Soil layering changes the recharge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../DA/index.html">Data Assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1_DA_NoUni_ic.html">DA with Random Initial Conditions on Soil Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_7_EM_roots_grass_trees.html">Root depth of grass and trees from EM surveys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../DA_guides/index.html">Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../DA_guides/perturbation.html">Perturbing and updating parameters by layer, zone and vegetation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA_guides/localisation.html">Localisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA_guides/esmda.html">ES-MDA (smoother)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA_guides/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">From the literature</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../FromLiterature/LaCecilia2023_myst/LaCecilia2023_myst.html">D. La Cecilia and M. Camporese (2022)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FromLiterature/Zanetti_WRR_2024_myst/Zanetti_WRR_2024_myst.html">Zanetti, F., Botter, G., &amp; Camporese, M. (2024)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/cathy.html">Build and run a model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html">CATHY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.clean_project.html">CATHY.clean_project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.save_console_log.html">CATHY.save_console_log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_prepo_inputs.html">CATHY.update_prepo_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_dem.html">CATHY.update_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_dem_parameters.html">CATHY.update_dem_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_lakes_map.html">CATHY.update_lakes_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.create_mesh_vtk.html">CATHY.create_mesh_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_soil.html">CATHY.update_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_zone.html">CATHY.update_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_veg_map.html">CATHY.update_veg_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.set_SOIL_defaults.html">CATHY.set_SOIL_defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.init_soil_SPP_map_df.html">CATHY.init_soil_SPP_map_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.init_soil_FP_map_df.html">CATHY.init_soil_FP_map_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_atmbc.html">CATHY.update_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.set_atmbc_components.html">CATHY.set_atmbc_components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_ic.html">CATHY.update_ic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_nansfdirbc.html">CATHY.update_nansfdirbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_nansfneubc.html">CATHY.update_nansfneubc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_sfbc.html">CATHY.update_sfbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.create_mesh_bounds_df.html">CATHY.create_mesh_bounds_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.get_outlet_side.html">CATHY.get_outlet_side</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.get_outlet_node.html">CATHY.get_outlet_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.check_neumann_flux_vs_ks.html">CATHY.check_neumann_flux_vs_ks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_parm.html">CATHY.update_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_cathyH.html">CATHY.update_cathyH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.run_preprocessor.html">CATHY.run_preprocessor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.run_processor.html">CATHY.run_processor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.recompileSrc.html">CATHY.recompileSrc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.read_inputs.html">CATHY.read_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.read_outputs.html">CATHY.read_outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.show.html">CATHY.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.show_input.html">CATHY.show_input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.show_bc.html">CATHY.show_bc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.find_nearest_node.html">CATHY.find_nearest_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.map_soil_root_to_mesh.html">CATHY.map_soil_root_to_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.map_prop2mesh.html">CATHY.map_prop2mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/files.html">Read input and output files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_atmbc.html">read_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_dem.html">read_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_dem_parameters.html">read_dem_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_parm.html">read_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_raster.html">read_raster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_root_map.html">read_root_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_soil.html">read_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_zone.html">read_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_grid3d.html">read_grid3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_xyz.html">read_xyz</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_psi.html">read_psi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_sw.html">read_sw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_vp.html">read_vp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_wtdepth.html">read_wtdepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_recharge.html">read_recharge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_fort777.html">read_fort777</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_hgraph.html">read_hgraph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_hgsfdet.html">read_hgsfdet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_hgatmsf.html">read_hgatmsf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_cumflowvol.html">read_cumflowvol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_cq.html">read_cq</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_netris.html">read_netris</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_dtcoupling.html">read_dtcoupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.read_mbeconv.html">read_mbeconv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.create_ensemble_ET_xr.html">create_ensemble_ET_xr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.cathy_outputs.print_stats_ensemble_ET.html">print_stats_ensemble_ET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.sensors_measures.read_EM.html">read_EM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.sensors_measures.read_ERT.html">read_ERT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.sensors_measures.read_discharge.html">read_discharge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.sensors_measures.read_tensiometers.html">read_tensiometers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.importers.sensors_measures.read_TDR_prob.html">read_TDR_prob</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.get_zone3d_layer_depths.html">get_zone3d_layer_depths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.zone3d.html">zone3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.map_param_to_layers.html">map_param_to_layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.add_markers_zone3d_2_mesh.html">add_markers_zone3d_2_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.build_mesh_dataset.html">build_mesh_dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.map_grid_to_mesh.html">map_grid_to_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.plot_mapping_quality.html">plot_mapping_quality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.map_cells_to_nodes.html">map_cells_to_nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.assert_mask_consistency.html">assert_mask_consistency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.xarraytoDEM_pad.html">xarraytoDEM_pad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.find_nearest_node.html">find_nearest_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.trace_mesh.html">trace_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.trace_mesh_pg.html">trace_mesh_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.add_attribute_2mesh.html">add_attribute_2mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.CATHY_2_pg.html">CATHY_2_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.CATHY_2_Resipy.html">CATHY_2_Resipy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.set_mesh_property.html">set_mesh_property</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.property_summary.html">property_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.add_soil_properties.html">add_soil_properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.add_root_properties.html">add_root_properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.feddes_root_profile.html">feddes_root_profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.node_geometry.html">node_geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.surface_to_nodes.html">surface_to_nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.interpolate_to_points.html">interpolate_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.mesh_to_xarray.html">mesh_to_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.mesh_properties.xarray_to_mesh.html">xarray_to_mesh</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/plotting.html">Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_vtk.html">show_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_vtk_TL.html">show_vtk_TL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_hgraph.html">show_hgraph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_hgsfdet.html">show_hgsfdet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_COCumflowvol.html">show_COCumflowvol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_dtcoupling.html">show_dtcoupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_wtdepth.html">show_wtdepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.plot_WTD.html">plot_WTD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_spatialET.html">show_spatialET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_atmbc.html">show_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_atmbc_3d.html">show_atmbc_3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_soil.html">show_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_zone.html">show_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_indice_veg.html">show_indice_veg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_raster.html">show_raster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_dem.html">show_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.dem_plot_2d_top.html">dem_plot_2d_top</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.get_dem_coords.html">get_dem_coords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.plot_mesh_bounds.html">plot_mesh_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.plot_VGP.html">plot_VGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_time_dynamic.html">DA_plot_time_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathyDA_plots.plot_state_timeseries.html">plot_state_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_parm_evolution.html">DA_plot_parm_evolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_parm_dynamic_scatter.html">DA_plot_parm_dynamic_scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_ET_dynamic.html">DA_plot_ET_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_ET_performance.html">DA_plot_ET_performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathyDA_plots.plot_stats_ensemble_ET.html">plot_stats_ensemble_ET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_DA_process_ens.html">show_DA_process_ens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.plot_hist_perturbated_parm.html">plot_hist_perturbated_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.DA_plot_parm_dynamic.html">DA_plot_parm_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.DA_plot_Archie.html">DA_plot_Archie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.DA_RMS.html">DA_RMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.calculate_rmse_nrmse.html">calculate_rmse_nrmse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.esmda_plots.plot_misfit.html">plot_misfit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.esmda_plots.plot_parameter_evolution.html">plot_parameter_evolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.plotters.esmda_plots.plot_esmda_diagnostics.html">plot_esmda_diagnostics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/data_assimilation.html">Data assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html">DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.run_DA_sequential.html">DA.run_DA_sequential</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.run_DA_esmda.html">DA.run_DA_esmda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.run_DA_smooth.html">DA.run_DA_smooth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.prepare_DA.html">DA.prepare_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates.html">DA.apply_ensemble_updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.describe_perturbation.html">DA.describe_perturbation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.set_Archie_parm.html">DA.set_Archie_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.states_dataset.html">DA.states_dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.run_summary.html">DA.run_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.write_run_summary.html">DA.write_run_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.rejection_summary.html">DA.rejection_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.state_store.load_states.html">load_states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.state_store.StateStore.html">StateStore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.run_status.inspect_run.html">inspect_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.run_status.inspect_runs.html">inspect_runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.analysis.DAConfig.html">DAConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.analysis.AnalysisConfig.html">AnalysisConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.analysis.AnalysisResult.html">AnalysisResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.analysis.run_analysis.html">run_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.analysis.config_advisories.html">config_advisories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.create_scenario_file.html">create_scenario_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.create_scenario_file_single_control.html">create_scenario_file_single_control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.read_scenario_file.html">read_scenario_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.scenario_dict_to_df_list.html">scenario_dict_to_df_list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.scenario_dict_to_multiindex_df.html">scenario_dict_to_multiindex_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.scenario.validate_scenario.html">validate_scenario</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.scenario.check_update_parameters.html">check_update_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.scenario.describe_ensemble.html">describe_ensemble</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate.html">perturbate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate_parm.html">perturbate_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate_dist.html">perturbate_dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.sampling_dist.html">sampling_dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.sampling_dist_trunc.html">sampling_dist_trunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.sample_prior.html">sample_prior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.set_lognormal_center.html">set_lognormal_center</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.using_lognormal_center.html">using_lognormal_center</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.set_vgp_correlation.html">set_vgp_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.Archie_pert_rules.html">Archie_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.VG_pert_rules.html">VG_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.atmbc_pert_rules.html">atmbc_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.atmbc_components_pert_rules.html">atmbc_components_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.Evensen2003.html">Evensen2003</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.Johnson1970_transform.html">Johnson1970_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.perturbate.inverse_Johnson1970_transform.html">inverse_Johnson1970_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.vgp_correlation.apply_vgp_correlation.html">apply_vgp_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.vgp_correlation.apply_botto_vgp.html">apply_botto_vgp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.vgp_correlation.botto_covariance.html">botto_covariance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.vgp_correlation.carsel_parrish_bounds.html">carsel_parrish_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.vgp_correlation.check_correlation.html">check_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.observations.read_observations.html">read_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.observations.prepare_observations.html">prepare_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.observations.make_data_cov.html">make_data_cov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.observations.obs_error_variance.html">obs_error_variance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.observations.select_sensors.html">select_sensors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.dictObs_2pd.html">dictObs_2pd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.resynchronise_times.html">resynchronise_times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.time_alignment.check_time_alignment.html">check_time_alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.mapper.tensio_mapper.html">tensio_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.mapper.swc_mapper.html">swc_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.mapper.ET_mapper.html">ET_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.mapper.build_forward_profiles.html">build_forward_profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.enkf.enkf_analysis.html">enkf_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.enkf.enkf_analysis_localized_with_inflation.html">enkf_analysis_localized_with_inflation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.enkf.enkf_dual_analysis.html">enkf_dual_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.enkf.enkf_analysis_inflation.html">enkf_analysis_inflation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.enkf.enkf_analysis_inflation_multiparm.html">enkf_analysis_inflation_multiparm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.enkf.analyze_covariances.html">analyze_covariances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.localisation.build_localization_matrix.html">build_localization_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.localisation.gaspari_cohn.html">gaspari_cohn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.localisation.create_mask_localisation.html">create_mask_localisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.localisation.mesh_nodes_local_valid.html">mesh_nodes_local_valid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.localisation.build_localization_EM_matrix.html">build_localization_EM_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.pf.particle_filter_analysis.html">particle_filter_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.pf.particle_filter_simple.html">particle_filter_simple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.pf.systematic_resample.html">systematic_resample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.pf.weighted_enkf_update.html">weighted_enkf_update</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.pf.diagnose_particle_filter_issues.html">diagnose_particle_filter_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.esmda.ESMDAConfig.html">ESMDAConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.esmda.ESMDAResult.html">ESMDAResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.esmda.run_esmda.html">run_esmda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.esmda.esmda_update.html">esmda_update</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.esmda.compute_alphas.html">compute_alphas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.DA.esmda.weighted_misfit.html">weighted_misfit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/ert_petro.html">ERT and petrophysics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.PH2SW_VG_model.html">PH2SW_VG_model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.PH2SW_BC_model.html">PH2SW_BC_model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.fit_VGP.html">fit_VGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.predict_unsat_soil_hydr_param.html">predict_unsat_soil_hydr_param</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Archie_resistivity.html">Archie_resistivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Archie_rho2sat.html">Archie_rho2sat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Archie_sat2rho.html">Archie_sat2rho</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.fit_Archie.html">fit_Archie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.fit_Archie_TsoetAl.html">fit_Archie_TsoetAl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Carsel_Parrish_1988.html">Carsel_Parrish_1988</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Leij_etal_1996.html">Leij_etal_1996</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Twarakavi_etal_2009.html">Twarakavi_etal_2009</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.invert_ERT_survey.html">invert_ERT_survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.Archie_ERT.html">Archie_ERT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.alignment.check_ert_cathy_alignment.html">check_ert_cathy_alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.alignment.suggest_frame.html">suggest_frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.alignment.transform_points.html">transform_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.alignment.transform_tldat_electrodes.html">transform_tldat_electrodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.alignment.check_k_sign.html">check_k_sign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.ERTCheckConfig.html">ERTCheckConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.ERTCheckReport.html">ERTCheckReport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_observations.html">check_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_scheme.html">check_scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_geometric_factor.html">check_geometric_factor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_rhoa.html">check_rhoa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_forward_data.html">check_forward_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_forward_vs_obs.html">check_forward_vs_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_archie_inputs.html">check_archie_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_ensemble_predictions.html">check_ensemble_predictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.check_innovation.html">check_innovation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.quadrupole_quality_mask.html">quadrupole_quality_mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.ERT_checks.save_reports.html">save_reports</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/sensitivity.html">Sensitivity analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.sensitivity.err_weighted_rmse.html">err_weighted_rmse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.subprocess_run_multi.html">subprocess_run_multi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.MPa2m.html">MPa2m</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.kPa2m.html">kPa2m</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.m2kPa.html">m2kPa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.kPa2cm.html">kPa2cm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.convert_time_units.html">convert_time_units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.label_units.html">label_units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.transform2_time_delta.html">transform2_time_delta</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.change_x2date.html">change_x2date</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.df_to_xarray_2d.html">df_to_xarray_2d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.clip_ET_withLandCover.html">clip_ET_withLandCover</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_utils.backup_simulog_DA.html">backup_simulog_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.light.parse_light_keep.html">parse_light_keep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.light.dropped_outputs.html">dropped_outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.fortran_build.find_fortran_compiler.html">find_fortran_compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.fortran_build.user_cache_dir.html">user_cache_dir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.fortran_build.build_cathy.html">build_cathy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.fortran_build.build_preprocessor.html">build_preprocessor</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cathy_list_citation.html">Who uses CATHY ?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting help and contributed</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../contribute.html">Contribute and support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/edit/main/doc/content/SSHydro/plot_3b_soil_layers_recharge.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/issues/new?title=Issue%20on%20page%20%2Fcontent/SSHydro/plot_3b_soil_layers_recharge.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/SSHydro/plot_3b_soil_layers_recharge.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Soil layering changes the recharge</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-of-the-two-soils">Properties of the two soils</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-soils">Four soils</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-cathy-run-per-soil">One CATHY run per soil</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#water-gained-at-each-depth">Water gained at each depth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks">Checks</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-content-sshydro-plot-3b-soil-layers-recharge-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="soil-layering-changes-the-recharge">
+<span id="sphx-glr-content-sshydro-plot-3b-soil-layers-recharge-py"></span><h1>Soil layering changes the recharge<a class="headerlink" href="#soil-layering-changes-the-recharge" title="Link to this heading">#</a></h1>
+<p>A clay layer can stop the rain before it reaches the water table. A clay layer with a gap, or a
+clay lens, sends it elsewhere. This example builds four soils with
+<a class="reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SoilModel</span></code></a> and gives them the same rain:</p>
+<ul class="simple">
+<li><p><strong>uniform</strong>: sand only;</p></li>
+<li><p><strong>clay layer</strong>: clay between 0.8 and 1.6 m, over the whole hillslope;</p></li>
+<li><p><strong>clay with a gap</strong>: the same layer, open over a 2 m wide strip;</p></li>
+<li><p><strong>clay lens</strong>: a lens that gets thinner towards its edges.</p></li>
+</ul>
+<p>The uniform soil is the reference. The comparison uses the recharge: the water gained below 1.7 m,
+under the clay.</p>
+<p>The hillslope is the one of Weill et al. (2011), <a class="reference external" href="https://doi.org/10.1016/j.advwatres.2010.10.001">https://doi.org/10.1016/j.advwatres.2010.10.001</a>.</p>
+<p><em>Estimated time to run the example: 2 min</em></p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_tools</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_inputs</span> <span class="k">as</span> <span class="n">in_CT</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">soil3d</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">SoilModel</span></a><span class="w">
+</span></pre></div></div>
+<section id="properties-of-the-two-soils">
+<h2>Properties of the two soils<a class="headerlink" href="#properties-of-the-two-soils" title="Link to this heading">#</a></h2>
+<p>Each soil unit has a name, and its properties are matched by name. <code class="docutils literal notranslate"><span class="pre">Ks</span></code> sets the conductivity in
+the three directions (m/s). The clay is 10 000 times less permeable than the sand. Both have the
+same porosity, so that only the layering changes the storage capacity.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">properties</span></a> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">sand</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">Ks</span><span class="o">=</span><span class="mf">2e-5</span><span class="p">,</span> <span class="n">ELSTOR</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">POROS</span><span class="o">=</span><span class="mf">0.41</span><span class="p">,</span> <span class="n">VGNCELL</span><span class="o">=</span><span class="mf">1.9</span><span class="p">,</span> <span class="n">VGRMCCELL</span><span class="o">=</span><span class="mf">0.065</span><span class="p">,</span> <span class="n">VGPSATCELL</span><span class="o">=</span><span class="mf">0.133</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">clay</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">Ks</span><span class="o">=</span><span class="mf">2e-9</span><span class="p">,</span> <span class="n">ELSTOR</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">POROS</span><span class="o">=</span><span class="mf">0.41</span><span class="p">,</span> <span class="n">VGNCELL</span><span class="o">=</span><span class="mf">1.23</span><span class="p">,</span> <span class="n">VGRMCCELL</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span> <span class="n">VGPSATCELL</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="four-soils">
+<h2>Four soils<a class="headerlink" href="#four-soils" title="Link to this heading">#</a></h2>
+<p>The soil starts as sand everywhere, and the clay is added on top of it. Depths are in metres below
+the surface. They are numbers for a flat layer, or 2D maps when the depth varies. For a body of any
+shape, see <a class="reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.add_body" title="pyCATHY.soil3d.SoilModel.add_body"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_body</span></code></a>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">build_soil</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">SoilModel</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">sand</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">x</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.tile.html#numpy.tile" title="numpy.tile"><span class="n">np</span><span class="o">.</span><span class="n">tile</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">soil</span><span class="o">.</span><span class="n">x</span></a><span class="p">,</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">soil</span><span class="o">.</span><span class="n">y</span></a><span class="p">)</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span>  <span class="c1"># one value per cell of the DEM</span><span class="w">
+</span>    <span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">clay layer</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.add_layer" title="pyCATHY.soil3d.SoilModel.add_layer"><span class="n">soil</span><span class="o">.</span><span class="n">add_layer</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">clay</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="mf">1.6</span><span class="p">)</span><span class="w">
+</span>    <span class="k">elif</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">clay with a gap</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.add_layer" title="pyCATHY.soil3d.SoilModel.add_layer"><span class="n">soil</span><span class="o">.</span><span class="n">add_layer</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">clay</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">abs</span></a><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="k">elif</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">clay lens</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>        <span class="n">half_thickness</span> <span class="o">=</span> <span class="mf">0.4</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.clip.html#numpy.clip" title="numpy.clip"><span class="n">np</span><span class="o">.</span><span class="n">clip</span></a><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.add_layer" title="pyCATHY.soil3d.SoilModel.add_layer"><span class="n">soil</span><span class="o">.</span><span class="n">add_layer</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">clay</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mf">1.2</span> <span class="o">-</span> <span class="n">half_thickness</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="mf">1.2</span> <span class="o">+</span> <span class="n">half_thickness</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.set_properties" title="pyCATHY.soil3d.SoilModel.set_properties"><span class="n">soil</span><span class="o">.</span><span class="n">set_properties</span></a><span class="p">(</span><span class="p">{</span><span class="n">unit</span><span class="p">:</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">properties</span></a><span class="p">[</span><span class="n">unit</span><span class="p">]</span> <span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">soil</span><span class="o">.</span><span class="n">units</span></a><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="one-cathy-run-per-soil">
+<h2>One CATHY run per soil<a class="headerlink" href="#one-cathy-run-per-soil" title="Link to this heading">#</a></h2>
+<p>The rain is 26 mm per day during 10 days, followed by 5 dry days. The water table starts 2.5 m below
+the surface, and the model is 3 m deep with 15 layers of 0.2 m.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">DAY</span></a> <span class="o">=</span> <span class="mi">86400</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a> <span class="o">=</span> <span class="mf">3e-7</span><span class="p">,</span> <span class="mi">10</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">DAY</span></a><span class="p">,</span> <span class="mi">15</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">DAY</span></a>  <span class="c1"># m/s, s, s</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">DEPTH</span></a> <span class="o">=</span> <span class="mi">15</span><span class="p">,</span> <span class="mf">3.0</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">cathy_tools</span><span class="o">.</span><span class="n">CATHY</span></a><span class="p">(</span><span class="n">dirName</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">./</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">prj_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">soil_</span><span class="s2">&quot;</span> <span class="o">+</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2"> </span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">_</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">project</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">dem</span><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">_</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-importers sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_dem.html#pyCATHY.importers.cathy_inputs.read_dem" title="pyCATHY.importers.read_dem"><span class="n">in_CT</span><span class="o">.</span><span class="n">read_dem</span></a><span class="p">(</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">prepro/dem</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                            <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">prepro/dtm_13.val</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_prepo_inputs.html#pyCATHY.cathy_tools.CATHY.update_prepo_inputs" title="pyCATHY.CATHY.update_prepo_inputs"><span class="n">simu</span><span class="o">.</span><span class="n">update_prepo_inputs</span></a><span class="p">(</span><span class="n">DEM</span><span class="o">=</span><span class="n">dem</span><span class="p">,</span> <span class="n">nstr</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">,</span> <span class="n">zratio</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">]</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">,</span> <span class="n">base</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">DEPTH</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.create_mesh_vtk.html#pyCATHY.cathy_tools.CATHY.create_mesh_vtk" title="pyCATHY.CATHY.create_mesh_vtk"><span class="n">simu</span><span class="o">.</span><span class="n">create_mesh_vtk</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a> <span class="o">=</span> <span class="n">build_soil</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_soil.html#pyCATHY.cathy_tools.CATHY.update_soil" title="pyCATHY.CATHY.update_soil"><span class="n">simu</span><span class="o">.</span><span class="n">update_soil</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a><span class="p">)</span>  <span class="c1"># writes the zones and the soil table, and checks the files</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a><span class="p">]</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_ic.html#pyCATHY.cathy_tools.CATHY.update_ic" title="pyCATHY.CATHY.update_ic"><span class="n">simu</span><span class="o">.</span><span class="n">update_ic</span></a><span class="p">(</span><span class="n">INDP</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">WTPOSITION</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_atmbc.html#pyCATHY.cathy_tools.CATHY.update_atmbc" title="pyCATHY.CATHY.update_atmbc"><span class="n">simu</span><span class="o">.</span><span class="n">update_atmbc</span></a><span class="p">(</span><span class="n">HSPATM</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">IETO</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">times</span><span class="p">,</span> <span class="n">netValue</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">RAIN</span></a><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">update_bc</span> <span class="ow">in</span> <span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_nansfdirbc.html#pyCATHY.cathy_tools.CATHY.update_nansfdirbc" title="pyCATHY.CATHY.update_nansfdirbc"><span class="n">simu</span><span class="o">.</span><span class="n">update_nansfdirbc</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_nansfneubc.html#pyCATHY.cathy_tools.CATHY.update_nansfneubc" title="pyCATHY.CATHY.update_nansfneubc"><span class="n">simu</span><span class="o">.</span><span class="n">update_nansfneubc</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_sfbc.html#pyCATHY.cathy_tools.CATHY.update_sfbc" title="pyCATHY.CATHY.update_sfbc"><span class="n">simu</span><span class="o">.</span><span class="n">update_sfbc</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">update_bc</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">times</span><span class="p">,</span> <span class="n">no_flow</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_parm.html#pyCATHY.cathy_tools.CATHY.update_parm" title="pyCATHY.CATHY.update_parm"><span class="n">simu</span><span class="o">.</span><span class="n">update_parm</span></a><span class="p">(</span><span class="n">TIMPRTi</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">DAY</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a><span class="p">]</span><span class="p">,</span> <span class="n">VTKF</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">DELTAT</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">DTMAX</span><span class="o">=</span><span class="mi">7200</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.run_processor.html#pyCATHY.cathy_tools.CATHY.run_processor" title="pyCATHY.CATHY.run_processor"><span class="n">simu</span><span class="o">.</span><span class="n">run_processor</span></a><span class="p">(</span><span class="n">IPRT1</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">TRAFLAG</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">cases</span></a> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">clay layer</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">clay with a gap</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">clay lens</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a> <span class="o">=</span> <span class="p">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">:</span> <span class="n">run</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">)</span> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">cases</span></a><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🏁 Initiate CATHY object
+😟 src files not found
+working directory
+is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+📥 Fetch cathy src files
+📥 Fetch cathy prepro src files
+📥 Fetch cathy input files
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dtm_13 file
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting TMAX with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update dem_parameters file
+🍳 Fortran compilation (preprocessor)
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [0s]
+✅ Executable reused from build cache
+👟 Run processor
+🔄 Update soil
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+🔄 Update ic
+🔄 Update atmbc
+🔄 Update parm file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting NPRT with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update parm file
+🛠  Recompile src files [1s]
+✅ Compilation successful!
+👟 Run processor
+🏁 Initiate CATHY object
+😟 src files not found
+working directory
+is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+📥 Fetch cathy src files
+📥 Fetch cathy prepro src files
+📥 Fetch cathy input files
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dtm_13 file
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting TMAX with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update dem_parameters file
+🍳 Fortran compilation (preprocessor)
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [1s]
+✅ Executable reused from build cache
+👟 Run processor
+🔄 Update soil
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+🔄 Update ic
+🔄 Update atmbc
+🔄 Update parm file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting NPRT with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update parm file
+🛠  Recompile src files [1s]
+✅ Executable reused from build cache
+👟 Run processor
+🏁 Initiate CATHY object
+😟 src files not found
+working directory
+is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+📥 Fetch cathy src files
+📥 Fetch cathy prepro src files
+📥 Fetch cathy input files
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dtm_13 file
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting TMAX with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update dem_parameters file
+🍳 Fortran compilation (preprocessor)
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [3s]
+✅ Executable reused from build cache
+👟 Run processor
+🔄 Update soil
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+🔄 Update ic
+🔄 Update atmbc
+🔄 Update parm file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting NPRT with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update parm file
+🛠  Recompile src files [3s]
+✅ Compilation successful!
+👟 Run processor
+🏁 Initiate CATHY object
+😟 src files not found
+working directory
+is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+📥 Fetch cathy src files
+📥 Fetch cathy prepro src files
+📥 Fetch cathy input files
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dtm_13 file
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting TMAX with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update dem_parameters file
+🍳 Fortran compilation (preprocessor)
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [1s]
+✅ Executable reused from build cache
+👟 Run processor
+🔄 Update soil
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+🔄 Update ic
+🔄 Update atmbc
+🔄 Update parm file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting NPRT with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update parm file
+🛠  Recompile src files [2s]
+✅ Compilation successful!
+👟 Run processor
+</pre></div>
+</div>
+<p>The soils, on a west-east section through the middle of the hillslope.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">_</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a><span class="p">)</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.flatiter.html#numpy.flatiter" title="numpy.flatiter"><span class="n">axs</span><span class="o">.</span><span class="n">flat</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.plot" title="pyCATHY.soil3d.SoilModel.plot"><span class="n">soil</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_title.html#matplotlib.axes.Axes.set_title" title="matplotlib.axes.Axes.set_title"><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_3b_soil_layers_recharge_001.png" srcset="../../_images/sphx_glr_plot_3b_soil_layers_recharge_001.png" alt="uniform, clay layer, clay with a gap, clay lens" class = "sphx-glr-single-img"/><p>CATHY has no 3D soil: it reads a 2D map of zones, with properties per zone and layer.
+<code class="docutils literal notranslate"><span class="pre">update_soil</span></code> works out this map. Parts of the hillslope with the same layers share a zone.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a><span class="p">)</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">soil</span></a><span class="si">}</span><span class="s2">  -&gt;  </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">simu</span><span class="o">.</span><span class="n">dem_parameters</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">nzone</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2"> zone(s)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>SoilModel(15, 20, 20): sand (6000 cells)  -&gt;  1 zone(s)
+SoilModel(15, 20, 20): sand (4400 cells), clay (1600 cells)  -&gt;  1 zone(s)
+SoilModel(15, 20, 20): sand (4720 cells), clay (1280 cells)  -&gt;  2 zone(s)
+SoilModel(15, 20, 20): sand (5200 cells), clay (800 cells)  -&gt;  3 zone(s)
+</pre></div>
+</div>
+</section>
+<section id="water-gained-at-each-depth">
+<h2>Water gained at each depth<a class="headerlink" href="#water-gained-at-each-depth" title="Link to this heading">#</a></h2>
+<p>CATHY gives the saturation at the nodes, layer by layer. Its change, times the porosity and the
+thickness around each node, is the water gained (here in mm).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">read_saturation</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Saturation at the nodes, shape (time, node level, rows, columns).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">saturation</span><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">_</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.read_outputs.html#pyCATHY.cathy_tools.CATHY.read_outputs" title="pyCATHY.CATHY.read_outputs"><span class="n">simu</span><span class="o">.</span><span class="n">read_outputs</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">sw</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">simu</span><span class="o">.</span><span class="n">DEM</span><span class="o">.</span><span class="n">shape</span></a><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">saturation</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">water_gain</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Water gained at every node since the start (mm), same shape.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">saturation</span> <span class="o">=</span> <span class="n">read_saturation</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">thickness</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.full.html#numpy.full" title="numpy.full"><span class="n">np</span><span class="o">.</span><span class="n">full</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">DEPTH</span></a> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">thickness</span><span class="p">[</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">]</span> <span class="o">/</span><span class="o">=</span> <span class="mi">2</span><span class="w">
+</span>    <span class="n">change</span> <span class="o">=</span> <span class="n">saturation</span> <span class="o">-</span> <span class="n">saturation</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">change</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">properties</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">sand</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">POROS</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">thickness</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">slope_mean</span><span class="p">(</span><span class="n">node_map</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Mean over the hillslope: the nodes of the border stand for smaller areas.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">cells</span> <span class="o">=</span> <span class="n">node_map</span><span class="p">[</span><span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span> <span class="o">+</span> <span class="n">node_map</span><span class="p">[</span><span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">cells</span><span class="p">[</span><span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">+</span> <span class="n">cells</span><span class="p">[</span><span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="mi">4</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">level_depth</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html#numpy.linspace" title="numpy.linspace"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">DEPTH</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">deep</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">level_depth</span></a> <span class="o">&gt;</span> <span class="mf">1.7</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gain</span></a> <span class="o">=</span> <span class="p">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">:</span> <span class="n">water_gain</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">)</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">_</span></a><span class="p">)</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recharge_map</span></a> <span class="o">=</span> <span class="p">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">:</span> <span class="n">g</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">deep</span></a><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gain</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">table</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">above the clay</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">slope_mean</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">level_depth</span></a> <span class="o">&lt;</span> <span class="mf">0.7</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gain</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">at the clay depth</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">slope_mean</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="o">~</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">deep</span></a> <span class="o">&amp;</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">level_depth</span></a> <span class="o">&gt;</span> <span class="mf">0.7</span><span class="p">)</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gain</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">recharge (below 1.7 m)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">slope_mean</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recharge_map</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Water gained after 15 days (mm), for</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1000</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">RAIN</span></a> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">mm of rain</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-method reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.round.html#pandas.DataFrame.round" title="pandas.DataFrame.round"><span class="n">table</span><span class="o">.</span><span class="n">round</span></a><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Water gained after 15 days (mm), for 259 mm of rain
+                 above the clay  at the clay depth  recharge (below 1.7 m)
+uniform                    58.3              100.2                   100.8
+clay layer                201.1               40.0                    -0.7
+clay with a gap            84.2               60.2                   114.8
+clay lens                  60.6               78.7                   119.8
+</pre></div>
+</div>
+<p>The continuous clay layer keeps the rain above it, and part of it leaves at the surface. The section
+below shows the saturation when the rain stops, along the middle of the hillslope.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x_nodes</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html#numpy.linspace" title="numpy.linspace"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">_</span></a><span class="p">)</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.flatiter.html#numpy.flatiter" title="numpy.flatiter"><span class="n">axs</span><span class="o">.</span><span class="n">flat</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">section</span></a> <span class="o">=</span> <span class="n">read_saturation</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">)</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>  <span class="c1"># time 2 = end of the rain</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-image sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/image_api.html#matplotlib.image.AxesImage" title="matplotlib.image.AxesImage"><span class="n">image</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.pcolormesh.html#matplotlib.axes.Axes.pcolormesh" title="matplotlib.axes.Axes.pcolormesh"><span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x_nodes</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">level_depth</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">section</span></a><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">gouraud</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Blues</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmin</span></a><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_title.html#matplotlib.axes.Axes.set_title" title="matplotlib.axes.Axes.set_title"><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.supxlabel.html#matplotlib.figure.Figure.supxlabel" title="matplotlib.figure.Figure.supxlabel"><span class="n">fig</span><span class="o">.</span><span class="n">supxlabel</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">x (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.supylabel.html#matplotlib.figure.Figure.supylabel" title="matplotlib.figure.Figure.supylabel"><span class="n">fig</span><span class="o">.</span><span class="n">supylabel</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">depth (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar" title="matplotlib.figure.Figure.colorbar"><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span></a><span class="p">(</span><a class="sphx-glr-backref-module-matplotlib-image sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/image_api.html#matplotlib.image.AxesImage" title="matplotlib.image.AxesImage"><span class="n">image</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">saturation (-)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_3b_soil_layers_recharge_002.png" srcset="../../_images/sphx_glr_plot_3b_soil_layers_recharge_002.png" alt="uniform, clay layer, clay with a gap, clay lens" class = "sphx-glr-single-img"/><p>On the map, the water that reaches the water table then flows downslope, to the lower right
+corner. A negative value is water that has left: under the clay layer, the upper part of the
+hillslope drains without being refilled.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmin</span></a> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recharge_map</span></a><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recharge_map</span></a><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">cases</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-image sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/image_api.html#matplotlib.image.AxesImage" title="matplotlib.image.AxesImage"><span class="n">image</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.imshow.html#matplotlib.axes.Axes.imshow" title="matplotlib.axes.Axes.imshow"><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recharge_map</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">]</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmin</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmin</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set.html#matplotlib.axes.Axes.set" title="matplotlib.axes.Axes.set"><span class="n">ax</span><span class="o">.</span><span class="n">set</span></a><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="si">}</span><span class="se">\n</span><span class="s2">mean </span><span class="si">{</span><span class="n">slope_mean</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recharge_map</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">]</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> mm</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">y (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar" title="matplotlib.figure.Figure.colorbar"><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span></a><span class="p">(</span><a class="sphx-glr-backref-module-matplotlib-image sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/image_api.html#matplotlib.image.AxesImage" title="matplotlib.image.AxesImage"><span class="n">image</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">water gained below 1.7 m (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_3b_soil_layers_recharge_003.png" srcset="../../_images/sphx_glr_plot_3b_soil_layers_recharge_003.png" alt="uniform mean 101 mm, clay layer mean -1 mm, clay with a gap mean 115 mm, clay lens mean 120 mm" class = "sphx-glr-single-img"/><p>The gap and the lens let slightly <em>more</em> water through than the uniform sand. The table shows why:
+this clay is already wet at the start, so it stores less rain than the sand it replaces.</p>
+</section>
+<section id="checks">
+<h2>Checks<a class="headerlink" href="#checks" title="Link to this heading">#</a></h2>
+<p>The run must reach its end, the water must balance, and the layering must change the recharge.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-soil3d sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><span class="n">_</span></a><span class="p">)</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">balance</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.read_outputs.html#pyCATHY.cathy_tools.CATHY.read_outputs" title="pyCATHY.CATHY.read_outputs"><span class="n">simu</span><span class="o">.</span><span class="n">read_outputs</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">mbeconv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.isclose.html#numpy.isclose" title="numpy.isclose"><span class="n">np</span><span class="o">.</span><span class="n">isclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">balance</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">TIME</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a><span class="p">)</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="si">}</span><span class="s2">: the run stopped early</span><span class="s2">&quot;</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><span class="n">recharge</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">table</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">recharge (below 1.7 m)</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">stored</span></a> <span class="o">=</span> <span class="n">slope_mean</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gain</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">stored</span></a> <span class="o">/</span> <span class="p">(</span><span class="mi">1000</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">RAIN</span></a> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.02</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">uniform soil: all the rain must be stored</span><span class="s2">&quot;</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><span class="n">recharge</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">clay layer</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span> <span class="o">*</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><span class="n">recharge</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">clay with a gap</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">clay lens</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">assert</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><span class="n">recharge</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">case</span></a><span class="p">]</span> <span class="o">&gt;</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><span class="n">recharge</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 22.860 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-sshydro-plot-3b-soil-layers-recharge-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/fc9a3333cedbc9b346e8132276ece2fa/plot_3b_soil_layers_recharge.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_3b_soil_layers_recharge.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/0575e2107718c5a4a015e1c52118f79c/plot_3b_soil_layers_recharge.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_3b_soil_layers_recharge.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/ca5364021e3b9508515dd859a343efaf/plot_3b_soil_layers_recharge.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_3b_soil_layers_recharge.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content/SSHydro"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="plot_3a_create_soil_withzones.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Create soil zones control</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="plot_3c_spatial_atmbc_from_weill.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Spatially heterogeneous atmbc (Weil et al)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-of-the-two-soils">Properties of the two soils</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-soils">Four soils</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-cathy-run-per-soil">One CATHY run per soil</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#water-gained-at-each-depth">Water gained at each depth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks">Checks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By B. Mary
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022, B. Mary.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 27, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -104,18 +104,18 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A clay layer can stop the rain before it reaches the water table. A clay layer with a gap, or a clay lens, sends it elsewhere. This example builds four soils with SoilModel and gives them the same rain:">
 
 .. only:: html
 
-  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3b_soil3d_from_weill_thumb.png
+  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3b_soil_layers_recharge_thumb.png
     :alt:
 
-  :doc:`/content/SSHydro/plot_3b_soil3d_from_weill`
+  :doc:`/content/SSHydro/plot_3b_soil_layers_recharge`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Soil 3d from a Digital Elevation Model (DEM)</div>
+      <div class="sphx-glr-thumbnail-title">Soil layering changes the recharge</div>
     </div>
 
 
@@ -253,7 +253,7 @@ Surface subsurface hydrological model
    /content/SSHydro/plot_3_meshing_from_Camporese
    /content/SSHydro/plot_3_meshing_from_weill
    /content/SSHydro/plot_3a_create_soil_withzones
-   /content/SSHydro/plot_3b_soil3d_from_weill
+   /content/SSHydro/plot_3b_soil_layers_recharge
    /content/SSHydro/plot_3c_spatial_atmbc_from_weill
    /content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes
    /content/SSHydro/plot_3f_meshing_from_subCatchment

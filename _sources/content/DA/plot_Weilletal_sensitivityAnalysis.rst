@@ -107,10 +107,10 @@ PERMX and POROS (hydraulic conductivity and porosity of the soil).
     🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:169: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fc3e4092320>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:182: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7f1418caf640>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [24s]
+    🛠  Recompile src files [33s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -175,7 +175,7 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
  .. code-block:: none
 
 
-    [(array([ 9.,  1., 12.,  2.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), <BarContainer object of 4 artists>), (array([7., 4., 8., 5.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), <BarContainer object of 4 artists>)]
+    [(array([7., 5., 5., 7.]), array([1.000e-05, 2.575e-04, 5.050e-04, 7.525e-04, 1.000e-03]), <BarContainer object of 4 artists>), (array([ 8.,  3., 10.,  3.]), array([0.4 , 0.45, 0.5 , 0.55, 0.6 ]), <BarContainer object of 4 artists>)]
 
 
 
@@ -354,9 +354,9 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
     0.0 -4.0 -150.0 1.0 1.0 1.0       PCANA,PCREF,PCWLT,ZROOT,PZ,OMGC
     0                                 IVGHU
     0.02 2 2 0 0.333                  HUALFA,HUBETA,HUGAMA,HUPSIA,HUS
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1798365642.882703
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1798365642.882703
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1798365642.882703
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample1/output/sw True 1798400201.5126452
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample2/output/sw True 1798400201.5126452
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/weil_exemple_sensitivityAnalysis/test0_sensitivity/sample3/output/sw True 1798400201.5126452
 
 
 
@@ -412,7 +412,7 @@ Morris gives N * (num_vars + 1) samples: 8 * (2 + 1) = 24
  .. code-block:: none
 
 
-    <matplotlib.collections.PathCollection object at 0x7fc3c30d0f90>
+    <matplotlib.collections.PathCollection object at 0x7f141ab676d0>
 
 
 
@@ -448,7 +448,7 @@ a high std(EE) means nonlinear or interaction effects dominate
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 28.606 seconds)
+   **Total running time of the script:** (0 minutes 37.173 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_Weilletal_sensitivityAnalysis.py:

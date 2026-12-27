@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>prepare_observations &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.2.0&lt;/span&gt;</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=7f7c277e"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://unpkg.com/@jupyter-widgets/html-manager@^0.20.1/dist/embed-amd.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/api/generated/pyCATHY.DA.observations.prepare_observations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="make_data_cov" href="pyCATHY.DA.observations.make_data_cov.html" />
+    <link rel="prev" title="read_observations" href="pyCATHY.DA.observations.read_observations.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">pyCATHY <span class="project-release">0.2.0</span></p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citing.html">Citing pyCATHY</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gettingstarted.html">Getting Started</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Gallery of examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../SSHydro/index.html">Surface subsurface hydrological model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_1_pyCATHY_weilletal.html">Weill et al example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_2_pyCATHY_inputs.html">Input plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3b_soil_layers_recharge.html">Soil layering changes the recharge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../DA/index.html">Data Assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_1_DA_NoUni_ic.html">DA with Random Initial Conditions on Soil Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_7_EM_roots_grass_trees.html">Root depth of grass and trees from EM surveys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../DA_guides/index.html">Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../DA_guides/perturbation.html">Perturbing and updating parameters by layer, zone and vegetation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA_guides/localisation.html">Localisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA_guides/esmda.html">ES-MDA (smoother)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DA_guides/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">From the literature</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../FromLiterature/LaCecilia2023_myst/LaCecilia2023_myst.html">D. La Cecilia and M. Camporese (2022)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FromLiterature/Zanetti_WRR_2024_myst/Zanetti_WRR_2024_myst.html">Zanetti, F., Botter, G., &amp; Camporese, M. (2024)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../cathy.html">Build and run a model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.html">CATHY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.clean_project.html">CATHY.clean_project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.save_console_log.html">CATHY.save_console_log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_prepo_inputs.html">CATHY.update_prepo_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_dem.html">CATHY.update_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_dem_parameters.html">CATHY.update_dem_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_lakes_map.html">CATHY.update_lakes_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.create_mesh_vtk.html">CATHY.create_mesh_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_soil.html">CATHY.update_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_zone.html">CATHY.update_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_veg_map.html">CATHY.update_veg_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.set_SOIL_defaults.html">CATHY.set_SOIL_defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.init_soil_SPP_map_df.html">CATHY.init_soil_SPP_map_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.init_soil_FP_map_df.html">CATHY.init_soil_FP_map_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_atmbc.html">CATHY.update_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.set_atmbc_components.html">CATHY.set_atmbc_components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_ic.html">CATHY.update_ic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_nansfdirbc.html">CATHY.update_nansfdirbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_nansfneubc.html">CATHY.update_nansfneubc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_sfbc.html">CATHY.update_sfbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.create_mesh_bounds_df.html">CATHY.create_mesh_bounds_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.get_outlet_side.html">CATHY.get_outlet_side</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.get_outlet_node.html">CATHY.get_outlet_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.check_neumann_flux_vs_ks.html">CATHY.check_neumann_flux_vs_ks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_parm.html">CATHY.update_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_cathyH.html">CATHY.update_cathyH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.run_preprocessor.html">CATHY.run_preprocessor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.run_processor.html">CATHY.run_processor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.recompileSrc.html">CATHY.recompileSrc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.read_inputs.html">CATHY.read_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.read_outputs.html">CATHY.read_outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.show.html">CATHY.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.show_input.html">CATHY.show_input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.show_bc.html">CATHY.show_bc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.find_nearest_node.html">CATHY.find_nearest_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.map_soil_root_to_mesh.html">CATHY.map_soil_root_to_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.map_prop2mesh.html">CATHY.map_prop2mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../files.html">Read input and output files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_atmbc.html">read_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_dem.html">read_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_dem_parameters.html">read_dem_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_parm.html">read_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_raster.html">read_raster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_root_map.html">read_root_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_soil.html">read_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_inputs.read_zone.html">read_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_grid3d.html">read_grid3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_xyz.html">read_xyz</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_psi.html">read_psi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_sw.html">read_sw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_vp.html">read_vp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_wtdepth.html">read_wtdepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_recharge.html">read_recharge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_fort777.html">read_fort777</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_hgraph.html">read_hgraph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_hgsfdet.html">read_hgsfdet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_hgatmsf.html">read_hgatmsf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_cumflowvol.html">read_cumflowvol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_cq.html">read_cq</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_netris.html">read_netris</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_dtcoupling.html">read_dtcoupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.read_mbeconv.html">read_mbeconv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.create_ensemble_ET_xr.html">create_ensemble_ET_xr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.cathy_outputs.print_stats_ensemble_ET.html">print_stats_ensemble_ET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.sensors_measures.read_EM.html">read_EM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.sensors_measures.read_ERT.html">read_ERT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.sensors_measures.read_discharge.html">read_discharge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.sensors_measures.read_tensiometers.html">read_tensiometers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.importers.sensors_measures.read_TDR_prob.html">read_TDR_prob</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.get_zone3d_layer_depths.html">get_zone3d_layer_depths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.zone3d.html">zone3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.map_param_to_layers.html">map_param_to_layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.add_markers_zone3d_2_mesh.html">add_markers_zone3d_2_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.build_mesh_dataset.html">build_mesh_dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.map_grid_to_mesh.html">map_grid_to_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.plot_mapping_quality.html">plot_mapping_quality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.map_cells_to_nodes.html">map_cells_to_nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.assert_mask_consistency.html">assert_mask_consistency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.xarraytoDEM_pad.html">xarraytoDEM_pad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.find_nearest_node.html">find_nearest_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.trace_mesh.html">trace_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.trace_mesh_pg.html">trace_mesh_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.add_attribute_2mesh.html">add_attribute_2mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.CATHY_2_pg.html">CATHY_2_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.CATHY_2_Resipy.html">CATHY_2_Resipy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.set_mesh_property.html">set_mesh_property</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.property_summary.html">property_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.add_soil_properties.html">add_soil_properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.add_root_properties.html">add_root_properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.feddes_root_profile.html">feddes_root_profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.node_geometry.html">node_geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.surface_to_nodes.html">surface_to_nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.interpolate_to_points.html">interpolate_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.mesh_to_xarray.html">mesh_to_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.mesh_properties.xarray_to_mesh.html">xarray_to_mesh</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../plotting.html">Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_vtk.html">show_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_vtk_TL.html">show_vtk_TL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_hgraph.html">show_hgraph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_hgsfdet.html">show_hgsfdet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_COCumflowvol.html">show_COCumflowvol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_dtcoupling.html">show_dtcoupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_wtdepth.html">show_wtdepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.plot_WTD.html">plot_WTD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_spatialET.html">show_spatialET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_atmbc.html">show_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_atmbc_3d.html">show_atmbc_3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_soil.html">show_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_zone.html">show_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_indice_veg.html">show_indice_veg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_raster.html">show_raster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_dem.html">show_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.dem_plot_2d_top.html">dem_plot_2d_top</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.get_dem_coords.html">get_dem_coords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.plot_mesh_bounds.html">plot_mesh_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.plot_VGP.html">plot_VGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathyDA_plots.DA_plot_time_dynamic.html">DA_plot_time_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathyDA_plots.plot_state_timeseries.html">plot_state_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathyDA_plots.DA_plot_parm_evolution.html">DA_plot_parm_evolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathyDA_plots.DA_plot_parm_dynamic_scatter.html">DA_plot_parm_dynamic_scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathyDA_plots.DA_plot_ET_dynamic.html">DA_plot_ET_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathyDA_plots.DA_plot_ET_performance.html">DA_plot_ET_performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathyDA_plots.plot_stats_ensemble_ET.html">plot_stats_ensemble_ET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.show_DA_process_ens.html">show_DA_process_ens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.plot_hist_perturbated_parm.html">plot_hist_perturbated_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.DA_plot_parm_dynamic.html">DA_plot_parm_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.DA_plot_Archie.html">DA_plot_Archie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.DA_RMS.html">DA_RMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.cathy_plots.calculate_rmse_nrmse.html">calculate_rmse_nrmse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.esmda_plots.plot_misfit.html">plot_misfit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.esmda_plots.plot_parameter_evolution.html">plot_parameter_evolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.plotters.esmda_plots.plot_esmda_diagnostics.html">plot_esmda_diagnostics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../data_assimilation.html">Data assimilation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.html">DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.run_DA_sequential.html">DA.run_DA_sequential</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.run_DA_esmda.html">DA.run_DA_esmda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.run_DA_smooth.html">DA.run_DA_smooth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.prepare_DA.html">DA.prepare_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates.html">DA.apply_ensemble_updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.describe_perturbation.html">DA.describe_perturbation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.set_Archie_parm.html">DA.set_Archie_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.states_dataset.html">DA.states_dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.run_summary.html">DA.run_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.write_run_summary.html">DA.write_run_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.cathy_DA.DA.rejection_summary.html">DA.rejection_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.state_store.load_states.html">load_states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.state_store.StateStore.html">StateStore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.run_status.inspect_run.html">inspect_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.run_status.inspect_runs.html">inspect_runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.analysis.DAConfig.html">DAConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.analysis.AnalysisConfig.html">AnalysisConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.analysis.AnalysisResult.html">AnalysisResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.analysis.run_analysis.html">run_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.analysis.config_advisories.html">config_advisories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.create_scenario_file.html">create_scenario_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.create_scenario_file_single_control.html">create_scenario_file_single_control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.read_scenario_file.html">read_scenario_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.scenario_dict_to_df_list.html">scenario_dict_to_df_list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.scenario_dict_to_multiindex_df.html">scenario_dict_to_multiindex_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.scenario.validate_scenario.html">validate_scenario</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.scenario.check_update_parameters.html">check_update_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.scenario.describe_ensemble.html">describe_ensemble</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.perturbate.html">perturbate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.perturbate_parm.html">perturbate_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.perturbate_dist.html">perturbate_dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.sampling_dist.html">sampling_dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.sampling_dist_trunc.html">sampling_dist_trunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.sample_prior.html">sample_prior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.set_lognormal_center.html">set_lognormal_center</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.using_lognormal_center.html">using_lognormal_center</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.set_vgp_correlation.html">set_vgp_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.Archie_pert_rules.html">Archie_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.VG_pert_rules.html">VG_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.atmbc_pert_rules.html">atmbc_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.atmbc_components_pert_rules.html">atmbc_components_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.Evensen2003.html">Evensen2003</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.Johnson1970_transform.html">Johnson1970_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.perturbate.inverse_Johnson1970_transform.html">inverse_Johnson1970_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.vgp_correlation.apply_vgp_correlation.html">apply_vgp_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.vgp_correlation.apply_botto_vgp.html">apply_botto_vgp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.vgp_correlation.botto_covariance.html">botto_covariance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.vgp_correlation.carsel_parrish_bounds.html">carsel_parrish_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.vgp_correlation.check_correlation.html">check_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.observations.read_observations.html">read_observations</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">prepare_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.observations.make_data_cov.html">make_data_cov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.observations.obs_error_variance.html">obs_error_variance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.observations.select_sensors.html">select_sensors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.dictObs_2pd.html">dictObs_2pd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.resynchronise_times.html">resynchronise_times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.time_alignment.check_time_alignment.html">check_time_alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.mapper.tensio_mapper.html">tensio_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.mapper.swc_mapper.html">swc_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.mapper.ET_mapper.html">ET_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.mapper.build_forward_profiles.html">build_forward_profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.enkf.enkf_analysis.html">enkf_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.enkf.enkf_analysis_localized_with_inflation.html">enkf_analysis_localized_with_inflation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.enkf.enkf_dual_analysis.html">enkf_dual_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.enkf.enkf_analysis_inflation.html">enkf_analysis_inflation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.enkf.enkf_analysis_inflation_multiparm.html">enkf_analysis_inflation_multiparm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.enkf.analyze_covariances.html">analyze_covariances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.localisation.build_localization_matrix.html">build_localization_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.localisation.gaspari_cohn.html">gaspari_cohn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.localisation.create_mask_localisation.html">create_mask_localisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.localisation.mesh_nodes_local_valid.html">mesh_nodes_local_valid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.localisation.build_localization_EM_matrix.html">build_localization_EM_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.pf.particle_filter_analysis.html">particle_filter_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.pf.particle_filter_simple.html">particle_filter_simple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.pf.systematic_resample.html">systematic_resample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.pf.weighted_enkf_update.html">weighted_enkf_update</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.pf.diagnose_particle_filter_issues.html">diagnose_particle_filter_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.esmda.ESMDAConfig.html">ESMDAConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.esmda.ESMDAResult.html">ESMDAResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.esmda.run_esmda.html">run_esmda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.esmda.esmda_update.html">esmda_update</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.esmda.compute_alphas.html">compute_alphas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.DA.esmda.weighted_misfit.html">weighted_misfit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ert_petro.html">ERT and petrophysics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.PH2SW_VG_model.html">PH2SW_VG_model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.PH2SW_BC_model.html">PH2SW_BC_model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.fit_VGP.html">fit_VGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.predict_unsat_soil_hydr_param.html">predict_unsat_soil_hydr_param</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Archie_resistivity.html">Archie_resistivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Archie_rho2sat.html">Archie_rho2sat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Archie_sat2rho.html">Archie_sat2rho</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.fit_Archie.html">fit_Archie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.fit_Archie_TsoetAl.html">fit_Archie_TsoetAl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Carsel_Parrish_1988.html">Carsel_Parrish_1988</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Leij_etal_1996.html">Leij_etal_1996</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Twarakavi_etal_2009.html">Twarakavi_etal_2009</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.invert_ERT_survey.html">invert_ERT_survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.Archie_ERT.html">Archie_ERT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.alignment.check_ert_cathy_alignment.html">check_ert_cathy_alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.alignment.suggest_frame.html">suggest_frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.alignment.transform_points.html">transform_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.alignment.transform_tldat_electrodes.html">transform_tldat_electrodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.alignment.check_k_sign.html">check_k_sign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.ERTCheckConfig.html">ERTCheckConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.ERTCheckReport.html">ERTCheckReport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_observations.html">check_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_scheme.html">check_scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_geometric_factor.html">check_geometric_factor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_rhoa.html">check_rhoa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_forward_data.html">check_forward_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_forward_vs_obs.html">check_forward_vs_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_archie_inputs.html">check_archie_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_ensemble_predictions.html">check_ensemble_predictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.check_innovation.html">check_innovation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.quadrupole_quality_mask.html">quadrupole_quality_mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.ERT_checks.save_reports.html">save_reports</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../sensitivity.html">Sensitivity analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.sensitivity.err_weighted_rmse.html">err_weighted_rmse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.subprocess_run_multi.html">subprocess_run_multi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../utils.html">Utilities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.MPa2m.html">MPa2m</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.kPa2m.html">kPa2m</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.m2kPa.html">m2kPa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.kPa2cm.html">kPa2cm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.convert_time_units.html">convert_time_units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.label_units.html">label_units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.transform2_time_delta.html">transform2_time_delta</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.change_x2date.html">change_x2date</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.df_to_xarray_2d.html">df_to_xarray_2d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.clip_ET_withLandCover.html">clip_ET_withLandCover</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_utils.backup_simulog_DA.html">backup_simulog_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.light.parse_light_keep.html">parse_light_keep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.light.dropped_outputs.html">dropped_outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.fortran_build.find_fortran_compiler.html">find_fortran_compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.fortran_build.user_cache_dir.html">user_cache_dir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.fortran_build.build_cathy.html">build_cathy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.fortran_build.build_preprocessor.html">build_preprocessor</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cathy_list_citation.html">Who uses CATHY ?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting help and contributed</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../contribute.html">Contribute and support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/edit/main/doc/content/api/generated/pyCATHY.DA.observations.prepare_observations.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/issues/new?title=Issue%20on%20page%20%2Fcontent/api/generated/pyCATHY.DA.observations.prepare_observations.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/api/generated/pyCATHY.DA.observations.prepare_observations.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>prepare_observations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyCATHY.DA.observations.prepare_observations"><code class="docutils literal notranslate"><span class="pre">prepare_observations</span></code></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="prepare-observations">
+<h1>prepare_observations<a class="headerlink" href="#prepare-observations" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyCATHY.DA.observations.prepare_observations">
+<span class="sig-prename descclassname"><span class="pre">pyCATHY.DA.observations.</span></span><span class="sig-name descname"><span class="pre">prepare_observations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dict_obs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perturbate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs_cov_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Bishop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pyCATHY/DA/observations.html#prepare_observations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyCATHY.DA.observations.prepare_observations" title="Link to this definition">#</a></dt>
+<dd><p>prepare observations before DA</p>
+<ol class="arabic simple">
+<li><p>Measurement perturbation (if required)</p></li>
+<li><p>Compute matrice covariance</p></li>
+<li><p>normalise data (if necessary)</p></li>
+</ol>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dict_obs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – dict containing measure data + metadata.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>TYPE</em> – data_cov, DataPert, stacked_data_cov</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content/api/generated"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pyCATHY.DA.observations.read_observations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">read_observations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pyCATHY.DA.observations.make_data_cov.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">make_data_cov</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyCATHY.DA.observations.prepare_observations"><code class="docutils literal notranslate"><span class="pre">prepare_observations</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By B. Mary
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022, B. Mary.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 27, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -3,20 +3,55 @@
 Change log
 ==========
 
-Version 0.1.2
+Version 0.2.0
 -------------
 *NOT yet released*
 
+This version requires Python 3.10 or newer.
+
+Changes that affect the results:
+
+* New projects use the December 2026 version of CATHY by Matteo Camporese, with two corrections (branch `corrected-dec2026 <https://github.com/CATHY-Org/CATHY_src_org/tree/corrected-dec2026>`__). Use ``CATHY(version="feb2022")`` to keep the previous version. Existing project folders keep the sources they already have.
+
+  * ``RET. FLUX`` in ``hgatmsf`` is now the infiltration at saturated or ponded surface nodes minus the return flow: return flow is negative
+  * the outputs fall exactly on the requested times (``TIMPRTi``)
+  * in very dry cells, the pressure head can differ a lot from the previous version while the saturation hardly changes
+  * known problem: with heavy rain on a dry slope and long time steps, the water balance can be wrong. It was not seen with ``DTMAX=10`` (s)
+  * the new version has not been checked with solute transport
+
+* ``update_soil(zone3d=..., SPP_map={...})`` now gives the 3D soil that was asked for. CATHY used to read the properties of the first layer only, which made the soil homogeneous: check earlier runs that used ``zone3d``
+* Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see `#PR48 <https://github.com/BenjMy/pycathy_wrapper/pull/48>`__)
+* Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
+* Data assimilation of ERT: the noise now differs between all members, and ``seed`` reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for ``pert_sigma_Archie`` and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before
+* ``petro.Archie_rho2sat`` uses the tortuosity factor ``a``, which it used to ignore. ``simulate_ERT.Archie_ERT`` uses its arguments instead of fixed values, with the correct formula
+* Archie parameters: a list that is neither one value nor one value per ensemble member raises an error, and so does a perturbation per layer. The value of another soil used to be taken. One value per soil is not supported yet
+* If an Archie parameter of a member is NaN, only this member keeps its previous value: the update used to be skipped for all members
 
 Enhancements made:
 
+* New ``petro.Archie_resistivity``, the inverse of ``Archie_rho2sat``
+* New ``pyCATHY.soil3d.SoilModel`` to build a soil in layers or in 3D, with named units, and ``update_soil(soil=...)`` to write it. It replaces ``zone3d``, which still works
+* ``SPP_map`` can be a dict with one value per zone, or one value per layer if there is one zone
+* ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations
+* The particle filter can update the state only
+* Initial pressure head per group of layers, and separate perturbation of rain and potential evapotranspiration
+* Light runs: ``CATHY(light=True)`` writes far fewer files with the same results
+* Soil and root properties on the mesh, and conversion between the mesh and xarray
+* BLAS and LAPACK do not have to be installed any more, and compiled executables are cached
 * ``update_soil`` warns if ``IVGHU = 0`` and ``HUPSIA`` is between -1 and 0: CATHY versions from December 2026 then use the van Genuchten curves with air entry
 * ``read_hgatmsf`` documents the meaning of ``RET. FLUX``, which changes sign in the CATHY versions from September 2025
 
 Documentation:
 
+* Two examples of domain and covariance localisation in data assimilation
+* New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
+* New example: soil layering changes the recharge
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
+
+Removed:
+
+* ``weight``, ``resample`` and ``pf_analysis`` in ``pyCATHY.DA.pf``
 
 This release contains contributions from:
 

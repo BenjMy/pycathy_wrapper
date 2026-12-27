@@ -144,6 +144,23 @@ Refs:
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A virtual plot has grass pixels (shallow roots) and tree pixels (deep roots). After a rain, the roots dry the soil and the apparent electrical conductivity (ECa) of repeated electromagnetic (EM) surveys changes with it. The example estimates both root depths from the surveys, with the EnKF and with ES-MDA.">
+
+.. only:: html
+
+  .. image:: /content/DA/images/thumb/sphx_glr_plot_7_EM_roots_grass_trees_thumb.png
+    :alt:
+
+  :doc:`/content/DA/plot_7_EM_roots_grass_trees`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Root depth of grass and trees from EM surveys</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Before running a Data Assimilation it is often necessary to evaluate the sensitivity of the model parameters with respect to a given scenario. Here we use the Weil et al dataset and generate 24 trajectories varying PERMX and POROS (hydraulic conductivity and porosity of the soil).">
 
 .. only:: html
@@ -176,6 +193,7 @@ Refs:
    /content/DA/plot_4_localisation
    /content/DA/plot_4_localisation_domain
    /content/DA/plot_6_ESMDA_synthetic
+   /content/DA/plot_7_EM_roots_grass_trees
    /content/DA/plot_Weilletal_sensitivityAnalysis
 
 

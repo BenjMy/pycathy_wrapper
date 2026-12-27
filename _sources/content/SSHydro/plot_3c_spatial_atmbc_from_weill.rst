@@ -399,7 +399,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -482,7 +482,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -560,7 +560,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/100.vtk
     [0.]
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/101.vtk
-    [0.01953]
+    [0.03906]
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/102.vtk
     [86400.]
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/103.vtk
@@ -573,7 +573,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 31.088 seconds)
+   **Total running time of the script:** (0 minutes 43.291 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3c_spatial_atmbc_from_weill.py:

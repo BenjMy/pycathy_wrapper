@@ -1,0 +1,1341 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyCATHY.DA.esmda &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.2.0&lt;/span&gt;</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=7f7c277e"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://unpkg.com/@jupyter-widgets/html-manager@^0.20.1/dist/embed-amd.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pyCATHY/DA/esmda';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">pyCATHY <span class="project-release">0.2.0</span></p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../content/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/citing.html">Citing pyCATHY</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/gettingstarted.html">Getting Started</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Gallery of examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/SSHydro/index.html">Surface subsurface hydrological model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_1_pyCATHY_weilletal.html">Weill et al example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_2_pyCATHY_inputs.html">Input plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3b_soil_layers_recharge.html">Soil layering changes the recharge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/DA/index.html">Data Assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_1_DA_NoUni_ic.html">DA with Random Initial Conditions on Soil Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_7_EM_roots_grass_trees.html">Root depth of grass and trees from EM surveys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/DA_guides/index.html">Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/perturbation.html">Perturbing and updating parameters by layer, zone and vegetation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/localisation.html">Localisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/esmda.html">ES-MDA (smoother)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/DA_guides/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">From the literature</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../content/FromLiterature/LaCecilia2023_myst/LaCecilia2023_myst.html">D. La Cecilia and M. Camporese (2022)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/FromLiterature/Zanetti_WRR_2024_myst/Zanetti_WRR_2024_myst.html">Zanetti, F., Botter, G., &amp; Camporese, M. (2024)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/api/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/cathy.html">Build and run a model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.html">CATHY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.clean_project.html">CATHY.clean_project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.save_console_log.html">CATHY.save_console_log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_prepo_inputs.html">CATHY.update_prepo_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_dem.html">CATHY.update_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_dem_parameters.html">CATHY.update_dem_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_lakes_map.html">CATHY.update_lakes_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.create_mesh_vtk.html">CATHY.create_mesh_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_soil.html">CATHY.update_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_zone.html">CATHY.update_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_veg_map.html">CATHY.update_veg_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.set_SOIL_defaults.html">CATHY.set_SOIL_defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.init_soil_SPP_map_df.html">CATHY.init_soil_SPP_map_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.init_soil_FP_map_df.html">CATHY.init_soil_FP_map_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_atmbc.html">CATHY.update_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.set_atmbc_components.html">CATHY.set_atmbc_components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_ic.html">CATHY.update_ic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_nansfdirbc.html">CATHY.update_nansfdirbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_nansfneubc.html">CATHY.update_nansfneubc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_sfbc.html">CATHY.update_sfbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.create_mesh_bounds_df.html">CATHY.create_mesh_bounds_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.get_outlet_side.html">CATHY.get_outlet_side</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.get_outlet_node.html">CATHY.get_outlet_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.check_neumann_flux_vs_ks.html">CATHY.check_neumann_flux_vs_ks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_parm.html">CATHY.update_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_cathyH.html">CATHY.update_cathyH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.run_preprocessor.html">CATHY.run_preprocessor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.run_processor.html">CATHY.run_processor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.recompileSrc.html">CATHY.recompileSrc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.read_inputs.html">CATHY.read_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.read_outputs.html">CATHY.read_outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.show.html">CATHY.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.show_input.html">CATHY.show_input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.show_bc.html">CATHY.show_bc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.find_nearest_node.html">CATHY.find_nearest_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.map_soil_root_to_mesh.html">CATHY.map_soil_root_to_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.map_prop2mesh.html">CATHY.map_prop2mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/files.html">Read input and output files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_atmbc.html">read_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_dem.html">read_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_dem_parameters.html">read_dem_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_parm.html">read_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_raster.html">read_raster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_root_map.html">read_root_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_soil.html">read_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_inputs.read_zone.html">read_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_grid3d.html">read_grid3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_xyz.html">read_xyz</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_psi.html">read_psi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_sw.html">read_sw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_vp.html">read_vp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_wtdepth.html">read_wtdepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_recharge.html">read_recharge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_fort777.html">read_fort777</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_hgraph.html">read_hgraph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_hgsfdet.html">read_hgsfdet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_hgatmsf.html">read_hgatmsf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_cumflowvol.html">read_cumflowvol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_cq.html">read_cq</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_netris.html">read_netris</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_dtcoupling.html">read_dtcoupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.read_mbeconv.html">read_mbeconv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.create_ensemble_ET_xr.html">create_ensemble_ET_xr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.cathy_outputs.print_stats_ensemble_ET.html">print_stats_ensemble_ET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.sensors_measures.read_EM.html">read_EM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.sensors_measures.read_ERT.html">read_ERT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.sensors_measures.read_discharge.html">read_discharge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.sensors_measures.read_tensiometers.html">read_tensiometers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.importers.sensors_measures.read_TDR_prob.html">read_TDR_prob</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.get_zone3d_layer_depths.html">get_zone3d_layer_depths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.zone3d.html">zone3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.map_param_to_layers.html">map_param_to_layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.add_markers_zone3d_2_mesh.html">add_markers_zone3d_2_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.build_mesh_dataset.html">build_mesh_dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.map_grid_to_mesh.html">map_grid_to_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.plot_mapping_quality.html">plot_mapping_quality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.map_cells_to_nodes.html">map_cells_to_nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.assert_mask_consistency.html">assert_mask_consistency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.xarraytoDEM_pad.html">xarraytoDEM_pad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.find_nearest_node.html">find_nearest_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.trace_mesh.html">trace_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.trace_mesh_pg.html">trace_mesh_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.add_attribute_2mesh.html">add_attribute_2mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.CATHY_2_pg.html">CATHY_2_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.CATHY_2_Resipy.html">CATHY_2_Resipy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.set_mesh_property.html">set_mesh_property</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.property_summary.html">property_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.add_soil_properties.html">add_soil_properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.add_root_properties.html">add_root_properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.feddes_root_profile.html">feddes_root_profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.node_geometry.html">node_geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.surface_to_nodes.html">surface_to_nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.interpolate_to_points.html">interpolate_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.mesh_to_xarray.html">mesh_to_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.mesh_properties.xarray_to_mesh.html">xarray_to_mesh</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/plotting.html">Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_vtk.html">show_vtk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_vtk_TL.html">show_vtk_TL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_hgraph.html">show_hgraph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_hgsfdet.html">show_hgsfdet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_COCumflowvol.html">show_COCumflowvol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_dtcoupling.html">show_dtcoupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_wtdepth.html">show_wtdepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.plot_WTD.html">plot_WTD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_spatialET.html">show_spatialET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_atmbc.html">show_atmbc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_atmbc_3d.html">show_atmbc_3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_soil.html">show_soil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_zone.html">show_zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_indice_veg.html">show_indice_veg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_raster.html">show_raster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_dem.html">show_dem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.dem_plot_2d_top.html">dem_plot_2d_top</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.get_dem_coords.html">get_dem_coords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.plot_mesh_bounds.html">plot_mesh_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.plot_VGP.html">plot_VGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_time_dynamic.html">DA_plot_time_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathyDA_plots.plot_state_timeseries.html">plot_state_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_parm_evolution.html">DA_plot_parm_evolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_parm_dynamic_scatter.html">DA_plot_parm_dynamic_scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_ET_dynamic.html">DA_plot_ET_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathyDA_plots.DA_plot_ET_performance.html">DA_plot_ET_performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathyDA_plots.plot_stats_ensemble_ET.html">plot_stats_ensemble_ET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.show_DA_process_ens.html">show_DA_process_ens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.plot_hist_perturbated_parm.html">plot_hist_perturbated_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.DA_plot_parm_dynamic.html">DA_plot_parm_dynamic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.DA_plot_Archie.html">DA_plot_Archie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.DA_RMS.html">DA_RMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.cathy_plots.calculate_rmse_nrmse.html">calculate_rmse_nrmse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.esmda_plots.plot_misfit.html">plot_misfit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.esmda_plots.plot_parameter_evolution.html">plot_parameter_evolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.plotters.esmda_plots.plot_esmda_diagnostics.html">plot_esmda_diagnostics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/data_assimilation.html">Data assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.html">DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.run_DA_sequential.html">DA.run_DA_sequential</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.run_DA_esmda.html">DA.run_DA_esmda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.run_DA_smooth.html">DA.run_DA_smooth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.prepare_DA.html">DA.prepare_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates.html">DA.apply_ensemble_updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.describe_perturbation.html">DA.describe_perturbation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.set_Archie_parm.html">DA.set_Archie_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.states_dataset.html">DA.states_dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.run_summary.html">DA.run_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.write_run_summary.html">DA.write_run_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.cathy_DA.DA.rejection_summary.html">DA.rejection_summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.state_store.load_states.html">load_states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.state_store.StateStore.html">StateStore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.run_status.inspect_run.html">inspect_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.run_status.inspect_runs.html">inspect_runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.analysis.DAConfig.html">DAConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.analysis.AnalysisConfig.html">AnalysisConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.analysis.AnalysisResult.html">AnalysisResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.analysis.run_analysis.html">run_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.analysis.config_advisories.html">config_advisories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.create_scenario_file.html">create_scenario_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.create_scenario_file_single_control.html">create_scenario_file_single_control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.read_scenario_file.html">read_scenario_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.scenario_dict_to_df_list.html">scenario_dict_to_df_list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.scenario_dict_to_multiindex_df.html">scenario_dict_to_multiindex_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.scenario.validate_scenario.html">validate_scenario</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.scenario.check_update_parameters.html">check_update_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.scenario.describe_ensemble.html">describe_ensemble</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.perturbate.html">perturbate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.perturbate_parm.html">perturbate_parm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.perturbate_dist.html">perturbate_dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.sampling_dist.html">sampling_dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.sampling_dist_trunc.html">sampling_dist_trunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.sample_prior.html">sample_prior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.set_lognormal_center.html">set_lognormal_center</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.using_lognormal_center.html">using_lognormal_center</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.set_vgp_correlation.html">set_vgp_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.Archie_pert_rules.html">Archie_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.VG_pert_rules.html">VG_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.atmbc_pert_rules.html">atmbc_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.atmbc_components_pert_rules.html">atmbc_components_pert_rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.Evensen2003.html">Evensen2003</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.Johnson1970_transform.html">Johnson1970_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.perturbate.inverse_Johnson1970_transform.html">inverse_Johnson1970_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.vgp_correlation.apply_vgp_correlation.html">apply_vgp_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.vgp_correlation.apply_botto_vgp.html">apply_botto_vgp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.vgp_correlation.botto_covariance.html">botto_covariance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.vgp_correlation.carsel_parrish_bounds.html">carsel_parrish_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.vgp_correlation.check_correlation.html">check_correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.observations.read_observations.html">read_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.observations.prepare_observations.html">prepare_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.observations.make_data_cov.html">make_data_cov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.observations.obs_error_variance.html">obs_error_variance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.observations.select_sensors.html">select_sensors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.dictObs_2pd.html">dictObs_2pd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.resynchronise_times.html">resynchronise_times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.time_alignment.check_time_alignment.html">check_time_alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.mapper.tensio_mapper.html">tensio_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.mapper.swc_mapper.html">swc_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.mapper.ET_mapper.html">ET_mapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.mapper.build_forward_profiles.html">build_forward_profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.enkf.enkf_analysis.html">enkf_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.enkf.enkf_analysis_localized_with_inflation.html">enkf_analysis_localized_with_inflation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.enkf.enkf_dual_analysis.html">enkf_dual_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.enkf.enkf_analysis_inflation.html">enkf_analysis_inflation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.enkf.enkf_analysis_inflation_multiparm.html">enkf_analysis_inflation_multiparm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.enkf.analyze_covariances.html">analyze_covariances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.localisation.build_localization_matrix.html">build_localization_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.localisation.gaspari_cohn.html">gaspari_cohn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.localisation.create_mask_localisation.html">create_mask_localisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.localisation.mesh_nodes_local_valid.html">mesh_nodes_local_valid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.localisation.build_localization_EM_matrix.html">build_localization_EM_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.pf.particle_filter_analysis.html">particle_filter_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.pf.particle_filter_simple.html">particle_filter_simple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.pf.systematic_resample.html">systematic_resample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.pf.weighted_enkf_update.html">weighted_enkf_update</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.pf.diagnose_particle_filter_issues.html">diagnose_particle_filter_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.esmda.ESMDAConfig.html">ESMDAConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.esmda.ESMDAResult.html">ESMDAResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.esmda.run_esmda.html">run_esmda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.esmda.esmda_update.html">esmda_update</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.esmda.compute_alphas.html">compute_alphas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.DA.esmda.weighted_misfit.html">weighted_misfit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/ert_petro.html">ERT and petrophysics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.PH2SW_VG_model.html">PH2SW_VG_model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.PH2SW_BC_model.html">PH2SW_BC_model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.fit_VGP.html">fit_VGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.predict_unsat_soil_hydr_param.html">predict_unsat_soil_hydr_param</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Archie_resistivity.html">Archie_resistivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Archie_rho2sat.html">Archie_rho2sat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Archie_sat2rho.html">Archie_sat2rho</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.fit_Archie.html">fit_Archie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.fit_Archie_TsoetAl.html">fit_Archie_TsoetAl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Carsel_Parrish_1988.html">Carsel_Parrish_1988</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Leij_etal_1996.html">Leij_etal_1996</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Twarakavi_etal_2009.html">Twarakavi_etal_2009</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.invert_ERT_survey.html">invert_ERT_survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.Archie_ERT.html">Archie_ERT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.alignment.check_ert_cathy_alignment.html">check_ert_cathy_alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.alignment.suggest_frame.html">suggest_frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.alignment.transform_points.html">transform_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.alignment.transform_tldat_electrodes.html">transform_tldat_electrodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.alignment.check_k_sign.html">check_k_sign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.ERTCheckConfig.html">ERTCheckConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.ERTCheckReport.html">ERTCheckReport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_observations.html">check_observations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_scheme.html">check_scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_geometric_factor.html">check_geometric_factor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_rhoa.html">check_rhoa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_forward_data.html">check_forward_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_forward_vs_obs.html">check_forward_vs_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_archie_inputs.html">check_archie_inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_ensemble_predictions.html">check_ensemble_predictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.check_innovation.html">check_innovation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.quadrupole_quality_mask.html">quadrupole_quality_mask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.ERT_checks.save_reports.html">save_reports</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/sensitivity.html">Sensitivity analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.sensitivity.err_weighted_rmse.html">err_weighted_rmse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.subprocess_run_multi.html">subprocess_run_multi</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/utils.html">Utilities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.MPa2m.html">MPa2m</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.kPa2m.html">kPa2m</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.m2kPa.html">m2kPa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.kPa2cm.html">kPa2cm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.convert_time_units.html">convert_time_units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.label_units.html">label_units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.transform2_time_delta.html">transform2_time_delta</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.change_x2date.html">change_x2date</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.df_to_xarray_2d.html">df_to_xarray_2d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.clip_ET_withLandCover.html">clip_ET_withLandCover</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_utils.backup_simulog_DA.html">backup_simulog_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.light.parse_light_keep.html">parse_light_keep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.light.dropped_outputs.html">dropped_outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.fortran_build.find_fortran_compiler.html">find_fortran_compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.fortran_build.user_cache_dir.html">user_cache_dir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.fortran_build.build_cathy.html">build_cathy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.fortran_build.build_preprocessor.html">build_preprocessor</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/change_log.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/cathy_list_citation.html">Who uses CATHY ?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../content/references.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting help and contributed</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../content/contribute.html">Contribute and support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/BenjMy/pycathy_wrapper/issues/new?title=Issue%20on%20page%20%2F_modules/pyCATHY/DA/esmda.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for pyCATHY.DA.esmda</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Ensemble Smoother with Multiple Data Assimilation (ES-MDA).</span>
+
+<span class="sd">Emerick &amp; Reynolds (2013), Computers &amp; Geosciences 55, 3-15.</span>
+
+<span class="sd">The same data are assimilated ``n_iter`` times with an inflated observation error</span>
+<span class="sd">``alpha_i * R``; the forward model is re-run from t = 0 between iterations. The</span>
+<span class="sd">inflation coefficients must satisfy ``sum_i 1/alpha_i = 1`` so that, for a linear</span>
+<span class="sd">Gaussian problem, the result equals one Kalman update with the original ``R``.</span>
+
+<span class="sd">This module only holds the numerics (no CATHY run): the driver that loops the</span>
+<span class="sd">forward model lives in ``cathy_DA.DA.run_DA_esmda``.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.DA</span><span class="w"> </span><span class="kn">import</span> <span class="n">enkf</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">_SCHEDULES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"constant"</span><span class="p">,</span> <span class="s2">"geometric"</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">)</span>
+<span class="n">OBS_TIME_CONVENTIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"state_time"</span><span class="p">,</span> <span class="s2">"window_start"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="compute_alphas">
+<a class="viewcode-back" href="../../../content/api/generated/pyCATHY.DA.esmda.compute_alphas.html#pyCATHY.DA.esmda.compute_alphas">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_alphas</span><span class="p">(</span>
+    <span class="n">n_iter</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">schedule</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"constant"</span><span class="p">,</span>
+    <span class="n">user_alphas</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">geometric_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.7</span><span class="p">,</span>
+    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Inflation coefficients ``alpha_i`` with ``sum(1/alpha_i) == 1``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_iter : int</span>
+<span class="sd">        Number of assimilations (&gt;= 1).</span>
+<span class="sd">    schedule : {"constant", "geometric", "user"}</span>
+<span class="sd">        ``constant``: alpha_i = n_iter. ``geometric``: alpha_i proportional to</span>
+<span class="sd">        ``geometric_ratio**i`` (decreasing), rescaled to satisfy the constraint.</span>
+<span class="sd">        ``user``: ``user_alphas`` as given (must satisfy the constraint within ``tol``).</span>
+<span class="sd">    geometric_ratio : float</span>
+<span class="sd">        Ratio between successive alphas for the geometric schedule, in (0, 1].</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n_iter</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">n_iter</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n_iter must be an integer &gt;= 1, got </span><span class="si">{</span><span class="n">n_iter</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">schedule</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_SCHEDULES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"schedule must be one of </span><span class="si">{</span><span class="n">_SCHEDULES</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">schedule</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">schedule</span> <span class="o">==</span> <span class="s2">"constant"</span><span class="p">:</span>
+        <span class="n">alphas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_iter</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">n_iter</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">schedule</span> <span class="o">==</span> <span class="s2">"geometric"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;</span> <span class="n">geometric_ratio</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"geometric_ratio must be in (0, 1], got </span><span class="si">{</span><span class="n">geometric_ratio</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">geometric_ratio</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_iter</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="c1"># sum(1/alpha) = 1  with alpha_i = c * raw_i  -&gt;  c = sum(1/raw)</span>
+        <span class="n">alphas</span> <span class="o">=</span> <span class="n">raw</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">raw</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">user_alphas</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"schedule='user' requires user_alphas."</span><span class="p">)</span>
+        <span class="n">alphas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">user_alphas</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">alphas</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n_iter</span><span class="p">,):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"user_alphas must have n_iter=</span><span class="si">{</span><span class="n">n_iter</span><span class="si">}</span><span class="s2"> entries, got shape </span><span class="si">{</span><span class="n">alphas</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">alphas</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"user_alphas must be strictly positive."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">alphas</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">tol</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"sum(1/alpha) must be 1, got </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">alphas</span><span class="p">)</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2"> for alphas=</span><span class="si">{</span><span class="n">alphas</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">alphas</span></div>
+
+
+
+<div class="viewcode-block" id="ESMDAConfig">
+<a class="viewcode-back" href="../../../content/api/generated/pyCATHY.DA.esmda.ESMDAConfig.html#pyCATHY.DA.esmda.ESMDAConfig">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ESMDAConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Options of an ES-MDA run.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_iter : int</span>
+<span class="sd">        Number of data assimilations.</span>
+<span class="sd">    alpha_schedule : {"constant", "geometric", "user"}</span>
+<span class="sd">        See ``compute_alphas``.</span>
+<span class="sd">    user_alphas : sequence of float or None</span>
+<span class="sd">        Coefficients when ``alpha_schedule='user'``.</span>
+<span class="sd">    geometric_ratio : float</span>
+<span class="sd">        Ratio of the geometric schedule.</span>
+<span class="sd">    seed : int or None</span>
+<span class="sd">        Seed of the generator used for the observation perturbations.</span>
+<span class="sd">    update_initial_conditions : bool</span>
+<span class="sd">        Also update the initial state (default False: parameters only).</span>
+<span class="sd">    inflation_params : float</span>
+<span class="sd">        Multiplicative inflation of the parameter anomalies applied after each update.</span>
+<span class="sd">    localisation_matrix : np.ndarray or None</span>
+<span class="sd">        (n_param x n_obs) taper applied to the cross covariance; None = no localisation.</span>
+<span class="sd">    cleanup_between_iterations : bool</span>
+<span class="sd">        Delete heavy model output of an iteration once its predictions are read.</span>
+<span class="sd">    obs_time_convention : {"state_time", "window_start"}</span>
+<span class="sd">        Which model state an observation stamped ``t`` is compared with (CATHY adapter only).</span>
+<span class="sd">        ``"state_time"`` (default): the state at ``t`` itself, which is what</span>
+<span class="sd">        ``run_DA_sequential`` does since commit d37036f9 (the analysis is made when the window</span>
+<span class="sd">        ENDS at ``t``). ``"window_start"``: the state at the atmbc time that follows ``t``, the</span>
+<span class="sd">        convention of ``run_DA_sequential`` before that commit (and of</span>
+<span class="sd">        ``obs_window_start`` helpers that stamp a survey with the atmbc time just before it).</span>
+<span class="sd">        Use the one your observations were stamped for.</span>
+<span class="sd">    """</span>
+
+    <span class="n">n_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">alpha_schedule</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"constant"</span>
+    <span class="n">user_alphas</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">geometric_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.7</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">update_initial_conditions</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">inflation_params</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">localisation_matrix</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">cleanup_between_iterations</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">obs_time_convention</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"state_time"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">obs_time_convention</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">OBS_TIME_CONVENTIONS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"obs_time_convention must be one of </span><span class="si">{</span><span class="n">OBS_TIME_CONVENTIONS</span><span class="si">}</span><span class="s2">, "</span>
+                <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">obs_time_convention</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="c1"># raises ValueError on any invalid n_iter / schedule / user_alphas</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alphas</span> <span class="o">=</span> <span class="n">compute_alphas</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">n_iter</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_schedule</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_alphas</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometric_ratio</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inflation_params</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"inflation_params must be &gt; 0, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inflation_params</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">localisation_matrix</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">localisation_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">localisation_matrix</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">localisation_matrix</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">localisation_matrix</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_noise</span><span class="p">(</span><span class="n">data_cov</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw N(0, R) columns, shape (m, n_samples), from the generator ``rng``."""</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data_cov</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">R</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">R</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">R</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">R</span><span class="p">)):</span>
+        <span class="n">std</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">R</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">std</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">std</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="o">@</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">R</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">n_samples</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="esmda_update">
+<a class="viewcode-back" href="../../../content/api/generated/pyCATHY.DA.esmda.esmda_update.html#pyCATHY.DA.esmda.esmda_update">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">esmda_update</span><span class="p">(</span>
+    <span class="n">param</span><span class="p">,</span>
+    <span class="n">predicted</span><span class="p">,</span>
+    <span class="n">data</span><span class="p">,</span>
+    <span class="n">data_cov</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="p">,</span>
+    <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">localisation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">inflation</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One ES-MDA update of the parameter ensemble.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    param : (n_param, n_ens) parameter ensemble.</span>
+<span class="sd">    predicted : (n_obs, n_ens) forward-model predictions ``g(m_j)``.</span>
+<span class="sd">    data : (n_obs,) or (n_obs, 1) observations.</span>
+<span class="sd">    data_cov : (n_obs,) variances, or (n_obs, n_obs) covariance R.</span>
+<span class="sd">    alpha : float, inflation coefficient of this iteration.</span>
+<span class="sd">    rng : np.random.Generator or None</span>
+<span class="sd">        Source of the observation perturbations (fresh draw per call and per member).</span>
+<span class="sd">    localisation : (n_param, n_obs) taper or None.</span>
+<span class="sd">    inflation : float</span>
+<span class="sd">        Multiplicative inflation of the updated parameter anomalies.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    (n_param, n_ens) updated parameter ensemble.</span>
+<span class="sd">    """</span>
+    <span class="n">param</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">predicted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">predicted</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">n_param</span><span class="p">,</span> <span class="n">n_ens</span> <span class="o">=</span> <span class="n">param</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">n_obs</span> <span class="o">=</span> <span class="n">predicted</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">predicted</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n_ens</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"param has </span><span class="si">{</span><span class="n">n_ens</span><span class="si">}</span><span class="s2"> members but predicted has </span><span class="si">{</span><span class="n">predicted</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n_obs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"data has </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> values but predicted has </span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2"> rows."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n_ens</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"At least 2 ensemble members are needed."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">alpha</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"alpha must be &gt; 0, got </span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data_cov</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">R</span><span class="o">.</span><span class="n">shape</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">((</span><span class="n">n_obs</span><span class="p">,),</span> <span class="p">(</span><span class="n">n_obs</span><span class="p">,</span> <span class="n">n_obs</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"data_cov must have shape (</span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2">,) or (</span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2">), got </span><span class="si">{</span><span class="n">R</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span> <span class="k">if</span> <span class="n">rng</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rng</span>
+
+    <span class="c1"># fresh perturbed observations: d_j = d + sqrt(alpha) * R^(1/2) z_j</span>
+    <span class="n">perturbed</span> <span class="o">=</span> <span class="n">data</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">_noise</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">n_ens</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="n">innovations</span> <span class="o">=</span> <span class="n">perturbed</span> <span class="o">-</span> <span class="n">predicted</span>
+
+    <span class="n">param_anom</span> <span class="o">=</span> <span class="n">param</span> <span class="o">-</span> <span class="n">param</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">obs_anom</span> <span class="o">=</span> <span class="n">predicted</span> <span class="o">-</span> <span class="n">predicted</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># (S S^T/(N-1) + alpha R)^-1 innovations, in the cheaper of obs / ensemble space</span>
+    <span class="n">weighted</span> <span class="o">=</span> <span class="n">enkf</span><span class="o">.</span><span class="n">_solve_obs_space</span><span class="p">(</span><span class="n">obs_anom</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">R</span><span class="p">,</span> <span class="n">innovations</span><span class="p">,</span> <span class="n">n_ens</span><span class="p">)</span>
+
+    <span class="n">cross_cov</span> <span class="o">=</span> <span class="n">param_anom</span> <span class="o">@</span> <span class="n">obs_anom</span><span class="o">.</span><span class="n">T</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_ens</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># (n_param, n_obs)</span>
+    <span class="k">if</span> <span class="n">localisation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">localisation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">localisation</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">localisation</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">cross_cov</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"localisation must have shape </span><span class="si">{</span><span class="n">cross_cov</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">localisation</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">cross_cov</span> <span class="o">=</span> <span class="n">cross_cov</span> <span class="o">*</span> <span class="n">localisation</span>
+
+    <span class="n">updated</span> <span class="o">=</span> <span class="n">param</span> <span class="o">+</span> <span class="n">cross_cov</span> <span class="o">@</span> <span class="n">weighted</span>
+    <span class="k">if</span> <span class="n">inflation</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="n">updated</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">updated</span> <span class="o">=</span> <span class="n">mean</span> <span class="o">+</span> <span class="n">inflation</span> <span class="o">*</span> <span class="p">(</span><span class="n">updated</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">updated</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Iteration driver (independent of CATHY: the forward model is a callable)</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<div class="viewcode-block" id="ESMDAResult">
+<a class="viewcode-back" href="../../../content/api/generated/pyCATHY.DA.esmda.ESMDAResult.html#pyCATHY.DA.esmda.ESMDAResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ESMDAResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Output of ``run_esmda``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    param : (n_param, n_ens)</span>
+<span class="sd">        Final parameter ensemble (columns of rejected members keep their last value).</span>
+<span class="sd">    valid : (n_ens,) bool</span>
+<span class="sd">        Members still active at the end.</span>
+<span class="sd">    alphas : (n_iter,) inflation coefficients used.</span>
+<span class="sd">    param_history : list of (n_param, n_ens)</span>
+<span class="sd">        ``n_iter + 1`` arrays: the prior, then the ensemble after every update.</span>
+<span class="sd">    prediction_history : list of (n_obs, n_ens)</span>
+<span class="sd">        Predictions of every forward run (``n_iter`` runs, plus the final one when</span>
+<span class="sd">        ``final_forward``); rows/columns that were not usable are NaN.</span>
+<span class="sd">    misfit_history : (n_runs,) array</span>
+<span class="sd">        Reduced chi-square of every forward run, ``mean_j r_j^T R^-1 r_j / n_obs``</span>
+<span class="sd">        over the valid members and usable observations (about 1 at convergence).</span>
+<span class="sd">    valid_history : list of (n_ens,) bool</span>
+<span class="sd">        Active members at the start of every update.</span>
+<span class="sd">    param_names : list of str or None</span>
+<span class="sd">        Name of every row of ``param`` (set by the CATHY adapter).</span>
+<span class="sd">    """</span>
+
+    <span class="n">param</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">valid</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">alphas</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">param_history</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">prediction_history</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">misfit_history</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">valid_history</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">param_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">list</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">holdout</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># validation period: scores on held-out observations (set by the CATHY adapter)</span></div>
+
+
+
+<div class="viewcode-block" id="weighted_misfit">
+<a class="viewcode-back" href="../../../content/api/generated/pyCATHY.DA.esmda.weighted_misfit.html#pyCATHY.DA.esmda.weighted_misfit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">weighted_misfit</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">data_cov</span><span class="p">,</span> <span class="n">prediction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reduced chi-square ``mean_j r_j^T R^-1 r_j / n_obs`` of an ensemble.</span>
+
+<span class="sd">    ``r_j = data - prediction[:, j]``; ``data_cov`` is (n_obs,) or (n_obs, n_obs).</span>
+<span class="sd">    """</span>
+    <span class="n">prediction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">prediction</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">resid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">prediction</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data_cov</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">R</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">weighted</span> <span class="o">=</span> <span class="n">resid</span> <span class="o">/</span> <span class="n">R</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">weighted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">resid</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">resid</span> <span class="o">*</span> <span class="n">weighted</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="n">prediction</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_param_summary</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">max_parameters</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``p0 1.23+/-0.4; p1 ...`` for the first parameters of an ensemble (n_param, n_valid)."""</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"p</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">param</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">+/-</span><span class="si">{</span><span class="n">param</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">param</span><span class="p">),</span> <span class="n">max_parameters</span><span class="p">))]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">param</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_parameters</span><span class="p">:</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"... (+</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">param</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">max_parameters</span><span class="si">}</span><span class="s2"> more)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_subset_cov</span><span class="p">(</span><span class="n">data_cov</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data_cov</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">R</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span> <span class="k">if</span> <span class="n">R</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">R</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">rows</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_checkpoint_id</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fingerprint of the problem: a checkpoint of another problem must never be resumed."""</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha1</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">R</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">alphas</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+              <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">config</span><span class="o">.</span><span class="n">seed</span><span class="p">])):</span>
+        <span class="n">h</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">h</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_save_checkpoint</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">ck_id</span><span class="p">,</span> <span class="n">n_done</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="n">param_history</span><span class="p">,</span> <span class="n">prediction_history</span><span class="p">,</span> <span class="n">misfit_history</span><span class="p">,</span> <span class="n">valid_history</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">tmp</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.tmp.npz"</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">savez</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">ck_id</span><span class="p">,</span> <span class="n">n_done</span><span class="o">=</span><span class="n">n_done</span><span class="p">,</span> <span class="n">param</span><span class="o">=</span><span class="n">param</span><span class="p">,</span> <span class="n">valid</span><span class="o">=</span><span class="n">valid</span><span class="p">,</span> <span class="n">param_history</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">param_history</span><span class="p">),</span>
+             <span class="n">prediction_history</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">prediction_history</span><span class="p">),</span> <span class="n">misfit_history</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">misfit_history</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+             <span class="n">valid_history</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">valid_history</span><span class="p">),</span> <span class="n">rng</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">bit_generator</span><span class="o">.</span><span class="n">state</span><span class="p">))</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>                                      <span class="c1"># atomic: a kill during the write keeps the previous one</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">loaded_rng_state</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">z</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s2">"rng"</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_checkpoint</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">ck_id</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""(n_done, param, valid, histories...) or None if absent / of another problem."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">z</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span> <span class="o">!=</span> <span class="n">ck_id</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"ES-MDA checkpoint </span><span class="si">%s</span><span class="s2"> belongs to another problem (shapes, data, alphas or seed differ): ignored."</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s2">"n_done"</span><span class="p">]),</span> <span class="n">z</span><span class="p">[</span><span class="s2">"param"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">z</span><span class="p">[</span><span class="s2">"valid"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s2">"param_history"</span><span class="p">]),</span>
+                <span class="nb">list</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s2">"prediction_history"</span><span class="p">]),</span> <span class="nb">list</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s2">"misfit_history"</span><span class="p">]),</span> <span class="nb">list</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s2">"valid_history"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)))</span>
+
+
+<div class="viewcode-block" id="run_esmda">
+<a class="viewcode-back" href="../../../content/api/generated/pyCATHY.DA.esmda.run_esmda.html#pyCATHY.DA.esmda.run_esmda">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_esmda</span><span class="p">(</span>
+    <span class="n">param</span><span class="p">,</span>
+    <span class="n">forward</span><span class="p">,</span>
+    <span class="n">data</span><span class="p">,</span>
+    <span class="n">data_cov</span><span class="p">,</span>
+    <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">project</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">callback</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">final_forward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">min_members</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">checkpoint</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run the ES-MDA iterations around a user supplied forward model.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    param : (n_param, n_ens)</span>
+<span class="sd">        Prior parameter ensemble, in the space where the update is done (apply any</span>
+<span class="sd">        log transform before, and undo it inside ``forward``).</span>
+<span class="sd">    forward : callable ``forward(param, valid) -&gt; (prediction, ok)``</span>
+<span class="sd">        Runs the model from t = 0 for the members flagged in ``valid`` and returns the</span>
+<span class="sd">        predicted observations ``prediction`` (n_obs, n_ens) and a boolean ``ok``</span>
+<span class="sd">        (n_ens,) telling which members ran successfully. Columns of members that were</span>
+<span class="sd">        not run (or failed) are ignored, NaN is fine.</span>
+<span class="sd">    data : (n_obs,) observations, all assimilation times stacked.</span>
+<span class="sd">    data_cov : (n_obs,) variances or (n_obs, n_obs) covariance R.</span>
+<span class="sd">    config : ESMDAConfig or None (defaults).</span>
+<span class="sd">    project : callable ``project(param) -&gt; param`` or None</span>
+<span class="sd">        Applied after every update (bounds, reflection, back-transform checks).</span>
+<span class="sd">    callback : callable ``callback(iteration, alpha, param, prediction, valid)`` or None</span>
+<span class="sd">        Called after every forward run (``iteration`` = 0 .. n_iter; the last call has</span>
+<span class="sd">        ``alpha=None`` when ``final_forward``). Use it to save outputs.</span>
+<span class="sd">    final_forward : bool</span>
+<span class="sd">        Run the model once more with the final parameters (posterior predictions).</span>
+<span class="sd">    min_members : int</span>
+<span class="sd">        Raise ``RuntimeError`` if fewer members remain valid.</span>
+<span class="sd">    checkpoint : path or None</span>
+<span class="sd">        ``.npz`` written after every update. If it exists and belongs to the same problem (shapes, alphas,</span>
+<span class="sd">        data, seed) the run RESUMES after the last completed update instead of starting again (a killed</span>
+<span class="sd">        run then loses at most one pass). Iterations before the resume point are not replayed through</span>
+<span class="sd">        ``callback``. Removed when the run completes.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Members that fail are dropped for the rest of the run (as ``ens_valid`` in the</span>
+<span class="sd">    sequential DA). Observations whose prediction is non-finite for any valid member</span>
+<span class="sd">    are left out of that update (data, R and localisation rows together).</span>
+<span class="sd">    """</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">ESMDAConfig</span><span class="p">()</span> <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">config</span>
+    <span class="n">param</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>  <span class="c1"># copy</span>
+    <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"param must be (n_param, n_ens), got shape </span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="n">n_param</span><span class="p">,</span> <span class="n">n_ens</span> <span class="o">=</span> <span class="n">param</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data_cov</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">n_obs</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">size</span>
+    <span class="k">if</span> <span class="n">R</span><span class="o">.</span><span class="n">shape</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">((</span><span class="n">n_obs</span><span class="p">,),</span> <span class="p">(</span><span class="n">n_obs</span><span class="p">,</span> <span class="n">n_obs</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"data_cov must have shape (</span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2">,) or (</span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2">), got </span><span class="si">{</span><span class="n">R</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="n">loc</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">localisation_matrix</span>
+    <span class="k">if</span> <span class="n">loc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">loc</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n_param</span><span class="p">,</span> <span class="n">n_obs</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"localisation_matrix must have shape (</span><span class="si">{</span><span class="n">n_param</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">n_obs</span><span class="si">}</span><span class="s2">), got </span><span class="si">{</span><span class="n">loc</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">min_members</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"min_members must be &gt;= 2."</span><span class="p">)</span>
+
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">valid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n_ens</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">param_history</span> <span class="o">=</span> <span class="p">[</span><span class="n">param</span><span class="o">.</span><span class="n">copy</span><span class="p">()]</span>
+    <span class="n">prediction_history</span><span class="p">,</span> <span class="n">misfit_history</span><span class="p">,</span> <span class="n">valid_history</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">ck_id</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">checkpoint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ck_id</span> <span class="o">=</span> <span class="n">_checkpoint_id</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+        <span class="n">loaded</span> <span class="o">=</span> <span class="n">_load_checkpoint</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">,</span> <span class="n">ck_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">loaded</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">start</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="n">param_history</span><span class="p">,</span> <span class="n">prediction_history</span><span class="p">,</span> <span class="n">misfit_history</span><span class="p">,</span> <span class="n">valid_history</span> <span class="o">=</span> <span class="n">loaded</span>
+            <span class="n">rng</span><span class="o">.</span><span class="n">bit_generator</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">loaded_rng_state</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"ES-MDA RESUMED from </span><span class="si">%s</span><span class="s2"> after </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2"> completed update(s)."</span><span class="p">,</span> <span class="n">checkpoint</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">alphas</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="n">iteration</span><span class="p">,</span> <span class="n">alpha</span><span class="p">):</span>
+        <span class="k">nonlocal</span> <span class="n">valid</span>
+        <span class="n">pred</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="n">forward</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">valid</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+        <span class="n">pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ok</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">pred</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n_obs</span><span class="p">,</span> <span class="n">n_ens</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"forward returned predictions of shape </span><span class="si">{</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, expected </span><span class="si">{</span><span class="p">(</span><span class="n">n_obs</span><span class="p">,</span><span class="w"> </span><span class="n">n_ens</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">ok</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n_ens</span><span class="p">,):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forward returned ok of shape </span><span class="si">{</span><span class="n">ok</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, expected </span><span class="si">{</span><span class="p">(</span><span class="n">n_ens</span><span class="p">,)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">ok</span>
+        <span class="k">if</span> <span class="n">failed</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"ES-MDA iteration </span><span class="si">%d</span><span class="s2">: member(s) </span><span class="si">%s</span><span class="s2"> failed and are dropped."</span><span class="p">,</span>
+                <span class="n">iteration</span><span class="p">,</span>
+                <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">failed</span><span class="p">)],</span>
+            <span class="p">)</span>
+        <span class="n">valid</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">&amp;</span> <span class="n">ok</span>
+        <span class="k">if</span> <span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">min_members</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Only </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> valid member(s) left at iteration </span><span class="si">{</span><span class="n">iteration</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"(min_members=</span><span class="si">{</span><span class="n">min_members</span><span class="si">}</span><span class="s2">)."</span>
+            <span class="p">)</span>
+        <span class="n">pred</span><span class="p">[:,</span> <span class="o">~</span><span class="n">valid</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">obs_ok</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">pred</span><span class="p">[:,</span> <span class="n">valid</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">obs_ok</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No usable observation at iteration </span><span class="si">{</span><span class="n">iteration</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="n">misfit</span> <span class="o">=</span> <span class="n">weighted_misfit</span><span class="p">(</span>
+            <span class="n">data</span><span class="p">[</span><span class="n">obs_ok</span><span class="p">],</span> <span class="n">_subset_cov</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">obs_ok</span><span class="p">),</span> <span class="n">pred</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">obs_ok</span><span class="p">,</span> <span class="n">valid</span><span class="p">)]</span>
+        <span class="p">)</span>
+        <span class="n">prediction_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+        <span class="n">misfit_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">misfit</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s2">"ES-MDA final run (posterior): </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2"> members valid | misfit </span><span class="si">%.4g</span><span class="s2"> (reduced chi-square)"</span><span class="p">,</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">n_ens</span><span class="p">,</span> <span class="n">misfit</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s2">"ES-MDA iteration </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">: forward run done | </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2"> members valid | misfit </span><span class="si">%.4g</span><span class="s2"> "</span>
+                <span class="s2">"(reduced chi-square) | updating with alpha=</span><span class="si">%.4g</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">iteration</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">alphas</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">n_ens</span><span class="p">,</span> <span class="n">misfit</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">callback</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">callback</span><span class="p">(</span><span class="n">iteration</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">param</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">pred</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">valid</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">pred</span><span class="p">,</span> <span class="n">obs_ok</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">alphas</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">start</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">pred</span><span class="p">,</span> <span class="n">obs_ok</span> <span class="o">=</span> <span class="n">_run</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">))</span>
+        <span class="n">valid_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+        <span class="n">updated</span> <span class="o">=</span> <span class="n">esmda_update</span><span class="p">(</span>
+            <span class="n">param</span><span class="p">[:,</span> <span class="n">valid</span><span class="p">],</span>
+            <span class="n">pred</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">obs_ok</span><span class="p">,</span> <span class="n">valid</span><span class="p">)],</span>
+            <span class="n">data</span><span class="p">[</span><span class="n">obs_ok</span><span class="p">],</span>
+            <span class="n">_subset_cov</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">obs_ok</span><span class="p">),</span>
+            <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">),</span>
+            <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span>
+            <span class="n">localisation</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">loc</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">loc</span><span class="p">[:,</span> <span class="n">obs_ok</span><span class="p">],</span>
+            <span class="n">inflation</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">inflation_params</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">param</span><span class="p">[:,</span> <span class="n">valid</span><span class="p">]</span> <span class="o">=</span> <span class="n">updated</span>
+        <span class="k">if</span> <span class="n">project</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">projected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">project</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">copy</span><span class="p">()),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">projected</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">param</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"project returned shape </span><span class="si">{</span><span class="n">projected</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, expected </span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+                <span class="p">)</span>
+            <span class="n">param</span> <span class="o">=</span> <span class="n">projected</span>
+        <span class="n">param_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="s2">"ES-MDA iteration </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">: updated parameters (mean +/- sd of the valid members): </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">alphas</span><span class="p">),</span> <span class="n">_param_summary</span><span class="p">(</span><span class="n">param</span><span class="p">[:,</span> <span class="n">valid</span><span class="p">]),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">checkpoint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_save_checkpoint</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">,</span> <span class="n">ck_id</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="n">param_history</span><span class="p">,</span> <span class="n">prediction_history</span><span class="p">,</span> <span class="n">misfit_history</span><span class="p">,</span>
+                             <span class="n">valid_history</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">final_forward</span><span class="p">:</span>
+        <span class="n">_run</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">alphas</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">checkpoint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">)</span>                                  <span class="c1"># completed: nothing to resume</span>
+
+    <span class="k">return</span> <span class="n">ESMDAResult</span><span class="p">(</span>
+        <span class="n">param</span><span class="o">=</span><span class="n">param</span><span class="p">,</span>
+        <span class="n">valid</span><span class="o">=</span><span class="n">valid</span><span class="p">,</span>
+        <span class="n">alphas</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">alphas</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span>
+        <span class="n">param_history</span><span class="o">=</span><span class="n">param_history</span><span class="p">,</span>
+        <span class="n">prediction_history</span><span class="o">=</span><span class="n">prediction_history</span><span class="p">,</span>
+        <span class="n">misfit_history</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">misfit_history</span><span class="p">),</span>
+        <span class="n">valid_history</span><span class="o">=</span><span class="n">valid_history</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By B. Mary
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022, B. Mary.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 27, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

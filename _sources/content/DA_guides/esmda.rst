@@ -78,7 +78,7 @@ boundary conditions over the **full** period, ``perturbate``), then:
        dict_obs=dict_obs,
        list_parm2update=["Ks"],                 # exact keys or roots of numbered keys; "St. var." is ignored
        dict_parm_pert=var_per_dict_stacked,
-       list_assimilated_obs=["tensio"],         # "tensio", "swc" and/or "ERT" (or "all")
+       list_assimilated_obs=["tensio"],         # "tensio", "swc", "ERT" and/or "EM" (or "all")
        config=ESMDAConfig(n_iter=4, alpha_schedule="geometric", seed=1),
    )
    # posterior parameters: var_per_dict_stacked["Ks"]["update_nb1"]
@@ -133,8 +133,13 @@ Supported today
      - supported
    * - ``ERT`` observations
      - supported, see `ERT observations`_ (needs ``parallel=True`` and the Archie parameters)
-   * - EM, ET observations
-     - ``NotImplementedError`` (their operators read only the last state of a window)
+   * - ``ETact`` observations
+     - supported, with the operator of the sequential DA (``DA.eta_patch_mode``). The flux is read inside the
+       atmbc window that ends at the observation time (``esmda_cathy.ET_PRINT_FRACTION``), because CATHY prints at the
+       first time step after the requested time, usually with the forcing of the next window. ``DTMAX`` must be
+       shorter than half the shortest atmbc window. Not compatible with ``use_log_transformed_obs``
+   * - ``EM`` observations
+     - supported, see `EM observations`_ (needs the Archie parameters and ``emagpy``)
    * - parameters
      - any parameter ``perturbate`` builds, given by exact key (``"ic"``, ``"SATCELL_VG0"``) or by the root of
        numbered keys (``"Ks"`` -> ``"Ks0"``, ``"Ks1"``, ...), never by substring (``"ic"`` does not select
@@ -194,6 +199,26 @@ Requirements: ``parallel=True``; ``set_Archie_parm`` done; the printing of the v
 of quadrupoles as the data file (otherwise ``... the forward gives N data, the observations hold M``).
 The cost of one iteration is one simulation of every member over the whole period plus one ERT forward
 per member and survey.
+
+EM observations
+---------------
+
+An ``EM`` observation is a survey of apparent conductivity (ECa): one row per position, one column per coil. A survey is
+predicted from the saturation of the member at the survey time: Archie law, then one 1D layered profile below the
+surface node of every row and the forward model of ``emagpy`` (``pip install emagpy``). The sequential filters use the
+same operator.
+
+- **Positions.** A row is paired with the node of its ``mesh_node`` column (0-based surface node), or else with the
+  surface node nearest to its ``x`` and ``y``. A survey can cover a part of the nodes, in any order. A position further
+  than 0.75 node spacing from every node raises.
+- **Layers.** The conductivity of a node holds halfway to the nodes above and below it.
+- **Forward model.** ``read_observations(..., EMforwardModel=...)``: ``"FSlin"`` (default), ``"FSeq"`` or ``"CS"``
+  (cumulative sensitivity, about 25 times faster). Use the one that matches how the instrument gives its ECa.
+- **Noise.** ``fwdEMnoise`` (%) adds noise to the predictions; the default is 0, because the observation error is
+  already in the data covariance.
+
+``examples/DA/plot_7_EM_roots_grass_trees.py`` estimates the root depths of grass and trees from EM surveys, with the
+EnKF and with ES-MDA.
 
 Options
 -------
@@ -328,9 +353,12 @@ Troubleshooting
    * - ``No output at t=...: printed times are [...]``
      - An observation time is not a CATHY printing time.
      - Make the observation times printing times (same time axis as the atmbc).
-   * - ``ES-MDA on CATHY supports only ('tensio', 'swc') observations, got 'ERT1'``
+   * - ``ES-MDA on CATHY supports only ('tensio', 'swc', 'ETact', 'ERT', 'EM') observations, got 'scale1'``
      - An unsupported sensor is selected.
-     - Restrict ``list_assimilated_obs`` to ``tensio`` / ``swc``.
+     - Restrict ``list_assimilated_obs`` to the supported sensors.
+   * - ``member N: no ET flux printed inside the atmbc window of an observation``
+     - The time steps of CATHY are too long to print the ET before the forcing changes.
+     - Reduce ``DTMAX`` below half the shortest atmbc window.
    * - ``Observation 'swc1' at t=... needs 'data' and 'mesh_nodes'``
      - The observation entry is incomplete (it was not prepared for the DA).
      - Build ``dict_obs`` as in the observation preparation examples (each sensor needs ``data`` and ``mesh_nodes``).
