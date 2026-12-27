@@ -54,6 +54,7 @@ from pyCATHY.mesh_properties import (
 )
 from pyCATHY.config_manager import VersionConfigManager
 from pyCATHY import light as light_run
+from pyCATHY.soil3d import SoilModel
 
 # Fortran sources of the CATHY processor, fetched on first use of a project.
 # Pinned to a commit so that two projects created on different days run the same
@@ -3146,118 +3147,82 @@ class CATHY:
         SPP_map=[],
         zone3d=[],
         show=False,
+        soil=None,
         **kwargs,
     ):
-        """
-        Soil parameters (soil - IIN4). The porous media properties.
-
-        ..note::
-            The first thing that must be decides is the type of relationship to describe the hydraulic
-            characteristics of the unsaturated soil (i.e. retention curves). This can be done through
-            the choice of the parameter **IVGHU** amongst the several options.
-
+        """Write the ``soil`` file: hydraulic properties of the soil and root water uptake.
 
         Parameters
         ----------
         IVGHU : int, optional
-            = -1 table look up for moisture curves
-            = 0 for van Genuchten moisture curves
-            = 1 for extended van Genuchten moisture curves
-            = 2 for moisture curves from Huyakorn et al (WRR 20(8) 1984, WRR 22(13) 1986) with Kr=Se**n conductivity relationship
-            = 3 for moisture curves from Huyakorn et al (WRR 20(8) 1984, WRR 22(13) 1986)with conductivity relationship from Table 3 of 1984 paper (log_10 Kr(Se) curve)
-            = 4 for Brooks‐Corey moisture curves.
+            Retention curves of the unsaturated soil. The default is 0.
 
-            The default is [].
-
+            - -1: table;
+            - 0: van Genuchten;
+            - 1: extended van Genuchten;
+            - 2: Huyakorn et al. (WRR 20(8) 1984, WRR 22(13) 1986), with the conductivity
+              ``Kr = Se**n``;
+            - 3: Huyakorn et al., with the conductivity of Table 3 of the 1984 paper
+              (``log10 Kr(Se)``);
+            - 4: Brooks-Corey.
         FP : list, optional
-            Feddes Parameters. The default is [].
-            [PCANA PCREF PCWLT ZROOT PZ OMGC]
-            - 'PCANA': float, anaerobiosis point --> h2 (≈ -0.5m)
-            - 'PCREF': float, field capacity --> h3 (≈ -4m)
-            - 'PCWLT': float, wilting point --> h4 (≈ -150m)
-            - 'ZROOT': float, root depth
-            - 'PZ': float, pz is an empirical parameter
-            - 'OMGC': float, 0<OMGC<1 Compensatory mechanisms for root water uptake
+            Feddes parameters. Use ``FP_map`` for a table.
+        FP_map : dict or pd.DataFrame, optional
+            Feddes parameters, one value per vegetation class (see *Notes*). The default is the
+            table of :meth:`set_SOIL_defaults`.
+        SPP : np.ndarray, optional
+            Soil properties as an array: one row per layer and zone, 8 columns.
+        SPP_map : dict or pd.DataFrame, optional
+            Soil properties (see *Notes*). A dict has one value per zone. A dataframe, indexed by
+            zone and layer, is given by :meth:`set_SOIL_defaults`.
+        zone3d : np.ndarray, optional
+            Older way to give a 3D soil: unit numbers from 1 (layers, rows, columns). ``SPP_map`` is
+            then a dict with one value per unit, in order. Use ``soil`` instead.
+        show : bool, optional
+            Plot the properties. The default is False.
+        soil : SoilModel, optional
+            Soil in layers or in 3D, with named units (see :class:`pyCATHY.soil3d.SoilModel`).
+            It gives the zone map and the soil table, and replaces ``SPP_map``, ``SPP`` and
+            ``zone3d``. Later calls without soil properties keep this soil, unless the zones have
+            changed.
+        **kwargs
+            Other variables of the ``soil`` file, for example ``PMIN`` or ``HUPSIA``.
 
-            .. note:
-                Calculate actual transpiration Ta (m d−1).
-                A multiplicative reduction factor is defined by four pressure heads (0 > h1 > h2 > h3 > h4)
-                delimiting five phases of uptake
-                For details, see http://dx.doi.org/10.1002/2015WR017139
-                BETA = (1-DEPTH/ZROOT(VEG_TYPE(I)))*DEXP(-1.0d0*PZ(VEG_TYPE(I))*DEPTH/ZROOT(VEG_TYPE(I)))
-                BTRANI(K) = MAX(ZERO,BETA*DZ*GX)
-                BTRAN(I)  = BTRAN(I) + BETA*DZ
-                OMG(I)    = OMG(I) + GX*BETA*DZ
-                QTRANIE(K)=ETP(I)*BTRANI(K)/BTRAN(I)/MAX(OMG(I),OMGC(VEG_TYPE(I)))
+        Notes
+        -----
+        Soil properties:
 
+        - ``PERMX``, ``PERMY``, ``PERMZ``: saturated hydraulic conductivity along x, y and z (m/s)
+        - ``ELSTOR``: specific storage (1/m)
+        - ``POROS``: porosity, i.e. water content at saturation
+        - ``VGNCELL``: exponent *n* of van Genuchten
+        - ``VGRMCCELL``: residual water content
+        - ``VGPSATCELL``: 1/alpha of van Genuchten, a length (m)
 
-        FP : Dict, optional
-            Dictionnary containing the SPP properies per zones (root map, indice of vegetation)
+        Feddes parameters:
 
-        SPP : np.array, optional
-            Array of size (nb of layers*nb of zones)*8 (8: Physical properties)
+        - ``PCANA``: anaerobiosis point (m), about -0.5
+        - ``PCREF``: field capacity (m), about -4
+        - ``PCWLT``: wilting point (m), about -150
+        - ``ZROOT``: root depth (m)
+        - ``PZ``: shape of the root density with depth
+        - ``OMGC``: between 0 and 1, compensation of the root water uptake between depths
 
-        SPP_map : Dict or Pd.DataFrame, optional
-            Dictionnary containing the SPP properies per zones
+        The root density at a given ``depth`` is
+        ``(1 - depth / ZROOT) * exp(-PZ * depth / ZROOT)``. For details see
+        https://doi.org/10.1002/2015WR017139.
 
+        In the file, the zones vary first and then the layers: all the zones of layer 1, all the
+        zones of layer 2, and so on.
 
-            Example for 2 zones:
-                {
-                    'PERMX': [0.000188, 9.4e-05],
-                    'PERMY': [0.000188, 0.000188],
-                    'PERMZ': [0.000188, 0.000188],
-                    'ELSTOR': [1e-05, 1e-05],
-                    'POROS': [0.55, 0.55],
-                    'VGNCELL': [1.46, 1.46],
-                    'VGRMCCELL': [0.15, 0.15],
-                    'VGPSATCELL': [0.03125, 0.03125]
-                 }
+        Examples
+        --------
+        Change the default properties, here in zone 1:
 
-
-            Soil Physical Properties. The default is [].
-            - 'PERMX' (NSTR, NZONE): saturated hydraulic conductivity - xx
-            - 'PERMY' (NSTR, NZONE): saturated hydraulic conductivity - yy
-            - 'PERMZ' (NSTR, NZONE): saturated hydraulic conductivity - zz
-            - 'ELSTOR' (NSTR, NZONE): specific storage
-            - 'POROS'  (NSTR, NZONE): porosity (moisture content at saturation) = \thetaS
-
-            retention curves parameters VGN, VGRMC, and VGPSAT
-            - 'VGNCELL' (NSTR, NZONE): van Genuchten curve exponent  = n
-            - 'VGRMCCELL' (NSTR, NZONE): residual moisture content = \thetaR
-            - 'VGPSATCELL' (NSTR, NZONE): van Genuchten curve exponent -->
-                                          VGPSAT == -1/alpha (with alpha expressed in [L-1]);
-
-            Example for 1 zone:
-
-                             PERMX     PERMY     PERMZ  ...  VGNCELL  VGRMCCELL  VGPSATCELL
-                str zone                                ...
-                0   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                1   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                2   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                3   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                4   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-
-
-        ..note::
-
-            At the file level, this is an example of 3 layers and  2 zones; The inner reading cycle is by zone, and the outer one by layers, i.e.:
-
-            PERMX_z1_str1 PERMY_z1_str1  PERMZ_z1_str1  ELSTOR_z1_str1 POROS_z1_str1 VGNCELL_z1_str1 VGRMCCELL__z1_str1 VGPSATCELL__z1_str1
-            PERMX_z2_str1 PERMY_z2_str1  PERMZ_z2_str1  ELSTOR_z2_str1 POROS_z2_str1 VGNCELL_z2_str1 VGRMCCELL__z2_str1 VGPSATCELL__z2_str1
-            PERMX_z1_str2 PERMY_z1_str2  PERMZ_z1_str2  ELSTOR_z1_str2 POROS_z1_str2 VGNCELL_z1_str2 VGRMCCELL__z1_str2 VGPSATCELL__z1_str2
-            PERMX_z2_str2 PERMY_z2_str2  PERMZ_z2_str2  ELSTOR_z2_str2 POROS_z2_str2 VGNCELL_z2_str2 VGRMCCELL__z2_str2 VGPSATCELL__z2_str2
-            PERMX_z1_str3 PERMY_z1_str3  PERMZ_z1_str3  ELSTOR_z1_str3 POROS_z1_str3 VGNCELL_z1_str3 VGRMCCELL__z1_str3 VGPSATCELL__z1_str3
-            PERMX_z2_str3 PERMY_z2_str3  PERMZ_z2_str3  ELSTOR_z2_str3 POROS_z2_str3 VGNCELL_z2_str3 VGRMCCELL__z2_str3  VGPSATCELL__z2_str3
-
-            Make sure all 8 parameters for each layer/zone are on the same line.
-            Also, make sure NZONE = 2 in dem_parameters and MAXZON in CATHY.H is larger than or equal to NZONE.
-
-        Returns
-        -------
-        - update parm file
-        - update CATHY.H file
-        - update mesh vtk file
-
+        >>> simu.update_veg_map()
+        >>> SPP_map = simu.set_SOIL_defaults(SPP_map_default=True)
+        >>> SPP_map.loc[1, "PERMX"] = 1e-5
+        >>> simu.update_soil(SPP_map=SPP_map)
         """
         if kwargs.get("shellprint_update", True) is not False:
             self.console.print(":arrows_counterclockwise: [b]Update soil[/b]")
@@ -3277,6 +3242,29 @@ class CATHY:
             except:
                 pass
 
+        # 3D soil: work out the zone map and the soil table
+        # --------------------------------------------------------------------
+        if soil is not None:
+            if len(SPP_map) > 0 or len(SPP) > 0 or len(zone3d) > 0:
+                raise ValueError("update_soil: give either soil, or SPP_map / SPP / zone3d")
+            if hasattr(self, "zone3d"):
+                del self.zone3d
+        elif len(SPP_map) == 0 and len(SPP) == 0:
+            soil = self._soil_model_in_use()
+        elif isinstance(SPP_map, dict) and (len(zone3d) > 0 or hasattr(self, "zone3d")):
+            if len(zone3d) > 0:
+                self.zone3d = zone3d
+                warnings.warn(
+                    "update_soil(zone3d=...) is replaced by update_soil(soil=SoilModel(...)), "
+                    "with named soil units: see pyCATHY.soil3d",
+                    FutureWarning, stacklevel=2,
+                )
+            soil = SoilModel.from_zone3d(self, self.zone3d, SPP_map)
+        self.soil_model = soil
+        if soil is not None:
+            self._soil_model_zone, SPP_map = soil.to_cathy()
+            self.update_zone(self._soil_model_zone)
+
         if len(SPP_map) == 0:
             SPP_map = self.set_SOIL_defaults(SPP_map_default=True)
 
@@ -3287,7 +3275,9 @@ class CATHY:
 
         # check size of the heteregeneity
         # -----------------------------------
-        if len(zone3d) == 0:
+        if soil is not None:
+            pass
+        elif len(zone3d) == 0:
             # echo only once (DA calls update_soil for every ensemble member)
             if not getattr(self, "_homogeneous_soil_echoed", False):
                 print("homogeneous soil")
@@ -3300,11 +3290,7 @@ class CATHY:
 
         else:
             self.zone3d=zone3d
-            if isinstance(SPP_map, pd.DataFrame):
-                self.dem_parameters['nzone'] = len(np.unique(SPP_map.index.get_level_values(0)))
-            else:
-                # dict of lists (one entry per zone): count the zones of the 3D zone map
-                self.dem_parameters['nzone'] = len(np.unique(zone3d))
+            self.dem_parameters['nzone'] = len(np.unique(SPP_map.index.get_level_values(0)))
             self.update_dem_parameters()
             self.update_cathyH(MAXZON=self.dem_parameters['nzone'])
 
@@ -3326,31 +3312,22 @@ class CATHY:
                 SPP_map[k] = [SPP_map[k]]
 
         if isinstance(SPP_map, dict):
-            SPP_map_dict = SPP_map
-            if hasattr(self, 'zone3d'):
-                num_rows, num_cols = np.shape(self.zone3d)[0],(np.shape(self.zone3d)[1] * np.shape(self.zone3d)[2])
-                df_SPP_map = self.init_soil_SPP_map_df(num_cols, num_rows)
+            nzones, nstr = int(self.dem_parameters["nzone"]), int(self.dem_parameters["nstr"])
+            df_SPP_map = self.init_soil_SPP_map_df(nzones, nstr)
 
-                for i, layersi_zones in enumerate(self.zone3d):
-                    layersi_zones = np.hstack(layersi_zones)
-                    unique_zones = np.unique(layersi_zones)
-                    layersi_zones_prop = np.zeros(np.shape(layersi_zones))
-                    for c in SPP_map_dict.keys():
-                        for zi in unique_zones:
-                            layersi_zones_prop[layersi_zones == zi] = SPP_map_dict[c][int(zi-1)]
-
-                        df_SPP_map.loc[(slice(None), i + 1), c] = layersi_zones_prop
-            else:
-                nzones, nstr = self.dem_parameters["nzone"], self.dem_parameters["nstr"]
-                df_SPP_map = self.init_soil_SPP_map_df(nzones, nstr)
-
-                for key, values in SPP_map.items():
-                    if len(values) == 1:
-                        values_all_layers = values*nstr
-                        self.console.rule(
-                            ":warning: Assuming that soil is homogeneous with depth :warning:", style="yellow"
-                        )
-                    df_SPP_map[key] = values_all_layers
+            for key, values in SPP_map.items():
+                values = np.atleast_1d(values)
+                if len(values) == 1:
+                    df_SPP_map[key] = values[0]
+                elif len(values) == nzones:  # one value per zone, for all layers
+                    df_SPP_map[key] = np.repeat(values, nstr)
+                elif nzones == 1 and len(values) == nstr:  # one value per layer
+                    df_SPP_map[key] = values
+                else:
+                    raise ValueError(
+                        f"update_soil: {key} has {len(values)} values, but the project has "
+                        f"{nzones} zone(s) and {nstr} layers"
+                    )
 
             SPP_map = df_SPP_map
 
@@ -3415,6 +3392,9 @@ class CATHY:
         # map SPP to the mesh
         # --------------------------------------------------------------------
 
+        if soil is not None and not self.DAFLAG and "filename" not in kwargs:
+            soil.check_files(self)
+
         dem, dem_header = self.read_inputs('dem')
 
         if len(zone3d) > 0:
@@ -3438,6 +3418,13 @@ class CATHY:
                                 saveMeshPath=saveMeshPath,
                             )
         pass
+
+    def _soil_model_in_use(self):
+        """Soil model of the last ``update_soil``, or None if the zones have changed since."""
+        soil = getattr(self, "soil_model", None)
+        if soil is None or not np.array_equal(getattr(self, "zone", None), self._soil_model_zone):
+            return None
+        return soil
 
     def _get_soil_SPP_columnsNames(self):
 
