@@ -1,4 +1,4 @@
-"""Pedophysical transformations"""
+"""Convert the saturation of the CATHY mesh to electrical resistivity with Archie's law."""
 
 import os
 

@@ -21,7 +21,8 @@ doc/_build/
 doc/content/DA/
 doc/content/SSHydro/
 doc/content/EOdata/
-doc/api/generated/backreferences/
+doc/content/api/generated/
+doc/content/api/backreferences/
 doc/sg_execution_times.rst
 doc/errors.txt
 doc/images/auto-generated/

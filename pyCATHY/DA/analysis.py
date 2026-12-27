@@ -1,6 +1,8 @@
-"""Analysis step of the data assimilation: result container, configuration, and the registry
-of filters (``ANALYSES``) with their adapters. Moved out of ``cathy_DA`` without change; every
-name is still importable from ``pyCATHY.DA.cathy_DA``."""
+"""Analysis step of the data assimilation: options, result, and choice of the filter.
+
+``run_analysis`` calls the filter named by ``DA_type`` (registry ``ANALYSES``). Every name is also
+importable from ``pyCATHY.DA.cathy_DA``.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

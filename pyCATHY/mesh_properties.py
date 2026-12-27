@@ -1,18 +1,10 @@
-"""
-mesh_properties.py — attach physical properties to the CATHY pyvista mesh
-=========================================================================
+"""Write physical properties (soil, roots, initial condition, ...) on the CATHY pyvista mesh.
 
-Single, checked entry point to write a property (soil, root, initial
-condition, ...) onto the mesh that ends up in the ``.vtk`` file.
+A property is stored at one of three locations:
 
-Locations
----------
-``point`` : one value per mesh node (``mesh.n_points``) -> ``point_data``
-``cell``  : one value per mesh cell  (``mesh.n_cells``)  -> ``cell_data``
-``field`` : free-length array, stored as ``field_data`` (legacy behaviour;
-            not drawn by ParaView/pyvista as a scalar)
-
-Nothing here depends on CATHY, so it can be tested with a bare pyvista mesh.
+- ``point``: one value per mesh node (``mesh.n_points``), in ``point_data``
+- ``cell``: one value per mesh cell (``mesh.n_cells``), in ``cell_data``
+- ``field``: an array of any length, in ``field_data``; ParaView and pyvista do not draw it
 """
 from __future__ import annotations
 

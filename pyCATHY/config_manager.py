@@ -1,19 +1,4 @@
-"""
-config_manager.py
-
-Small helper that resolves version-specific configuration dictionaries
-for pyCATHY, backed by version_config.py's CONFIG_MAP.
-
-This module did not exist yet in the installed package -- cathy_tools.py
-(and the experimental cathy_tools_NEWBRANCH.py) import
-`VersionConfigManager` from here, but nothing had actually implemented
-it. This is that implementation, matching the interface already in use
-(`.all()`, `.get(key, default)`) so no other file needs to change.
-
-Expected location: pyCATHY/config_manager.py, alongside
-pyCATHY/version_config.py (see the commented-out import in
-cathy_tools_NEWBRANCH.py: "# from pyCATHY.version_config import ...").
-"""
+"""Settings that depend on the CATHY version (see ``version_config.CONFIG_MAP``)."""
 
 from pyCATHY.version_config import CONFIG_MAP
 

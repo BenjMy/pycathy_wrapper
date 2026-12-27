@@ -1,5 +1,4 @@
-"""Reader for sensors measured data
-"""
+"""Read field measurements: ERT, electromagnetic induction, discharge, tensiometers, TDR probes."""
 
 import os
 

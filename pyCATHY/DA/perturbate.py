@@ -1,7 +1,7 @@
-""" Managing Data Assimilation process pertubation. 
-    Take a scenario dictionnary as input describing which and how parameters are perturbated
-    Check consistency of the distribution
-    Prepare for DA class
+"""Draw the ensemble of parameters described by a scenario.
+
+``perturbate`` turns a scenario into a list of parameters, and ``perturbate_parm`` draws the
+ensemble of each one. See the :doc:`perturbation guide </content/DA_guides/perturbation>`.
 """
 
 from contextlib import contextmanager

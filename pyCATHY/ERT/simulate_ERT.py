@@ -1,5 +1,4 @@
-"""Class managing ERT data simulation and inversion + petrophysical transformation
-"""
+"""Simulate and invert electrical resistivity tomography (ERT) surveys, with pyGIMLi or ResIPy."""
 
 
 import contextlib
