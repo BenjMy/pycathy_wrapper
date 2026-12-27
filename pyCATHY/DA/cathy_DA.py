@@ -316,6 +316,17 @@ _NEGATIVE_VALUES_ALLOWED = ("tensio",)
 
 
 class DA(CATHY):
+    """Ensemble of CATHY models with data assimilation.
+
+    ``DA`` is a :class:`pyCATHY.cathy_tools.CATHY` object: the same methods prepare the reference
+    model, which is then copied for each member of the ensemble. The arguments are the ones of
+    ``CATHY``.
+
+    Examples
+    --------
+    >>> from pyCATHY.DA.cathy_DA import DA
+    >>> simu = DA(dirName="my_da", prj_name="DA_demo")
+    """
     #: ETa operator. "none": the raw ``ACT. ETRA`` of fort.777 (net extraction, in excess of the rain).
     #: "mass_balance": total ETa = ACT. ETRA + min(rain, ETp) of the member and window; needs
     #: ``set_atmbc_components`` (see ``_predict_ET``).
@@ -460,6 +471,16 @@ class DA(CATHY):
         config=None,
         **kwargs,
     ):
+        """Create the folders and input files of the ensemble.
+
+        :meth:`run_DA_sequential` calls it, with the same arguments.
+
+        Returns
+        -------
+        tuple
+            Command of the executable, times of the atmospheric forcing, threshold of rejected
+            members, observation times, and keys of the parameters to update.
+        """
 
         if config is None:
             config = DAConfig.from_legacy_kwargs(kwargs)
@@ -762,43 +783,37 @@ class DA(CATHY):
         config=None,
         **kwargs,
     ):
-        """
-
-        Run Data Assimilation
-
-        .. note::
-
-            Steps are:
-            1. DA init (create subfolders)
-            2. run CATHY hydrological model recursively using DA times
-                <- Loop-->
-                    3. check before analysis
-                    4. analysis
-                    5. check after analysis
-                    6. update input files
-                <- Loop-->
-
-        Parameters
+        """Parameters
         ----------
-        parallel : bool
-            True for multiple ensemble folder simulations.
         DA_type : str
-            type of Data Assimilation.
-        list_assimilated_obs : TYPE
-            list of names of observations to assimilate.
+            Filter, for example ``"enkf_Evensen2009"``. The names are the keys of
+            ``pyCATHY.DA.analysis.ANALYSES``.
         dict_obs : dict
-            observations dictionnary.
-        list_update_parm : list
-            list of names of parameters to update.
+            Observations, see :func:`pyCATHY.DA.observations.read_observations`. Their covariance must
+            be in ``stacked_data_cov``, see :func:`pyCATHY.DA.observations.make_data_cov`.
+        list_parm2update : list of str
+            What the analysis corrects: ``"St. var."`` for the states, and names of perturbed
+            parameters.
         dict_parm_pert : dict
-            parameters perturbated dictionnary.
+            Perturbed parameters, see :func:`pyCATHY.DA.perturbate.perturbate_parm`.
+        list_assimilated_obs : str or list
+            Types of sensors to assimilate, or ``"all"``.
+        parallel : bool, optional
+            Run the members in parallel. The default is True.
         config : DAConfig, optional
-            DA options (inflation, localisation, threshold_rejected,
-            use_log_transformed_obs, cleanup_vtk, verbose). The same options are
-            still accepted as keyword arguments (deprecated).
+            Other options of the run, see :class:`pyCATHY.DA.analysis.DAConfig`.
         **kwargs
-            Passed to the CATHY processor (IPRT1, TRAFLAG, VTKF, ...).
+            Variables of the ``parm`` file, for example ``VTKF`` or ``TRAFLAG``.
 
+        Examples
+        --------
+        >>> simu.run_DA_sequential(
+        ...     DA_type="enkf_Evensen2009",
+        ...     dict_obs=dict_obs,
+        ...     list_parm2update=["St. var.", "Ks"],
+        ...     dict_parm_pert=ensemble,
+        ...     list_assimilated_obs="all",
+        ... )
         """
         if config is None:
             config = DAConfig.from_legacy_kwargs(kwargs)
@@ -849,9 +864,9 @@ class DA(CATHY):
         self._finalize_state_backup()
 
     def run_DA_sequential(self, *args, **kwargs):
-        """Run the sequential Data Assimilation (see ``_run_DA_sequential_impl``).
+        """Run the sequential data assimilation: forecast, then analysis at each observation time.
 
-        The problems met during the run (rejected members, ensemble collapse, particle degeneracy, ...) are
+        The problems met during the run (rejected members, collapse of the ensemble, ...) are
         summarised in ``<workdir>/<project_name>/<project_name>_issues.log``. With
         ``DAConfig(console_log="full")`` everything printed is also written to ``console_log.txt``.
         """
@@ -3862,32 +3877,29 @@ class DA(CATHY):
         n_Archie=None,
         pert_sigma_Archie=None,
     ):
-        """
-        Dict of Archie parameters. Each type of soil is describe within a list
-        Note that if pert_sigma is not None a normal noise is
-        added during the translation of Saturation Water to ER
+        """Set the parameters of Archie's law, used to predict the resistivity.
+
+        Each parameter is a list with one value per soil type.
 
         Parameters
         ----------
-        rFluid : TYPE, list
-            Resistivity of the pore fluid. The default is [1.0].
-        a : TYPE, list
-            Tortuosity factor. The default is [1.0].
-        m : TYPE, list
-            Cementation exponent. The default is [2.0].
-            (usually in the range 1.3 -- 2.5 for sandstones)
-        n : TYPE, list
-            Saturation exponent. The default is [2.0].
-        pert_sigma_Archie : TYPE, list
-            Gaussian noise to add. The default is None.
+        porosity : list, optional
+        rFluid_Archie : list, optional
+            Resistivity of the pore water (ohm.m). The default is ``[1.0]``.
+        a_Archie : list, optional
+            Tortuosity factor. The default is ``[1.0]``.
+        m_Archie : list, optional
+            Cementation exponent, usually 1.3 to 2.5 for sandstones. The default is ``[2.0]``.
+        n_Archie : list, optional
+            Saturation exponent. The default is ``[2.0]``.
+        pert_sigma_Archie : list, optional
+            Relative Gaussian noise added to the conductivity (0.05 is 5 %). The default is no noise.
 
-        ..note:
-            Field procedure to obtain tce he covariance structure of the model
-            estimates is described in Tso et al () - 10.1029/2019WR024964
-            "Fit a straight line for log 10 (S) and log 10 (ρ S ) using the least-squares criterion.
-            The fitting routine returns the covariance structure of the model estimates, which can be used to de-
-            termine the 68% confidence interval (1 standard deviation) of the model estimates.""
-
+        Notes
+        -----
+        Tso et al. (doi:10.1029/2019WR024964) describe how to estimate the uncertainty of the
+        parameters: fit a straight line to ``log10(S)`` and ``log10(rho)`` by least squares, and use the
+        covariance of the fit.
         """
         if porosity is None:
             porosity = []

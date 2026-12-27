@@ -442,6 +442,24 @@ def DA_plot_ET_dynamic(ET_DA,
                         unit='m/s',
                         **kwargs
                         ):
+    """Plot the evapotranspiration of the ensemble in time, with the observations.
+
+    Parameters
+    ----------
+    ET_DA : xr.Dataset
+        Evapotranspiration of the ensemble, see
+        :func:`pyCATHY.importers.cathy_outputs.create_ensemble_ET_xr`.
+    nodePos : list, optional
+        Position ``[x, y]``. The default is the mean over the domain.
+    nodeIndice : int, optional
+        Number of the observed node.
+    observations : pd.DataFrame, optional
+    ax : matplotlib axis, optional
+    unit : str, optional
+        ``"m/s"`` (default) or ``"mm/day"``.
+    **kwargs
+        ``color`` (mean of the ensemble) and ``alphaENS`` (transparency of the members).
+    """
 
     meanETacolor = 'red'
     if 'color' in kwargs:
@@ -535,6 +553,22 @@ def DA_plot_ET_performance(ET_DA,
                             nodei=None,
                             unit='m/s'
                             ):
+    """Plot the observed evapotranspiration against the mean of the ensemble.
+
+    Parameters
+    ----------
+    ET_DA : xr.Dataset
+        Evapotranspiration of the ensemble, see
+        :func:`pyCATHY.importers.cathy_outputs.create_ensemble_ET_xr`.
+    observations : pd.DataFrame
+    axi : matplotlib axis
+    nodeposi : list, optional
+        Position ``[x, y]``. The default is the mean over the domain.
+    nodei : int, optional
+        Number of the observed node.
+    unit : str, optional
+        ``"m/s"`` (default) or ``"mm/day"``.
+    """
 
     if nodeposi is not None:
     # Select data for the specific node

@@ -48,10 +48,7 @@ Layers and zones
    get_layer_depths
    get_zone3d_layer_depths
    zone3d
-   create_layers_inzones3d
-   het_soil_layers_mapping_generic
    map_param_to_layers
-   plot_zones3d_layered
    add_markers_zone3d_2_mesh
 
 Maps to mesh nodes
@@ -85,7 +82,6 @@ Transfer between meshes
    add_attribute_2mesh
    CATHY_2_pg
    CATHY_2_Resipy
-   CATHY_2_Simpeg
 
 Properties on the mesh
 ----------------------

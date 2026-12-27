@@ -150,6 +150,21 @@ def print_Morris_out(morris_problem):
 
 
 def err_weighted_rmse(sim, obs, noise):
+    """Misfit between simulated and observed values, weighted by the error.
+
+    ``sqrt(sum(((sim - obs) / noise)**2))``: the sum is not divided by the number of values.
+
+    Parameters
+    ----------
+    sim, obs : np.ndarray
+        Simulated and observed values.
+    noise : float or np.ndarray
+        Error of the observations.
+
+    Returns
+    -------
+    float
+    """
     y = np.divide(sim - obs, noise)  # weighted data misfit
     y = np.sqrt(np.inner(y, y))
     return y

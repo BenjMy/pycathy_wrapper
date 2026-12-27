@@ -29,7 +29,29 @@ logger = logging.getLogger(__name__)
 
 
 def fit_VGP(sai, teta, SWRfunc, solver="lm", bvals=[(0, 0, 1, 0), (1, 1, 100, 100)]):
-    """Fit VG parameters using Least square"""
+    """Fit the parameters of a retention curve to measurements (least squares).
+
+    Parameters
+    ----------
+    sai : np.ndarray
+        Suction.
+    teta : np.ndarray
+        Water content.
+    SWRfunc : callable
+        Retention curve, for example :func:`PH2SW_VG_model`.
+    solver : str, optional
+        Method of ``scipy.optimize.curve_fit``. The default, ``"lm"``, ignores the bounds.
+    bvals : list of tuple, optional
+        Lower and upper bounds of the four parameters.
+
+    Returns
+    -------
+    fitP : np.ndarray
+        ``[tetar, tetas, n, psib]``, or the parameters of ``SWRfunc``.
+    error : list of float
+        Standard error of each parameter.
+    R2 : float
+    """
 
     # Solver= 'dogbox' # select 'lm', 'trf' or 'dogbox'
     if solver == "lm":
@@ -59,6 +81,20 @@ def fit_VGP(sai, teta, SWRfunc, solver="lm", bvals=[(0, 0, 1, 0), (1, 1, 100, 10
 
 
 def fit_Archie(df):
+    """Fit :func:`Archie_sat2rho` to measurements.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Columns ``soil`` (saturation) and ``ert`` (resistivity, ohm.m).
+
+    Returns
+    -------
+    popt : np.ndarray
+        ``[rho_sat, n]``.
+    pcov : np.ndarray
+        Covariance of the two parameters.
+    """
     popt, pcov = curve_fit(
         Archie_sat2rho,
         xdata=df["soil"].to_numpy(),
@@ -80,8 +116,31 @@ def fit_Archie_TsoetAl(df):
 def PH2SW_VG_model(
     psi, tetar, tetas, n, psib, ax=None
 ):  # Model for function for VG model
-    """
-    Translate Pressure heads to Saturation Water using VG model
+    """Water content from the suction, with the van Genuchten model.
+
+    Parameters
+    ----------
+    psi : np.ndarray
+        Suction, i.e. the opposite of the pressure head: positive in unsaturated soil.
+    tetar, tetas : float
+        Residual and saturated water contents.
+    n : float
+        Exponent *n*.
+    psib : float
+        1/alpha, in the unit of ``psi``.
+    ax : matplotlib axis, optional
+        If given, the curve is plotted and the function returns ``(theta, ax)``.
+
+    Returns
+    -------
+    np.ndarray
+        Volumetric water content (not the saturation).
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> PH2SW_VG_model(np.array([0.0, 2.5]), tetar=0.05, tetas=0.45, n=1.6, psib=0.5)
+    array([0.45     , 0.1981584])
     """
     # theta(psi) relationship
     # https://www.sciencedirect.com/science/article/pii/S0098300421001898?via%3Dihub#appsec1
@@ -122,6 +181,22 @@ def SW2PH_VG_model(SW):
 
 
 def Archie_sat2rho(eff_sat, rho_sat, n):
+    """Resistivity from the saturation: ``rho = rho_sat * eff_sat**(-n)``.
+
+    Parameters
+    ----------
+    eff_sat : float or np.ndarray
+        Saturation, between 0 and 1.
+    rho_sat : float
+        Resistivity of the saturated soil (ohm.m).
+    n : float
+        Saturation exponent of Archie's law.
+
+    Returns
+    -------
+    float or np.ndarray
+        Resistivity (ohm.m).
+    """
     logger.debug(" ".join(str(a) for a in (rho_sat, n,)))
     rho = rho_sat * eff_sat ** (-n)
     # plt.plot(eff_sat, rho, 'o')
@@ -130,18 +205,33 @@ def Archie_sat2rho(eff_sat, rho_sat, n):
 
 
 def Archie_rho2sat(rho, rFluid, porosity, a=1.0, m=2.0, n=2.0):
-    """
-    rho: resistivity
-    𝑆𝑤 : water saturation
-    𝜙: the porosity of the soil
-    𝜎_{𝑤} is the conductivity of the pore fluid
-    𝑎, 𝑚, and 𝑛 are empirically derived parameters
-    𝑎 is the tortuosity factor
-    𝑚 is the cementation exponent
-    𝑛 is the saturation exponent
+    """Saturation from the resistivity, with Archie's law.
+
+    ``S = (rho / (rFluid * porosity**(-m)))**(-1 / n)``
+
+    Parameters
+    ----------
+    rho : float or np.ndarray
+        Resistivity (ohm.m).
+    rFluid : float
+        Resistivity of the pore water (ohm.m).
+    porosity : float
+    a : float, optional
+        Tortuosity factor. **It is not used by the calculation**, which assumes 1.
+    m : float, optional
+        Cementation exponent. The default is 2.
+    n : float, optional
+        Saturation exponent. The default is 2.
+
     Returns
     -------
-    𝑆𝑤 : water saturation
+    float or np.ndarray
+        Saturation.
+
+    Examples
+    --------
+    >>> round(Archie_rho2sat(rho=100, rFluid=10, porosity=0.4), 3)
+    0.791
     """
     return (rho / rFluid / porosity ** (-m)) ** ((-1 / n))
 
@@ -150,79 +240,31 @@ def Archie_rho2sat(rho, rFluid, porosity, a=1.0, m=2.0, n=2.0):
 #############  predict soil physical properties from literature ###############
 ## ---------------------------------------------------------------------------
 def predict_unsat_soil_hydr_param(data=[[20, 20, 60]]):
-    """
-    Predict Van Genuchten hydraulic parameters using Rosetta pedotransfer function
-    and convert them to CATHY-compatible parameters.
-
-    Rosetta output format:
-        array  |
-        column | parameter
-        -----------------
-           0   | theta_r, residual water content
-           1   | theta_s, saturated water content
-           2   | log10(alpha), van Genuchten 'alpha' parameter (1/cm)
-           3   | log10(npar), van Genuchten 'n' parameter
-           4   | log10(Ksat), saturated hydraulic conductivity (cm/day)
-
-    -------------------------------------------------------------------------
-    🎯 Parameter sensitivity for saturation (Van Genuchten model)
-
-    Goal: increase soil saturation at a given pressure head (h)
-
-    1. VGPSATCELL (-1/alpha)  ⭐ MOST IMPORTANT
-        - Increasing VGPSATCELL ⇒ decreasing alpha
-        - Lower alpha ⇒ higher air-entry suction
-        - Soil retains water more strongly
-
-        ✅ Effect:
-        → Higher saturation at the same pressure head
-
-        ✔️ Primary parameter to tune
-
-    2. VGNCELL (n)
-        - Controls retention curve steepness
-        - Lower n ⇒ smoother, more gradual drainage
-        - Higher n ⇒ sharper desaturation
-
-        ✅ Effect:
-        → Decreasing n ⇒ higher saturation at intermediate suctions
-
-        ✔️ Secondary tuning parameter
-
-    3. VGRMCCELL (theta_r)
-        - Residual water content (lower bound of water content)
-
-        ⚠️ Important:
-        - Does not significantly change the shape of the retention curve
-        - Mainly affects absolute water content
-
-        ✅ Effect:
-        → Slight increase in apparent saturation (mainly in dry range)
-
-        ✔️ Minor tuning role
-
-    -------------------------------------------------------------------------
-    🧠 Practical tuning strategy
-
-        If soil is too dry at a given pressure head:
-
-        1. Increase VGPSATCELL   → strongest effect
-        2. Decrease VGNCELL      → smoother drainage
-        3. Increase VGRMCCELL    → fine adjustment
-
-    -------------------------------------------------------------------------
+    """Predict the soil hydraulic parameters from the texture, with the Rosetta model.
 
     Parameters
     ----------
-    data : list of lists
-        Sand, silt, clay percentages (SSC). Default is [[20, 20, 60]].
+    data : list of list
+        Sand, silt and clay (%). The default is ``[[20, 20, 60]]``.
 
     Returns
     -------
-    VGP_predict_CATHY : dict
-        Dictionary containing CATHY-compatible hydraulic parameters:
-        - POROS, VGNCELL (n), VGRMCCELL (theta_r), VGPSATCELL (-1/alpha),
-          PERMX, PERMY, PERMZ, ELSTOR
+    dict
+        ``POROS``, ``VGNCELL`` (n), ``VGRMCCELL`` (residual water content), ``VGPSATCELL``,
+        ``PERMX``, ``PERMY``, ``PERMZ`` (m/s) and ``ELSTOR``.
+
+        .. warning::
+            ``VGPSATCELL`` is returned as alpha (1/m), while the ``soil`` file of CATHY expects
+            1/alpha (m).
+
+    Notes
+    -----
+    To keep a soil wetter at the same pressure head, by order of effect:
+
+    1. increase ``VGPSATCELL`` of the ``soil`` file (lower alpha: the soil retains water more
+       strongly);
+    2. decrease ``VGNCELL`` (smoother drainage);
+    3. increase ``VGRMCCELL`` (mostly in dry conditions).
     """
 
     from rosetta import rosetta, SoilData

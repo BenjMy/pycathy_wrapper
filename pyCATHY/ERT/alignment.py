@@ -23,6 +23,21 @@ def bounds_from_nodes(nodes):
 
 
 def transform_points(points, signs=(1, 1, 1), shift=(0, 0, 0)):
+    """Move points to the CATHY frame: ``points * signs + shift``.
+
+    Parameters
+    ----------
+    points : np.ndarray
+        Coordinates (n, 3).
+    signs : tuple, optional
+        1 or -1 for x, y and z.
+    shift : tuple, optional
+        Translation along x, y and z.
+
+    Returns
+    -------
+    np.ndarray
+    """
     return np.asarray(points, float) * np.asarray(signs, float)[None, :] \
         + np.asarray(shift, float)[None, :]
 
@@ -65,15 +80,32 @@ def suggest_frame(electrodes, pg_points, cathy_bounds, z_signs=(1, -1)):
 def check_ert_cathy_alignment(electrodes, cathy_bounds, pg_points=None,
                               tol_xy=0.05, tol_z=0.05, tol_node=0.05, min_inside=0.95,
                               on_fail='raise', label='ERT'):
-    """Check electrodes (n,3) and the pg mesh nodes (m,3), BOTH ALREADY in the CATHY frame.
+    """Check that the electrodes and the pyGIMLi mesh, already in the CATHY frame, fit the CATHY mesh.
 
-    1. electrodes inside the CATHY volume; highest electrodes at the CATHY surface;
-    2. array extent / centre consistent with the CATHY footprint;
-    3. pg mesh lies INSIDE the CATHY volume (it may be much smaller: the forward mesh is a
-       sub-volume around the array, CATHY states are interpolated onto it);
-    4. every electrode coincides with a pg mesh node (pyGIMLi electrodes ARE mesh nodes):
-       convention-independent test that mesh and electrodes were moved together.
-    on_fail: 'raise' | 'warn' | 'ignore'. Returns a dict (ok, problems, ...).
+    1. The electrodes are inside the CATHY volume, the highest ones at its surface.
+    2. The extent and the centre of the array agree with the CATHY domain.
+    3. The pyGIMLi mesh is inside the CATHY volume. It may be much smaller.
+    4. Every electrode is a node of the pyGIMLi mesh, which shows that both were moved together.
+
+    Parameters
+    ----------
+    electrodes : np.ndarray
+        Coordinates (n, 3).
+    cathy_bounds : list
+        ``[xmin, xmax, ymin, ymax, zmin, zmax]``, see :func:`bounds_from_nodes`.
+    pg_points : np.ndarray, optional
+        Nodes of the pyGIMLi mesh (m, 3).
+    tol_xy, tol_z, tol_node, min_inside : float, optional
+        Tolerances of the checks.
+    on_fail : {"raise", "warn", "ignore"}, optional
+        What to do when a check fails.
+    label : str, optional
+        Name used in the messages.
+
+    Returns
+    -------
+    dict
+        ``ok``, ``problems``, ...
     """
     e = np.asarray(electrodes, float)
     cb = np.asarray(cathy_bounds, float)

@@ -1244,6 +1244,24 @@ def lognormal_log_location(mean, sd, center=None):
 
 
 def sampling_dist(sampling_type, mean, sd, ensemble_size, **kwargs):
+    """Draw random values from a distribution.
+
+    Parameters
+    ----------
+    sampling_type : {"normal", "lognormal", "uniform"}
+    mean : float
+    sd : float
+        Standard deviation. For ``"lognormal"`` it is the one of ``ln(x)``.
+    ensemble_size : int
+        Number of values.
+    **kwargs
+        ``minmax_uni`` (limits of the uniform law, default ``mean`` +/- ``sqrt(3) * sd``) and
+        ``center`` (see :func:`set_lognormal_center`).
+
+    Returns
+    -------
+    np.ndarray
+    """
     # No reseeding here: a fixed seed per call gave every parameter the same standard-normal
     # draws (a rank-1 parameter ensemble). Call np.random.seed(n) once beforehand to reproduce.
     # kwargs: ``minmax_uni`` (uniform), ``center`` ("median" | "mean", lognormal; None = process default)
@@ -1346,6 +1364,23 @@ def sample_prior(sampling_type, mean, sd, ensemble_size, clip_min=None, clip_max
 
 
 def perturbate_dist(parm, per_type, parm_sampling, ensemble_size):
+    """Apply the sampled values to the nominal value of a parameter.
+
+    Parameters
+    ----------
+    parm : dict
+        Entry of the parameter, with its ``nominal`` value.
+    per_type : {None, "additive", "multiplicative"}
+        The samples replace the nominal value, are added to it, or multiply it.
+    parm_sampling : np.ndarray
+        Samples, see :func:`sampling_dist`.
+    ensemble_size : int
+
+    Returns
+    -------
+    np.ndarray
+        Values of the parameter, one per member.
+    """
     # pertubate
     parm_mat = np.ones(ensemble_size) * parm["nominal"]
     if per_type is None or per_type == "None":
@@ -1370,6 +1405,16 @@ def Carsel_Parrish_VGN_pert():
 def Archie_pert_rules(
     parm, type_parm, ensemble_size, mean, sd, per_type, sampling_type
 ):
+    """Draw a parameter of Archie's law, within its physical limits.
+
+    Without bounds in ``parm``, the limits are: ``rFluid_Archie`` above 0, ``a_Archie`` from 0 to 2.5,
+    ``m_Archie`` and ``n_Archie`` from 1.3 to 3.
+
+    Returns
+    -------
+    parm_sampling, parm_per_array : np.ndarray
+        The samples, and the values of the parameter.
+    """
     # a : TYPE, optional
     #     Tortuosity factor. The default is [1.0].
     # m : TYPE, optional
@@ -1422,28 +1467,25 @@ def VG_pert_rules(
     #         parm_sampling = sampling_dist(sampling_type, mean, sd, ensemble_size)
     #     parm_per_array = perturbate_dist(parm, per_type, parm_sampling, ensemble_size)
     
-    """
-    Sample a single van Genuchten physical parameter and transform it to Gaussian space via Johnson transformation.
+    """Draw a van Genuchten parameter, and its Johnson transform.
 
-    Parameters:
-    - parm: dict
-        Must include:
-            - 'nominal': float
-            - 'sampling_type': 'lognormal' | 'normal' | 'uniform'
-            - 'mean': mean of sampling distribution (in physical space)
-            - 'sd': standard deviation of sampling
-            - 'per_type': 'additive' | 'multiplicative' | None
-            - 'type': 'LN' | 'SB' | 'SU' (Johnson transform type)
-            - 'A': Johnson transform A parameter (for SB)
-            - 'B': Johnson transform B parameter (for SB)
-            - Optional: 'minmax_uni': [min, max] (if uniform)
+    :func:`perturbate_parm` calls this function.
 
-    - ensemble_size: int
-    - seed: int
-
-    Returns:
-    - v_array: (ensemble_size,) ndarray of physical parameter samples
-    - y_array: (ensemble_size,) ndarray of transformed (Gaussian) samples
+    Parameters
+    ----------
+    parm : dict
+        Entry of the parameter, with its nominal value, distribution, transformation type
+        (``LN``, ``SB`` or ``SU``) and bounds.
+    type_parm : str
+        Name of the parameter.
+    ensemble_size : int
+        Number of members.
+    mean, sd : float
+        Mean and standard deviation of the distribution.
+    per_type : {None, "additive", "multiplicative"}
+        How the samples are applied to the nominal value.
+    sampling_type : {"normal", "lognormal", "uniform"}
+        Distribution.
     """
     
     logger.info(
@@ -1527,6 +1569,11 @@ def atmbc_pert_rules(
     sampling_type,
     **kwargs,
 ):
+    """Perturb the atmospheric forcing with errors correlated in time (lognormal).
+
+    The errors of successive times are correlated over ``parm["time_decorrelation_len"]`` (s).
+    :func:`perturbate_parm` calls this function. See also :func:`Evensen2003`.
+    """
 
     atmbc_times = parm["data2perturbate"]["time"]
     atmbc_values = parm["data2perturbate"]["VALUE"]
@@ -1664,20 +1711,22 @@ def atmbc_components_pert_rules(var_per_2add, parm, type_parm, ensemble_size, rn
 
 
 def Johnson1970_transform(V, transform_type, A=None, B=None):
-    """
-    Apply Johnson transformation to a parameter V. ( see Botto 2018)
+    """Johnson transformation of a parameter to a (nearly) normal variable (see Botto et al., 2018).
 
-    Parameters:
-    - V: float or ndarray
-        Original parameter(s) to transform.
-    - transform_type: str
-        One of 'LN', 'SB', or 'SU' indicating which Johnson transformation to use.
-    - A, B: float
-        Bounds required for the 'SB' transformation.
+    Parameters
+    ----------
+    V : float or np.ndarray
+        Values of the parameter.
+    transform_type : {"LN", "SB", "SU"}
+        Transformation: ``LN`` for a lognormal variable, ``SB`` for a bounded one, ``SU`` for an
+        unbounded one.
+    A, B : float, optional
+        Bounds, needed for ``SB``.
 
-    Returns:
-    - Y: float or ndarray
-        Transformed variable (normally distributed).
+    Returns
+    -------
+    float or np.ndarray
+        Transformed values.
     """
     transform_type = str(transform_type).replace('Johnson_', '')      # accept 'LN' and 'Johnson_LN' (as the inverse)
     rootName = ''
@@ -1694,20 +1743,22 @@ def Johnson1970_transform(V, transform_type, A=None, B=None):
         raise ValueError("Invalid transform_type. Choose from 'LN', 'SB', or 'SU'.")
 
 def inverse_Johnson1970_transform(Y, transform_type, A=None, B=None):
-    """
-    Inverse Johnson transformation from Y to V.
+    """Inverse of :func:`Johnson1970_transform`.
 
-    Parameters:
-    - Y: float or ndarray
-        Transformed (normal) variable.
-    - transform_type: str
-        One of 'LN', 'SB', or 'SU'.
-    - A, B: float
-        Bounds required for 'SB' transformation.
+    Parameters
+    ----------
+    Y : float or np.ndarray
+        Transformed values.
+    transform_type : {"LN", "SB", "SU"}
+        Transformation: ``LN`` for a lognormal variable, ``SB`` for a bounded one, ``SU`` for an
+        unbounded one.
+    A, B : float, optional
+        Bounds, needed for ``SB``.
 
-    Returns:
-    - V: float or ndarray
-        Original variable value.
+    Returns
+    -------
+    float or np.ndarray
+        Values of the parameter.
     """
     transform_type = str(transform_type).replace('Johnson_', '')
     if transform_type == 'LN':
@@ -1967,25 +2018,50 @@ def perturbate_parm(
     seed=True,
     **kwargs,
 ):
-    """
-    Perturbate parameter for ensemble generation
+    """Draw the ensemble of one parameter, and add it to the dictionary of perturbed parameters.
 
-    Possible variable to perturbate:
-        - initial conditions
-        - hyetograph atmbc
-        - van Genuchten retention curves parameters
-        - Feddes parameters
-
-    Perturbation:
-        - parameters with constrainsts (truncated distribution)
-        - parameters time dependant
-        - other types of parameters
+    Parameters
+    ----------
+    var_per : dict
+        Parameters already perturbed. Start with an empty dict.
+    parm : dict
+        Entry of the parameter, from :func:`perturbate`.
+    type_parm : str
+        Name of the parameter: initial condition (``"ic"``), atmospheric forcing (``"atmbc"``),
+        soil (``"Ks"``, ...), van Genuchten, Feddes or Archie parameter.
+    mean, sd : float, optional
+        Mean and standard deviation of the distribution.
+    per_type : {None, "additive", "multiplicative"}, optional
+        How the samples are applied to the nominal value.
+    sampling_type : {"normal", "lognormal", "uniform"}, optional
+        Distribution.
+    ensemble_size : int, optional
+        Number of members. The default is 128.
+    seed : bool, optional
+        Not used.
+    **kwargs
+        ``savefig`` : str
+            File where the histogram is saved.
 
     Returns
     -------
-    var_per : dict
-        Perturbated variable dictionnary
+    dict
+        ``var_per`` with the new parameter, to give to ``DA.run_DA_sequential``.
 
+    Examples
+    --------
+    >>> ensemble = {}
+    >>> for parm in perturbate(simu, scenario, 32):
+    ...     ensemble = perturbate_parm(
+    ...         ensemble,
+    ...         parm=parm,
+    ...         type_parm=parm["type_parm"],
+    ...         mean=parm["mean"],
+    ...         sd=parm["sd"],
+    ...         sampling_type=parm["sampling_type"],
+    ...         ensemble_size=parm["ensemble_size"],
+    ...         per_type=parm["per_type"],
+    ...     )
     """
     # mutable defaults are created per call (a shared default list is a latent bug)
     if mean is None:
