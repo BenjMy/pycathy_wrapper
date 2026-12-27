@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-""" Managing Data Assimilation process localisation. 
-    Prepare for DA class
+"""Localisation: limit the effect of an observation to the nodes near it.
+
+See the :doc:`localisation guide </content/DA_guides/localisation>`.
 """
 from pyCATHY.cathy_tools import CATHY
 import numpy as np 

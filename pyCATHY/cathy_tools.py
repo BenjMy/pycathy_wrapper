@@ -1,40 +1,19 @@
-"""
-Main class controlling the wrapper.
+"""Main class of pyCATHY: one ``CATHY`` object manages one CATHY project folder.
 
-This class is managing three main components:
+It covers three steps:
 
-1. Reading/writing inputs and output files
+1. **Write the inputs.** Every input file has its method, named after the file:
+   ``update_soil`` for ``soil``, ``update_atmbc`` for ``atmbc``, ``update_parm`` for ``parm``.
+   The arguments have the names of the CATHY variables, for example
+   ``update_parm(DTMIN=1e-2)``. An update starts from the default (or current) values,
+   replaces the ones you give, and overwrites the file.
+2. **Compile and run.** ``run_preprocessor`` and then ``run_processor`` compile the Fortran
+   sources when needed and run the executables. ``CATHY.H`` is updated when an input changes
+   the size of the arrays.
+3. **Read the outputs** with ``read_outputs`` and plot them with ``show``.
 
-We used a generic formalation for the function's names based on the CATHY files.
-
-Example:
--------
-    In order to update the soil file:
-        `update_soil(arguments)`
-    In order to update the atmbc file:
-        `update_atmbc(arguments)`
-
-    Note that the name of the arguments are similar to the name of the variable to update
-    In order to update the parm file with a new minimum time step DTMIN:
-        `update_parm(DTMIN=1e3)`
-
-The update function is composed of three main actions:
-    - Set the defaut parameters (it is actually not reading the input file to set the defaut parameters)
-    - replace values by the new ones introduced via the function argument
-    - write the new file (it overwrites the existing file)
-
-Note also that updating an input file may affect the CATHY.H control file.
-When needed, the code takes care of updating values of the CATHY.H file retroactivelly.
-
-Remenber to update all your prepo files before calling `run_preprocessor()`, and
-all you input files before calling `run_processor()`
-
-2. Compiling the fortran files
-3. Running executable
-
-Once all the files were updated, the `run_preprocessor()` or `run_processor()`
-are taking care of recompiling the source files via bash cmd.
-
+Call ``run_preprocessor`` after changing the terrain (``update_prepo_inputs``), and
+``run_processor`` after changing any other input.
 """
 import json
 import os

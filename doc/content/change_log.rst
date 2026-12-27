@@ -25,6 +25,7 @@ Enhancements made:
 
 Documentation:
 
+* New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
 

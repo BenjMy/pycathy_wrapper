@@ -1,8 +1,4 @@
-""" Managing Data Assimilation process observation. 
-    Read observation, prepare covariances
-    Check consistency
-    Prepare for DA class
-"""
+"""Read the observations, and build their error covariance for the assimilation."""
 
 import logging
 import re

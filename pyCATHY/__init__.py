@@ -1,3 +1,9 @@
+"""Python wrapper for CATHY (CATchment HYdrology): build, run, plot and assimilate data.
+
+Start with :class:`pyCATHY.cathy_tools.CATHY` for one simulation, or
+:class:`pyCATHY.DA.cathy_DA.DA` for an ensemble with data assimilation.
+"""
+
 # Import functions/classes to make the public API
 
 

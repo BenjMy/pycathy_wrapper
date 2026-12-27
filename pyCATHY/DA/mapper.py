@@ -1,4 +1,5 @@
-"""Class managing data Assimilation mapping of state variable to observations
+"""Predict the observations from the model states: pressure head, water content,
+evapotranspiration and electrical data.
 """
 import pyCATHY.meshtools as mt
 import numpy as np

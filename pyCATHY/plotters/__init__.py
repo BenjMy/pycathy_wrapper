@@ -1,1 +1,3 @@
+"""Plotting functions of pyCATHY."""
+
  

@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Utilities for pyCATHY
-- Unit conversion and labelling
-- Others utilities
-"""
+"""Units, dates, tables, and perturbation scenario files."""
 
 import pandas as pd
 from shapely.geometry import mapping

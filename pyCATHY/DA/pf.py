@@ -1,3 +1,5 @@
+"""Particle filter analysis, alone or combined with an EnKF update."""
+
 import numpy as np
 import logging
 
