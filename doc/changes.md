@@ -6,6 +6,14 @@ Changelog
 Unreleased
 ----------
 
+Light runs, for machines that limit the number of files (HPC):
+
+* ``CATHY(..., light=True)`` / ``DA(..., light=True)`` (default ``False``): no CATHY ``.vtk`` files (``VTKF`` forced to 0) and
+  no output that ``read_outputs`` cannot read (``risul``, ``velelt``, ``velnod``...). They are never written, the results are
+  identical. ``light_keep=["risul", "vtk"]`` keeps some of them. In data assimilation the member folders are lighter too, the
+  resistivity maps of the members are not saved and the input files are not backed up at every cycle.
+* ``CATHY.clean_project()``: removes the CATHY sources of a finished project (about 600 files); its results stay readable.
+
 Data assimilation outputs (EnKF, PF and ES-MDA now share one layout):
 
 * ``<project>_states.nc`` is always written (``DAConfig.write_states=True``); the ``<project>_states/`` chunks are only

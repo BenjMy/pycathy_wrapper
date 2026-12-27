@@ -17,8 +17,10 @@ export PYCATHY_CACHE="${PYCATHY_CACHE:-$HOME/.cache/pycathy}"   # atomic writes:
 
 MEMBER="${SLURM_ARRAY_TASK_ID}"
 WORK="${SLURM_TMPDIR:-/tmp}/pycathy_${SLURM_ARRAY_JOB_ID}_${MEMBER}"
-RESULTS="${SLURM_SUBMIT_DIR}/results_${SLURM_ARRAY_JOB_ID}/member_$(printf '%03d' "$MEMBER")"
+RESULTS="${SLURM_SUBMIT_DIR}/results_${SLURM_ARRAY_JOB_ID}"
+ARCHIVE="$RESULTS/member_$(printf '%03d' "$MEMBER").tar"
 mkdir -p "$WORK" "$RESULTS"
-trap 'rsync -a "$WORK"/ "$RESULTS"/' EXIT
+# one archive per run: the number of files is limited on Lustre
+trap 'tar -cf "$ARCHIVE" -C "$WORK" .' EXIT
 
 python "${SLURM_SUBMIT_DIR}/run_case.py" "$WORK" --member "$MEMBER"

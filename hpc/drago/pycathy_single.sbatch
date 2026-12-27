@@ -23,7 +23,9 @@ export PYCATHY_CACHE="${PYCATHY_CACHE:-$HOME/.cache/pycathy}"
 # CATHY writes many output files: run on the node-local job directory, copy back at the end.
 WORK="${SLURM_TMPDIR:-/tmp}/pycathy_${SLURM_JOB_ID}"
 RESULTS="${SLURM_SUBMIT_DIR}/results_${SLURM_JOB_ID}"
+ARCHIVE="$RESULTS/run.tar"
 mkdir -p "$WORK" "$RESULTS"
-trap 'rsync -a "$WORK"/ "$RESULTS"/' EXIT      # also on failure / SIGTERM at the time limit
+# one archive per run: the number of files is limited on Lustre
+trap 'tar -cf "$ARCHIVE" -C "$WORK" .' EXIT      # also on failure / SIGTERM at the time limit
 
 python "${SLURM_SUBMIT_DIR}/run_case.py" "$WORK"

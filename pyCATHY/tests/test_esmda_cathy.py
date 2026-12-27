@@ -121,6 +121,7 @@ class StubSim:
     dem_parameters = {}
     cathyH = {"MAXVEG": 1}
     grid3d = {"mesh3d_nodes": np.zeros((5, 3))}
+    atmbc = {"time": ATMBC_TIMES}
     console = None
 
     def __init__(self, n_ens=40, seed=0, reject=None, unreadable=(), drop_time=None):
@@ -136,7 +137,8 @@ class StubSim:
         self.n_runs = 0
         self.prepare_called = False
         self.written = []  # ini_perturbation seen by apply_ensemble_updates, per call
-        self.parm_updates = []
+        self.parm_updates = []  # parm files of the members
+        self.project_parm = None  # parm file of the project, read when CATHY is compiled
         self.member_params = {}
         self.ens_valid = None
 
@@ -166,7 +168,11 @@ class StubSim:
         return np.clip(values, e.get("clip_min"), e.get("clip_max"))
 
     def update_parm(self, **kwargs):
-        self.parm_updates.append(kwargs)
+        if "filename" in kwargs:
+            self.parm_updates.append(kwargs)
+        else:
+            assert not self.prepare_called  # prepare_DA compiles CATHY with the size of these times
+            self.project_parm = kwargs
 
     def apply_ensemble_updates(self, dict_parm_pert, list_parm2update, **kwargs):
         assert kwargs == {"cycle_nb": 0}  # the smoother always writes the "prior" key
@@ -282,6 +288,8 @@ def test_run_converges_and_bookkeeping():
     assert sim.n_runs == 5 and len(sim.written) == 5
     # output times and end time written to every member before running
     assert len(sim.parm_updates) == sim.NENS
+    # the same printing times are in the project before the compilation: CATHY can hold them all (MAXPRT)
+    assert sim.project_parm["TIMPRTi"] == [0.0, 3600.0, 7200.0]
     assert all(u["TIMPRTi"] == [0.0, 3600.0, 7200.0] and u["TMAX"] == 10800.0 for u in sim.parm_updates)
     # posterior closer to the truth than the prior, misfit decreased
     assert res.misfit_history[-1] < res.misfit_history[0] / 5
@@ -412,7 +420,8 @@ class GridStub(StubSim):
         self.events.append("grid_dry_run")
 
     def update_parm(self, **kwargs):
-        self.events.append("parm")
+        if "filename" in kwargs:
+            self.events.append("parm")
         super().update_parm(**kwargs)
 
 

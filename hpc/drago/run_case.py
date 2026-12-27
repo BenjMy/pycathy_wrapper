@@ -19,7 +19,8 @@ def main():
 
     os.makedirs(args.workdir, exist_ok=True)
     c = cathy_tools.CATHY(
-        dirName=args.workdir, prj_name=f"member_{args.member:03d}", verbose=False, clear_src=True
+        dirName=args.workdir, prj_name=f"member_{args.member:03d}", verbose=False, clear_src=True,
+        light=True,  # few files (no .vtk, risul, velelt...); light_keep=["vtk"] to keep some of them
     )
 
     # ---- your model set-up goes here ------------------------------------------------------
@@ -38,6 +39,8 @@ def main():
     # the build cache, nothing is recompiled between months.
     c.run_processor(IPRT1=2, TRAFLAG=0, verbose=False)
     assert c.last_build.ok, c.last_build.report()
+
+    c.clean_project()  # at the very end: removes the CATHY sources (about 600 files)
 
 
 if __name__ == "__main__":

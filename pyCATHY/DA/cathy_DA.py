@@ -69,6 +69,7 @@ import numpy as np
 import pandas as pd
 from rich.progress import track
 
+from pyCATHY import light as light_run
 from pyCATHY.cathy_utils import dictObs_2pd  # noqa: F401  (re-exported, see __all__)
 from pyCATHY.cathy_tools import CATHY, subprocess_run_multi
 from pyCATHY.DA.observations import select_sensors
@@ -713,7 +714,7 @@ class DA(CATHY):
         EXPERIMENTAL: not yet validated against the CATHY executable, see
         ``pyCATHY.DA.esmda_cathy``. Parameters are updated ``config.n_iter`` times; every
         iteration runs the whole simulation from t = 0 and compares the states at all
-        observation times (``tensio``, ``swc`` and ``ERT`` observations; EM and ET are not
+        observation times (``tensio``, ``swc``, ``ETact`` and ``ERT`` observations; EM is not
         supported) with the data, whose error covariance is inflated by ``config.alphas[i]``.
         ``config.obs_time_convention`` sets which state a stamp refers to (see ``ESMDAConfig``).
 
@@ -2157,7 +2158,8 @@ class DA(CATHY):
                     logger.debug("%s", p.stdout)
                     logger.debug("%s", p.stderr)
 
-        pass
+        for ens_i in range(self.NENS):
+            light_run.remove_dropped_outputs(self._member_dir(ens_i), self.light, self.light_keep)
 
     def _check_before_analysis(
         self, ens_valid: Optional[Sequence[int]] = None, threshold_rejected: float = 10
@@ -3332,6 +3334,7 @@ class DA(CATHY):
             DA_cnb=self.count_DA_cycle,
             savefig=True,
             verbose=True,
+            light=self.light,
         )
         self.df_Archie = mapper._add_2_ensemble_Archie(self.df_Archie, df_Archie)
         for rep in mapper.pop_ert_reports():
@@ -3340,8 +3343,8 @@ class DA(CATHY):
             return np.vstack([Hx_ens, Hx_ens_ERT])
         return Hx_ens_ERT
 
-    def _window_rain_etp(self, ens_nb):
-        """Rain and ETp [m/s] of member ``ens_nb`` over the window being analysed.
+    def _window_rain_etp(self, ens_nb, window=None):
+        """Rain and ETp [m/s] of member ``ens_nb`` over the window being analysed (or atmbc window ``window``).
 
         The perturbed members (``scenario["atmbc_components"]``) carry their own rain / ETp
         (``time_variable_rain`` / ``time_variable_etp``); otherwise the nominal forcing declared by
@@ -3349,20 +3352,21 @@ class DA(CATHY):
         (``count_atmbc_cycle`` is incremented only after the analysis).
         """
         shift = int(getattr(self, "eta_patch_record_offset", 0))
+        cycle = self.count_atmbc_cycle if window is None else int(window)
         for key, entry in getattr(self, "dict_parm_pert", {}).items():
             if str(key).casefold().startswith("atmbc") and "time_variable_rain" in entry:
                 rain, etp = entry["time_variable_rain"][ens_nb], entry["time_variable_etp"][ens_nb]
-                i = min(self.count_atmbc_cycle + shift, len(rain) - 1)
+                i = min(cycle + shift, len(rain) - 1)
                 return float(rain[i]), float(etp[i])
         comps = getattr(self, "atmbc_components", None)
         if comps is None:
             raise ValueError(
                 'eta_patch_mode="mass_balance" needs the forcing declared with set_atmbc_components(time, rain, etp)'
             )
-        i = min(self.count_atmbc_cycle + shift, len(comps["rain"]) - 1)
+        i = min(cycle + shift, len(comps["rain"]) - 1)
         return float(comps["rain"][i]), float(comps["etp"][i])
 
-    def _predict_ET(self, path_fwd_CATHY, obs2map, ens_nb=None):
+    def _predict_ET(self, path_fwd_CATHY, obs2map, ens_nb=None, window=None, etra=None):
         """Predicted actual evapotranspiration of one ensemble member at the observed nodes.
 
         Reads ``fort.777`` of the member and returns the ``ACT. ETRA`` column of the
@@ -3372,14 +3376,18 @@ class DA(CATHY):
         CATHY imposes the net flux ``rain - ETp``, so ``ACT. ETRA`` is only the extraction in
         excess of the rain; the rain that evaporates directly is ``min(rain, ETp)``, hence
         ``ETa = ACT. ETRA + min(rain, ETp)`` (rain and ETp of this member and window, [m/s]).
+
+        ES-MDA compares many times of one run: it gives the ``ACT. ETRA`` of the surface nodes at
+        the time to use (``etra``, a Series) and the atmbc window it belongs to (``window``).
         """
-        df_fort777 = out_CT.read_fort777(os.path.join(path_fwd_CATHY, "fort.777"))
-        df_fort777 = df_fort777.set_index("time_sec")
-        last_time = df_fort777.index.unique()[-1]
+        if etra is None:
+            df_fort777 = out_CT.read_fort777(os.path.join(path_fwd_CATHY, "fort.777"))
+            df_fort777 = df_fort777.set_index("time_sec")
+            etra = df_fort777.loc[df_fort777.index.unique()[-1]]["ACT. ETRA"]
 
         nodes = [obs["mesh_nodes"] for obs in obs2map if obs["data_type"] == "ETact"]
         # flat integer positions (a list of arrays is an error with recent pandas)
-        selected = df_fort777.loc[last_time]["ACT. ETRA"].iloc[np.hstack(nodes)]
+        selected = etra.iloc[np.hstack(nodes)]
 
         mode = getattr(self, "eta_patch_mode", "none")
         if mode in (None, "none"):
@@ -3388,7 +3396,7 @@ class DA(CATHY):
             raise ValueError(f"eta_patch_mode must be 'none' or 'mass_balance', got {mode!r}")
         if ens_nb is None:
             raise ValueError("eta_patch_mode='mass_balance' needs the member index (ens_nb)")
-        rain, etp = self._window_rain_etp(ens_nb)
+        rain, etp = self._window_rain_etp(ens_nb, window=window)
         return selected.values + min(rain, etp)
 
     def _read_state_ensemble(self):
@@ -3808,7 +3816,7 @@ class DA(CATHY):
                 )
             )
 
-            # copy input, output and vtk dir
+            # copy input, output and vtk dir (a light run leaves out what it does not write)
             for dir2copy in enumerate(["input", "output", "vtk"]):
                 shutil.copytree(
                     os.path.join(self.workdir, self.project_name, dir2copy[1]),
@@ -3818,6 +3826,7 @@ class DA(CATHY):
                         "DA_Ensemble/cathy_origin",
                         dir2copy[1],
                     ),
+                    ignore=self._light_copy_ignore(dir2copy[1]),
                 )
 
         try:
@@ -3847,6 +3856,7 @@ class DA(CATHY):
                 os.path.join(
                     self.workdir, self.project_name, "DA_Ensemble/cathy_origin/prepro"
                 ),
+                ignore=self._light_copy_ignore("prepro"),
             )
 
         except OSError as exc:  # FileNotFoundError, FileExistsError, shutil.Error
@@ -3864,6 +3874,19 @@ class DA(CATHY):
 
             if not os.path.exists(path_nudn_i):
                 shutil.copytree(path_origin, path_nudn_i)
+            self._apply_light_files(path_nudn_i)
+
+    def _light_copy_ignore(self, subfolder):
+        """``ignore`` of ``shutil.copytree`` for the member folders of a light run (else None)."""
+        if not self.light:
+            return None
+        if subfolder == "output":
+            return shutil.ignore_patterns(*light_run.dropped_outputs(True, self.light_keep))
+        if subfolder == "prepro":
+            return shutil.ignore_patterns("src")
+        if subfolder == "vtk" and self._drop_vtk:
+            return lambda _, names: [n for n in names if n != self.project_name + ".vtk"]
+        return None
 
     def set_Archie_parm(
         self,

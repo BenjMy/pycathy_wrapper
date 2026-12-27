@@ -26,7 +26,7 @@ bash setup_env.sh        # Miniforge + env "pycathy" + conda gfortran + pyCATHY
 ```
 
 What it does: conda env with `fortran-compiler` (gfortran from conda-forge) and
-`pip install pyCATHY` from the refactor branch. **No system gfortran, no BLAS/LAPACK, no
+`pip install` of pyCATHY from the `main` branch (another one: `PYCATHY_BRANCH`). **No system gfortran, no BLAS/LAPACK, no
 `module load` of a compiler is needed.** Everything lives in `$HOME/pycathy` (override with
 `PYCATHY_BASE`).
 
@@ -43,7 +43,8 @@ What it does: conda env with `fortran-compiler` (gfortran from conda-forge) and
 2. `sbatch pycathy_single.sbatch`
 
 The job runs in `$SLURM_TMPDIR` (CATHY writes many files; local disk is much faster than Lustre) and
-`rsync`s everything to `results_<jobid>/` on exit, including on failure or at the time limit.
+saves everything in one archive, `results_<jobid>/run.tar`, on exit, including on failure or at the time limit
+(`tar -xf run.tar` to open it).
 CATHY is serial: `-n 1`. Adjust `--mem` / `-t` with `seff <jobid>` after the first run.
 
 ## 3. DA ensemble / parameter sweep
@@ -60,6 +61,18 @@ The cache directory is `$PYCATHY_CACHE` (default in the scripts: `$HOME/.cache/p
 directory to share it with colleagues). It is keyed by sources + `CATHY.H` + compiler + flags: members with
 the same dimensions share one binary; a member with a different `CATHY.H` compiles its own (about 5 s with
 4+ cores, longer on one core).
+
+Each member leaves one archive, `results_<jobid>/member_<NNN>.tar`, and its two Slurm logs.
+
+### Number of files
+
+A normal CATHY project holds 400 to 700 files, most of them the CATHY sources. `run_case.py` therefore uses:
+
+- `CATHY(..., light=True)`: no `.vtk` files and no output that pyCATHY cannot read (`risul`, `velelt`...). They are never
+  written, not even during the run. The results are the same; `light_keep=["vtk"]` brings some of them back.
+- `clean_project()` at the end: removes the sources. About 70 files are left, stored in the archive.
+
+`DA(..., light=True)` does the same for every member folder of a data assimilation run.
 
 ## 4. Interactive test
 
