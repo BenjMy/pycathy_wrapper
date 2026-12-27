@@ -42,8 +42,13 @@ for name, value in soil.items():
 #
 # Compare with a reference
 # ------------------------
-# Carsel and Parrish give mean values for each texture class. Rosetta needs percentages, so we choose
-# one typical soil in each class. The choice of these percentages is ours.
+# These are two independent estimates, and they are not expected to be equal:
+#
+# - Rosetta is a model: it predicts the parameters of one exact texture;
+# - Carsel and Parrish is a table: one mean value per texture class, the same for every silt loam.
+#
+# To compare them, we choose one typical soil in each class. The choice of these percentages is ours,
+# and it explains part of the differences.
 
 textures = {  # class: (code in Carsel_Parrish_1988, [sand, silt, clay])
     "sand": ("S", [92, 5, 3]),
@@ -63,8 +68,8 @@ units = {"POROS": "POROS (-)", "VGRMCCELL": "VGRMCCELL (-)", "VGNCELL": "VGNCELL
 print(table.astype(float).rename(columns=units).to_string(float_format="{:.3g}".format))
 
 #%%
-# The retention curves show what these numbers mean: the water content left in the soil when the
-# suction increases.
+# The retention curves show what these numbers mean: the water content left in the soil when it dries,
+# from left (wet) to right (dry). A curve that drops later is a soil that keeps its water longer.
 
 
 def water_content(psi, parameters):
@@ -75,20 +80,23 @@ def water_content(psi, parameters):
 
 
 suction = np.logspace(-2, 3, 200)  # m
-fig, axs = plt.subplots(1, 4, figsize=(13, 3.5), sharex=True, sharey=True, layout="constrained")
+fig, axs = plt.subplots(1, 4, figsize=(13, 3.8), sharex=True, sharey=True, layout="constrained")
 for ax, name in zip(axs, textures):
     ax.semilogx(suction, water_content(-suction, rosetta[name]), label="Rosetta")
     ax.semilogx(suction, water_content(-suction, reference[name]), "--", label="Carsel and Parrish")
     ax.set_title(name)
 axs[0].set_ylabel("water content (-)")
 axs[0].legend()
+fig.suptitle("Two estimates of the same soil: water left when the soil dries")
 fig.supxlabel("suction (m)")
 plt.show()
 
 #%%
-# Both follow the same order, from sand to clay, but they are not equal. For the first three soils,
-# Rosetta keeps the water up to a higher suction. A texture gives a first estimate: measure or
-# calibrate the parameters when the result depends on them.
+# The gap between the two lines comes mostly from ``VGPSATCELL``. For the silt loam it is 2.87 m with
+# Rosetta and 0.5 m with Carsel and Parrish: at a suction of 1 m, the water content is 0.41 or 0.33.
+# The comparison does not tell which one is right for a given site. It shows how uncertain the
+# parameters are when only the texture is known: measure or calibrate them when the result depends
+# on them.
 #
 # Use the parameters in CATHY
 # ---------------------------
@@ -134,10 +142,11 @@ simus = {name: run(parameters, prj_name) for name, (parameters, prj_name) in run
 print(simus["Rosetta"].read_inputs("soil", MAXVEG=simus["Rosetta"].MAXVEG)[0].head(3))
 
 #%%
-# Each point below is a node of the mesh at the end of the run, and the lines are the retention curves
-# given to CATHY.
+# The next figure does not compare the two estimates: it checks that CATHY uses each of them correctly.
+# The lines are the retention curves given to CATHY, and each point is a node of the mesh at the end of
+# the run. The points must fall on the line of the same colour.
 
-fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+fig, ax = plt.subplots(figsize=(8.5, 4), layout="constrained")
 error = {}
 for name, simu in simus.items():
     parameters = runs[name][0]
@@ -149,8 +158,8 @@ for name, simu in simus.items():
     line, = ax.plot(-curve, water_content(curve, parameters), label=f"{name}: curve")
     dry = psi < 0
     ax.plot(-psi[dry][::50], computed[dry][::50], "o", ms=4, color=line.get_color(), label=f"{name}: CATHY")
-ax.set(xlabel="suction (m)", ylabel="water content (-)", title="Silt loam after 5 days")
-ax.legend()
+ax.set(xlabel="suction (m)", ylabel="water content (-)", title="Check: CATHY (points) follows the curve it was given (lines)")
+ax.legend(loc="center left", bbox_to_anchor=(1, 0.5))
 plt.show()
 
 #%%
