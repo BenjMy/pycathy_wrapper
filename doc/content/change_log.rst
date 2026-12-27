@@ -3,10 +3,11 @@
 Change log
 ==========
 
-Version 0.1.2
+Version 0.2.0
 -------------
 *NOT yet released*
 
+This version requires Python 3.10 or newer.
 
 Changes that affect the results:
 
@@ -18,16 +19,30 @@ Changes that affect the results:
   * known problem: with heavy rain on a dry slope and long time steps, the water balance can be wrong. It was not seen with ``DTMAX=10`` (s)
   * the new version has not been checked with solute transport
 
+* Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see `#PR48 <https://github.com/BenjMy/pycathy_wrapper/pull/48>`__)
+* Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
+
 Enhancements made:
 
+* ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations
+* The particle filter can update the state only
+* Initial pressure head per group of layers, and separate perturbation of rain and potential evapotranspiration
+* Light runs: ``CATHY(light=True)`` writes far fewer files with the same results
+* Soil and root properties on the mesh, and conversion between the mesh and xarray
+* BLAS and LAPACK do not have to be installed any more, and compiled executables are cached
 * ``update_soil`` warns if ``IVGHU = 0`` and ``HUPSIA`` is between -1 and 0: CATHY versions from December 2026 then use the van Genuchten curves with air entry
 * ``read_hgatmsf`` documents the meaning of ``RET. FLUX``, which changes sign in the CATHY versions from September 2025
 
 Documentation:
 
+* Two examples of domain and covariance localisation in data assimilation
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
+
+Removed:
+
+* ``weight``, ``resample`` and ``pf_analysis`` in ``pyCATHY.DA.pf``
 
 This release contains contributions from:
 

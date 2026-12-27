@@ -1,32 +1,81 @@
+# Build the package, check that it installs and runs CATHY, then publish it on PyPI.
+#
+# Publishing only happens for a GitHub release. A manual run stops after the checks.
+# PyPI accepts the upload through trusted publishing (no token): the project settings on PyPI
+# name this repository and this file, so do not rename it without updating them.
 name: Upload Python Package
 
 on:
   release:
     types: [published]
+  pull_request:
+    paths:
+      - .github/workflows/python-publish.yml
+      - setup.cfg
+      - setup.py
+      - pyproject.toml
+      - MANIFEST.in
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
+  build:
+    name: Build and check the package
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0       # fetch full history
-          fetch-tags: true     # ensure tags are fetched (setuptools_scm version)
-    
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.x'
 
-      - name: Build package
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build
         run: |
-          python -m pip install --upgrade pip
-          pip install build setuptools_scm
+          python -m pip install --upgrade pip build twine
           python -m build
+          python -m twine check --strict dist/*
 
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - name: The release tag must be the package version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(basename dist/*.whl | cut -d- -f2)
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::The release tag is $TAG but setup.cfg says $version"
+            exit 1
+          fi
+
+      - name: Install the Fortran compiler
+        run: |
+          sudo apt-get update || true
+          sudo apt-get install -y gfortran
+
+      - name: Install the built package and run the installation check
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install dist/*.whl
+          mkdir -p "$RUNNER_TEMP/check" && cd "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/venv/bin/python" "$GITHUB_WORKSPACE/doc/content/check_install.py"
+
+      - uses: actions/upload-artifact@v7
         with:
-          user: __token__
-          password: ${{ secrets.PYPI_API_TOKEN }}
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish on PyPI
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

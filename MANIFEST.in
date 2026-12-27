@@ -1,9 +1,21 @@
-# Exclude examples and temporary folders
-recursive-exclude example *
-recursive-exclude examplesTmp *
-recursive-exclude doc *
+# The source archive holds the package, its tests (.py only) and the licence.
+# setuptools_scm adds every file tracked by git, so the rest is removed here.
+prune .github
+prune .idea
+prune .virtual_documents
+prune bugs
+prune data
+prune dev
+prune doc
+prune env
+prune examples
+prune examplesTmp
+prune hpc
+prune pyCATHY/IA_files
+exclude .coveragerc .gitignore .jupyter_ystore.db
+exclude REFACTOR_GFORTRAN.md apt.txt known_issues.md publish_docs.sh start
+exclude environment.yml environment-windows.yml
 
-# Exclude large or unnecessary files inside the package
-recursive-exclude pycathy_wrapper/examples *
-recursive-exclude pycathy_wrapper/examplesTmp *
-recursive-exclude pycathy_wrapper/doc *
+# Test projects with inputs, outputs and compiled executables
+recursive-exclude pyCATHY/tests *
+recursive-include pyCATHY/tests *.py
