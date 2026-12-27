@@ -1,3 +1,5 @@
+"""Settings that differ between the versions of CATHY (``CONFIG_MAP``)."""
+
 # version_config.py
 # Modular configuration system — multiple dictionaries for clarity
 

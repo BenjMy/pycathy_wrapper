@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Reader for CATHY input files"""
+"""Read the CATHY input files (``input`` and ``prepro`` folders of a project)."""
 
 import os
 import re

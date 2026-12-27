@@ -1,4 +1,5 @@
-"""Class managing data Assimilation process analysis using enkf
+"""Ensemble Kalman filter (EnKF) analysis, with optional inflation, localisation and
+update of the parameters.
 """
 # Credit to:     https://github.com/hickmank/pyda/blob/7a2f04bd752e9c75bc8dcd2a45b21ff549736fa6/pyda/analysis_generator/kf/enkf1.py
 

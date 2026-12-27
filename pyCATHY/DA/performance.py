@@ -1,5 +1,4 @@
-"""Class managing data Assimilation performance assessement
-"""
+"""Performance of the data assimilation."""
 import os
 
 import pandas as pd

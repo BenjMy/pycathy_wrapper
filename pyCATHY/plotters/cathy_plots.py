@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Plotting functions for pyCATHY (2D and 3D)
-
-Plotting:
-    - output files
-    - inputs files
-    - petro/pedophysical relationships
-    - Data assimilation results
-"""
+"""Plot the CATHY inputs and outputs, in 2D (matplotlib) and 3D (pyvista)."""
 
 import logging
 import glob

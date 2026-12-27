@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Reader for CATHY input/outputs files CATHYv Manoli"""
+"""Read the files of the CATHY version with the plant model of Manoli (not implemented yet)."""
 
 
 def plant():

@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Meshing tools
-"""
+"""Soil layers and zones, maps on the mesh nodes, and transfer between the CATHY mesh and others."""
 
 import os
 # from scipy.spatial.distance import cdist

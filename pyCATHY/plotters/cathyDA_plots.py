@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Plotting functions for pyCATHY DA results(2D and 3D)
+"""Plot the results of data assimilation.
 
-Plotting:
-    - State evolution (SW anf PSI)
-    - DA Performance
-    - Parameters evolution with assimilation
-    - Archie Mapping performance
-    - Comparison between scenarios
+- states (saturation, pressure head) and evapotranspiration in time
+- parameters after each update
+- performance of the assimilation
 """
 
 import os

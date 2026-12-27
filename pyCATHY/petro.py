@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Created on Tue Mar  8 17:34:12 2022
-@author: ben
+"""Petrophysical relationships and soil parameters from the literature.
+
+- retention curves: van Genuchten (VG) and Brooks-Corey (BC)
+- Archie's law: electrical resistivity and saturation
+- published soil hydraulic and Feddes (root water uptake) parameters
 """
 
 # from sklearn.metrics import r2_score

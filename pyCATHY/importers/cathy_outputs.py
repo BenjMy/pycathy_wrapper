@@ -1,5 +1,4 @@
-"""Reader for CATHY outputs files
-"""
+"""Read the CATHY output files (``output`` folder of a project, and ``fort.777``)."""
 
 import numpy as np
 import pandas as pd

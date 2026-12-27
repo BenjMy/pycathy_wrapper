@@ -1,48 +1,13 @@
-"""
-Class managing Data Assimilation process i.e.:
+"""Run a data assimilation: the ``DA`` class drives the ensemble of CATHY models.
 
-    1. Parameters and data perturbation
-
-        This step consists in the generation of the ensemble.
-
-    Steps 2 and 3 below are controlled by the ``DA`` class:
-
-    2.  Open Loop
-
-       Without data run the hydrological model for an ensemble of realisations
-       using the `_run_hydro_DA_openLoop` module.
-
-    3. Loop of DA:
-
-        - Running hydro model
-
-        Run iteratively (between two observations) the hydrological model
-        using the `_run_ensemble_hydrological_model` module.
-
-
-        - Map states 2 Observations
-
-
-        The module `map_states2Observations()` takes care of the mapping.
-
-        For complex mapping such as ERT, it is done via a separate class.
-        Example for the ERT we have a `class mappingERT()` which uses the
-        Archie's petrophysical relationship.
-
-
-        - Running the analysis
-
-        The analysis is controlled by `run_analysis()` which takes as argument
-        the type of analysis to run i.e. EnkF or Pf.
-
-        - Update ensemble
-
-        The ensemble file update is controlled by `apply_ensemble_updates()`
-
-
-        - Evaluate performance
-
-
+1. **Perturbation**: each member of the ensemble gets its own parameters and initial state.
+2. **Forecast**: every member runs until the next observation time. Without observations the
+   run is an *open loop*.
+3. **Mapping**: the model states are converted to the observed quantity (water content,
+   pressure head, electrical resistivity through Archie's law, ...).
+4. **Analysis**: a filter, for example the ensemble Kalman filter, corrects the states and the
+   chosen parameters.
+5. **Update**: the input files of each member are rewritten, and the next forecast starts.
 """
 
 from __future__ import annotations
