@@ -13,7 +13,10 @@ ERT and petrophysics
    theta = petro.PH2SW_VG_model(suction, tetar=0.05, tetas=0.45, n=1.6, psib=0.5)
 
    # Archie: saturation from the resistivity (ohm.m)
-   sw = petro.Archie_rho2sat(rho=100, rFluid=10, porosity=0.4, m=2, n=2)
+   sw = petro.Archie_rho2sat(rho=100, rFluid=10, porosity=0.4, a=1, m=2, n=2)
+
+   # and back to the resistivity
+   rho = petro.Archie_resistivity(sat=sw, rFluid=10, porosity=0.4, a=1, m=2, n=2)
 
 Petrophysics
 ------------
@@ -30,8 +33,9 @@ Petrophysics
    PH2SW_BC_model
    fit_VGP
    predict_unsat_soil_hydr_param
-   Archie_sat2rho
+   Archie_resistivity
    Archie_rho2sat
+   Archie_sat2rho
    fit_Archie
    fit_Archie_TsoetAl
 

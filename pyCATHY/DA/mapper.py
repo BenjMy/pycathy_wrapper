@@ -340,6 +340,9 @@ def _map_ERT_parallel_DA(
                                 savefig=False,
                                 noise_level=ERT_meta_dict["data_err"],  # kwargs
                                 dict_ERT=key_time[1]["ERT"],  #  kwargs
+                                # drawn here, in the parent process: each member then has its own
+                                # noise, reproducible with np.random.seed (config.seed)
+                                noise_seed=int(np.random.randint(2**31 - 1)),
                                 **_fwd_noise,
                             )
 

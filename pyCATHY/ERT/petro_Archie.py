@@ -13,8 +13,13 @@ from pyCATHY.ERT import ERT_checks
 from pyCATHY.ERT import simulate_ERT as simuERT
 from pyCATHY.importers import cathy_outputs as out_CT
 from pyCATHY.meshtools import CATHY_2_pg, CATHY_2_Resipy
+from pyCATHY.petro import Archie_resistivity
 
 logger = logging.getLogger(__name__)
+
+# parameters of the law, with one value or one value per ensemble member (the porosity is apart: it
+# is read per node from the soil file of the member)
+_ARCHIE_LAW_PARMS = ("rFluid_Archie", "a_Archie", "m_Archie", "n_Archie", "pert_sigma_Archie")
 
 
 def get_sw_ens_i(path_fwd_CATHY, **kwargs):
@@ -38,22 +43,54 @@ def get_sw_ens_i(path_fwd_CATHY, **kwargs):
     return df_sw.values
 
 
-def get_Archie_ens_i(ArchieParms, Ens_nb):
-    """Return Archie parameter for a given ensemble (if ensemble exist)"""
-    ArchieParms2parse = {}
-    if len(ArchieParms["rFluid_Archie"]) > 1:
-        for p in [
-            "porosity",
-            "rFluid_Archie",
-            "a_Archie",
-            "m_Archie",
-            "n_Archie",
-            "pert_sigma_Archie",
-        ]:
-            ArchieParms2parse[p] = [ArchieParms[p][Ens_nb]]
+def check_archie_lengths(ArchieParms, n_members=None):
+    """Check that the Archie parameters can be read as "one value" or "one value per member".
+
+    Parameters
+    ----------
+    ArchieParms : dict
+        Archie parameters (see ``DA.set_Archie_parm``). The porosity is not checked: the one of the
+        soil files is used.
+    n_members : int, optional
+        Size of the ensemble. Without it, only the lengths are compared with each other.
+
+    Raises
+    ------
+    ValueError
+        If a list has another length, for example one value per soil.
+    """
+    lengths = {p: np.size(ArchieParms[p]) for p in _ARCHIE_LAW_PARMS if p in ArchieParms}
+    several = {p: size for p, size in lengths.items() if size != 1}
+    if n_members is None:
+        ok = len(set(several.values())) <= 1 and 0 not in several.values()
     else:
-        ArchieParms2parse = ArchieParms
-    
+        ok = all(size == n_members for size in several.values())
+    if not ok:
+        ensemble = "" if n_members is None else f" ({n_members} members)"
+        raise ValueError(
+            f"Archie parameters: give one value, or one value per ensemble member{ensemble}. "
+            f"Number of values received: {several}. One value per soil is not supported yet."
+        )
+
+
+def get_Archie_ens_i(ArchieParms, Ens_nb):
+    """Archie parameters of one ensemble member, each as a list of one value.
+
+    A parameter with a single value is shared by all the members.
+    """
+    check_archie_lengths(ArchieParms)
+    ArchieParms2parse = {}
+    for p, values in ArchieParms.items():
+        values = np.ravel(np.asarray(values, dtype=object))
+        if values.size > 1 and p in _ARCHIE_LAW_PARMS:
+            if not 0 <= Ens_nb < values.size:
+                raise ValueError(
+                    f"{p} holds {values.size} values (one per ensemble member), "
+                    f"member {Ens_nb + 1} requested"
+                )
+            values = values[[Ens_nb]]
+        ArchieParms2parse[p] = list(values)
+
     logger.debug("Archie parameters: %s", ArchieParms2parse)
     return ArchieParms2parse
 
@@ -187,7 +224,7 @@ def SW_2_ER0_DA(
 
     # build df Archie df
     df_Archie = pd.DataFrame(columns=["time", "ens_nb", "sw", "ER_converted"])
-    df_Archie["time"] = DA_cnb * np.ones(len(ER_converted_ti))
+    df_Archie["time"] = (np.nan if DA_cnb is None else DA_cnb) * np.ones(len(ER_converted_ti))
     df_Archie["ens_nbi"] = Ens_nbi * np.ones(len(ER_converted_ti))
     df_Archie["sw"] = df_sw
     df_Archie["ER_converted"] = ER_converted_ti
@@ -201,6 +238,7 @@ def SW_2_ERT_ERa_DA(
                 ERT_meta_dict, 
                 path_fwd_CATHY, 
                 light=False,
+                noise_seed=None,
                 **kwargs
                 ):
 
@@ -233,6 +271,10 @@ def SW_2_ERT_ERa_DA(
     light : bool
         Light run (see ``pyCATHY.light``): the resistivity maps are not written, and the CATHY
         mesh is read from ``vtk/<project_name>.vtk`` (same nodes and cells as ``vtk/100.vtk``).
+    noise_seed : int, optional
+        Seeds ``np.random`` with this number and the member number, so that the noise (Archie and
+        forward model) differs between members and can be reproduced. Needed in parallel runs: on
+        Linux the processes start with a copy of the same random state.
     **kwargs :
         df_sw : pd df
             saturation mesh values to convert
@@ -261,7 +303,9 @@ def SW_2_ERT_ERa_DA(
         Ens_nbi = kwargs["Ens_nbi"]
     if "savefig" in kwargs:
         savefig = kwargs["savefig"]
-                
+    if noise_seed is not None:
+        np.random.seed([noise_seed, Ens_nbi])
+
     ER_converted_ti, df_Archie, df_sw = SW_2_ER0_DA(
                                             project_name,
                                             ArchieParms, 
@@ -476,101 +520,16 @@ def SW_2_ERT_ERa_DA(
 
 
 
-# def Archie_rho_DA(
-#     rFluid_Archie,
-#     sat,
-#     porosity,
-#     a_Archie=None,
-#     m_Archie=None,
-#     n_Archie=None,
-#     pert_sigma_Archie=None,
-#     verbose=True
-# ):
-#     """
-#     Compute apparent electrical resistivity (rho) at each mesh node using Archie’s law.
-#     Optionally adds Gaussian noise for data assimilation.
+def _one_per_soil(values, default, n_soils, name):
+    """List of ``n_soils`` values: a single value is repeated."""
+    values = [default] if values is None else values
+    values = [values] if np.isscalar(values) else list(values)
+    if len(values) == 1:
+        values = values * n_soils
+    if len(values) != n_soils:
+        raise ValueError(f"{name} has {len(values)} values for {n_soils} soils")
+    return values
 
-#     Returns a list of resistivity arrays per soil zone. If porosity[i] is None, the corresponding
-#     entry in rho_list is None.
-#     """
-#     console = rich.console.Console(stderr=True, quiet=not verbose)
-
-#     n_soil_units = len(rFluid_Archie)
-#     if a_Archie is None:
-#         a_Archie = [1.0] * n_soil_units
-#     if m_Archie is None:
-#         m_Archie = [2.0] * n_soil_units
-#     if n_Archie is None:
-#         n_Archie = [2.0] * n_soil_units
-#     if pert_sigma_Archie is None:
-#         pert_sigma_Archie = [0.0] * n_soil_units
-
-#     if verbose:
-#         console.rule("------------- Archie transformation -------------")
-#         console.print(f"Number of soil zones: {n_soil_units}")
-#         for i in range(n_soil_units):
-#             console.print(
-#                 f"Zone {i}: sat shape {sat[i].shape if sat[i] is not None else None}, "
-#                 f"porosity shape {porosity[i].shape if porosity[i] is not None else None}, "
-#                 f"rFluid {rFluid_Archie[i]}"
-#             )
-
-#     # rho_list = []
-
-#     for i in range(n_soil_units):
-#         if porosity[i] is None:
-#             # rho_list.append(None)
-#             sigma = None
-#             continue
-
-#         # Archie law
-#         rho = rFluid_Archie[i] * a_Archie[i] * porosity[i] ** (-m_Archie[i]) * sat[i] ** (-n_Archie[i])
-#         sigma = 1 / rho
-
-#         # Add Gaussian noise for DA
-#         if pert_sigma_Archie[i] > 0:
-#             try:
-#                 if sigma.ndim == 2:
-#                     for zonei in range(sigma.shape[0]):
-#                         noise = np.random.normal(
-#                             0,
-#                             pert_sigma_Archie[i] * sigma[zonei, :],
-#                             sigma.shape[1]
-#                         )
-#                         sigma[zonei, :] += noise
-#                 else:
-#                     noise = np.random.normal(
-#                         0,
-#                         pert_sigma_Archie[i] * sigma,
-#                         sigma.shape
-#                     )
-#                     sigma += noise
-#             except Exception:
-#                 noise = np.random.normal(
-#                     0,
-#                     pert_sigma_Archie[i] * sigma,
-#                     sigma.shape
-#                 )
-#                 sigma += noise
-
-#             if i == 0 and verbose:
-#                 console.rule(":octopus: Parameter perturbation :octopus:", style="green")
-#                 console.print(
-#                     f"Archie perturbation for fwd model\n"
-#                     f"rFluid_Archie: {rFluid_Archie}\n"
-#                     f"pert_sigma_Archie: {pert_sigma_Archie}\n"
-#                     f"Number of zones: {n_soil_units}",
-#                     style="green",
-#                 )
-#                 console.rule("", style="green")
-
-#         # rho_list.append(1 / sigma)
-
-#     # if verbose:
-#         # max_rho = max(np.max(rho) for rho in rho_list if rho is not None)
-#         # console.print(f"Max resistivity after Archie: {max_rho}")
-
-#     return 1 / sigma
 
 def Archie_rho_DA(
     rFluid_Archie=None,
@@ -581,95 +540,63 @@ def Archie_rho_DA(
     n_Archie=None,
     pert_sigma_Archie=None,
 ):
-    #     This should be moved to DA Class
     """
-    Compute ER values at each mesh nodes.
-    If pert_sigma, add a nornal noise of sigma standart deviation and 0 mean (# See eq. 4.4 thesis Isabelle p.95)
+    Resistivity from the saturation with Archie's law, with an optional noise.
 
     Parameters
     ----------
-    rFluid : list
-        Conductivity of the pore fluid for each soil zone
+    rFluid_Archie : list
+        Resistivity of the pore water (ohm.m) of each soil
     sat : list
-        Water saturation for each soil zone
+        Water saturation of each soil (one array per soil)
     porosity : list
-        Porosity for each soil zone
-    a : list, optional
+        Porosity of each soil. ``None`` skips the soil.
+    a_Archie : list, optional
         Tortuosity factor. The default is 1.0.
-    m : list, optional
-        Cementation exponent. The default is 2.0.(usually in the range 1.3 -- 2.5 for sandstones)
-    n : list, optional
+    m_Archie : list, optional
+        Cementation exponent. The default is 2.0 (usually in the range 1.3 -- 2.5 for sandstones)
+    n_Archie : list, optional
         Saturation exponent. The default is 2.0.
-    pert_sigma_Archie: list, optional
-        Normal noise to add to the data
+    pert_sigma_Archie : list, optional
+        Standard deviation of the Gaussian noise added to the conductivity, relative to the
+        conductivity (0.05 is 5 %). The default is no noise.
 
     Returns
     -------
-    rho: Converted Apparent Electrical Resistivity (Ohm.m).
+    np.ndarray or list of np.ndarray
+        Resistivity (ohm.m): an array for one soil, a list with one array per soil for several.
 
+    Notes
+    -----
+    The noise is drawn from ``np.random``. See eq. 4.4 of the thesis of Isabelle p. 95.
     """
-    # mutable defaults are created per call (a shared default list is a latent bug)
-    if rFluid_Archie is None:
-        rFluid_Archie = []
-    if sat is None:
-        sat = []
-    if porosity is None:
-        porosity = []
-    if a_Archie is None:
-        a_Archie = [1.0]
-    if m_Archie is None:
-        m_Archie = [2.0]
-    if n_Archie is None:
-        n_Archie = [2.0]
-    if pert_sigma_Archie is None:
-        pert_sigma_Archie = [0]
-    logger.debug(
-        "Archie transformation: sat %s, porosity %s, rFluid %s",
-        np.shape(sat),
-        np.shape(porosity),
-        np.shape(rFluid_Archie),
-    )
+    n_soils = np.size(rFluid_Archie)
+    rFluid_Archie = _one_per_soil(rFluid_Archie, 1.0, n_soils, "rFluid_Archie")
+    a_Archie = _one_per_soil(a_Archie, 1.0, n_soils, "a_Archie")
+    m_Archie = _one_per_soil(m_Archie, 2.0, n_soils, "m_Archie")
+    n_Archie = _one_per_soil(n_Archie, 2.0, n_soils, "n_Archie")
+    pert_sigma_Archie = _one_per_soil(pert_sigma_Archie, 0.0, n_soils, "pert_sigma_Archie")
+    if len(sat) != n_soils or len(porosity) != n_soils:
+        raise ValueError(
+            f"{n_soils} soils in rFluid_Archie, {len(sat)} in sat and {len(porosity)} in porosity"
+        )
 
-    # Loop over soil type (as many soil type than a_Archie list length)
-    # -----------------------------------------------
-    for i in range(len(rFluid_Archie)):  # loop over Archie heterogeneity i.e. soil zones
-        # print('!!! shortcut sat[:] is not valid for heteregeneous soil!')
-        if porosity[i] is not None: #Case for an ensemble non valid
-            rho = (
-                rFluid_Archie[i]
-                * a_Archie[i]
-                * porosity[i] ** (-m_Archie[i])
-                * sat[i] ** (-n_Archie[i])
-            )
-            sigma = 1 / rho
+    rho_soils = []
+    for i in range(n_soils):
+        if porosity[i] is None:  # invalid member
+            rho_soils.append(None)
+            continue
+        rho = Archie_resistivity(
+            sat[i], rFluid_Archie[i], porosity[i], a_Archie[i], m_Archie[i], n_Archie[i]
+        )
+        pert = pert_sigma_Archie[i]
+        if pert:
+            # relative noise on the conductivity, kept above 1 % of the noise-free value.
+            # Same code for 1-D (one value per node) and 2-D (assimilation time x node).
+            sigma_ref = 1 / np.asarray(rho, dtype=float)
+            noise = np.random.normal(0.0, 1.0, size=sigma_ref.shape) * pert * np.abs(sigma_ref)
+            rho = 1 / np.maximum(sigma_ref + noise, 0.01 * sigma_ref)
+        logger.debug("Archie soil %d: rho min=%.4g max=%.4g", i, np.min(rho), np.max(rho))
+        rho_soils.append(rho)
 
-            logger.debug(
-                "Archie zone %d: rho from sw nodes min=%.4g max=%.4g (%d distinct porosities)",
-                i,
-                np.min(rho),
-                np.max(rho),
-                np.unique(np.asarray(porosity).flatten()).size,
-            )
-
-            # Gaussian noise on the conductivity with a standard deviation proportional
-            # to the conductivity: std = pert_sigma_Archie[i] * sigma (relative noise, e.g.
-            # 0.05 = 5 %). It used to be (pert * sigma)**2 (a variance passed as numpy's
-            # scale, i.e. ~1e-6 relative noise for pert=0.05), and the DA branch applied
-            # the draw of the last node to the whole row. The perturbed conductivity is
-            # kept positive (>= 1 % of the noise-free value).
-            pert = pert_sigma_Archie[i]
-            if i == 0:  # to avoid displaying this for all the soil layers
-                logger.debug(
-                    "Archie perturbation for fwd model: rFluid=%s, pert_sigma=%s, nb of zones=%d",
-                    rFluid_Archie,
-                    pert_sigma_Archie,
-                    len(rFluid_Archie),
-                )
-            if pert:
-                sigma_ref = np.asarray(sigma, dtype=float)
-                # same code for 1-D (one value per node) and 2-D (assimilation time x node)
-                noise = np.random.normal(0.0, 1.0, size=sigma_ref.shape) * pert * np.abs(sigma_ref)
-                sigma = np.maximum(sigma_ref + noise, 0.01 * sigma_ref)
-
-    logger.debug("max resistivity after Archie: %.4g", np.max(1 / sigma))
-    return 1 / sigma
+    return rho_soils[0] if n_soils == 1 else rho_soils

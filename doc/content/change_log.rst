@@ -22,9 +22,14 @@ Changes that affect the results:
 * ``update_soil(zone3d=..., SPP_map={...})`` now gives the 3D soil that was asked for. CATHY used to read the properties of the first layer only, which made the soil homogeneous: check earlier runs that used ``zone3d``
 * Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see `#PR48 <https://github.com/BenjMy/pycathy_wrapper/pull/48>`__)
 * Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
+* Data assimilation of ERT: the noise now differs between all members, and ``seed`` reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for ``pert_sigma_Archie`` and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before
+* ``petro.Archie_rho2sat`` uses the tortuosity factor ``a``, which it used to ignore. ``simulate_ERT.Archie_ERT`` uses its arguments instead of fixed values, with the correct formula
+* Archie parameters: a list that is neither one value nor one value per ensemble member raises an error, and so does a perturbation per layer. The value of another soil used to be taken. One value per soil is not supported yet
+* If an Archie parameter of a member is NaN, only this member keeps its previous value: the update used to be skipped for all members
 
 Enhancements made:
 
+* New ``petro.Archie_resistivity``, the inverse of ``Archie_rho2sat``
 * New ``pyCATHY.soil3d.SoilModel`` to build a soil in layers or in 3D, with named units, and ``update_soil(soil=...)`` to write it. It replaces ``zone3d``, which still works
 * ``SPP_map`` can be a dict with one value per zone, or one value per layer if there is one zone
 * ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations
