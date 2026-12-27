@@ -7,7 +7,7 @@ import io
 import numpy as np
 import os 
 from pyCATHY.ERT import ERT_checks
-from pyCATHY.ERT import petro_Archie as Archie
+from pyCATHY.ERT import archie as Archie
 from pyCATHY.importers import cathy_outputs as out_CT
 import multiprocessing
 from functools import partial

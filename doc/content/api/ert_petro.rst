@@ -58,9 +58,9 @@ Values from the literature
 Archie's law on the CATHY mesh
 ------------------------------
 
-.. automodule:: pyCATHY.ERT.petro_Archie
+.. automodule:: pyCATHY.ERT.archie
 
-.. currentmodule:: pyCATHY.ERT.petro_Archie
+.. currentmodule:: pyCATHY.ERT.archie
 
 .. autosummary::
    :toctree: generated/
@@ -70,6 +70,11 @@ Archie's law on the CATHY mesh
    SW_2_ER0_DA
    SW_2_ERT_ERa_DA
    nodal_porosity
+   archie_table
+   check_archie_parms
+   values_per_soil_row
+   soil_row_weights
+   get_Archie_ens_i
 
 ERT surveys
 -----------

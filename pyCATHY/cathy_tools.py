@@ -5135,7 +5135,6 @@ class CATHY:
                                                 binary=False,
                                                 )
             # self.mesh_pv_attributes.save("mesh_output.vtk")
-            self.mesh_pv_attributes['POROS_cells']
             return list(prop_mesh_cells), list(self.mesh_pv_attributes[f'{prop_name}_nodes'])
 
     def map_prop2mesh(self, dict_props, shellprint_update=True):

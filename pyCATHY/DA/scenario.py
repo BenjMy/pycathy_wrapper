@@ -44,6 +44,7 @@ SUPPORTED_CONTROLS = {
     "ic": (None, "layers", "zone", "material"),
     "WTPOSITION": (None,),
     "porosity": (None, "layers", "zone"),
+    **dict.fromkeys(("rFluid_Archie", "a_Archie", "m_Archie", "n_Archie"), (None, "layers", "zone")),
 }
 LIST_KEYS = ("per_type", "per_name", "per_nom", "per_mean", "per_sigma", "sampling_type", "transf_type")
 CONTROLS = (None, "None", "layers", "zone", "root_map", "material", "zone_material")
