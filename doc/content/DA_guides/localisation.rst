@@ -19,7 +19,7 @@ Which mechanism for which data
    * - Data
      - Domain localisation (``localisation=``)
      - Covariance localisation (matrix)
-   * - maps of soil moisture, ET, EM (observed on every surface node)
+   * - maps of soil moisture, ET (observed on every surface node), EM (one node per survey position)
      - yes: ``"nodes"``, ``"zones"``, ``"veg_map"``
      - yes
    * - **ERT** (apparent resistivity)
