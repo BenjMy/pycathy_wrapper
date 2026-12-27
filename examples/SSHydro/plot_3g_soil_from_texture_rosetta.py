@@ -1,174 +1,202 @@
 """
-Soil parameters from the texture (Rosetta)
+One storm on two soils, from their texture
 ==========================================
 
-CATHY needs the hydraulic properties of the soil, but often only its texture is known. This example
-goes from the texture to a CATHY run:
+The same storm falls on the same hillslope, first with a sand and then with a silt loam. How much
+water enters the soil, and how much runs off?
 
-1. predict the van Genuchten parameters with the Rosetta model
-   (:func:`~pyCATHY.petro.predict_unsat_soil_hydr_param`);
-2. compare them with the reference values of Carsel and Parrish (1988);
-3. use them in CATHY (:meth:`~pyCATHY.cathy_tools.CATHY.update_soil`), and check that the saturation
-   computed by CATHY follows the predicted retention curve.
+Often only the texture of the soil is known. The hydraulic properties that CATHY needs are predicted
+here from the texture, with the Rosetta model
+(:func:`~pyCATHY.petro.predict_unsat_soil_hydr_param`). The two runs then compare the runoff at the
+outlet, the water stored in the soil, the water table and the soil moisture.
 
-**References**
+The reference is the water balance: the rain must be found in the soil or at the outlet. The predicted
+properties are also compared with the values of Carsel and Parrish (1988).
 
 - Rosetta version 3: Zhang and Schaap (2017), https://doi.org/10.1016/j.jhydrol.2017.01.004
 - Carsel and Parrish (1988), https://doi.org/10.1029/WR024i005p00755
+- Hillslope: Weill et al. (2011), https://doi.org/10.1016/j.advwatres.2010.10.001
 
-The reference is the retention curve: the comparison uses the water content.
-
-*Estimated time to run the example: 1 min*
+*Estimated time to run the example: 2 min*
 """
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.integrate import trapezoid
 
 from pyCATHY import cathy_tools, petro
 
 #%%
-# Predict the parameters
-# ----------------------
+# From the texture to the properties
+# ----------------------------------
 # The texture is given as sand, silt and clay, in %, and must sum to 100. If you know the bulk density
 # (g/cm3), add it as a fourth value: the prediction is better.
 
-soil = petro.predict_unsat_soil_hydr_param([[20, 65, 15]])  # a silt loam
-for name, value in soil.items():
-    print(f"{name:10s} {value:.3g}")
+textures = {"sand": [92, 5, 3], "silt loam": [20, 65, 15]}
+soils = {name: petro.predict_unsat_soil_hydr_param([texture]) for name, texture in textures.items()}
 
 #%%
-# The names and units are those of the ``soil`` file of CATHY. ``VGPSATCELL`` is 1/alpha, in metres:
-# about the height above the water table where the soil starts to dry.
+# The names and units are those of the ``soil`` file of CATHY. Two properties matter most here:
 #
-# Compare with a reference
-# ------------------------
-# These are two independent estimates, and they are not expected to be equal:
+# - ``PERMX`` is the saturated conductivity: how fast the water can enter the soil. We also print it in
+#   mm/h, to compare it with the rain;
+# - ``VGPSATCELL`` is 1/alpha: about the height above the water table where the soil starts to dry.
 #
-# - Rosetta is a model: it predicts the parameters of one exact texture;
-# - Carsel and Parrish is a table: one mean value per texture class, the same for every silt loam.
-#
-# To compare them, we choose one typical soil in each class. The choice of these percentages is ours,
-# and it explains part of the differences.
+# Carsel and Parrish give one mean value for all the soils of a class, while Rosetta predicts the values
+# of one texture. They are not expected to be equal, but they must rank the two soils in the same way.
 
-textures = {  # class: (code in Carsel_Parrish_1988, [sand, silt, clay])
-    "sand": ("S", [92, 5, 3]),
-    "silt loam": ("SIL", [20, 65, 15]),
-    "clay loam": ("CL", [32, 34, 34]),
-    "clay": ("C", [22, 20, 58]),
-}
-rosetta = {name: petro.predict_unsat_soil_hydr_param([ssc]) for name, (_, ssc) in textures.items()}
-reference = {name: petro.Carsel_Parrish_1988(code)[2] for name, (code, _) in textures.items()}
+classes = {"sand": "S", "silt loam": "SIL"}  # codes in Carsel_Parrish_1988
+reference = {name: petro.Carsel_Parrish_1988(code)[2] for name, code in classes.items()}
 
-columns = ["POROS", "VGRMCCELL", "VGNCELL", "VGPSATCELL", "PERMX"]
-table = pd.concat(
-    {"Rosetta": pd.DataFrame(rosetta).T[columns], "Carsel and Parrish": pd.DataFrame(reference).T[columns]}
-).swaplevel().sort_index(level=0, sort_remaining=False)
-units = {"POROS": "POROS (-)", "VGRMCCELL": "VGRMCCELL (-)", "VGNCELL": "VGNCELL (-)",
-         "VGPSATCELL": "VGPSATCELL (m)", "PERMX": "PERMX (m/s)"}
-print(table.astype(float).rename(columns=units).to_string(float_format="{:.3g}".format))
+
+def describe(parameters):
+    return {"porosity (-)": parameters["POROS"], "1/alpha (m)": parameters["VGPSATCELL"],
+            "n (-)": parameters["VGNCELL"], "Ks (mm/h)": parameters["PERMX"] * 1000 * 3600}
+
+
+properties = pd.DataFrame({
+    (name, source): describe(values[name])
+    for name in textures for source, values in {"Rosetta": soils, "Carsel and Parrish": reference}.items()
+}).T.astype(float)
+print(properties.round(2))
 
 #%%
-# The retention curves show what these numbers mean: the water content left in the soil when it dries,
-# from left (wet) to right (dry). A curve that drops later is a soil that keeps its water longer.
+# The same storm on the two soils
+# -------------------------------
+# The rain is 20 mm/h during 6 hours, followed by 30 dry hours. It is less than the conductivity of the
+# sand, but more than the one of the silt loam. The water table starts 2 m below the surface. The water
+# can only leave through the surface, at the outlet.
+
+HOUR = 3600
+RAIN, T_RAIN, T_END = 0.020 / HOUR, 6 * HOUR, 36 * HOUR  # m/s, s, s
+MIDDLE = 221  # surface node in the middle of the hillslope
 
 
-def water_content(psi, parameters):
-    """Van Genuchten water content (-) at the pressure head psi (m)."""
-    p, n = parameters, parameters["VGNCELL"]
-    saturation = (1 + (np.maximum(-psi, 0) / p["VGPSATCELL"]) ** n) ** (1 / n - 1)
-    return p["VGRMCCELL"] + (p["POROS"] - p["VGRMCCELL"]) * saturation
-
-
-suction = np.logspace(-2, 3, 200)  # m
-fig, axs = plt.subplots(1, 4, figsize=(13, 3.8), sharex=True, sharey=True, layout="constrained")
-for ax, name in zip(axs, textures):
-    ax.semilogx(suction, water_content(-suction, rosetta[name]), label="Rosetta")
-    ax.semilogx(suction, water_content(-suction, reference[name]), "--", label="Carsel and Parrish")
-    ax.set_title(name)
-axs[0].set_ylabel("water content (-)")
-axs[0].legend()
-fig.suptitle("Two estimates of the same soil: water left when the soil dries")
-fig.supxlabel("suction (m)")
-plt.show()
-
-#%%
-# The gap between the two lines comes mostly from ``VGPSATCELL``. For the silt loam it is 2.87 m with
-# Rosetta and 0.5 m with Carsel and Parrish: at a suction of 1 m, the water content is 0.41 or 0.33.
-# The comparison does not tell which one is right for a given site. It shows how uncertain the
-# parameters are when only the texture is known: measure or calibrate them when the result depends
-# on them.
-#
-# Use the parameters in CATHY
-# ---------------------------
-# We write one value per property in the whole soil, for the silt loam, and do the same with the
-# reference values. The hillslope starts with a water table 2 m below the surface and receives 20 mm of
-# rain in one day, followed by four dry days.
-
-DAY = 86400
-RAIN, T_END = 0.020 / DAY, 5 * DAY  # m/s, s
-
-
-def run(parameters, prj_name):
-    simu = cathy_tools.CATHY(dirName="./", prj_name=prj_name)
+def run(name):
+    simu = cathy_tools.CATHY(dirName="./", prj_name="storm_on_" + name.replace(" ", "_"))
     simu.run_preprocessor()
     simu.create_mesh_vtk()
 
     simu.update_veg_map()
     SPP_map = simu.set_SOIL_defaults(SPP_map_default=True)
-    for name, value in parameters.items():
-        SPP_map[name] = value
+    for parameter, value in soils[name].items():
+        SPP_map[parameter] = value  # the same value in the whole soil
     simu.update_soil(SPP_map=SPP_map)
 
-    times = [0, DAY, T_END]
+    times = [0, T_RAIN, T_END]
     simu.update_ic(INDP=4, WTPOSITION=2)
     simu.update_atmbc(HSPATM=1, IETO=1, time=times, netValue=[RAIN, 0, 0])
     for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
         update_bc(time=times, no_flow=True)
-    simu.update_parm(TIMPRTi=[DAY, 3 * DAY, T_END], VTKF=0, DELTAT=60, DTMAX=3600)
+    simu.update_parm(
+        TIMPRTi=[3 * HOUR, T_RAIN, 12 * HOUR, T_END], NUMVP=1, NODVP=[MIDDLE],
+        VTKF=0, DELTAT=10, DTMIN=1e-2, DTMAX=600,
+    )
     simu.run_processor(IPRT1=2, TRAFLAG=0)
     return simu
 
 
-# Carsel and Parrish do not give the specific storage: we use the same one
-runs = {
-    "Rosetta": (rosetta["silt loam"], "silt_loam_rosetta"),
-    "Carsel and Parrish": ({**reference["silt loam"], "ELSTOR": soil["ELSTOR"]}, "silt_loam_reference"),
-}
-simus = {name: run(parameters, prj_name) for name, (parameters, prj_name) in runs.items()}
+simus = {name: run(name) for name in textures}
 
 #%%
-# The ``soil`` file now holds the predicted values:
+# Runoff, storage and water table
+# -------------------------------
+# Volumes are divided by the area of the hillslope, to compare them with the rain in mm.
 
-print(simus["Rosetta"].read_inputs("soil", MAXVEG=simus["Rosetta"].MAXVEG)[0].head(3))
+AREA = 100  # m2
+surface = simus["sand"].read_outputs("xyz")["z"].iloc[MIDDLE - 1]
+
+fig, axs = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
+balance = {}
+for name, color in {"sand": "tab:orange", "silt loam": "tab:blue"}.items():
+    simu = simus[name]
+    flow = simu.read_outputs("hgraph")  # m3/s
+    storage = simu.read_outputs("mbeconv")
+    water_table = simu.read_outputs("wtdepth")  # elevation (m)
+    depth = surface - water_table["water table elevation (m)"]
+
+    axs[0].plot(flow["time"] / HOUR, flow["streamflow"] / AREA * 1000 * HOUR, color=color, label=name)
+    axs[1].plot(storage["TIME"] / HOUR, storage["CUM.DSTORE"] / AREA * 1000, color=color, label=name)
+    axs[2].plot(water_table["time (s)"] / HOUR, depth, color=color, label=name)
+    balance[name] = {
+        "rain (mm)": RAIN * T_RAIN * 1000,
+        "stored in the soil (mm)": storage["CUM.DSTORE"].iloc[-1] / AREA * 1000,
+        "runoff at the outlet (mm)": trapezoid(flow["streamflow"], flow["time"]) / AREA * 1000,
+        "highest runoff (mm/h)": flow["streamflow"].max() / AREA * 1000 * HOUR,
+        "water table at the end (m deep)": depth.iloc[-1],
+    }
+
+for ax in axs:
+    ax.axvspan(0, T_RAIN / HOUR, color="0.9", zorder=0, label="rain")
+    ax.set_xlabel("time (h)")
+axs[0].axhline(RAIN * 1000 * HOUR, color="0.4", ls=":", label="rain rate")
+axs[0].set(title="Runoff at the outlet", ylabel="mm/h")
+axs[1].axhline(RAIN * T_RAIN * 1000, color="0.4", ls=":", label="total rain")
+axs[1].set(title="Water added to the soil", ylabel="mm")
+axs[2].set(title="Water table, middle of the hillslope", ylabel="depth (m)")
+axs[2].invert_yaxis()
+axs[0].legend()
+axs[1].legend()
+plt.show()
+
+balance = pd.DataFrame(balance)
+print(balance.round(1))
 
 #%%
-# The next figure does not compare the two estimates: it checks that CATHY uses each of them correctly.
-# The lines are the retention curves given to CATHY, and each point is a node of the mesh at the end of
-# the run. The points must fall on the line of the same colour.
+# - The **sand** takes all the rain. There is no runoff, and the water reaches the water table slowly:
+#   the soil above keeps draining after the storm.
+# - The **silt loam** was already wet above the water table, so it has little room left, and it lets the
+#   water in more slowly than it falls. It fills up during the storm, and then all the rain runs off.
+#
+# Soil moisture
+# -------------
+# The water content is the saturation times the porosity. The profiles are in the middle of the
+# hillslope, at the start, during the storm, at its end and after the dry period.
 
-fig, ax = plt.subplots(figsize=(8.5, 4), layout="constrained")
-error = {}
-for name, simu in simus.items():
-    parameters = runs[name][0]
-    psi = simu.read_outputs("psi").iloc[-1].to_numpy()
-    saturation = simu.read_outputs("sw")[0].iloc[-1].to_numpy()
-    computed = saturation * parameters["POROS"]
-    error[name] = np.abs(computed - water_content(psi, parameters)).max()
-    curve = np.linspace(psi.min(), 0, 200)
-    line, = ax.plot(-curve, water_content(curve, parameters), label=f"{name}: curve")
-    dry = psi < 0
-    ax.plot(-psi[dry][::50], computed[dry][::50], "o", ms=4, color=line.get_color(), label=f"{name}: CATHY")
-ax.set(xlabel="suction (m)", ylabel="water content (-)", title="Check: CATHY (points) follows the curve it was given (lines)")
-ax.legend(loc="center left", bbox_to_anchor=(1, 0.5))
+fig, axs = plt.subplots(1, 2, figsize=(9, 4.5), sharex=True, sharey=True, layout="constrained")
+misfit = {}
+for ax, (name, simu) in zip(axs, simus.items()):
+    parameters = soils[name]
+    xyz = simu.read_outputs("xyz")
+    column = np.arange(MIDDLE - 1, len(xyz), simu.DEM.size + sum(simu.DEM.shape) + 1)  # one node per level
+    level_depth = surface - xyz["z"].to_numpy()[column]
+    content = simu.read_outputs("sw")[0] * parameters["POROS"]
+    labels = ["start", "3 h (rain)", "6 h (end of the rain)", "12 h", "36 h"]
+    for i, (color, label) in enumerate(zip(plt.cm.viridis_r(np.linspace(0.1, 1, len(labels))), labels)):
+        ax.plot(content.iloc[i, column], level_depth, color=color, label=label)
+    ax.set(title=name, xlabel="water content (-)")
+
+    # for the checks: water content expected from the pressure head (van Genuchten)
+    psi = np.minimum(simu.read_outputs("psi").iloc[-1].to_numpy(), 0)
+    n, residual = parameters["VGNCELL"], parameters["VGRMCCELL"]
+    effective = (1 + (-psi / parameters["VGPSATCELL"]) ** n) ** (1 / n - 1)
+    expected = residual + (parameters["POROS"] - residual) * effective
+    misfit[name] = np.abs(content.iloc[-1].to_numpy() - expected).max()
+axs[0].set_ylabel("depth (m)")
+axs[0].invert_yaxis()
+axs[0].legend()
 plt.show()
 
 #%%
+# In the sand, a wet front moves down and the top dries again after the storm. The silt loam stays
+# close to saturation everywhere: it holds its water by capillarity.
+#
 # Checks
 # ------
-# The runs must reach their end, and the water content computed by CATHY must follow the retention
-# curve: the largest difference must stay below 0.001 (-).
+# The runs must reach their end. The rain must be found in the soil or at the outlet, to within 2 % of
+# the rain. Only the silt loam must give runoff. The water content must follow the retention curve
+# given to CATHY, to within 0.001 (-).
 
-print("Largest difference in water content (-):", {name: f"{e:.1e}" for name, e in error.items()})
+error = 100 * (balance.loc["stored in the soil (mm)"] + balance.loc["runoff at the outlet (mm)"]
+               - balance.loc["rain (mm)"]) / balance.loc["rain (mm)"]
+print("Water balance error (%):", error.round(2).to_dict())
+print("Largest difference with the retention curve (-):", {name: f"{m:.1e}" for name, m in misfit.items()})
+
 for name, simu in simus.items():
     assert np.isclose(simu.read_outputs("mbeconv")["TIME"].iloc[-1], T_END), f"{name}: the run stopped early"
-    assert error[name] < 1e-3, f"{name}: CATHY does not follow the retention curve"
+    assert abs(error[name]) < 2, f"{name}: water is lost or created"
+    assert misfit[name] < 1e-3, f"{name}: CATHY does not follow the retention curve"
+runoff = balance.loc["runoff at the outlet (mm)"]
+assert runoff["sand"] < 1 and runoff["silt loam"] > 30, "only the silt loam must give runoff"
+ranking = properties["Ks (mm/h)"].unstack()
+assert (ranking.loc["sand"] > ranking.loc["silt loam"]).all(), "the sand must be the more permeable soil"
