@@ -8,6 +8,16 @@ Version 0.1.2
 *NOT yet released*
 
 
+Changes that affect the results:
+
+* New projects use the December 2026 version of CATHY by Matteo Camporese, with two corrections (branch `corrected-dec2026 <https://github.com/CATHY-Org/CATHY_src_org/tree/corrected-dec2026>`__). Use ``CATHY(version="feb2022")`` to keep the previous version. Existing project folders keep the sources they already have.
+
+  * ``RET. FLUX`` in ``hgatmsf`` is now the infiltration at saturated or ponded surface nodes minus the return flow: return flow is negative
+  * the outputs fall exactly on the requested times (``TIMPRTi``)
+  * in very dry cells, the pressure head can differ a lot from the previous version while the saturation hardly changes
+  * known problem: with heavy rain on a dry slope and long time steps, the water balance can be wrong. It was not seen with ``DTMAX=10`` (s)
+  * the new version has not been checked with solute transport
+
 Enhancements made:
 
 * ``update_soil`` warns if ``IVGHU = 0`` and ``HUPSIA`` is between -1 and 0: CATHY versions from December 2026 then use the van Genuchten curves with air entry

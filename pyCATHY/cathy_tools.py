@@ -80,7 +80,15 @@ from pyCATHY.config_manager import VersionConfigManager
 # code (the `main` branch moves). To upgrade: pick a new commit of
 # https://github.com/CATHY-Org/CATHY_src_org, check the results again, change the hash.
 CATHY_SRC_URL = "https://github.com/CATHY-Org/CATHY_src_org.git"
-CATHY_SRC_COMMIT = "ef54607df776dbb6f7d974329e5f72a276403d5c"
+# Version of the sources (``CATHY(version=...)``): commit.
+CATHY_SRC_COMMITS = {
+    # branch corrected-dec2026: Matteo Camporese's version of December 2026 with two corrections
+    # (total water storage, and discharge peaks after a shortened time step)
+    "1.0.0": "3c23e8b6c3b7cf7890ce53038eb4c0358bd14dcf",
+    # version of February 2022, the default of pyCATHY until December 2026
+    "feb2022": "ef54607df776dbb6f7d974329e5f72a276403d5c",
+}
+CATHY_SRC_COMMIT = CATHY_SRC_COMMITS["1.0.0"]
 
 
 def _warn_if_air_entry_curves(soil):
@@ -226,6 +234,17 @@ class CATHY:
         """
         Create CATHY object.
 
+        Parameters
+        ----------
+        version : str, optional
+            CATHY Fortran sources to download when the project is created:
+
+            - ``"1.0.0"`` (default): December 2026 version, with two corrections;
+            - ``"feb2022"``: February 2022 version, to reproduce earlier results;
+            - ``"SCF_variable"``: soil cover fraction per vegetation type.
+
+            A project folder that already has its ``src`` folder keeps it.
+
         ..note:
             All variables in CAPITAL LETTERS use the semantic from the CATHY legacy fortran codes,
             while the others are created exclusively for the wrapper.
@@ -322,7 +341,7 @@ class CATHY:
             self.console.print(":worried_face: [b]src files not found[/b]")
             self.console.print("working directory is:" + str((self.workdir)))
 
-            if version == "1.0.0":
+            if version in CATHY_SRC_COMMITS:
                 try:
                     # Repo.clone_from(
                     #    "https://bitbucket.org/cathy1_0/cathy.git",
@@ -331,7 +350,8 @@ class CATHY:
                     #)
 
                     _clone_cathy_src(
-                        os.path.join(self.workdir, self.project_name, "tmp_src")
+                        os.path.join(self.workdir, self.project_name, "tmp_src"),
+                        commit=CATHY_SRC_COMMITS[version],
                     )
 
 
