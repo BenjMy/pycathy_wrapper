@@ -74,6 +74,7 @@ from pyCATHY.mesh_properties import (
     set_mesh_property,
 )
 from pyCATHY.config_manager import VersionConfigManager
+from pyCATHY import light as light_run
 
 # Fortran sources of the CATHY processor, fetched on first use of a project.
 # Pinned to a commit so that two projects created on different days run the same
@@ -204,10 +205,22 @@ class CATHY:
         notebook=False,
         version="1.0.0",
         verbose=True,
+        light=False,
+        light_keep=(),
         **kwargs,
     ):
         """
         Create CATHY object.
+
+        Parameters
+        ----------
+        light : bool, optional
+            Write fewer files, with the same results (see ``pyCATHY.light``): no CATHY
+            ``.vtk`` files (``VTKF`` is forced to 0), no output file that ``read_outputs`` cannot
+            read (``risul``, ``velelt``, ``velnod``...). Useful where the number of files is
+            limited (HPC). ``show_vtk`` needs the ``.vtk`` files. The default is False.
+        light_keep : str or sequence of str, optional
+            Files that a light run still writes, e.g. ``["risul", "vtk"]``.
 
         ..note:
             All variables in CAPITAL LETTERS use the semantic from the CATHY legacy fortran codes,
@@ -247,6 +260,8 @@ class CATHY:
         # os.chdir(self.workdir)
 
         self.project_name = prj_name
+        self.light = bool(light)
+        self.light_keep = light_run.parse_light_keep(light_keep)
 
         if not os.path.exists(os.path.join(self.workdir, self.project_name)):
             os.makedirs(os.path.join(self.workdir, self.project_name), exist_ok=True)
@@ -301,7 +316,11 @@ class CATHY:
 
         # fetch src files if not existing from Gitbucket repo
         # ---------------------------------------------------------------------
-        if not os.path.exists(os.path.join(self.workdir, self.project_name, "src")):
+        if self._is_cleaned():
+            self.console.print(
+                "[b]Project without CATHY sources (clean_project)[/b]: its results can be read"
+            )
+        elif not os.path.exists(os.path.join(self.workdir, self.project_name, "src")):
             self.console.print(":worried_face: [b]src files not found[/b]")
             self.console.print("working directory is:" + str((self.workdir)))
 
@@ -432,7 +451,58 @@ class CATHY:
                         )
                         self.create_output(output_dirname="output")
 
-        pass
+        self._apply_light_files()
+
+    # --------------------------------------------------------------------------- #
+    # light runs (see pyCATHY.light)
+    # --------------------------------------------------------------------------- #
+    light = False
+    light_keep = ()
+
+    @property
+    def _drop_vtk(self) -> bool:
+        return self.light and "vtk" not in self.light_keep
+
+    def _apply_light_files(self, folder=None):
+        """Select the output files that CATHY writes in ``folder`` (default: the project)."""
+        folder = folder or os.path.join(self.workdir, self.project_name)
+        light_run.set_output_files(folder, self.light, self.light_keep)
+
+    def _is_cleaned(self) -> bool:
+        return os.path.exists(
+            os.path.join(self.workdir, self.project_name, light_run.CLEANED_MARKER)
+        )
+
+    def _check_not_cleaned(self):
+        if self._is_cleaned():
+            raise RuntimeError(
+                f"The CATHY sources of '{self.project_name}' were removed by clean_project(): "
+                "it can no longer be compiled. Use run_processor(recompile=False) to rerun it "
+                "as it is, or create a new project."
+            )
+
+    def clean_project(self):
+        """
+        Remove the CATHY sources of the project (``src`` but ``CATHY.H``, ``prepro/src``).
+
+        Call it at the end, when nothing has to be recompiled any more. The inputs, the
+        outputs and the executable stay: the results can still be read, also from a new
+        ``CATHY`` object. This cannot be undone: changes made to the sources are lost.
+        """
+        root = os.path.join(self.workdir, self.project_name)
+        with open(os.path.join(root, light_run.CLEANED_MARKER), "w") as f:
+            f.write("CATHY sources removed by pyCATHY clean_project()\n")
+        prepro_src = os.path.join(root, "prepro", "src")
+        if os.path.isdir(prepro_src):
+            _rmtree(prepro_src)
+        src = os.path.join(root, "src")
+        if os.path.isdir(src):
+            for name in os.listdir(src):
+                path = os.path.join(src, name)
+                if os.path.isdir(path) and not os.path.islink(path):
+                    _rmtree(path)
+                elif name != "CATHY.H":  # the dimensions of the run: still read and updated
+                    os.remove(path)
 
     # --------------------------------------------------------------------------- #
     # replace console cmd by a subprocess call
@@ -448,6 +518,7 @@ class CATHY:
         files describing physiographic features of the drainage system, as shown in Table 2.
         """
 
+        self._check_not_cleaned()
         self.console.print(":cooking: [b]Fortran compilation (preprocessor)[/b]")
         prepro_src = Path(self.workdir) / self.project_name / "prepro" / "src"
         build = fortran_build.build_preprocessor(prepro_src)
@@ -630,6 +701,9 @@ class CATHY:
             src_dir, exe_name=self.processor_name, force=force
         )
         self.last_build = build  # failures stay inspectable (pipeline reports)
+        if self.light:
+            for obj in src_dir.glob("*.o"):
+                obj.unlink()
 
         if not build.ok:
             self.console.print(":x: [red]Compilation failed[/red]")
@@ -688,7 +762,9 @@ class CATHY:
         self.update_parm(**kwargs) # to uncomment
         self.update_cathyH(**kwargs) ### to uncomment
         # self.cathyH
+        self._apply_light_files()
         if recompile:
+            self._check_not_cleaned()
             # recompile
             # --------------------------------------------------------------------
             os.chdir(os.path.join(self.workdir, self.project_name, "src"))
@@ -793,6 +869,9 @@ class CATHY:
                 # print(result)
                 print(p.stdout.decode(errors="replace"))
                 print(p.stderr.decode(errors="replace"))
+            light_run.remove_dropped_outputs(
+                os.path.join(self.workdir, self.project_name), self.light, self.light_keep
+            )
             os.chdir(os.path.join(self.workdir))
 
             # Fortran runtime errors (e.g. "End of file", array overflows)
@@ -1903,6 +1982,15 @@ class CATHY:
                         if self.parm["TMAX"] < max(self.parm["(TIMPRT(I),I=1,NPRT)"]):
                             self.parm["TMAX"] = int(max(self.parm["(TIMPRT(I),I=1,NPRT)"]))
 
+        # a light run writes no .vtk, whatever the script asks
+        # ------------------------------------------------------------
+        if self._drop_vtk and self.parm.get("VTKF"):
+            if kwargs.get("VTKF"):
+                self.console.print(
+                    "light run: VTKF set to 0 (light_keep='vtk' keeps the .vtk files)"
+                )
+            self.parm["VTKF"] = 0
+
         # check if consistency between times of interest and
         # number of times of interest
         # ------------------------------------------------------------
@@ -1981,6 +2069,7 @@ class CATHY:
         backup = False
         if "backup" in kwargs:
             backup = kwargs["backup"]
+        backup = backup and not self.light  # one more input file per cycle
 
         if backup == True:
             if self.count_DA_cycle is not None:
@@ -2128,6 +2217,7 @@ class CATHY:
         backup = False
         if "backup" in kwargs:
             backup = kwargs["backup"]
+        backup = backup and not self.light  # one more input file per cycle
 
         if backup == True:
             if self.count_DA_cycle is not None:
@@ -2302,6 +2392,7 @@ class CATHY:
         backup = True
         if "backup" in kwargs:
             backup = kwargs["backup"]
+        backup = backup and not self.light  # one more input file per cycle
 
         if backup == True:
             if self.count_DA_cycle is not None:
@@ -3710,6 +3801,7 @@ class CATHY:
         backup = True
         if "backup" in kwargs:
             backup = kwargs["backup"]
+        backup = backup and not self.light  # one more input file per cycle
 
 
         # number of side header for each row

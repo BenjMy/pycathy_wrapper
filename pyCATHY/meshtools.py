@@ -34,7 +34,7 @@ def CATHY_2_Simpeg(
     pass
 
 
-def CATHY_2_pg(mesh_CATHY, ERT_meta_dict, scalar="saturation", show=False, **kwargs):
+def CATHY_2_pg(mesh_CATHY, ERT_meta_dict, scalar="saturation", show=False, saveMesh=True, **kwargs):
     """
     Interpolate CATHY mesh attribute to pygimli mesh.
     Add a new [`scalar`] attribute to the pygimli mesh (create a new mesh)
@@ -111,11 +111,11 @@ def CATHY_2_pg(mesh_CATHY, ERT_meta_dict, scalar="saturation", show=False, **kwa
     if "time" in kwargs:
         time = kwargs["time"]
         mesh_new_attr, name_new_attr = add_attribute_2mesh(
-            data_OUT, mesh_OUT, scalar_new, overwrite=True, time=time, path=path
+            data_OUT, mesh_OUT, scalar_new, overwrite=True, time=time, path=path, saveMesh=saveMesh
         )
     else:
         mesh_new_attr, name_new_attr = add_attribute_2mesh(
-            data_OUT, mesh_OUT, scalar_new, overwrite=True, path=path
+            data_OUT, mesh_OUT, scalar_new, overwrite=True, path=path, saveMesh=saveMesh
         )
 
 
@@ -143,7 +143,7 @@ def CATHY_2_pg(mesh_CATHY, ERT_meta_dict, scalar="saturation", show=False, **kwa
     return mesh_new_attr, scalar_new
 
 
-def CATHY_2_Resipy(mesh_CATHY, mesh_Resipy, scalar="saturation", show=False, **kwargs):
+def CATHY_2_Resipy(mesh_CATHY, mesh_Resipy, scalar="saturation", show=False, saveMesh=True, **kwargs):
 
     # flip y and z axis as CATHY and Resipy have different convention for axis
     # ------------------------------------------------------------------------
@@ -184,11 +184,11 @@ def CATHY_2_Resipy(mesh_CATHY, mesh_Resipy, scalar="saturation", show=False, **k
     if "time" in kwargs:
         time = kwargs["time"]
         mesh_new_attr, name_new_attr = add_attribute_2mesh(
-            data_OUT, mesh_Resipy, scalar_new, overwrite=True, time=time, path=path
+            data_OUT, mesh_Resipy, scalar_new, overwrite=True, time=time, path=path, saveMesh=saveMesh
         )
     else:
         mesh_new_attr, name_new_attr = add_attribute_2mesh(
-            data_OUT, mesh_Resipy, scalar_new, overwrite=True, path=path
+            data_OUT, mesh_Resipy, scalar_new, overwrite=True, path=path, saveMesh=saveMesh
         )
 
     if show == True:
@@ -464,7 +464,7 @@ def find_nearest_node(node_coord, meshIN_nodes_coords, threshold=1e-1, **kwargs)
 
 
 def add_attribute_2mesh(
-    data, mesh, name="ER_pred", overwrite=True, saveMesh=False, **kwargs
+    data, mesh, name="ER_pred", overwrite=True, saveMesh=True, **kwargs
 ):
     """
     add a new mesh attribute to a vtk file
@@ -479,12 +479,14 @@ def add_attribute_2mesh(
         DESCRIPTION.
     overwrite : TYPE, optional
         DESCRIPTION. The default is True.
+    saveMesh : bool, optional
+        Write the mesh to ``<path><name>.vtk``. The default is True.
     **kwargs : TYPE
         DESCRIPTION.
 
     Returns
     -------
-    None.
+    mesh, name
 
     """
 
@@ -502,7 +504,6 @@ def add_attribute_2mesh(
 
     meshname = name + ".vtk"
 
-    saveMesh = True
     if saveMesh:
         path = os.getcwd()
         if "path" in kwargs:

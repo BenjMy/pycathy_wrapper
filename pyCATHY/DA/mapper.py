@@ -264,6 +264,7 @@ def _map_ERT_parallel_DA(
                         Archie_parms,
                         POROS_nodes_ensi_list,
                         time_ass=None,
+                        light=False,
                     ):
     """
     Parallel mapping of ERT data using pedophysical transformation H
@@ -286,6 +287,8 @@ def _map_ERT_parallel_DA(
     logger.debug("ERT forward noise settings passed to simulate_ERT: %s", _fwd_noise)
     if time_ass is not None:  # default: nothing added, the forward reads the last time
         _fwd_noise = {**_fwd_noise, "time_ass": int(time_ass)}
+    if light:  # do not write the resistivity maps of the members
+        _fwd_noise = {**_fwd_noise, "light": True}
 
     ERTmapping_args = partial(
                                 Archie.SW_2_ERT_ERa_DA,
@@ -429,6 +432,7 @@ def _map_ERT_parallel(
                                                 Archie_parms,
                                                 POROS_nodes_ensi_list,
                                                 time_ass=time_ass,
+                                                light=kwargs.get("light", False),
                                             )
     prediction_ERT = np.vstack(Hx_ERT_ens).T
 

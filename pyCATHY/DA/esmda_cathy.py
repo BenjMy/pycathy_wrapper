@@ -471,6 +471,7 @@ def predict_ert_blocks(sim, plan, times, ok_members, time_offset=0.0):
             savefig=False,
             verbose=False,
             time_ass=row,
+            light=getattr(sim, "light", False),
         )
         hx = np.asarray(hx, dtype=float)
         if hx.ndim != 2 or hx.shape[1] != len(ok_members):

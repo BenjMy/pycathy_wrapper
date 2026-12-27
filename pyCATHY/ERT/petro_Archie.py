@@ -191,6 +191,7 @@ def SW_2_ERT_ERa_DA(
                 porosity, 
                 ERT_meta_dict, 
                 path_fwd_CATHY, 
+                light=False,
                 **kwargs
                 ):
 
@@ -220,6 +221,9 @@ def SW_2_ERT_ERa_DA(
         ERT sequence.
     path_fwd_CATHY: list of folder containing CATHY simulation outputs
         Use for // simulations
+    light : bool
+        Light run (see ``pyCATHY.light``): the resistivity maps are not written, and the CATHY
+        mesh is read from ``vtk/<project_name>.vtk`` (same nodes and cells as ``vtk/100.vtk``).
     **kwargs :
         df_sw : pd df
             saturation mesh values to convert
@@ -261,7 +265,8 @@ def SW_2_ERT_ERa_DA(
     # Read the input mesh using pyvista
     # ------------------------------------
     if DA_cnb is not None:
-        mesh_CATHY_ref = pv.read(os.path.join(path_fwd_CATHY, "vtk/100.vtk"))
+        mesh_file = f"{project_name}.vtk" if light else "100.vtk"
+        mesh_CATHY_ref = pv.read(os.path.join(path_fwd_CATHY, "vtk", mesh_file))
     else:
         mesh_CATHY_ref = pv.read(os.path.join("vtk/100.vtk"))
         
@@ -273,6 +278,7 @@ def SW_2_ERT_ERa_DA(
         "ER_converted" + str(DA_cnb),
         overwrite=True,
         path=path_CATHY,
+        saveMesh=not light,
     )
 
     if "pygimli" in ERT_meta_dict["data_format"]:
@@ -284,6 +290,7 @@ def SW_2_ERT_ERa_DA(
             scalar="ER_converted" + str(DA_cnb),
             show=False,
             path=path_CATHY,
+            saveMesh=not light,
             **kwargs
         )
     elif "resipy" in ERT_meta_dict["data_format"]:
@@ -295,6 +302,7 @@ def SW_2_ERT_ERa_DA(
             scalar="ER_converted" + str(DA_cnb),
             show=False,
             path=path_CATHY,
+            saveMesh=not light,
             **kwargs
         )
     else:
