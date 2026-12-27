@@ -62,7 +62,6 @@ import shutil
 import subprocess
 import time
 import warnings
-import copy
 
 import matplotlib.pyplot as plt
 import xarray as xr
@@ -214,8 +213,8 @@ class _RunOptions:
 class _EnsembleUpdate:
     """What `apply_ensemble_updates` shares between its keys and members.
 
-    The lists are the ensembles of heterogeneous soil parameters (one entry per
-    member), built on first use and then filled member after member.
+    ``soil`` is the ensemble of soil tables (one entry per member), built on first
+    use and then filled member after member.
     """
 
     cycle_nb: int
@@ -225,7 +224,6 @@ class _EnsembleUpdate:
     #: soil table of every member, shared by all soil parameters (Ks, porosity, VG) and
     #: written once per member at the end of the update (`_write_soil_tables`)
     soil: list = field(default_factory=list)
-    feddes: list = field(default_factory=list)
 
 
 # Errors expected when a CATHY output file is missing, empty or malformed
@@ -2631,12 +2629,18 @@ class DA(CATHY):
     def _write_member_soil(
         self, df: pd.DataFrame, pert_control_name: str, shellprint_update: bool
     ) -> None:
-        """Write the soil file of the member (current directory); for layers, also map the porosity."""
+        """Write the soil file of the member (current directory); for layers, also map the porosity.
+
+        The Feddes table is the one of the member's own file: ``self.soil_FP`` is shared by the
+        ensemble and holds the table of the last file written.
+        """
+        soil_file = os.path.join(os.getcwd(), "input/soil")
+        _, df_FP = in_CT.read_soil(soil_file, self.dem_parameters, self.cathyH["MAXVEG"])
         self.update_soil(
             SPP_map=df,
-            FP_map=self.soil_FP["FP_map"],
+            FP_map=df_FP,
             verbose=self.verbose,
-            filename=os.path.join(os.getcwd(), "input/soil"),
+            filename=soil_file,
             shellprint_update=shellprint_update,
             backup=True,
         )
@@ -2958,7 +2962,9 @@ class DA(CATHY):
         self, ctx: _EnsembleUpdate, key: str, key_root: List[str], ens_nb: int
     ) -> None:
         """Set one Feddes parameter of one member and rewrite its `input/soil`."""
-        df_SPP, _ = in_CT.read_soil(
+        # both tables come from the member's own file, so the Feddes parameters that this key
+        # does not set keep the value of the member (`self.soil_FP` is shared by the ensemble)
+        df_SPP, df_FP = in_CT.read_soil(
             os.path.join(
                 self.workdir,
                 self.project_name,
@@ -2969,18 +2975,11 @@ class DA(CATHY):
             self.cathyH["MAXVEG"],
         )
 
-        if len(ctx.feddes) == 0:  # one Feddes table per member, built on first use
-            ctx.feddes = [
-                copy.deepcopy(feddes) for feddes in [self.soil_FP["FP_map"]] * self.NENS
-            ]
-
         new_Feddes_parm = ctx.dict_parm_pert[key][ctx.update_key]
-        _set_feddes_value(
-            ctx.feddes[ens_nb], key_root[0], int(key_root[1]), new_Feddes_parm[ens_nb]
-        )
+        _set_feddes_value(df_FP, key_root[0], int(key_root[1]), new_Feddes_parm[ens_nb])
 
         self.update_soil(
-            FP_map=ctx.feddes[ens_nb],
+            FP_map=df_FP,
             SPP_map=df_SPP,
             zone3d=ctx.zone3d,
             verbose=self.verbose,
