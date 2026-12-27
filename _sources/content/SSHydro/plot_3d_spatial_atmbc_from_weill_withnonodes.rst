@@ -33288,7 +33288,7 @@ Run the preprocessor to handle inputs and generate the mesh
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 5.697 seconds)
+   **Total running time of the script:** (0 minutes 54.745 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3d_spatial_atmbc_from_weill_withnonodes.py:

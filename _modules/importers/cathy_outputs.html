@@ -1267,11 +1267,27 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_hgatmsf</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-    
-    <span class="c1"># Processes HGATMSF and creates graph:</span>
-    <span class="c1"># Time (day) - Overland flow (m3/day)</span>
-    <span class="c1"># Time (day) - Return Flow (m3/day)</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read the ``hgatmsf`` output file (surface fluxes, one row per time step).</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename : str</span>
+<span class="sd">        Path to the hgatmsf file.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pd.DataFrame</span>
+<span class="sd">        One column per flux. The meaning of ``RET. FLUX`` depends on the version of the</span>
+<span class="sd">        CATHY Fortran sources, although the header of the file is the same:</span>
+
+<span class="sd">        - up to February 2022: the return flow (from the subsurface to the surface),</span>
+<span class="sd">          positive;</span>
+<span class="sd">        - from September 2025: the infiltration at the saturated or ponded surface nodes</span>
+<span class="sd">          minus the return flow. Return flow is therefore negative.</span>
+
+<span class="sd">        ``OVL. FLUX`` is the difference between ``POT. FLUX`` and ``ACT. FLUX``.</span>
+<span class="sd">    """</span>
 
     <span class="n">hgatmsf_file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
     <span class="n">hgatmsf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">hgatmsf_file</span><span class="p">)</span>
@@ -1286,7 +1302,7 @@
      <span class="s1">'POT. FLUX'</span><span class="p">,</span>
      <span class="s1">'ACT. FLUX'</span><span class="p">,</span>
      <span class="s1">'OVL. FLUX'</span><span class="p">,</span> <span class="c1"># The superficial flow, that is the difference between POT.FLUX and ACT.FLUX;</span>
-     <span class="s1">'RET. FLUX'</span><span class="p">,</span> <span class="c1"># flusso che dal sotterraneo va al superficiale (return flux);  </span>
+     <span class="s1">'RET. FLUX'</span><span class="p">,</span> <span class="c1"># return flux; its sign depends on the CATHY version (see the docstring)</span>
      <span class="s1">'SEEP FLUX'</span><span class="p">,</span>   
      <span class="s1">'REC. FLUX'</span><span class="p">,</span>   
      <span class="s1">'REC.VOL.'</span><span class="p">,</span>

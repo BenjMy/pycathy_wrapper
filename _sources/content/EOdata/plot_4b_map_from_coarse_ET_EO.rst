@@ -764,7 +764,7 @@ Mapping atmbc from coarse EO
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [17s]
+    🛠  Recompile src files [15s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -73604,28 +73604,28 @@ Mapping atmbc from coarse EO
     Fortran runtime error: End of file
 
     Error termination. Backtrace:
-    #0  0x7f4865a2a454 in ???
-    #1  0x7f4865a2b1f1 in ???
-    #2  0x7f4865d47a2b in ???
-    #3  0x7f4865d3f382 in ???
-    #4  0x7f4865d402a8 in ???
-    #5  0x560132e258d8 in sfvnxt_
-    #6  0x560132dd7f07 in MAIN__
-    #7  0x560132de151b in main
+    #0  0x7fbcc0a2a454 in ???
+    #1  0x7fbcc0a2b1f1 in ???
+    #2  0x7fbcc0d47a2b in ???
+    #3  0x7fbcc0d3f382 in ???
+    #4  0x7fbcc0d402a8 in ???
+    #5  0x563ae48f68d8 in sfvnxt_
+    #6  0x563ae48a8f07 in MAIN__
+    #7  0x563ae48b251b in main
 
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py:810: UserWarning: CATHY processor exited with code 2:
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py:827: UserWarning: CATHY processor exited with code 2:
     At line 60 of file sfvnxt.f (unit = 16, file = './input/sfbc')
     Fortran runtime error: End of file
 
     Error termination. Backtrace:
-    #0  0x7f4865a2a454 in ???
-    #1  0x7f4865a2b1f1 in ???
-    #2  0x7f4865d47a2b in ???
-    #3  0x7f4865d3f382 in ???
-    #4  0x7f4865d402a8 in ???
-    #5  0x560132e258d8 in sfvnxt_
-    #6  0x560132dd7f07 in MAIN__
-    #7  0x560132de151b in main
+    #0  0x7fbcc0a2a454 in ???
+    #1  0x7fbcc0a2b1f1 in ???
+    #2  0x7fbcc0d47a2b in ???
+    #3  0x7fbcc0d3f382 in ???
+    #4  0x7fbcc0d402a8 in ???
+    #5  0x563ae48f68d8 in sfvnxt_
+    #6  0x563ae48a8f07 in MAIN__
+    #7  0x563ae48b251b in main
 
       warnings.warn(
 
@@ -73635,7 +73635,7 @@ Mapping atmbc from coarse EO
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (4 minutes 21.237 seconds)
+   **Total running time of the script:** (4 minutes 11.254 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4b_map_from_coarse_ET_EO.py:

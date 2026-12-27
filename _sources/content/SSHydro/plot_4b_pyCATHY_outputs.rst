@@ -99,7 +99,7 @@ if you add True to verbose, the processor log will be printed in the window shel
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [0s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -347,14 +347,14 @@ cplt.show_vtk(
  .. code-block:: none
 
 
-    <matplotlib.image.AxesImage object at 0x7fb1ff29f990>
+    <matplotlib.image.AxesImage object at 0x7fc3c2841110>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 29.867 seconds)
+   **Total running time of the script:** (0 minutes 25.240 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_pyCATHY_outputs.py:

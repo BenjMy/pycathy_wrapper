@@ -522,6 +522,23 @@
 <span class="n">CATHY_SRC_COMMIT</span> <span class="o">=</span> <span class="s2">"ef54607df776dbb6f7d974329e5f72a276403d5c"</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_warn_if_air_entry_curves</span><span class="p">(</span><span class="n">soil</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Warn if the soil parameters switch on the van Genuchten curves with air entry.</span>
+
+<span class="sd">    CATHY versions from December 2026 read ``HUPSIA`` as the air-entry pressure head (m) if</span>
+<span class="sd">    ``IVGHU = 0`` and ``-1 &lt; HUPSIA &lt; 0``. Older versions ignore ``HUPSIA`` if ``IVGHU = 0``.</span>
+<span class="sd">    """</span>
+    <span class="n">ivghu</span><span class="p">,</span> <span class="n">hupsia</span> <span class="o">=</span> <span class="n">soil</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"IVGHU"</span><span class="p">),</span> <span class="n">soil</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"HUPSIA"</span><span class="p">)</span>
+    <span class="c1"># same bounds as datin.f</span>
+    <span class="k">if</span> <span class="n">ivghu</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">hupsia</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="o">-</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">hupsia</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-12</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"IVGHU = 0 and HUPSIA = </span><span class="si">{</span><span class="n">hupsia</span><span class="si">}</span><span class="s2">: CATHY versions from December 2026 use HUPSIA as "</span>
+            <span class="s2">"the air-entry pressure head (m) of the van Genuchten curves (older versions "</span>
+            <span class="s2">"ignore it). Set HUPSIA = 0 to keep the classic curves."</span>
+        <span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_clone_cathy_src</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="n">CATHY_SRC_URL</span><span class="p">,</span> <span class="n">commit</span><span class="o">=</span><span class="n">CATHY_SRC_COMMIT</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Fetch exactly ``commit`` of the CATHY sources into ``dest`` (shallow, no history)."""</span>
     <span class="n">repo</span> <span class="o">=</span> <span class="n">Repo</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span>
@@ -3748,6 +3765,7 @@
 
         <span class="c1"># write soil file</span>
         <span class="c1"># --------------------------------------------------------------------</span>
+        <span class="n">_warn_if_air_entry_curves</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">soil</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_SOIL_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">soil_SPP</span><span class="p">[</span><span class="s2">"SPP"</span><span class="p">],</span>
                               <span class="n">FeddesParam</span><span class="p">,</span>
                               <span class="n">SCFParam</span><span class="p">,</span>
