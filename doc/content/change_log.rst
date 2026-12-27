@@ -19,11 +19,14 @@ Changes that affect the results:
   * known problem: with heavy rain on a dry slope and long time steps, the water balance can be wrong. It was not seen with ``DTMAX=10`` (s)
   * the new version has not been checked with solute transport
 
+* ``update_soil(zone3d=..., SPP_map={...})`` now gives the 3D soil that was asked for. CATHY used to read the properties of the first layer only, which made the soil homogeneous: check earlier runs that used ``zone3d``
 * Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see `#PR48 <https://github.com/BenjMy/pycathy_wrapper/pull/48>`__)
 * Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
 
 Enhancements made:
 
+* New ``pyCATHY.soil3d.SoilModel`` to build a soil in layers or in 3D, with named units, and ``update_soil(soil=...)`` to write it. It replaces ``zone3d``, which still works
+* ``SPP_map`` can be a dict with one value per zone, or one value per layer if there is one zone
 * ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations
 * The particle filter can update the state only
 * Initial pressure head per group of layers, and separate perturbation of rain and potential evapotranspiration
@@ -37,6 +40,7 @@ Documentation:
 
 * Two examples of domain and covariance localisation in data assimilation
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
+* New example: soil layering changes the recharge
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
 
