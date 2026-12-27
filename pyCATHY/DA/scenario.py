@@ -352,7 +352,7 @@ def _finish(errors, warnings, raise_on_error):
 
 
 def check_update_parameters(list_pert, list_update):
-    """Every name of ``listUpdateParm`` (except ``"St. var."``) must be a perturbed key.
+    """Check that every parameter of ``listUpdateParm`` is a perturbed one (the states are skipped).
 
     ``list_pert`` is the output of ``perturbate.perturbate``: its ``type_parm`` are the
     keys the update looks up. A name that is not among them used to be dropped without

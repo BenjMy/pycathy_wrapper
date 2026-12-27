@@ -26,15 +26,25 @@ def _fmt_time(t, time_unit, origin_ts):
 
 
 def MPa2m(mpa):
+    """Pressure from MPa to m of water."""
     return mpa * 101.99773339984
 
 def kPa2m(kpa):
+    """Pressure from kPa to m of water.
+
+    Examples
+    --------
+    >>> round(kPa2m(-10), 3)
+    -1.02
+    """
     return kpa * 0.101971621
 
 def m2kPa(m):
+    """Pressure from m of water to kPa."""
     return m/0.101971621
 
 def kPa2cm(kpa):
+    """Pressure from kPa to cm of water."""
     return kpa * 0.101971621 * 1e2
 
 
@@ -302,7 +312,18 @@ def clip_ET_withLandCover(
 
 
 def dictObs_2pd(dict_obs):
-    """dict of observation to dataframe of observation"""
+    """Convert the dictionary of observations to a dataframe.
+
+    Parameters
+    ----------
+    dict_obs : dict
+        ``{time: {sensor: entry}}``, see :func:`pyCATHY.DA.observations.read_observations`.
+
+    Returns
+    -------
+    pd.DataFrame
+        Indexed by sensor and time.
+    """
     df_obs = pd.DataFrame.from_dict(dict_obs).stack().to_frame()
     df_obs = pd.DataFrame(df_obs[0].values.T.tolist(), index=df_obs.index)
     df_obs.index.names = ["sensorNameidx", "assimilation time"]
@@ -357,6 +378,32 @@ def create_scenario_file_single_control(
     filetype="json",
     filename=None
 ):
+    """Write a scenario file: the parameters to perturb, and how.
+
+    Parameters
+    ----------
+    scenario_name : str
+        Name of the scenario.
+    parameters : list of str, optional
+        Parameters to perturb, for example ``["ic", "Ks"]``. The default is all the parameters
+        that have suggested values.
+    use_suggested : bool, optional
+        Fill the file with suggested values. False leaves them empty. The default is True.
+    control_type : {None, "layers", "zone", "root_map"}, optional
+        Give one value per layer, soil zone or vegetation class. The default is one value for
+        the whole domain.
+    nlay, nzones, nveg : int, optional
+        Number of layers, zones and vegetation classes, needed by ``control_type``.
+    filetype : str, optional
+        File format. The default is ``"json"``.
+    filename : str, optional
+        The default is ``<scenario_name>.<filetype>``.
+
+    Examples
+    --------
+    >>> create_scenario_file_single_control("scenario", parameters=["ic", "Ks"])
+    >>> scenario = read_scenario_file("scenario.json")["scenario"]
+    """
     import json
 
     if filename is None:

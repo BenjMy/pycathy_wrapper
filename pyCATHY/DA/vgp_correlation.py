@@ -83,7 +83,7 @@ def inverse(y, kind, A=None, B=None):
 
 
 def check_correlation(R, name="R"):
-    """Validated copy of a correlation matrix: square, symmetric, unit diagonal, |r| <= 1, positive definite.
+    """Validated copy of a correlation matrix: square, symmetric, unit diagonal, values between -1 and 1, positive definite.
     A matrix that is only positive semi-definite / slightly indefinite is repaired (eigenvalues floored) with a warning."""
     R = np.array(R, dtype=float)
     if R.ndim != 2 or R.shape[0] != R.shape[1]:

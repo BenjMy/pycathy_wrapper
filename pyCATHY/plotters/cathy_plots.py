@@ -109,6 +109,19 @@ def create_gridded_mask(x,y,**kwargs):
 
 
 def plot_WTD(XYZsurface,WT,**kwargs):
+    """Map of the water table depth.
+
+    ``simu.show(prop="WTD")`` computes the depth and calls this function.
+
+    Parameters
+    ----------
+    XYZsurface : np.ndarray
+        Coordinates of the surface nodes, one row per node.
+    WT : np.ndarray
+        Water table depth (m), one row per time and one column per surface node.
+    **kwargs
+        ``ti`` (index of the time, default 0), ``ax``, ``scatter`` (draw points), ``colorbar``.
+    """
 
     #  FLAG, flag for what has happened
     # - 1 watertable calculated correctly
@@ -187,6 +200,18 @@ def plot_WTD(XYZsurface,WT,**kwargs):
 
 
 def show_spatialET(df_fort777,**kwargs):
+    """Map of the evapotranspiration.
+
+    ``simu.show(prop="spatialET")`` reads the file and calls this function.
+
+    Parameters
+    ----------
+    df_fort777 : pd.DataFrame
+        From :func:`pyCATHY.importers.cathy_outputs.read_fort777`.
+    **kwargs
+        ``ti`` (index of the time, default 0), ``unit`` (default ``"ms-1"``), ``ax``, ``cmap``,
+        ``clim``, ``scatter`` (draw points), ``mask_gpd``, ``crs``, ``colorbar``.
+    """
 
     unit = 'ms-1'
     unit_str = '$ms^{-1}$'
@@ -392,8 +417,18 @@ def show_dtcoupling(
 
 
 def show_hgraph(df_hgraph=[], workdir=[], project_name=[], x="time", y="SW", **kwargs):
-    """
-    plot hgraph
+    """Plot the discharge at the outlet.
+
+    Parameters
+    ----------
+    df_hgraph : pd.DataFrame
+        From ``simu.read_outputs("hgraph")``.
+    **kwargs
+        ``ax``, and ``delta_t`` to convert the time.
+
+    Examples
+    --------
+    >>> show_hgraph(simu.read_outputs("hgraph"))
     """
     # read hgraph file if df_hgraph not existing
     # ------------------------------------------------------------------------
@@ -480,24 +515,41 @@ def show_vtk(
     ax=None,
     **kwargs,
 ):
-    """
-    Plot vtk file using pyvista
+    """Show an output of CATHY in 3D (``.vtk`` file) with pyvista.
+
     Parameters
     ----------
     filename : str, optional
-        Name of the file. The default is None.
+        File to show. The default is found from ``unit`` and ``timeStep``.
     unit : str, optional
-        ['pressure', 'saturation', 'ER', 'permeability', 'velocity'] . The default is pressure.
+        ``"pressure"`` (default), ``"saturation"``, ``"ER"``, ``"permeability"`` or
+        ``"velocity"``.
     timeStep : int, optional
-        Time step to plot. The default is 0.
+        Index of the output time. The default is 0.
     notebook : bool, optional
-        Option to plot in a notebook. The default is False.
+        Plot in a notebook. The default is False.
     path : str, optional
-        Path of the vtk file. The default is None.
+        Folder of the files, normally the ``vtk`` folder of the project. The default is the
+        current folder.
     savefig : bool, optional
-        Save figure. The default is False.
-    **kwargs :
-        mainly plotting adjustements to pass into Pyvista.
+        Save the figure. The default is False.
+    ax : pyvista.Plotter, optional
+        Plotter to draw in.
+    **kwargs
+        Options of ``pyvista.Plotter.add_mesh``, for example ``opacity`` or ``style``.
+
+    Notes
+    -----
+    CATHY writes the files if the run has ``VTKF=2`` (see ``CATHY.update_parm``).
+
+    Examples
+    --------
+    >>> import os
+    >>> import pyvista as pv
+    >>> pl = pv.Plotter()
+    >>> vtk_folder = os.path.join(simu.workdir, simu.project_name, "vtk")
+    >>> show_vtk(unit="pressure", timeStep=1, path=vtk_folder, ax=pl)
+    >>> pl.show()
     """
     my_colormap = "viridis"
     if path is None:
@@ -678,26 +730,25 @@ def show_vtk_TL(
     show=True,
     **kwargs,
 ):
-    """
-    Time lapse animation of selected time steps
+    """Animate the outputs of CATHY in time (``.vtk`` files) with pyvista.
 
     Parameters
     ----------
     filename : str, optional
-        DESCRIPTION. The default is None.
-    unit : TYPE, optional
-        DESCRIPTION. The default is None.
-    timeStep : TYPE, optional
-        DESCRIPTION. The default is "all".
+        File to show. The default is found from ``unit``.
+    unit : str, optional
+        ``"pressure"`` (default) or ``"saturation"``, see :func:`show_vtk`.
+    timeStep : str or list, optional
+        Output times to show. The default is ``"all"``.
     notebook : bool, optional
-        DESCRIPTION. The default is False.
-    path : TYPE, optional
-        DESCRIPTION. The default is None.
-    savefig : TYPE, optional
-        DESCRIPTION. The default is False.
-    show : TYPE, optional
-        DESCRIPTION. The default is True.
-
+        Plot in a notebook. The default is False.
+    path : str, optional
+        Folder of the files, normally the ``vtk`` folder of the project. The default is the
+        current folder.
+    savefig : bool, optional
+        Save the animation as a GIF. The default is True.
+    show : bool, optional
+        Show the animation. The default is True.
     """
 
     x_units = None
@@ -821,15 +872,19 @@ def show_vtk_TL(
 
 
 def show_atmbc(t_atmbc, v_atmbc, ax=None, **kwargs):
-    """
-    Plot atmbc=f(time)
+    """Plot the atmospheric forcing in time.
+
     Parameters
     ----------
-    t_atmbc : np.array
-        time where atmbc change.
-    v_atmbc : list of 1 or 2 arrays (when available)
-        v_atmbc[0] is the array of Rain/Irrigation change over the time;
-        v_atmbc[1] is the array of ET demand over the time;
+    t_atmbc : np.ndarray
+        Times (s).
+    v_atmbc : list or np.ndarray
+        Net flux, or two arrays: rain (or irrigation), and evapotranspiration.
+    ax : matplotlib axis, optional
+
+    Examples
+    --------
+    >>> show_atmbc(simu.atmbc["time"], simu.atmbc["VALUE"])
     """
 
     # NOT YET IMPLEMETED
@@ -916,12 +971,15 @@ def show_atmbc_3d(df_atmbc):
 
 
 def show_soil(soil_map, ax=None, **kwargs):
-    """
-    View from top of the soil prop
+    """Map of a soil property.
+
+    ``simu.show_input(prop="soil")`` builds the map and calls this function.
+
     Parameters
     ----------
-    soil_map : DataFrame()
-        Dataframe containing soil properties for the DEM
+    soil_map : np.ndarray
+        Value of the property in each cell.
+    ax : matplotlib axis, optional
     """
 
     yprop = "PERMX"
@@ -1001,6 +1059,25 @@ def show_raster(
     cmap="gist_earth",
     **kwargs,
 ):
+    """Plot a raster of the preprocessor (DEM, slopes, ...).
+
+    ``simu.show_input`` reads the file and calls this function.
+
+    Parameters
+    ----------
+    raster_map : np.ndarray
+        2D array.
+    str_hd_raster : dict, optional
+        Header of the raster (``west``, ``south``).
+    prop : str, optional
+        Name of the property.
+    hapin : dict, optional
+        ``simu.hapin``, for the size of the cells.
+    ax : matplotlib axis, optional
+    cmap : str, optional
+    **kwargs
+        Options of ``pcolormesh``.
+    """
 
     x = np.zeros(raster_map.shape[0])  # + hapin['xllcorner']
     y = np.zeros(raster_map.shape[1])  # + hapin['yllcorner']
@@ -1045,13 +1122,13 @@ def show_raster(
 
 
 def show_zone(zone_map, ax=None, **kwargs):
-    """
-    View from top of the vegetation type (equivalent somehow to root map)
+    """Map of the soil zones.
+
     Parameters
     ----------
-    veg_map : np.array([])
-        Indice of vegetation. The dimension of the vegetation map must match
-        the dimension of the DEM.
+    zone_map : np.ndarray
+        Zone of each cell, same shape as the DEM (``simu.zone``).
+    ax : matplotlib axis, optional
     """
     # cmap='tab10'
     nb_of_zones = len(np.unique(zone_map))
@@ -1084,13 +1161,13 @@ def show_zone(zone_map, ax=None, **kwargs):
 
 
 def show_indice_veg(veg_map, ax=None, **kwargs):
-    """
-    View from top of the vegetation type (equivalent somehow to root map)
+    """Map of the vegetation classes.
+
     Parameters
     ----------
-    veg_map : np.array([])
-        Indice of vegetation. The dimension of the vegetation map must match
-        the dimension of the DEM.
+    veg_map : np.ndarray
+        Class of each cell, same shape as the DEM (``simu.veg_map``).
+    ax : matplotlib axis, optional
     """
     # cmap='tab10'
     nb_of_zones = len(np.unique(veg_map))
@@ -1161,14 +1238,18 @@ def show_indice_veg(veg_map, ax=None, **kwargs):
 
 
 def dem_plot_2d_top(parameter, label="", **kwargs):
-    """
-    View of the DEM from top of the a given parameter
+    """Map of one or several rasters.
 
-    (Not yet implemented)
-    Possible parameters are:
-        - vegetation
-        - altitude
+    Parameters
+    ----------
+    parameter : np.ndarray or dict
+        Raster, or ``{name: raster}`` with ``label="all"``.
+    label : str, optional
+        Name of the raster, or ``"all"`` to plot every item of the dict.
 
+    Returns
+    -------
+    fig, ax
     """
     if label == "all":
         fig, axs = plt.subplots(
@@ -1200,6 +1281,20 @@ def dem_plot_2d_top(parameter, label="", **kwargs):
 
 
 def get_dem_coords(dem_mat=[], hapin={}):
+    """Coordinates of the centres of the DEM cells.
+
+    Parameters
+    ----------
+    dem_mat : np.ndarray
+        2D array.
+    hapin : dict
+        ``simu.hapin`` (``delta_x``, ``delta_y``, ``xllcorner``, ``yllcorner``).
+
+    Returns
+    -------
+    x, y : np.ndarray
+        ``y`` decreases: the first row of the DEM is the north.
+    """
     x = np.zeros(dem_mat.shape[1]) # + hapin["xllcorner"]
     y = np.zeros(dem_mat.shape[0]) # + hapin["yllcorner"]
     for a in range(0, dem_mat.shape[1]):
@@ -1215,8 +1310,15 @@ def show_dem(
     ax=None,
     **kwargs,
 ):
-    """
-    Creates a 3D representation from a Grass DEM file
+    """Plot the DEM in 3D.
+
+    Parameters
+    ----------
+    dem_mat : np.ndarray
+        Elevation (m).
+    hapin : dict
+        ``simu.hapin``.
+    ax : matplotlib 3D axis, optional
     """
     # np.shape(dem_mat)
     x, y = get_dem_coords(dem_mat, hapin)
@@ -1246,6 +1348,20 @@ def show_dem(
 
 
 def plot_mesh_bounds(BCtypName, mesh_bound_cond_df, time, ax=None):
+    """Plot a boundary condition on the mesh nodes, in 3D.
+
+    ``simu.show_bc`` calls this function.
+
+    Parameters
+    ----------
+    BCtypName : str
+        ``"nansfdirbc"``, ``"nansfneubc"`` or ``"sfbc"``.
+    mesh_bound_cond_df : pd.DataFrame
+        ``simu.mesh_bound_cond_df``.
+    time : float
+        Time (s).
+    ax : matplotlib 3D axis, optional
+    """
     mesh_bound_cond_df_selec = mesh_bound_cond_df[mesh_bound_cond_df['time']==time]
 
     # BCtypName ("nansfdirbc"/"nansfneubc"/"sfbc") may legitimately be
@@ -1294,6 +1410,15 @@ def plot_mesh_bounds(BCtypName, mesh_bound_cond_df, time, ax=None):
 
 
 def plot_VGP(df_VGP, savefig=False, **kwargs):
+    """Plot a retention curve.
+
+    Parameters
+    ----------
+    df_VGP : pd.DataFrame
+        Columns ``psi`` and ``theta``.
+    **kwargs
+        ``ax`` and ``label``.
+    """
     if "ax" in kwargs:
         ax = kwargs["ax"]
     else:
@@ -1311,6 +1436,17 @@ def plot_VGP(df_VGP, savefig=False, **kwargs):
 
 
 def DA_plot_Archie(df_Archie, savefig=False, **kwargs):
+    """Plot the resistivity against the saturation, for the whole ensemble.
+
+    Parameters
+    ----------
+    df_Archie : pd.DataFrame
+        Columns ``sw`` and ``ER_converted``.
+    savefig : bool, optional
+        Save ``Archie.png``. The default is False.
+    **kwargs
+        ``ax``, and ``porosity`` to plot the water content too.
+    """
     if "ax" in kwargs:
         ax = kwargs["ax"]
     else:
@@ -1337,6 +1473,10 @@ def DA_plot_Archie(df_Archie, savefig=False, **kwargs):
 
 
 def plot_hist_perturbated_parm(parm, var_per, type_parm, parm_per_array, **kwargs):
+    """Histogram of a perturbed parameter, saved in the file ``savefig``.
+
+    :func:`pyCATHY.DA.perturbate.perturbate_parm` calls it with ``savefig``.
+    """
     fig = plt.figure(figsize=(6, 3), dpi=150)
 
     if var_per[type_parm]["transf_type"] is not None:

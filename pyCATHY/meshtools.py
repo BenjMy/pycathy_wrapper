@@ -142,6 +142,21 @@ def CATHY_2_pg(mesh_CATHY, ERT_meta_dict, scalar="saturation", show=False, saveM
 
 
 def CATHY_2_Resipy(mesh_CATHY, mesh_Resipy, scalar="saturation", show=False, saveMesh=True, **kwargs):
+    """Transfer a property from the CATHY mesh to a ResIPy mesh (nearest node).
+
+    Parameters
+    ----------
+    mesh_CATHY : pyvista mesh
+    mesh_Resipy : pyvista mesh
+    scalar : str, optional
+        Property to transfer. The default is ``"saturation"``.
+    show : bool, optional
+        The default is False.
+    saveMesh : bool, optional
+        Save the new mesh. The default is True.
+    **kwargs
+        ``path`` (folder of the saved mesh) and ``time``.
+    """
 
     # flip y and z axis as CATHY and Resipy have different convention for axis
     # ------------------------------------------------------------------------
@@ -537,6 +552,35 @@ def trace_mesh_pg(meshIN, meshOUT, method="spline", **kwargs):
 #%%
 
 def map_layers_2_DEM(layers, DEM, zone, dem_parameters, tol=1e-2):
+    """Give a soil unit to each cell and mesh layer, from the depth of the units.
+
+    A mesh layer belongs to the unit that contains its middle.
+
+    Parameters
+    ----------
+    layers : dict
+        ``{unit: [top, bottom]}``, depths below the surface (m).
+    DEM : np.ndarray
+        Elevation (m), 2D.
+    zone : np.ndarray
+        Zone map, same shape as ``DEM``.
+    dem_parameters : dict
+        ``simu.dem_parameters``.
+    tol : float, optional
+        Tolerance on the depths (m). The default is 0.01.
+
+    Returns
+    -------
+    np.ndarray
+        Unit numbers (layers, rows, columns), to use as ``zone3d`` in ``CATHY.update_soil``.
+        NaN where no unit covers the layer.
+
+    Examples
+    --------
+    >>> import pyCATHY.meshtools as mt
+    >>> layers = {1: [0, 0.5], 2: [0.5, 100]}
+    >>> zone3d = mt.map_layers_2_DEM(layers, simu.DEM, simu.zone, simu.dem_parameters)
+    """
     ltop, lbot = get_layer_depths(dem_parameters)
     zone3d_layers_top, zone3d_layer_bot = get_zone3d_layer_depths(zone, dem_parameters)
 
@@ -599,6 +643,22 @@ def get_zone3d_layer_depths(zone_raster, dem_parameters):
 
 
 def get_layer_depths(dem_parameters):
+    """Top and bottom depths (m) of all the mesh layers.
+
+    Parameters
+    ----------
+    dem_parameters : dict
+        ``simu.dem_parameters``.
+
+    Returns
+    -------
+    layers_top, layers_bottom : list of float
+        Depths below the surface, from the first layer to the last.
+
+    Examples
+    --------
+    >>> top, bottom = mt.get_layer_depths(simu.dem_parameters)
+    """
 
     layers_top = []
     layers_bottom = []
@@ -610,6 +670,19 @@ def get_layer_depths(dem_parameters):
 
 
 def get_layer_depth(dem_parameters, li):
+    """Top and bottom depths (m) of one mesh layer.
+
+    Parameters
+    ----------
+    dem_parameters : dict
+        ``simu.dem_parameters``.
+    li : int
+        Index of the layer, from 0.
+
+    Returns
+    -------
+    top, bottom : float
+    """
 
     if type(dem_parameters["zratio(i),i=1,nstr"]) != list:
         dempar = dem_parameters["zratio(i),i=1,nstr"].split("\t")
@@ -631,6 +704,20 @@ def get_layer_depth(dem_parameters, li):
 
 
 def zone3d(zone, dem_parameters):
+    """Repeat the 2D zone map for every mesh layer.
+
+    Parameters
+    ----------
+    zone : np.ndarray
+        2D zone map.
+    dem_parameters : dict
+        ``simu.dem_parameters``.
+
+    Returns
+    -------
+    list of np.ndarray
+        One map per layer.
+    """
 
     # define zone in 3dimension - duplicate number of layer (nstr) times
     # ---------------------------------------------------------------
@@ -934,6 +1021,25 @@ def add_markers_zone3d_2_mesh(
     show=False,
     saveMeshPath=None,
     ):
+    """Write the soil units of a 3D map on the mesh.
+
+    Parameters
+    ----------
+    zones3d_layered : np.ndarray
+        Unit numbers (layers, rows, columns), see :func:`map_layers_2_DEM`.
+    dem : np.ndarray
+        Elevation (m).
+    mesh_pv_attributes : pyvista mesh
+        ``simu.mesh_pv_attributes``.
+    dem_parameters, hapin, grid3d : dict
+        Attributes of the ``CATHY`` object with the same names.
+    to_nodes : bool, optional
+        Write on the nodes instead of the cells. The default is False.
+    show : bool, optional
+        The default is False.
+    saveMeshPath : str, optional
+        File where the mesh is saved.
+    """
 
     # Create a regular mesh from the DEM x and y coordinates and elevation
     # ------------------------------------------------------------------
@@ -1021,6 +1127,19 @@ def map_cells_to_nodes(raster_map, grid3d_shape=None):
     return grid3d_mapped
 
 def xarraytoDEM_pad(data_array):
+    """Add one row and one column to a raster (time, y, x) by repeating its edge values.
+
+    Cell values then fit a grid with one more node than cells in each direction.
+
+    Parameters
+    ----------
+    data_array : xr.DataArray
+        Raster with the dimensions ``time``, ``y``, ``x``, and a rioxarray transform.
+
+    Returns
+    -------
+    xr.DataArray
+    """
     # Get the resolution (pixel size) directly from the DataArray's transform
     # Get the Affine transform
     transform = data_array.rio.transform()
@@ -1179,6 +1298,7 @@ def map_grid_to_mesh(
         If None (default), all data variables are mapped.
     method : {"nearest", "linear"}, default "nearest"
         Interpolation method:
+
         - "nearest" : fast argmin-based nearest-neighbor cell lookup.
         - "linear"  : bilinear interpolation using
           `scipy.interpolate.RegularGridInterpolator` (requires scipy).

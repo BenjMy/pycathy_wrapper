@@ -213,11 +213,16 @@ class CATHY:
         light_keep=(),
         **kwargs,
     ):
-        """
-        Create CATHY object.
+        """Create the project folder and download the CATHY sources and default inputs if needed.
 
         Parameters
         ----------
+        dirName : str, optional
+            Folder that contains the project. The default is the current folder.
+        prj_name : str, optional
+            Name of the project folder, created in ``dirName``.
+        notebook : bool, optional
+            True when running in a notebook. The default is False.
         version : str, optional
             CATHY Fortran sources to download when the project is created:
 
@@ -226,6 +231,8 @@ class CATHY:
             - ``"SCF_variable"``: soil cover fraction per vegetation type.
 
             A project folder that already has its ``src`` folder keeps it.
+        verbose : bool, optional
+            Print the messages of pyCATHY. The default is True.
         light : bool, optional
             Write fewer files, with the same results (see ``pyCATHY.light``): no CATHY
             ``.vtk`` files (``VTKF`` is forced to 0), no output file that ``read_outputs`` cannot
@@ -234,13 +241,16 @@ class CATHY:
         light_keep : str or sequence of str, optional
             Files that a light run still writes, e.g. ``["risul", "vtk"]``.
 
-        ..note:
-            All variables in CAPITAL LETTERS use the semantic from the CATHY legacy fortran codes,
-            while the others are created exclusively for the wrapper.
+        Notes
+        -----
+        Names in CAPITAL LETTERS are the variables of the CATHY Fortran code; the others belong to
+        the wrapper. Each input file is also an attribute of the object: the soil file is in
+        ``simu.soil``, the parm file in ``simu.parm``.
 
-        ..note:
-            All file variable are self dictionnary objects; example: soil file is contained in self.soil
-
+        Examples
+        --------
+        >>> from pyCATHY import cathy_tools
+        >>> simu = cathy_tools.CATHY(dirName="my_project", prj_name="weill")
         """
         self.t0 = time.time()  # executation time estimate
         self.console = make_console(verbose)
@@ -521,14 +531,27 @@ class CATHY:
     # replace console cmd by a subprocess call
     # --------------------------------------------------------------------------- #
     def run_preprocessor(self, KeepOutlet=True, verbose=False, **kwargs):
-        """
-        Run cppp.exe
-        1. updates cathy parameters prepo
-        2. recompile the source files prepo
-        3. run the preprocessor using bash cmd
+        """Compile and run the CATHY preprocessor, which derives the drainage network from the DEM.
 
-        Running the executable file has allowed to generate a complete set of
-        files describing physiographic features of the drainage system, as shown in Table 2.
+        Call it after creating the project, and after every change of the terrain
+        (:meth:`update_prepo_inputs`).
+
+        Parameters
+        ----------
+        KeepOutlet : bool, optional
+            If False, the lowest cell of the DEM kept in Python is raised to the highest elevation.
+            The default is True.
+        verbose : bool, optional
+            Print the log of the preprocessor. The default is False.
+
+        Raises
+        ------
+        RuntimeError
+            If the Fortran compilation fails.
+
+        Examples
+        --------
+        >>> simu.run_preprocessor()
         """
 
         self._check_not_cleaned()
@@ -743,21 +766,33 @@ class CATHY:
 
 
     def run_processor(self, recompile=True, runProcess=True, verbose=False, **kwargs):
-        """
-        Run cathy.exe
-
-        1. updates cathy parameters and cathyH based on **kwargs
-        2. recompile the source files (set False for notebook) and create the executable
-        3. run the processor using bash cmd if runProcess is True
+        """Update the parameters, then compile and run CATHY.
 
         Parameters
         ----------
-        recompile : Bool, optional
-            recomplile CATHY src files. The default is True.
-        runProcess : Bool, optional
-            exectute compile CATHY exe. The default is True.
-        verbose : Bool, optional
-            Output CATHY log. The default is False.
+        recompile : bool, optional
+            Compile the sources first. An executable already built from the same sources is
+            reused. The default is True.
+        runProcess : bool, optional
+            Run the executable. False only prepares it. The default is True.
+        verbose : bool, optional
+            Print the CATHY log. The default is False.
+        **kwargs
+            Variables of the ``parm`` file (see :meth:`update_parm`) and of ``CATHY.H``
+            (see :meth:`update_cathyH`).
+
+            - ``IPRT1=2`` writes the usual outputs, ``IPRT1=3`` only writes the mesh.
+            - ``DTMIN``, ``DTMAX`` and ``DELTAT`` are the smallest, largest and first time steps (s).
+            - ``TRAFLAG=0`` switches the solute transport off.
+
+        Notes
+        -----
+        The working directory becomes the project folder: use absolute paths afterwards, for example
+        ``os.path.join(simu.workdir, simu.project_name, "output")``.
+
+        Examples
+        --------
+        >>> simu.run_processor(IPRT1=2, DTMIN=1e-2, DTMAX=1e2, DELTAT=5, TRAFLAG=0)
         """
 
         # set parallel flag for mutirun (used for DA ensemble)
@@ -1067,14 +1102,21 @@ class CATHY:
     # --------------------------------------------------------------------------- #
 
     def update_cathyH(self, verbose=False, **kwargs):
-        """
-        Update CathyH file input based on **kwargs parameters.
+        """Update ``CATHY.H``, the Fortran header with the maximum size of the arrays.
 
-        Parameters ---------- **kwargs : all variable parameters included into cathyH. For instance
-        ROWMAX # maximum NROW, with NROW = number of rows in the DEM.
+        The other ``update_`` methods call it when needed.
 
-        Returns ------- type Write a modified cathyH file based on new parameters parsed
+        Parameters
+        ----------
+        verbose : bool, optional
+            Print a message. The default is False.
+        **kwargs
+            Variables of ``CATHY.H``, for example ``MAXPRT`` (number of output times), ``MAXZON``
+            (number of soil zones) or ``MAXVEG`` (number of vegetation classes).
 
+        Examples
+        --------
+        >>> simu.update_cathyH(MAXZON=2)
         """
 
         indent = ""
@@ -1416,20 +1458,28 @@ class CATHY:
         hap_file.close()
 
     def update_prepo_inputs(self, DEM=None, verbose=False, show=False, **kwargs):
-        """
-        Update default prepro inputs i.e. hap.in and dtm_13.val files based on kwargs
+        """Update the terrain: DEM, grid and parameters of the preprocessor (``hap.in``).
 
         Parameters
         ----------
-        DEM : TYPE, optional
-            DESCRIPTION. The default is None.
-        verbose : TYPE, optional
-            DESCRIPTION. The default is False.
-        show : TYPE, optional
-            DESCRIPTION. The default is False.
-        **kwargs : TYPE
-            DESCRIPTION.
+        DEM : np.ndarray, optional
+            Elevation (m), 2D array. The default keeps the current DEM.
+        verbose : bool, optional
+            Print a message. The default is False.
+        show : bool, optional
+            Plot the DEM. The default is False.
+        **kwargs
+            Variables of ``hap.in``, for example ``delta_x`` and ``delta_y`` (cell size, m),
+            ``xllcorner`` and ``yllcorner`` (coordinates of the corner), and of the
+            ``dem_parameters`` file (see :meth:`update_dem_parameters`), for example ``nstr``,
+            ``zratio`` and ``base``.
 
+        Examples
+        --------
+        Ten layers of equal thickness, down to 3 m:
+
+        >>> simu.update_prepo_inputs(nstr=10, zratio=[0.1] * 10, base=3.0)
+        >>> simu.run_preprocessor()
         """
 
         # print("update hap.in")
@@ -1601,38 +1651,40 @@ class CATHY:
         pass
 
     def update_dem_parameters(self, **kwargs):
-        """
-        Update DEM parameters - if no args reset to default values
+        """Update the ``dem_parameters`` file: number, thickness and shape of the layers.
 
+        Parameters
+        ----------
+        **kwargs
+            Variables of the file. The ones that are not given keep their value.
 
-        ivert
-        =0 each layer will be parallel to the surface, including the base of the 3‐d grid.
-            ZRATIO is applied to each vertical cross section.
-        =1 base of the 3‐d grid will be flat.
-            ZRATIO is applied to each vertical cross section.
-        =2 base of the 3‐d grid will be flat, as will the NSTR‐1 horizontal cross sections above it.
-            ZRATIO is applied only to the vertical cross section having the lowest elevation.
-        =3 for each cell of the dem a single depth value is read in file input IIN60 (basement).
-            ZRATIO is applied to each vertical cross section.
+            ``nstr`` : int
+                Number of layers.
+            ``zratio`` : list of float
+                Thickness of each layer, as a fraction of the total. The sum must be 1.
+            ``nzone`` : int
+                Number of soil zones.
+            ``base`` : float
+                Thickness (m) of the 3D mesh. With ``ivert=0`` it is subtracted from each surface
+                elevation: the base is parallel to the surface. With ``ivert=1`` or ``2`` it is
+                subtracted from the lowest surface elevation: the base is flat.
+            ``ivert`` : int
+                Shape of the layers:
 
-        =4 the first NSTR‐1 layers from the surface will be parallel to the surface and the base of the 3‐d grid will be flat.
-            ZRATIO is applied only to the vertical cross section having the lowest elevation.
+                - 0: every layer, and the base, are parallel to the surface;
+                - 1: the base is flat, and ``zratio`` is applied to each vertical section;
+                - 2: the base and the ``nstr - 1`` sections above it are flat, and ``zratio`` is
+                  applied to the vertical section with the lowest elevation;
+                - 3: one depth per DEM cell is read from the basement file (IIN60), and
+                  ``zratio`` is applied to each vertical section;
+                - 4: the first ``nstr - 1`` layers are parallel to the surface and the base is flat;
+                  ``zratio`` is applied to the vertical section with the lowest elevation.
+            ``isp`` : int
+                0 for a flat surface (a single elevation), otherwise one elevation per surface node.
 
-        isp
-        =0 for flat surface layer (only one Z value is read in, and is replicated to all surface nodes);
-            otherwise surface layer is not flat (Z values read in for each surface node);
-            (for ISP=0, IVERT=0, 1, and 2 yield the same 3‐d mesh, given the same values of BASE and ZRATIO).
-
-        base
-        Value which defines the thickness or base of the 3‐d mesh.
-        For IVERT=0, BASE is subtracted from each surface elevation value,
-            so that each vertical cross section will be of thickness BASE,
-            and the base of the 3‐d mesh will be parallel to the surface.
-        For IVERT=1 or 2, BASE is subtracted from the lowest surface elevation value,
-            say ZMIN, so that each vertical cross section will be of thickness (Z ‐ ZMIN) + BASE,
-            where Z is the surface elevation for that cross section.
-            The base of the 3‐d mesh will thus be flat.
-
+        Examples
+        --------
+        >>> simu.update_dem_parameters(nstr=3, zratio=[0.2, 0.3, 0.5], base=2.0)
         """
 
         self.console.print(
@@ -1749,15 +1801,13 @@ class CATHY:
         pass
 
     def update_lakes_map(self, lakes_map=[]):
-        """
-        Update lakes_map file
+        """Write the ``lakes_map`` file.
 
         Parameters
         ----------
-        dem : np.array([]), optional
-            2d numpy array describing the zone for x and y direction.
-            The array dim must be equal to DEM dim.
-            The default is []."""
+        lakes_map : np.ndarray
+            2D array of integers, same shape as the DEM.
+        """
 
         with open(
             os.path.join(self.workdir, self.project_name, "prepro/lakes_map"), "w+"
@@ -1778,15 +1828,15 @@ class CATHY:
 
 
     def update_dem(self, DEM=[]):
-        """
-        Update zone file
+        """Write the DEM files (``dem`` and ``dtm_13.val``).
+
+        To change the DEM together with the grid, use :meth:`update_prepo_inputs`.
 
         Parameters
         ----------
-        dem : np.array([]), optional
-            2d numpy array describing the zone for x and y direction.
-            The array dim must be equal to DEM dim.
-            The default is []."""
+        DEM : np.ndarray
+            Elevation (m), 2D array.
+        """
 
         with open(
             os.path.join(self.workdir, self.project_name, "prepro/dem"), "w+"
@@ -1812,27 +1862,24 @@ class CATHY:
         pass
 
     def update_zone(self, zone=[]):
-        """
-        Update zone file
+        """Write the ``zone`` file: the soil zone of each DEM cell.
+
+        The number of zones is updated in ``dem_parameters`` and ``CATHY.H``.
 
         Parameters
         ----------
-        zone : np.array([]), optional
-            2d numpy array describing the zone for x and y direction.
-            The array dim must be equal to DEM dim.
-            The smallest numbering is 1 (not 0!)
-            If zone is empty, reset to homogeneous zone = 1
-            The default is [].
+        zone : np.ndarray, optional
+            Zone number of each cell, same shape as the DEM. Numbers start at 1. The default is a
+            single zone.
 
-        Notes
-        -----
-        .. note::
-            - Create object zone variable
-            - Update dem_parameters file (number of zones).
-            - Update parm file.
-            - Update CATHYH file.
-            - Update vtk mesh file.
+        Examples
+        --------
+        A second soil zone in a part of the catchment:
 
+        >>> import numpy as np
+        >>> zone = np.ones([int(simu.hapin["M"]), int(simu.hapin["N"])])
+        >>> zone[5:14, 5:14] = 2
+        >>> simu.update_zone(zone)
         """
         self.console.print(":arrows_counterclockwise: [b]update zone file [/b]")
 
@@ -1894,11 +1941,28 @@ class CATHY:
     # %% INPUT FILES
 
     def update_parm(self, **kwargs):
-        """
-        Update parm file
-        .. note:
-            - create object zone parm
-            - Updated CATHYH file (NPRT and NUMVP).
+        """Update the ``parm`` file: time steps, output times and options of the solver.
+
+        Parameters
+        ----------
+        **kwargs
+            Variables of the ``parm`` file. The most common ones are:
+
+            ``TIMPRTi`` : list
+                Output times (s), rounded down to whole seconds. ``NPRT`` (number of outputs) and
+                ``TMAX`` (end of the simulation) are adjusted.
+            ``DELTAT``, ``DTMIN``, ``DTMAX`` : float
+                First, smallest and largest time steps (s).
+            ``VTKF`` : int
+                Outputs written as ``.vtk`` files. 0 writes none, 2 is used in the examples.
+            ``NODVP`` : list of int
+                Surface nodes where vertical profiles are written (``vp`` file).
+            ``ID_NR`` : list of int
+                Nodes written in the detailed outputs (``CONTR``).
+
+        Examples
+        --------
+        >>> simu.update_parm(TIMPRTi=[1800, 7200], VTKF=2)
         """
 
         shellprint_update = kwargs.pop("shellprint_update", True)
@@ -2146,52 +2210,44 @@ class CATHY:
         pass
 
     def update_ic(self, INDP=2, IPOND=0, WTPOSITION=0, verbose=False, **kwargs):
-        """
-        The initial conditions file contains the pressure heads distribution for the study area (INDP)
-        For example, to simulate a uniform water table depth or 0.5 m or 1.0 m from the ground surface,
-        INDP=3 and WTHEIGHT=4.5 are selected
-
+        """Write the ``ic`` file: initial pressure head, or initial water table.
 
         Parameters
         ----------
         INDP : int, optional
-            Flag for pressure head initial conditions (all nodes). The default is 2.
+            Type of initial condition. The default is 2.
 
-            - =0 for input of uniform initial conditions (one value read in)
-            - =1 for input of non-uniform IC's (one value read in for each node)
-            - =2 for calculation of fully saturated vertical hydrostatic equilibrium IC's
-              (calculated in subroutine ICVHE). In the case of IPOND>0, the fully saturated
-              hydrostatic IC is calculated (in subroutine ICVHEPOND) starting from the ponding head
-              values at the surface nodes, rather than surface pressure heads of 0.
-            - =3 for calculation of partially saturated vertical hydrostatic equilibrium IC's
-              (calculated in subroutine ICVHWT) with the water table height (relative to the base
-              of the 3‐d grid) given by parameter WTHEIGHT
-            - =4 for calculation of partially saturated vertical hydrostatic equilibrium IC's
-              (calculated in subroutine ICVDWT) with the water table depth (relative to the surface
-              of the 3‐d grid) given by parameter WTHEIGHT
-
+            - 0: the same pressure head at all nodes (``pressure_head_ini``);
+            - 1: one pressure head per node (``pressure_head_ini``);
+            - 2: saturated, in vertical hydrostatic equilibrium. With ``IPOND > 0`` the
+              equilibrium starts from the ponding head instead of 0 at the surface;
+            - 3: partially saturated, in vertical hydrostatic equilibrium, with the water table
+              at the height ``WTPOSITION`` above the base of the mesh;
+            - 4: the same, with the water table at the depth ``WTPOSITION`` below the surface.
         IPOND : int, optional
-            Flag for ponding head initial conditions (surface nodes). The default is 0.
+            Initial ponding head at the surface nodes. The default is 0.
 
-            - =0 no input of ponding head initial conditions; otherwise (IPOND = 1 or 2) ponding
-              head initial conditions are read into PONDNOD, and, where PONDNOD > 0, these values
-              are used to update the surface node values in PtimeP read in according to the
-              previous INDP flag
-            - =1 uniform ponding head initial conditions (one value read in)
-            - =2 non-uniform ponding head initial conditions (one value read in for each node)
-
+            - 0: none;
+            - 1: the same value at all nodes;
+            - 2: one value per node.
         WTPOSITION : float, optional
-            For the case INDP=3, specifies the initial water table height relative to
-            the base of the 3‐d grid. The default is 0.
+            Height (``INDP=3``) or depth (``INDP=4``) of the water table (m). The default is 0.
+        verbose : bool, optional
+            The default is False.
+        **kwargs
+            ``pressure_head_ini`` : float or array
+                Pressure head (m), negative in unsaturated soil. Needed for ``INDP=0`` (one
+                number) and ``INDP=1`` (one value per mesh node).
 
+        Examples
+        --------
+        Water table 1 m below the surface:
 
-        kwargs :
-            - pressure_head_ini (int): uniform value of pressure head to assign (only if INDP=0)
+        >>> simu.update_ic(INDP=4, WTPOSITION=1.0)
 
-        Returns
-        -------
-        new ic file written/overwritten.
+        Uniform pressure head of -5 m:
 
+        >>> simu.update_ic(INDP=0, pressure_head_ini=-5)
         """
 
         if kwargs.get("shellprint_update", True) is not False:
@@ -2311,60 +2367,43 @@ class CATHY:
         verbose=False,
         **kwargs,
     ):
-        """
-        Atmospheric forcing term (atmbc - IIN6)
+        """Write the ``atmbc`` file: rain and evapotranspiration at the surface.
 
-        ..note:
-
-
-                1 1                HSPATM,IETO
-                0.0000000e+00      time
-                5.5e-06              VALUE
-                12.000000e+03      time
-                0.00                 VALUE
-                18.000000e+03      time
-                0.00                 VALUE
-
-                The values are those of a 200-min rainfall event at a uniform
-                intensity of 3.3·10-4 m/min, followed by 100 min of drainage.
-
-        ..note:
-
-                In case of simultaneous precipitation and evaporation, we impose at
-                the surface the net flux, i.e., precipitation minus evaporation.
-
-
-
-
+        CATHY receives the net flux: precipitation minus evapotranspiration.
 
         Parameters
         ----------
         HSPATM : int, optional
-            - =0 for spatially variable atmospheric boundary condition inputs;
-            blank or =9999 if unit IIN6 input is to be ignored; otherwise atmospheric BC's are
-            homogeneous in space.
+            1 for the same flux on the whole surface (default), 0 for one value per surface node.
         IETO : int, optional
-            - =0 for linear interpolation of the atmospheric boundary condition inputs between different different ATMTIM
-            - otherwise the inputs are assigned as a piecewise constant function (ietograph).
-            The default is 0.
+            0 for a linear interpolation between the times (default), 1 for a constant flux until
+            the next time.
         time : list
-            ATMBC Times in seconds. The default is None.
-        VALUE : list
-            List of array. The default is [Precipitation, EvapoTranspiration].
+            Times (s).
+        VALUE : list, optional
+            ``[precipitation, evapotranspiration]``, two arrays (m/s) with one value per time. Only
+            with ``HSPATM=1``.
+        netValue : list, optional
+            Net flux (m/s), used instead of ``VALUE``. One value per time with ``HSPATM=1``, one
+            array of surface nodes per time with ``HSPATM=0``.
         show : bool, optional
-            Plot atmbc. The default is False.
+            Plot the flux. The default is False.
         verbose : bool, optional
-            Display. The default is False.
-        **kwargs
+            Print the values. The default is False.
 
-        Returns
-        -------
+        Notes
+        -----
+        The output times are reset to the first and last ``time``: call :meth:`update_parm` with
+        ``TIMPRTi`` afterwards.
 
-        ..note:
+        Examples
+        --------
+        One hour of rain, then one hour of drainage:
 
-                - Update parm file (NPRT).
-                - Update CATHYH file (MAXPRT).
-
+        >>> simu.update_atmbc(
+        ...     HSPATM=1, IETO=1, time=[0, 3600, 7200], netValue=[5.5e-6, 0, 0]
+        ... )
+        >>> simu.update_parm(TIMPRTi=[1800, 7200])
         """
 
         if kwargs.get("shellprint_update", True) is not False:
@@ -2689,6 +2728,7 @@ class CATHY:
               every time step.
             - dict {t: array-like}: time-varying node set, keyed by the
               matching entries of `time`.
+
             Required unless no_flow=True.
         pressure_head : float, array-like or dict, optional
             - scalar: same pressure head applied to every listed node,
@@ -2697,6 +2737,7 @@ class CATHY:
               one value per node, same for every time step.
             - dict {t: array-like matching nodes[t]}: time-varying
               values.
+
             Required unless no_flow=True.
         no_flow : bool, optional
             If True, write NODIN2=NODINF=0 for every time step (no
@@ -3148,116 +3189,74 @@ class CATHY:
         show=False,
         **kwargs,
     ):
-        """
-        Soil parameters (soil - IIN4). The porous media properties.
-
-        ..note::
-            The first thing that must be decides is the type of relationship to describe the hydraulic
-            characteristics of the unsaturated soil (i.e. retention curves). This can be done through
-            the choice of the parameter **IVGHU** amongst the several options.
-
+        """Write the ``soil`` file: hydraulic properties of the soil and root water uptake.
 
         Parameters
         ----------
         IVGHU : int, optional
-            = -1 table look up for moisture curves
-            = 0 for van Genuchten moisture curves
-            = 1 for extended van Genuchten moisture curves
-            = 2 for moisture curves from Huyakorn et al (WRR 20(8) 1984, WRR 22(13) 1986) with Kr=Se**n conductivity relationship
-            = 3 for moisture curves from Huyakorn et al (WRR 20(8) 1984, WRR 22(13) 1986)with conductivity relationship from Table 3 of 1984 paper (log_10 Kr(Se) curve)
-            = 4 for Brooks‐Corey moisture curves.
+            Retention curves of the unsaturated soil. The default is 0.
 
-            The default is [].
-
+            - -1: table;
+            - 0: van Genuchten;
+            - 1: extended van Genuchten;
+            - 2: Huyakorn et al. (WRR 20(8) 1984, WRR 22(13) 1986), with the conductivity
+              ``Kr = Se**n``;
+            - 3: Huyakorn et al., with the conductivity of Table 3 of the 1984 paper
+              (``log10 Kr(Se)``);
+            - 4: Brooks-Corey.
         FP : list, optional
-            Feddes Parameters. The default is [].
-            [PCANA PCREF PCWLT ZROOT PZ OMGC]
-            - 'PCANA': float, anaerobiosis point --> h2 (≈ -0.5m)
-            - 'PCREF': float, field capacity --> h3 (≈ -4m)
-            - 'PCWLT': float, wilting point --> h4 (≈ -150m)
-            - 'ZROOT': float, root depth
-            - 'PZ': float, pz is an empirical parameter
-            - 'OMGC': float, 0<OMGC<1 Compensatory mechanisms for root water uptake
+            Feddes parameters. Use ``FP_map`` for a table.
+        FP_map : dict or pd.DataFrame, optional
+            Feddes parameters, one value per vegetation class (see *Notes*). The default is the
+            table of :meth:`set_SOIL_defaults`.
+        SPP : np.ndarray, optional
+            Soil properties as an array: one row per layer and zone, 8 columns.
+        SPP_map : dict or pd.DataFrame, optional
+            Soil properties (see *Notes*). A dict has one value per zone. A dataframe, indexed by
+            zone and layer, is given by :meth:`set_SOIL_defaults`.
+        zone3d : np.ndarray, optional
+            Soil unit of each cell and layer (layers, rows, columns), for example from
+            :func:`pyCATHY.meshtools.map_layers_2_DEM`. ``SPP_map`` then has one value per unit.
+        show : bool, optional
+            Plot the properties. The default is False.
+        **kwargs
+            Other variables of the ``soil`` file, for example ``PMIN`` or ``HUPSIA``.
 
-            .. note:
-                Calculate actual transpiration Ta (m d−1).
-                A multiplicative reduction factor is defined by four pressure heads (0 > h1 > h2 > h3 > h4)
-                delimiting five phases of uptake
-                For details, see http://dx.doi.org/10.1002/2015WR017139
-                BETA = (1-DEPTH/ZROOT(VEG_TYPE(I)))*DEXP(-1.0d0*PZ(VEG_TYPE(I))*DEPTH/ZROOT(VEG_TYPE(I)))
-                BTRANI(K) = MAX(ZERO,BETA*DZ*GX)
-                BTRAN(I)  = BTRAN(I) + BETA*DZ
-                OMG(I)    = OMG(I) + GX*BETA*DZ
-                QTRANIE(K)=ETP(I)*BTRANI(K)/BTRAN(I)/MAX(OMG(I),OMGC(VEG_TYPE(I)))
+        Notes
+        -----
+        Soil properties:
 
+        - ``PERMX``, ``PERMY``, ``PERMZ``: saturated hydraulic conductivity along x, y and z (m/s)
+        - ``ELSTOR``: specific storage (1/m)
+        - ``POROS``: porosity, i.e. water content at saturation
+        - ``VGNCELL``: exponent *n* of van Genuchten
+        - ``VGRMCCELL``: residual water content
+        - ``VGPSATCELL``: 1/alpha of van Genuchten, a length (m)
 
-        FP : Dict, optional
-            Dictionnary containing the SPP properies per zones (root map, indice of vegetation)
+        Feddes parameters:
 
-        SPP : np.array, optional
-            Array of size (nb of layers*nb of zones)*8 (8: Physical properties)
+        - ``PCANA``: anaerobiosis point (m), about -0.5
+        - ``PCREF``: field capacity (m), about -4
+        - ``PCWLT``: wilting point (m), about -150
+        - ``ZROOT``: root depth (m)
+        - ``PZ``: shape of the root density with depth
+        - ``OMGC``: between 0 and 1, compensation of the root water uptake between depths
 
-        SPP_map : Dict or Pd.DataFrame, optional
-            Dictionnary containing the SPP properies per zones
+        The root density at a given ``depth`` is
+        ``(1 - depth / ZROOT) * exp(-PZ * depth / ZROOT)``. For details see
+        https://doi.org/10.1002/2015WR017139.
 
+        In the file, the zones vary first and then the layers: all the zones of layer 1, all the
+        zones of layer 2, and so on.
 
-            Example for 2 zones:
-                {
-                    'PERMX': [0.000188, 9.4e-05],
-                    'PERMY': [0.000188, 0.000188],
-                    'PERMZ': [0.000188, 0.000188],
-                    'ELSTOR': [1e-05, 1e-05],
-                    'POROS': [0.55, 0.55],
-                    'VGNCELL': [1.46, 1.46],
-                    'VGRMCCELL': [0.15, 0.15],
-                    'VGPSATCELL': [0.03125, 0.03125]
-                 }
+        Examples
+        --------
+        Change the default properties, here in zone 1:
 
-
-            Soil Physical Properties. The default is [].
-            - 'PERMX' (NSTR, NZONE): saturated hydraulic conductivity - xx
-            - 'PERMY' (NSTR, NZONE): saturated hydraulic conductivity - yy
-            - 'PERMZ' (NSTR, NZONE): saturated hydraulic conductivity - zz
-            - 'ELSTOR' (NSTR, NZONE): specific storage
-            - 'POROS'  (NSTR, NZONE): porosity (moisture content at saturation) = \thetaS
-
-            retention curves parameters VGN, VGRMC, and VGPSAT
-            - 'VGNCELL' (NSTR, NZONE): van Genuchten curve exponent  = n
-            - 'VGRMCCELL' (NSTR, NZONE): residual moisture content = \thetaR
-            - 'VGPSATCELL' (NSTR, NZONE): van Genuchten curve exponent -->
-                                          VGPSAT == -1/alpha (with alpha expressed in [L-1]);
-
-            Example for 1 zone:
-
-                             PERMX     PERMY     PERMZ  ...  VGNCELL  VGRMCCELL  VGPSATCELL
-                str zone                                ...
-                0   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                1   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                2   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                3   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-                4   0     0.000188  0.000188  0.000188  ...     1.46       0.15     0.03125
-
-
-        ..note::
-
-            At the file level, this is an example of 3 layers and  2 zones; The inner reading cycle is by zone, and the outer one by layers, i.e.:
-
-            PERMX_z1_str1 PERMY_z1_str1  PERMZ_z1_str1  ELSTOR_z1_str1 POROS_z1_str1 VGNCELL_z1_str1 VGRMCCELL__z1_str1 VGPSATCELL__z1_str1
-            PERMX_z2_str1 PERMY_z2_str1  PERMZ_z2_str1  ELSTOR_z2_str1 POROS_z2_str1 VGNCELL_z2_str1 VGRMCCELL__z2_str1 VGPSATCELL__z2_str1
-            PERMX_z1_str2 PERMY_z1_str2  PERMZ_z1_str2  ELSTOR_z1_str2 POROS_z1_str2 VGNCELL_z1_str2 VGRMCCELL__z1_str2 VGPSATCELL__z1_str2
-            PERMX_z2_str2 PERMY_z2_str2  PERMZ_z2_str2  ELSTOR_z2_str2 POROS_z2_str2 VGNCELL_z2_str2 VGRMCCELL__z2_str2 VGPSATCELL__z2_str2
-            PERMX_z1_str3 PERMY_z1_str3  PERMZ_z1_str3  ELSTOR_z1_str3 POROS_z1_str3 VGNCELL_z1_str3 VGRMCCELL__z1_str3 VGPSATCELL__z1_str3
-            PERMX_z2_str3 PERMY_z2_str3  PERMZ_z2_str3  ELSTOR_z2_str3 POROS_z2_str3 VGNCELL_z2_str3 VGRMCCELL__z2_str3  VGPSATCELL__z2_str3
-
-            Make sure all 8 parameters for each layer/zone are on the same line.
-            Also, make sure NZONE = 2 in dem_parameters and MAXZON in CATHY.H is larger than or equal to NZONE.
-
-        Returns
-        -------
-        - update parm file
-        - update CATHY.H file
-        - update mesh vtk file
-
+        >>> simu.update_veg_map()
+        >>> SPP_map = simu.set_SOIL_defaults(SPP_map_default=True)
+        >>> SPP_map.loc[1, "PERMX"] = 1e-5
+        >>> simu.update_soil(SPP_map=SPP_map)
         """
         if kwargs.get("shellprint_update", True) is not False:
             self.console.print(":arrows_counterclockwise: [b]Update soil[/b]")
@@ -3469,6 +3468,17 @@ class CATHY:
         return columns
 
     def init_soil_FP_map_df(self, nveg):
+        """Empty table of Feddes parameters: one row per vegetation class.
+
+        Parameters
+        ----------
+        nveg : int
+            Number of vegetation classes.
+
+        Returns
+        -------
+        pd.DataFrame
+        """
 
         columns = self._get_soil_FP_columnsNames()
         FP_map = pd.DataFrame(index=np.arange(1,nveg+1),
@@ -3478,6 +3488,19 @@ class CATHY:
         return FP_map
 
     def init_soil_SPP_map_df(self, nzones, nstr):
+        """Empty table of soil properties, indexed by zone and layer (both start at 1).
+
+        Parameters
+        ----------
+        nzones : int
+            Number of soil zones.
+        nstr : int
+            Number of layers.
+
+        Returns
+        -------
+        pd.DataFrame
+        """
 
         columns = self._get_soil_SPP_columnsNames()
 
@@ -3501,6 +3524,28 @@ class CATHY:
                           SPP_map_default=False,
                           nveg = None
                           ):
+        """Reset the soil variables to their defaults, and return a default table.
+
+        Parameters
+        ----------
+        FP_map_default : bool, optional
+            Return the Feddes parameters, one row per vegetation class.
+        SPP_map_default : bool, optional
+            Return the soil properties, one row per zone and layer.
+        nveg : int, optional
+            Number of vegetation classes. The default is taken from the vegetation map.
+
+        Returns
+        -------
+        pd.DataFrame or None
+            The table asked for (the Feddes one if both are True), to edit and give to
+            :meth:`update_soil`.
+
+        Examples
+        --------
+        >>> SPP_map = simu.set_SOIL_defaults(SPP_map_default=True)
+        >>> FP_map = simu.set_SOIL_defaults(FP_map_default=True)
+        """
 
         cfg = VersionConfigManager("cathy", "soil_format", self.version)
         scf_per_veg = cfg.get("scf_per_veg", False)
@@ -4339,18 +4384,18 @@ class CATHY:
 
 
     def create_mesh_bounds_df(self, BCtypName, grid3d, times, **kwargs):
-        """
-        Create a dataframe with flag for different boundary condtions assigned to each nodes
+        """Table of the mesh nodes with the boundaries they belong to.
+
+        The result is stored in ``simu.mesh_bound_cond_df``.
 
         Parameters
         ----------
-        grid3d : TYPE
-            DESCRIPTION.
-
-        Returns
-        -------
-        None.
-
+        BCtypName : str
+            Boundary condition file: ``"nansfdirbc"``, ``"nansfneubc"`` or ``"sfbc"``.
+        grid3d : np.ndarray
+            Coordinates of the nodes, ``simu.grid3d["mesh3d_nodes"]``.
+        times : list
+            Times (s). The table is repeated for each one.
         """
         mesh_bound_np = np.c_[np.arange(0,len(grid3d)),grid3d]
         self.mesh_bound_cond_df = pd.DataFrame(mesh_bound_np)
@@ -4638,7 +4683,7 @@ class CATHY:
     def check_neumann_flux_vs_ks(self, flux, label="flux"):
         """
         Sanity check only - never blocks or raises. Warns (prints) if
-        |flux| [m/s] exceeds the saturated hydraulic conductivity
+        the size of ``flux`` [m/s] exceeds the saturated hydraulic conductivity
         (PERMX) of the soil, which is a red flag that the prescribed
         Neumann flux is physically unrealistic (more water leaving or
         entering than the soil could ever conduct). Looks first in
@@ -4839,9 +4884,20 @@ class CATHY:
         )
 
     def create_mesh_vtk(self, verbose=False):
-        """
-        Create custum mesh
-        THIS SHOULD BE MOVED TO MESHTOOLS
+        """Build the 3D mesh and save it as ``vtk/<project>.vtk``.
+
+        The preprocessor and CATHY are run to write the mesh only (``IPRT1=3``). The mesh is then in
+        ``simu.mesh_pv_attributes`` (pyvista).
+
+        Parameters
+        ----------
+        verbose : bool, optional
+            Print the logs. The default is False.
+
+        Examples
+        --------
+        >>> simu.create_mesh_vtk()
+        >>> simu.mesh_pv_attributes.n_points
         """
 
         # if not 'nnod3' in self.grid3d.keys():
@@ -5053,8 +5109,19 @@ class CATHY:
             return list(prop_mesh_cells), list(self.mesh_pv_attributes[f'{prop_name}_nodes'])
 
     def map_prop2mesh(self, dict_props, shellprint_update=True):
-        """
-        Add a given physical property to the CATHY mesh
+        """Write properties on the mesh nodes, and in the ``.vtk`` file of the project.
+
+        Parameters
+        ----------
+        dict_props : dict
+            ``{name: value}``. The value is a number (same everywhere) or an array with one value
+            per mesh node.
+        shellprint_update : bool, optional
+            Print a message for a single value. The default is True.
+
+        Examples
+        --------
+        >>> simu.map_prop2mesh({"porosity": 0.4})
         """
         if self._mesh_is_stale():
             self.create_mesh_vtk()
@@ -5171,19 +5238,27 @@ class CATHY:
     #%% Plot call
     # ------------------------------------------------------------------------
     def show(self, prop="hgsfdet", **kwargs):
-        """
-        Call and parse to cathy.plotter from the main CATHY class
+        """Plot an output of the simulation.
 
         Parameters
         ----------
-        prop : str
-            property to plot.
-        **kwargs : kwargs
+        prop : str, optional
+            What to plot:
 
-        Returns
-        -------
-        None.
+            - ``"hgraph"``: discharge at the outlet
+            - ``"hgsfdet"``: flow at the seepage face (default)
+            - ``"cumflowvol"``: cumulative flow volumes
+            - ``"dtcoupling"``: time steps and coupling between surface and subsurface
+            - ``"WTD"``: map of the water table depth
+            - ``"spatialET"``: map of the evapotranspiration
+        **kwargs
+            Options of the plotting function (see :ref:`api_plotting`), for example ``ax``, or ``ti``
+            (index of the time) for the maps.
 
+        Examples
+        --------
+        >>> simu.show(prop="hgraph")
+        >>> simu.show(prop="WTD", ti=1)
         """
         try:
             df = self.read_outputs(filename=prop)
@@ -5230,7 +5305,17 @@ class CATHY:
         pass
 
     def show_bc(self, BCtypName=None, time=0, ax=None, **kwargs):
-        """Show bc"""
+        """Plot the boundary conditions on the mesh nodes, in 3D.
+
+        Parameters
+        ----------
+        BCtypName : str, optional
+            ``"nansfdirbc"``, ``"nansfneubc"`` or ``"sfbc"``. The default plots the three.
+        time : float, optional
+            Time (s). The default is 0.
+        ax : matplotlib 3D axis, optional
+            Used with ``BCtypName``.
+        """
 
         # mesh_bound_cond_df is normally populated as a side effect of
         # update_nansfdirbc/update_nansfneubc/update_sfbc (see
@@ -5281,19 +5366,32 @@ class CATHY:
         pass
 
     def show_input(self, prop="hgsfdet", ax=None, **kwargs):
-        """
-        Call and parse to cathy.plotter from the main CATHY class
+        """Plot an input of the simulation.
 
         Parameters
         ----------
         prop : str
-            property to plot.
-        **kwargs : kwargs
+            What to plot:
 
-        Returns
-        -------
-        None.
+            - ``"atmbc"``: atmospheric forcing in time
+            - ``"dem"``: elevation
+            - ``"zone"``: soil zones
+            - ``"root_map"``: vegetation classes
+            - ``"soil"``: map of a soil or Feddes property, chosen with ``yprop`` and ``layer_nb``
+            - ``"lakes_map"`` or ``"dtm_..."``: raster of the ``prepro`` folder
+        ax : matplotlib axis, optional
+        **kwargs
+            ``yprop`` : str
+                Property of the soil, for example ``"POROS"``. The default is ``"PERMX"``.
+            ``layer_nb`` : int
+                Layer of the soil property, from 1.
 
+            Other options go to the plotting function.
+
+        Examples
+        --------
+        >>> simu.show_input(prop="dem")
+        >>> simu.show_input(prop="soil", yprop="POROS", layer_nb=2)
         """
         df = self.read_inputs(filename=prop, **kwargs)
         if prop == "atmbc":
@@ -5377,19 +5475,38 @@ class CATHY:
     #%% Read outputs/inputs
     # ------------------------------------------------------------------------
     def read_outputs(self, filename, **kwargs):
-        """
-        Read CATHY format output file
-
+        """Read an output file of the project.
 
         Parameters
         ----------
         filename : str
-            name of the output file to read.
+            Name of the file:
+
+            - ``"psi"``: pressure head, one row per time and one column per node
+            - ``"sw"``: saturation, same layout. Returns a tuple: dataframe, times
+            - ``"hgraph"``: discharge at the outlet
+            - ``"hgsfdet"``: flow at the seepage face
+            - ``"cumflowvol"``: cumulative flow volumes (array)
+            - ``"mbeconv"``: mass balance and convergence
+            - ``"dtcoupling"``: time steps and coupling between surface and subsurface
+            - ``"vp"``: vertical profiles
+            - ``"recharge"``: recharge
+            - ``"ET"``: evapotranspiration at the surface nodes (``fort.777``)
+            - ``"xyz"``: coordinates of the nodes
+            - ``"grid3d"``: mesh (dict)
+        **kwargs
+            ``path`` : str
+                Folder of the file. The default is the ``output`` folder of the project.
 
         Returns
         -------
-        A dataframe or a dict describing file data/entries.
+        pd.DataFrame, np.ndarray, dict or tuple
+            Depends on the file, see above.
 
+        Examples
+        --------
+        >>> df_psi = simu.read_outputs("psi")
+        >>> df_sw, times = simu.read_outputs("sw")
         """
         path = os.path.join(self.workdir, self.project_name, "output", filename)
         if "path" in kwargs:
@@ -5442,19 +5559,30 @@ class CATHY:
         pass
 
     def read_inputs(self, filename, **kwargs):
-        """
-        Read CATHY format input file
-
+        """Read an input file of the project.
 
         Parameters
         ----------
         filename : str
-            name of the input CATHY file to read.
+            Name of the file:
+
+            - ``"atmbc"``: atmospheric forcing (dataframe)
+            - ``"soil"``: soil properties and Feddes parameters (two dataframes)
+            - ``"dem"``, ``"zone"``, ``"root_map"``, ``"lakes_map"``, ``"dtm_..."``: raster. Returns the
+              array and its header
+        **kwargs
+            ``MAXVEG`` : int
+                Number of vegetation classes of the ``soil`` file.
 
         Returns
         -------
-        A dataframe or a dict describing file data/entries.
+        pd.DataFrame or tuple
+            Depends on the file, see above.
 
+        Examples
+        --------
+        >>> dem, header = simu.read_inputs("dem")
+        >>> df_soil, df_feddes = simu.read_inputs("soil")
         """
         if filename == "atmbc":
 
@@ -5580,21 +5708,31 @@ class CATHY:
 
 
     def find_nearest_node(self, node_coords, grid3d=[]):
-        """
-        Find nearest mesh node
+        """Find the mesh nodes closest to given points.
 
         Parameters
         ----------
         node_coords : list
-            List of coordinates [[x,y,z],[x2,y2,z2]].
+            One point ``[x, y, z]``, or a list of points. With ``[x, y]`` the depth is ignored, and
+            the first of the closest nodes is returned (a surface node).
+        grid3d : dict, optional
+            Mesh, as returned by ``read_outputs("grid3d")``. The default reads the one of the project.
 
         Returns
         -------
-        closest_idx : list
-            Node indice in the grid3d.
-        closest : list
-            Node coordinate in the grid3d.
+        closest_idx : list of int
+            Index of the closest node of each point.
+        closest : list of np.ndarray
+            Coordinates of these nodes.
 
+        Notes
+        -----
+        A message is printed if the closest node is more than 0.5 m away.
+
+        Examples
+        --------
+        >>> idx, xyz = simu.find_nearest_node([5, 5, -1])
+        >>> simu.read_outputs("psi").iloc[:, idx[0]].plot()
         """
         if np.array(node_coords).ndim <= 1:
             node_coords = [node_coords]

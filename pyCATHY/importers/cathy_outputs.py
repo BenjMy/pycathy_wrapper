@@ -160,6 +160,20 @@ def _read_fixed_width_block(filename, skiprows, ncols, max_rows=None):
 
 
 def read_grid3d(grid3dfile, **kwargs):
+    """Read the ``grid3d`` file (3D mesh).
+
+    Parameters
+    ----------
+    grid3dfile : str
+        Path of the file.
+
+    Returns
+    -------
+    dict
+        ``nnod``: number of surface nodes; ``nnod3``: number of nodes; ``nel``: number of
+        tetrahedra; ``mesh3d_nodes``: coordinates of the nodes; ``mesh_tetra``: nodes of each
+        tetrahedron.
+    """
     with open(grid3dfile, "r") as f:
         raw = f.read()
     fixed = _fix_fortran_exponents(raw)
@@ -371,6 +385,17 @@ def read_spatial_format(filename,prop=None):
     return df_spatial_unique
     
 def read_recharge(filename, **kwargs):   
+    """Read the ``recharge`` file, at the surface nodes and for each time.
+
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
+
+    Returns
+    -------
+    pd.DataFrame
+    """
     df_recharge = read_spatial_format(filename,prop='recharge')
     return df_recharge
 
@@ -405,18 +430,17 @@ def read_fort777(filename, **kwargs):
     
     
 def read_xyz(filename, **kwargs):
-    """
-    Output of grid in 2d as XYZ values coordinates of each nodes
+    """Read the ``xyz`` file (coordinates of the mesh nodes).
 
     Parameters
     ----------
     filename : str
-        DESCRIPTION.
+        Path of the file.
+
     Returns
     -------
-    xyz_df : pd.DataFrame()
-        Dataframe containing the coordinates X,Y and Z (elevation) of the mesh nodes.
-
+    pd.DataFrame
+        Columns ``id``, ``x``, ``y`` and ``z`` (elevation).
     """
 
     xyz = np.loadtxt(filename,skiprows=1)
@@ -426,21 +450,17 @@ def read_xyz(filename, **kwargs):
 
 
 def read_wtdepth(filename, **kwargs):
-    """
-    Output of water table depth variations with times
+    """Read the ``wtdepth`` file (water table depth in time).
 
     Parameters
     ----------
-    filename : TYPE
-        DESCRIPTION.
-    **kwargs : TYPE
-        DESCRIPTION.
+    filename : str
+        Path of the file.
 
     Returns
     -------
-    CUMFLOWVOL : TYPE
-        DESCRIPTION.
-
+    pd.DataFrame
+        Columns ``time (s)`` and ``water table depth (m)``.
     """
 
     # wtdepth_df = pd.read_csv(filename, skiprows=1, header=None, sep='\t')
@@ -483,13 +503,16 @@ def read_cumflowvol(filename, **kwargs):
 
 
 def read_vp(filename):
-    """
-    Vertical profile output in fixed nodes
+    """Read the ``vp`` file (vertical profiles at the nodes ``NODVP``).
+
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
 
     Returns
     -------
-    None.
-
+    pd.DataFrame
     """
 
     vp_file = open(filename, "r")
@@ -565,19 +588,18 @@ def read_vp(filename):
 
 
 def read_hgraph(filename):
-    """
-    IOUT41 hgraph Surface runoff hydrograph: plot the computed discharge at the outlet (streamflow)
+    """Read the ``hgraph`` file (discharge at the outlet).
 
-    Tolerant of a run that crashed mid-write (see ``_read_fixed_width_block``):
-    returns an empty-but-valid DataFrame instead of raising if the file has
-    no usable rows, so callers can detect "run produced no timesteps" the
-    same way whether the file is empty or malformed. A single data row is
-    returned as a (1, 5) frame.
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
 
     Returns
     -------
-    hgraph data as a pandas DataFrame.
-
+    pd.DataFrame
+        Column ``time`` (s) and ``streamflow`` (m3/s). It is empty if the run stopped before
+        its first time step.
     """
 
     # hgraph collumns information
@@ -644,13 +666,23 @@ def read_dtcoupling(filename):
 
 
 def read_sw(filename, **kwargs):
-    """
-    Water Saturation output at all nodes
+    """Read the ``sw`` file (saturation at the mesh nodes).
+
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
 
     Returns
     -------
-    None.
+    pd.DataFrame
+        One row per output time (s), one column per node.
+    times
+        The output times (s).
 
+    Examples
+    --------
+    >>> df_sw, times = read_sw("my_project/weill/output/sw")
     """
     # Step 1: Read the entire file
     with open(filename, "r") as sw_file:
@@ -706,13 +738,21 @@ def read_sw(filename, **kwargs):
 
 
 def read_psi(filename):
-    """
-    Pressure head output at all nodes
+    """Read the ``psi`` file (pressure head at the mesh nodes).
+
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
 
     Returns
     -------
-    None.
+    pd.DataFrame
+        Pressure head (m), one row per output time (s) and one column per node.
 
+    Examples
+    --------
+    >>> df_psi = read_psi("my_project/weill/output/psi")
     """
     
     # Step 1: Read the entire file
@@ -775,15 +815,17 @@ def read_psi(filename):
 
 
 def read_hgsfdet(filename):
-    """
-    Detailed seepage face hydrograph output (Incoming and outgoing flows at the seepage face)
+    """Read the ``hgsfdet`` file (flow at the seepage face).
 
-    Tolerant of a run that crashed mid-write (see ``_read_fixed_width_block``).
+    Parameters
+    ----------
+    filename : str
+        Path of the file. A file cut by a crash is read up to its last complete row.
 
     Returns
     -------
-    None.
-
+    pd.DataFrame
+        Columns ``NSTEP``, ``DELTAT``, ``time``, ``NET SEEPFACE VOL`` and ``NET SEEPFACE FLX``.
     """
 
     # hgraph collumns information
@@ -896,6 +938,18 @@ def read_mbeconv(filename):
 
 
 def read_netris(filename, **kwargs):
+    """Read the ``net.ris`` file (drainage network).
+
+    Parameters
+    ----------
+    filename : str
+        Path of the file.
+
+    Returns
+    -------
+    np.ndarray
+        One row per cell of the network.
+    """
 
     net_ris_file = open(filename, "r")
     lines = net_ris_file.readlines()
