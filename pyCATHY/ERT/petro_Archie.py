@@ -59,16 +59,25 @@ def get_Archie_ens_i(ArchieParms, Ens_nb):
 
 
 def nodal_porosity(porosity, Ens_nbi, n_nodes):
-    """Porosity of ONE member as a 1-D float array with one value per mesh node.
+    """Porosity of one member, one value per mesh node.
 
-    Accepted inputs (what the callers pass):
-      - ensemble container: object array / list with one entry per member, each a nodal list
-        (ERT: ``cathy_DA._ert_ensemble_inputs``). An entry that is a scalar (member without soil
-        file: ``np.ones(NENS, dtype=object) * [mean]``) is broadcast to all nodes;
-      - the nodal list / array of a single member (EM mapper);
-      - a single value or ``[value]`` (one porosity for the whole domain), broadcast.
-    The former code took ``porosity[0]`` of a nodal list, i.e. the porosity of node 0 for every node
-    (layers / zones ignored), and crashed when member 0 was an invalid (float) entry.
+    Parameters
+    ----------
+    porosity : float, list or np.ndarray
+        One of:
+
+        - one entry per member, each a list of nodal values. A single value is used for all the
+          nodes of the member;
+        - the nodal values of a single member;
+        - one value for the whole domain.
+    Ens_nbi : int
+        Number of the member.
+    n_nodes : int
+        Number of mesh nodes.
+
+    Returns
+    -------
+    np.ndarray
     """
     p = porosity
     is_container = (isinstance(p, np.ndarray) and p.dtype == object) or (

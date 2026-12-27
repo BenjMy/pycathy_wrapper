@@ -49,7 +49,6 @@ Values from the literature
    Twarakavi_etal_2009
    VGN_Nielsen_1985
    Melo_Lier_2021
-   FAO_56_chapter7
    Feddes_litterature
 
 Archie's law on the CATHY mesh

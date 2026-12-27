@@ -22,6 +22,7 @@ import re
 import shutil
 import stat
 import subprocess
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -546,7 +547,8 @@ def build_cathy(src_dir, exe_name="cathy", compiler=None, flags=None, link_flags
 
 def _store(exe: Path, cached: Path) -> None:
     """Best effort: a read-only or full cache must never break a build."""
-    tmp = cached.with_name(f".{cached.name}.{os.getpid()}.{id(exe)}.tmp")
+    # a unique name per call: threads of one process may store the same executable
+    tmp = cached.with_name(f".{cached.name}.{uuid.uuid4().hex}.tmp")
     try:
         cached.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(exe, tmp)

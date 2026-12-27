@@ -91,6 +91,20 @@ def inspect_run(project_dir):
 
 
 def inspect_runs(simulations_dir, pattern="*"):
+    """Status of all the runs of a folder.
+
+    Parameters
+    ----------
+    simulations_dir : str
+        Folder that contains the runs.
+    pattern : str, optional
+        Names of the runs, for example ``"SYN_*"``. The default is all.
+
+    Returns
+    -------
+    list of dict
+        See :func:`inspect_run`.
+    """
     dirs = [d for d in sorted(glob.glob(os.path.join(simulations_dir, "*"))) if os.path.isdir(d)
             and fnmatch.fnmatch(os.path.basename(d), pattern)]
     return [inspect_run(d) for d in dirs]

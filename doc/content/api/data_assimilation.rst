@@ -164,7 +164,6 @@ Perturbation
    VG_pert_rules
    atmbc_pert_rules
    atmbc_components_pert_rules
-   Carsel_Parrish_VGN_pert
    Evensen2003
    Johnson1970_transform
    inverse_Johnson1970_transform
