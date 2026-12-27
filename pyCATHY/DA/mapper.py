@@ -2,6 +2,8 @@
 evapotranspiration and electrical data.
 """
 import pyCATHY.meshtools as mt
+import contextlib
+import io
 import numpy as np
 import os 
 from pyCATHY.ERT import ERT_checks
@@ -9,6 +11,7 @@ from pyCATHY.ERT import petro_Archie as Archie
 from pyCATHY.importers import cathy_outputs as out_CT
 import multiprocessing
 from functools import partial
+from scipy.spatial import cKDTree
 REMOVE_CPU = 1
 
 # ERT check reports of the last mapping(s), collected by `pop_ert_reports`
@@ -90,11 +93,36 @@ def _add_2_ensemble_Hx(Hx, Hx_2add):
     return Hx
 
 
+#%% EM mapping
+
+# forward models of emagpy: cumulative sensitivity, Maxwell with the low-induction ECa, Maxwell with the exact ECa
+EM_FORWARD_MODELS = ("CS", "FSlin", "FSeq")
+
+
+def _column_nodes(mesh3d_nodes):
+    """Mesh nodes of every surface node, from the surface down: (n_surface, n_layers + 1) array of node ids.
+
+    CATHY numbers the nodes layer by layer from the surface, in the same order in every layer.
+    """
+    xyz = np.asarray(mesh3d_nodes, dtype=float)
+    n_surface = len(np.unique(xyz[:, :2], axis=0))
+    ids = np.arange(len(xyz))
+    if len(xyz) % n_surface == 0:
+        columns = ids.reshape(-1, n_surface).T
+        if np.array_equal(xyz[columns[:, 0], :2], xyz[columns[:, -1], :2]) and np.all(np.diff(xyz[columns, 2]) < 0):
+            return columns
+    raise ValueError("EM: the mesh nodes are not numbered layer by layer from the surface down, as CATHY does.")
+
+
 def build_forward_profiles(sw_nodes: np.ndarray,
                            mesh3d_nodes: np.ndarray,
-                           var: str = "EC"):
+                           var: str = "EC",
+                           surface_nodes=None):
     """
-    Build depths and conductivity arrays for all (x, y) columns from 3D node data.
+    Build the layered 1D profiles below surface nodes from a value per mesh node.
+
+    The value of a node holds halfway to the nodes above and below it, so the layer limits are the mid-depths
+    between nodes.
 
     Parameters
     ----------
@@ -104,58 +132,146 @@ def build_forward_profiles(sw_nodes: np.ndarray,
         Node coordinates, columns: [x, y, z].
     var : str
         Name of the variable (for labeling, not used in calculations).
+    surface_nodes : array of int, optional
+        Surface nodes to build a profile for, in this order. Default: all of them, sorted by x then y.
 
     Returns
     -------
-    depths : list of np.ndarray
-        List of layer thicknesses for each (x, y) column.
-    conds : list of np.ndarray
-        List of conductivity arrays for each (x, y) column.
+    depths : list of np.ndarray, shape (1, n_layers)
+        Depth of the bottom of every layer but the last one, for each profile.
+    conds : list of np.ndarray, shape (1, n_layers + 1)
+        Value of every layer, for each profile.
     xy_coords : list of tuple
         List of (x, y) coordinates corresponding to each profile.
     """
-
-    depths = []
-    conds = []
-    xy_coords = []
-
-    # extract x, y, z
-    x_nodes = mesh3d_nodes[:, 0]
-    y_nodes = mesh3d_nodes[:, 1]
-    z_nodes = mesh3d_nodes[:, 2]
-
-    # get unique (x, y) pairs
-    xy_unique = np.unique(np.column_stack([x_nodes, y_nodes]), axis=0)
-
-    for x, y in xy_unique:
-        # mask for nodes at this (x, y)
-        mask = (x_nodes == x) & (y_nodes == y)
-        z_profile = z_nodes[mask]
-        cond_profile = sw_nodes[mask]
-
-        # sort so that surface is first (highest z)
-        sort_idx = np.argsort(-z_profile)  # descending
-        z_sorted = z_profile[sort_idx]
-        cond_sorted = cond_profile[sort_idx]
-
-        nz = len(cond_sorted)
-
-        if nz == 1:
-            depths.append(np.array([]).reshape(1, -1))
-            conds.append(cond_sorted.reshape(1, -1))
-        else:
-            # interface depths = difference from surface to next layers
-            z_surface = z_sorted[0]
-            depth_interfaces = np.abs(z_surface - z_sorted[1:])  # (nz-1,)
-            depths.append(depth_interfaces.reshape(1, -1))
-            conds.append(cond_sorted.reshape(1, -1))
-
-        xy_coords.append((float(x), float(y)))
-
+    xyz = np.asarray(mesh3d_nodes, dtype=float)
+    values = np.asarray(sw_nodes, dtype=float)
+    columns = _column_nodes(xyz)
+    if surface_nodes is None:
+        surface_nodes = np.lexsort((xyz[columns[:, 0], 1], xyz[columns[:, 0], 0]))
+    columns = columns[np.asarray(surface_nodes, dtype=int)]
+    z = xyz[columns, 2]
+    node_depth = z[:, :1] - z
+    limits = (node_depth[:, 1:] + node_depth[:, :-1]) / 2
+    depths = [row.reshape(1, -1) for row in limits]
+    conds = [row.reshape(1, -1) for row in values[columns]]
+    xy_coords = [(float(x), float(y)) for x, y in xyz[columns[:, 0], :2]]
     return depths, conds, xy_coords
 
-    
-  
+
+def em_surface_nodes(data, mesh3d_nodes):
+    """Surface node below every row of an EM survey (a position), whatever the number and order of the rows.
+
+    The column ``mesh_node`` is used when the survey has one. Otherwise the nearest surface node is taken from the
+    columns ``x`` and ``y``, which must be in the coordinates of the mesh.
+    """
+    xyz = np.asarray(mesh3d_nodes, dtype=float)
+    n_surface = len(_column_nodes(xyz))
+    if "mesh_node" in data:
+        nodes = np.asarray(data["mesh_node"], dtype=float)
+        if not np.all((nodes >= 0) & (nodes < n_surface) & (nodes == np.round(nodes))):
+            raise ValueError(f"EM: the column 'mesh_node' must hold surface nodes (0 to {n_surface - 1}).")
+        return nodes.astype(int)
+    if "x" not in data or "y" not in data:
+        raise ValueError("EM: the survey needs a column 'mesh_node', or the columns 'x' and 'y'.")
+    tree = cKDTree(xyz[:n_surface, :2])
+    distance, nodes = tree.query(np.column_stack([data["x"], data["y"]]).astype(float))
+    spacing = tree.query(xyz[:n_surface, :2], k=2)[0][:, 1].max() if n_surface > 1 else np.inf
+    # half the diagonal of a square cell is the farthest a point of the mesh can be from its nearest node
+    if not np.all(distance <= 0.75 * spacing):
+        raise ValueError(
+            f"EM: {int(np.sum(~(distance <= 0.75 * spacing)))} positions lie outside the mesh (farthest: "
+            f"{np.max(distance):.3g} from the nearest node). Give 'x' and 'y' in the coordinates of the mesh, or a "
+            "column 'mesh_node'."
+        )
+    return nodes
+
+
+def em_forward(conductivity, depths, coils, forward_model="FSlin", noise=0.0):
+    """Apparent conductivity (mS/m) of layered 1D profiles, computed by emagpy: (n_profiles, n_coils) array.
+
+    Parameters
+    ----------
+    conductivity : array (n_profiles, n_layers + 1)
+        Conductivity of the layers (mS/m).
+    depths : array (n_profiles, n_layers)
+        Depth of the bottom of every layer but the last one (m).
+    coils : list of str
+        Coil names of emagpy: orientation and spacing (m), e.g. ``HCP0.32``. The frequency (Hz) and the height above
+        the ground (m) can follow: ``HCP1.48f10000h0.5``. Without them emagpy takes 30 kHz and 0 m.
+    forward_model : {"CS", "FSlin", "FSeq"}
+        ``CS``: cumulative sensitivity (McNeill 1980), by far the fastest. ``FSlin``: Maxwell, with the ECa of the low
+        induction number formula, what most instruments report. ``FSeq``: Maxwell, with the ECa of the uniform soil
+        that gives the same reading.
+    noise : float
+        Random relative noise added to the prediction (%).
+    """
+    if forward_model not in EM_FORWARD_MODELS:
+        raise ValueError(f"EM: unknown forward model {forward_model!r}; use one of {', '.join(EM_FORWARD_MODELS)}.")
+    try:
+        from emagpy import Problem
+    except ImportError as exc:
+        raise ImportError("EM observations need emagpy: pip install emagpy") from exc
+    problem = Problem()
+    problem.setModels([np.atleast_2d(depths)], [np.atleast_2d(conductivity)])
+    with contextlib.redirect_stdout(io.StringIO()):  # emagpy prints a line per call
+        eca = problem.forward(forwardModel=forward_model, coils=list(coils), noise=noise / 100)[0]
+    return eca.to_numpy(dtype=float)
+
+
+def _em_forward_task(task):
+    return em_forward(*task)
+
+
+def map_EM_ensemble(members, entry, project_name, Archie_parms, grid3d, count_DA_cycle=0, parallel=False):
+    """Predicted EM survey of several states (Archie law, then 1D forward model): list of flat arrays, one per state.
+
+    Parameters
+    ----------
+    members : list of tuple
+        ``(member number from 0, folder of the member, nodal porosity, nodal saturation)``. A saturation of None is
+        read from the last time of the ``output/sw`` file of the member.
+    entry : dict
+        The observation (``read_observations(..., data_type="EM")``): ``data``, ``coils`` and the optional
+        ``EMforwardModel`` and ``fwdEMnoise``.
+    parallel : bool
+        Compute the states in parallel.
+
+    Returns
+    -------
+    predictions, df_Archie : lists, one item per member. A prediction follows the data: row by row, all the coils of a
+        row together.
+    """
+    nodes = em_surface_nodes(entry["data"], grid3d["mesh3d_nodes"])
+    once, back = np.unique(nodes, return_inverse=True)  # rows above the same node share one profile
+    model = entry.get("EMforwardModel", "FSlin")
+    noise = float(entry.get("fwdEMnoise") or 0.0)
+    tasks, archie = [], []
+    for ens_nb, path, porosity, saturation in members:
+        given = {} if saturation is None else {"df_sw": pd.Series(np.asarray(saturation, dtype=float))}
+        resistivity, df_Archie, _ = Archie.SW_2_ER0_DA(
+            project_name, Archie_parms, porosity, {}, path, DA_cnb=count_DA_cycle, Ens_nbi=ens_nb, **given
+        )
+        df_Archie["OL"] = np.ones(len(df_Archie["time"])) * False
+        depths, conds, _ = build_forward_profiles(
+            1000.0 / np.asarray(resistivity, dtype=float), grid3d["mesh3d_nodes"], surface_nodes=once
+        )
+        # the noise is drawn below, in this process: the workers would all draw the same one
+        tasks.append((np.vstack(conds), np.vstack(depths), list(entry["coils"]), model))
+        archie.append(df_Archie)
+
+    workers = min(len(tasks), max(1, multiprocessing.cpu_count() - REMOVE_CPU))
+    if parallel and workers > 1 and model != "CS":  # CS takes less time than starting the workers
+        with multiprocessing.Pool(processes=workers) as pool:
+            eca = pool.map(_em_forward_task, tasks, chunksize=1)
+    else:
+        eca = [_em_forward_task(task) for task in tasks]
+    predictions = [e[back.ravel()].ravel() for e in eca]
+    if noise:
+        predictions = [p * (1 + noise / 100 * np.random.randn(p.size)) for p in predictions]
+    return predictions, archie
+
+
 def _map_EM(
              dict_obs, 
              project_name,
@@ -165,94 +281,22 @@ def _map_EM(
              ens_nb, 
              POROS_mesh_nodes_ensi,
              grid3d,
+             sensor="EM",
              **kwargs
              ):
-   
     """
-    Mapping of state variable to observation (predicted)
-    EM using pedophysical transformation H
+    Mapping of state variable to observation (predicted), for the last state of one member
+    EM using pedophysical transformation H (see `map_EM_ensemble`)
     """
-    
-    # search key value to identify time and method
-    # --------------------------------------------
-    tuple_list_obs = list(dict_obs.items())
-    key_time = tuple_list_obs[count_DA_cycle]
-    
-    #%%
-    # Load ERT metadata information form obs dict
-    # -------------------------------------------
-    EM_meta_dict = _parse_EM_metadata(key_time)
-    EM_meta_dict.keys()
-    
-    ER_converted_ti, df_Archie, sw_nodes =   Archie.SW_2_ER0_DA(
-                                            project_name,
-                                            Archie_parms,
-                                            POROS_mesh_nodes_ensi,
-                                            EM_meta_dict,
-                                            path_fwd_CATHY,
-                                            DA_cnb=count_DA_cycle,  # kwargs
-                                            Ens_nbi=ens_nb,  # kwargs
-                                            # savefig=savefig,  # kwargs
-                                            noise_level=EM_meta_dict["data_err"],  # kwargs
-                                        )
-    df_Archie["OL"] = np.ones(len(df_Archie["time"])) * False
-    EC_converted_ti_mS_m = (1.0 / ER_converted_ti) * 1000
-    
-    # EC_converted_ti_mS_m stats:
-    #   min = 21.94 mS/m
-    #   max = 70.94 mS/m
-      
-    # print("ER_converted_ti stats:")
-    # print(f"  min = {ER_converted_ti.min():.2f} Ohm.m")
-    # print(f"  max = {ER_converted_ti.max():.2f} Ohm.m")
-      
-    logger.debug(
-        "EC converted: min = %.2f mS/m, max = %.2f mS/m",
-        EC_converted_ti_mS_m.min(),
-        EC_converted_ti_mS_m.max(),
+    entry = list(dict_obs.values())[count_DA_cycle][sensor]
+    predictions, archie = map_EM_ensemble(
+        [(ens_nb, path_fwd_CATHY, POROS_mesh_nodes_ensi, None)],
+        entry, project_name, Archie_parms, grid3d, count_DA_cycle,
     )
+    return predictions[0], archie[0]
 
 
-    logger.debug("Build forward EM model")
-    depths, conds, xy_coords = build_forward_profiles(EC_converted_ti_mS_m, 
-                                                      grid3d['mesh3d_nodes'],
-                                                      var="EC")
-    
-    if logger.isEnabledFor(logging.DEBUG):
-        logger.debug(
-            "depths: min = %.2f m, max = %.2f m",
-            np.array(depths).min(),
-            np.array(depths).max(),
-        )
-    
-
-    from emagpy import Problem
-    k = Problem()
-    k.setModels(depths,conds)
-    
-    logger.debug("Forward EM model")
-    # dfsFSeq = k.forward(forwardModel='FSeq', coils=coils, noise=5)
-    EM_fwd_model_array = k.forward(forwardModel='FSlin',
-                         coils=EM_meta_dict["coils"],
-                         noise=EM_meta_dict["fwdEMnoise"]/100
-                         # noise=0
-                         )
-    
-    # EM_fwd_model_array = k.forward(forwardModel='CS',
-    #                      coils=EM_meta_dict["coils"],
-    #                      # noise=EM_meta_dict["fwdEMnoise"]
-    #                      noise=0
-    #                      )
-    # depths[0]
-    # conds[0]
-    # EM_fwd_model_array[0]
-    # np.shape(dfsFSlin)
-    EM_fwd_model_2darray = np.vstack(EM_fwd_model_array)
-    EM_fwd_model_1darray = np.hstack(EM_fwd_model_2darray)
-
-    return EM_fwd_model_1darray, df_Archie
- 
-
+#%% ERT mapping, whole ensemble
 
 def _map_ERT_parallel_DA(
                         dict_obs,
@@ -439,20 +483,6 @@ def _map_ERT_parallel(
 
     return prediction_ERT, df_Archie, mesh2test
 
-
-def _parse_EM_metadata(key_value):
-    """
-    Extract EM metadata information form obs dict
-    """
-    EM_meta_dict = {}
-    
-    for kk in key_value[1]["EM"].keys():
-        if 'filename' in kk:
-            EM_meta_dict["pathEM"] = os.path.split(key_value[1]["EM"]["filename"])[0]
-        else:
-            EM_meta_dict[kk]= key_value[1]["EM"][kk]
-
-    return EM_meta_dict
 
 def _parse_ERT_metadata(key_value):
     """

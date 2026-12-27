@@ -84,6 +84,9 @@ def read_observations(dict_obs, obs_2_add, data_type, data_err, show=False,
     **kwargs
         ``tA`` (required): assimilation time, ONE number (s). ``mesh_nodes``, ``datetime``, ``meta`` (dict merged into the
         entry, e.g. ``data_format``, ``data_err_unit``), ``obs_cov_type``, ``elecs``, ``units`` ('$kPa$' for tensiometers).
+        EM: ``EMforwardModel`` (``"FSlin"``, ``"CS"`` or ``"FSeq"``, see ``mapper.em_forward``) and ``fwdEMnoise`` (random
+        noise of the predictions in %, default 0). The file has one row per position and one column per coil, with either
+        a column ``mesh_node`` (surface node) or ``x`` and ``y`` in the coordinates of the mesh.
 
     Notes
     -----
@@ -199,7 +202,8 @@ def read_observations(dict_obs, obs_2_add, data_type, data_err, show=False,
 
         if data_type == "EM":
             df, k = in_meas.read_EM(obs_2_add, data_format)
-            dict_obs_2add.update(coils=k.coils, k_emagpy=k)
+            dict_obs_2add.update(coils=k.coils, k_emagpy=k, fwdEMnoise=kwargs.get("fwdEMnoise", 0),
+                                 EMforwardModel=kwargs.get("EMforwardModel", "FSlin"))
             units = "$mS/m$"
         else:
             elecs = kwargs.get("elecs", [])
