@@ -25,7 +25,7 @@ Refs:
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This notebook demonstrates how to create an ensemble of models with varying initial conditions for different soil layers. By introducing randomness into the initial conditions, we can better simulate the natural variability in soil properties and improve the robustness of data assimilation (DA) processes.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Data assimilation (DA) needs an ensemble: many copies of the model that differ in what is not well known. Here every member starts from its own pressure head, drawn at random for each soil layer.">
 
 .. only:: html
 
@@ -36,13 +36,13 @@ Refs:
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">DA with Random Initial Conditions on Soil Layers</div>
+      <div class="sphx-glr-thumbnail-title">Random initial conditions, layer by layer</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This notebook illustrates how to create, read, and prepare parameter perturbation scenarios (using placeholders or suggested values) for Data Assimilation (DA) in pyCATHY.">
+    <div class="sphx-glr-thumbcontainer" tooltip="In data assimilation (DA), a scenario says which parameters are random and how. This example writes scenarios to a file, reads them, and draws an ensemble of parameters.">
 
 .. only:: html
 
@@ -53,13 +53,13 @@ Refs:
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</div>
+      <div class="sphx-glr-thumbnail-title">Describe and draw random parameters</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read SMC sensors dataset to be prepare for DA">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example turns the data of soil moisture sensors into the observations that data assimilation (DA) needs. The next example assimilates them.">
 
 .. only:: html
 
@@ -70,13 +70,13 @@ Refs:
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Read SMC sensors observations to assimilate</div>
+      <div class="sphx-glr-thumbnail-title">Prepare soil moisture data for assimilation</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The notebook illustrate how to read SMC sensors dataset to be prepare for DA">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example corrects a model with the soil moisture data prepared in the previous example. The model starts with a wrong initial water content and a wrong hydraulic conductivity. The ensemble Kalman filter (EnKF) corrects both, once a day.">
 
 .. only:: html
 
@@ -87,7 +87,7 @@ Refs:
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Assimilate SMC sensors observations</div>
+      <div class="sphx-glr-thumbnail-title">Assimilate soil moisture data</div>
     </div>
 
 
@@ -161,7 +161,7 @@ Refs:
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Before running a Data Assimilation it is often necessary to evaluate the sensitivity of the model parameters with respect to a given scenario. Here we use the Weil et al dataset and generate 24 trajectories varying PERMX and POROS (hydraulic conductivity and porosity of the soil).">
+    <div class="sphx-glr-thumbcontainer" tooltip="A sensitivity analysis tells which parameters change the result, before a calibration or a data assimilation. This example applies the method of Morris, from the package SALib, to three soil parameters, and looks at the recharge after a rainy day.">
 
 .. only:: html
 
@@ -172,7 +172,7 @@ Refs:
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Sensitivity analysis</div>
+      <div class="sphx-glr-thumbnail-title">Which soil parameter matters most?</div>
     </div>
 
 

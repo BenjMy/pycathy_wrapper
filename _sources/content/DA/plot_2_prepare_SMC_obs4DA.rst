@@ -18,26 +18,37 @@
 .. _sphx_glr_content_DA_plot_2_prepare_SMC_obs4DA.py:
 
 
-Read SMC sensors observations to assimilate
+Prepare soil moisture data for assimilation
 ===========================================
 
-The notebook illustrate how to read SMC sensors dataset to be prepare for DA
+This example turns the data of soil moisture sensors into the observations that data assimilation (DA) needs.
+The next example assimilates them.
 
-*Estimated time to run the notebook = 2min*
+The data are synthetic, so the truth is known: a CATHY run gives the true water content at four depths, once a
+day during 8 days, and a random error is added.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-20
+**Reference:** the true water content of the CATHY run. The difference between the data and the truth must have
+the size of the error given to the DA.
+
+*Estimated time to run the example: 1 min*
+
+.. GENERATED FROM PYTHON SOURCE LINES 16-30
 
 .. code-block:: Python
 
     import os
-    import numpy as np
-    from pyCATHY.DA.cathy_DA import DA
-    import pandas as pd
+    import pickle
+
     import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
+
+    import utils_soil_moisture as plot
+    from pyCATHY import cathy_tools
     from pyCATHY.DA.cathy_DA import DA, dictObs_2pd
-    from pyCATHY.DA.observations import read_observations, prepare_observations, make_data_cov
-    from pathlib import Path
-    import pyvista as pv
+    from pyCATHY.DA.observations import make_data_cov, read_observations
+
+    FOLDER = os.path.join(os.getcwd(), "DA_with_swc")
 
 
 
@@ -46,19 +57,27 @@ The notebook illustrate how to read SMC sensors dataset to be prepare for DA
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-22
+.. GENERATED FROM PYTHON SOURCE LINES 31-35
 
------------------------
+The true plot
+-------------
+A flat plot of loam, 2 m deep, with two rainy days. ``utils_soil_moisture.py``, in the same folder, writes its
+inputs.
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-28
+.. GENERATED FROM PYTHON SOURCE LINES 35-46
 
 .. code-block:: Python
 
-    simuWithDA = DA(
-                    dirName='./DA_with_swc',
-                    prj_name='import_SMC',
-                    notebook=True,
-                    )
+
+    truth = cathy_tools.CATHY(dirName=FOLDER, prj_name="truth")
+    plot.build(truth, plot.KS_TRUE, plot.PSI_TRUE)
+    truth.run_processor(IPRT1=2, TRAFLAG=0)
+
+    nodes = plot.sensor_nodes(truth)
+    columns = [f"{depth} m" for depth in plot.SENSOR_DEPTHS]
+    saturation = truth.read_outputs("sw")[0].iloc[1:]  # the first time is the start
+    true_swc = pd.DataFrame(saturation.iloc[:, nodes].to_numpy() * plot.POROSITY, columns=columns,
+                            index=pd.Index(np.rint(saturation.index / plot.DAY).astype(int), name="day"))
 
 
 
@@ -71,50 +90,77 @@ The notebook illustrate how to read SMC sensors dataset to be prepare for DA
     🏁 Initiate CATHY object
     😟 src files not found
     working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/DA_with_swc
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update dem_parameters file 
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update soil
+    homogeneous soil
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [1s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🔄 Update ic
+    Single value detected for ic ==> assumming it homogeneous
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting NPRT with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update parm file 
+    🛠  Recompile src files [5s]
+    ✅ Compilation successful!
+    👟 Run processor
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-32
+.. GENERATED FROM PYTHON SOURCE LINES 47-51
 
-------------------------------
-Generate date range for two days at hourly intervals
-12 hours (13 observation times) keep the DA example (plot_3) short enough for the docs build
+The data of the sensors
+-----------------------
+A table with one column per sensor and one row per time, in m3/m3. A file from a real logger, read with
+``pandas.read_csv``, gives the same kind of table.
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-53
+.. GENERATED FROM PYTHON SOURCE LINES 51-65
 
 .. code-block:: Python
 
-    date_range = pd.date_range(start='2023-01-01 00:00', end='2023-01-01 12:00', freq='h')
 
-    # Create smoother soil moisture data using cumulative sum of random changes
-    sm_data = {f'SM{i}': np.cumsum(np.random.normal(0, 1, len(date_range))) + 25 + 10*i for i in range(1, 4)}
+    rng = np.random.default_rng(1)
+    data = true_swc + rng.normal(0, plot.SENSOR_ERROR, true_swc.shape)
 
-    # Create a dataframe with smoother data
-    sm_smooth = pd.DataFrame(sm_data, index=date_range)
-
-    # Plot the smoother soil moisture data
-    sm_smooth.plot(figsize=(12, 6), marker='o')
-    plt.xlabel('DateTime')
-    plt.ylabel('Soil Moisture (%)')
-    plt.title('Soil Moisture Content from SMC Sensors (Smoothed Data)')
-    plt.legend()
-    plt.xticks(rotation=45)
-    plt.grid(True)
-    plt.tight_layout()
+    fig, axs = plt.subplots(2, 1, figsize=(7, 5), sharex=True, height_ratios=[1, 3], layout="constrained")
+    axs[0].bar(np.arange(len(plot.RAIN)) + 0.5, plot.RAIN, width=1)
+    axs[0].set_ylabel("rain (mm/day)")
+    for column in columns:
+        line, = axs[1].plot(true_swc.index, true_swc[column], label=column)
+        axs[1].errorbar(data.index, data[column], yerr=plot.SENSOR_ERROR, fmt="o", color=line.get_color())
+    axs[1].set(xlabel="time (days)", ylabel="water content (m3/m3)")
+    axs[1].legend(title="lines: truth, dots: data", ncols=2)
     plt.show()
-
-    sm_smooth['Seconds'] = (sm_smooth.index - sm_smooth.index[0]).total_seconds()
 
 
 
 
 .. image-sg:: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_001.png
-   :alt: Soil Moisture Content from SMC Sensors (Smoothed Data)
+   :alt: plot 2 prepare SMC obs4DA
    :srcset: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_001.png
    :class: sphx-glr-single-img
 
@@ -122,733 +168,25 @@ Generate date range for two days at hourly intervals
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-89
+.. GENERATED FROM PYTHON SOURCE LINES 66-70
 
-.. code-block:: Python
+Observations
+------------
+``read_observations`` adds one value: its time, the mesh node of the sensor and the error of the data. The
+deepest sensor is left out: the next example uses it to check the result at a place without data.
 
-    simuWithDA.create_mesh_vtk()
-
-    SMC_XY = [5,5]
-    SMC_depths = [0.05,0.25,0.75] # SMC depths
-    # find the altitudes of the nodes at the mesh position x, y = (0.05,0.25)
-    _ , closest = simuWithDA.find_nearest_node(SMC_XY)
-
-    nodes_SMC = []
-    closestPos = []
-    for d in SMC_depths:
-        SMC_XYZi = [5,5,closest[0][2]-d]
-        nodeId, closest = simuWithDA.find_nearest_node(SMC_XYZi)
-        nodes_SMC.append(nodeId)
-        closestPos.append(closest)
-
-    nodes_SMC = np.hstack(nodes_SMC)
-    SMC_XYZ = np.vstack(closestPos)
-
-
-    pl = pv.Plotter(notebook=True)
-    mesh = pv.read(
-        Path(simuWithDA.workdir) /
-        simuWithDA.project_name /
-        f'vtk/{simuWithDA.project_name}.vtk'
-    )
-    pl.add_mesh(mesh,
-               opacity=0.7
-               )
-    pl.add_points(SMC_XYZ,
-                 color='red'
-                 )
-    pl.show_grid()
-    pl.show()
-
-
-
-
-
-
-.. image-sg:: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_002.png
-   :alt: plot 2 prepare SMC obs4DA
-   :srcset: /content/DA/images/sphx_glr_plot_2_prepare_SMC_obs4DA_002.png
-   :class: sphx-glr-single-img
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
-    🛠  Recompile src files [1s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_2_prepare_SMC_obs4DA.py:86: UserWarning: Using static image for notebook display.
-    Install trame for interactive backends: pip install pyvista[jupyter]
-      pl.show()
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7FA0C6598210>
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 90-109
-
-.. code-block:: Python
-
-    abs_data_err = 1e-1 # constant error does not vary with time
-    dict_obs = {} # initiate the dictionnary
-
-    for i in range(len(sm_smooth.columns)-1):
-        for j, assimilation_time_sec in enumerate(sm_smooth['Seconds']):
-            dict_obs = read_observations(
-                                            dict_obs,
-                                            obs_2_add=sm_smooth[sm_smooth.columns[i]].iloc[j],
-                                            tA=assimilation_time_sec,
-                                            mesh_nodes = nodes_SMC[i],
-                                            data_type='swc',
-                                            data_err=abs_data_err,
-                                            colname=' m³/m³ Water Content',
-                                            datetime=sm_smooth.index[j]
-                                            )
-
-    data_measure_df = dictObs_2pd(dict_obs)
-    data_measure_df
-
-
-
-
-
-
-.. raw:: html
-
-    <div class="output_subarea output_html rendered_html output_result">
-    <div>
-    <style scoped>
-        .dataframe tbody tr th:only-of-type {
-            vertical-align: middle;
-        }
-
-        .dataframe tbody tr th {
-            vertical-align: top;
-        }
-
-        .dataframe thead th {
-            text-align: right;
-        }
-    </style>
-    <table border="1" class="dataframe">
-      <thead>
-        <tr style="text-align: right;">
-          <th></th>
-          <th></th>
-          <th>filename</th>
-          <th>data_type</th>
-          <th>units</th>
-          <th>data</th>
-          <th>data_err</th>
-          <th>mesh_nodes</th>
-          <th>assimilation_times</th>
-          <th>datetime</th>
-          <th>data_cov</th>
-          <th>dataPert</th>
-          <th>sensor_name</th>
-        </tr>
-        <tr>
-          <th>sensorNameidx</th>
-          <th>assimilation time</th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th rowspan="13" valign="top">swc</th>
-          <th>0.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>35.680979</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>0.0</td>
-          <td>2023-01-01 00:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>3600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>37.443588</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>3600.0</td>
-          <td>2023-01-01 01:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>7200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>37.086074</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>7200.0</td>
-          <td>2023-01-01 02:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>10800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>37.608729</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>10800.0</td>
-          <td>2023-01-01 03:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>14400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>37.253315</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>14400.0</td>
-          <td>2023-01-01 04:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>18000.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>37.352258</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>18000.0</td>
-          <td>2023-01-01 05:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>21600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>38.480009</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>21600.0</td>
-          <td>2023-01-01 06:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>25200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>38.530302</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>25200.0</td>
-          <td>2023-01-01 07:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>28800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>37.714755</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>28800.0</td>
-          <td>2023-01-01 08:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>32400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>36.984828</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>32400.0</td>
-          <td>2023-01-01 09:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>36000.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>36.368082</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>36000.0</td>
-          <td>2023-01-01 10:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>39600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>36.354778</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>39600.0</td>
-          <td>2023-01-01 11:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th>43200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>37.212789</td>
-          <td>0.1</td>
-          <td>1984</td>
-          <td>43200.0</td>
-          <td>2023-01-01 12:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc</td>
-        </tr>
-        <tr>
-          <th rowspan="13" valign="top">swc1</th>
-          <th>0.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>43.641203</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>0.0</td>
-          <td>2023-01-01 00:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>3600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>42.603914</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>3600.0</td>
-          <td>2023-01-01 01:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>7200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>41.679373</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>7200.0</td>
-          <td>2023-01-01 02:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>10800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>39.929967</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>10800.0</td>
-          <td>2023-01-01 03:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>14400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>41.255890</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>14400.0</td>
-          <td>2023-01-01 04:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>18000.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>41.219511</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>18000.0</td>
-          <td>2023-01-01 05:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>21600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>43.120291</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>21600.0</td>
-          <td>2023-01-01 06:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>25200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>41.695957</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>25200.0</td>
-          <td>2023-01-01 07:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>28800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>42.990139</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>28800.0</td>
-          <td>2023-01-01 08:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>32400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>42.288491</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>32400.0</td>
-          <td>2023-01-01 09:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>36000.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>41.881121</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>36000.0</td>
-          <td>2023-01-01 10:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>39600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>40.892157</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>39600.0</td>
-          <td>2023-01-01 11:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th>43200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>39.942293</td>
-          <td>0.1</td>
-          <td>3748</td>
-          <td>43200.0</td>
-          <td>2023-01-01 12:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc1</td>
-        </tr>
-        <tr>
-          <th rowspan="13" valign="top">swc2</th>
-          <th>0.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>53.676255</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>0.0</td>
-          <td>2023-01-01 00:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>3600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>53.892588</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>3600.0</td>
-          <td>2023-01-01 01:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>7200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>52.578387</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>7200.0</td>
-          <td>2023-01-01 02:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>10800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>52.336585</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>10800.0</td>
-          <td>2023-01-01 03:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>14400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>52.327383</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>14400.0</td>
-          <td>2023-01-01 04:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>18000.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>52.993994</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>18000.0</td>
-          <td>2023-01-01 05:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>21600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>53.094386</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>21600.0</td>
-          <td>2023-01-01 06:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>25200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>53.415711</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>25200.0</td>
-          <td>2023-01-01 07:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>28800.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>53.930123</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>28800.0</td>
-          <td>2023-01-01 08:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>32400.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>53.912872</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>32400.0</td>
-          <td>2023-01-01 09:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>36000.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>54.276220</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>36000.0</td>
-          <td>2023-01-01 10:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>39600.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>53.296500</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>39600.0</td>
-          <td>2023-01-01 11:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-        <tr>
-          <th>43200.0</th>
-          <td>None</td>
-          <td>swc</td>
-          <td>$m^{3}/m^{3}$</td>
-          <td>52.521029</td>
-          <td>0.1</td>
-          <td>5512</td>
-          <td>43200.0</td>
-          <td>2023-01-01 12:00:00</td>
-          <td>[]</td>
-          <td>[]</td>
-          <td>swc2</td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
-    </div>
-    <br />
-    <br />
-
-.. GENERATED FROM PYTHON SOURCE LINES 110-112
-
-By default, there is no correlation between sensors
-Therefore, the covariance matrices are diagonal with the error values on the diagonals
-
-.. GENERATED FROM PYTHON SOURCE LINES 112-121
+.. GENERATED FROM PYTHON SOURCE LINES 70-79
 
 .. code-block:: Python
 
 
-    _,_, stacked_data_cov = make_data_cov(
-                                            simuWithDA,
-                                            dict_obs,
-                                            list_assimilated_obs = 'swc',
-                                            )
-    print(np.shape(stacked_data_cov))
-    simuWithDA.stacked_data_cov = stacked_data_cov
+    observations = {}
+    for day, row in data.iterrows():
+        for node, column in list(zip(nodes, columns))[:-1]:
+            observations = read_observations(observations, row[column], data_type="swc", data_err=plot.SENSOR_ERROR,
+                                             tA=day * plot.DAY, mesh_nodes=[node])
+    table = dictObs_2pd(observations)
+    print(table[["data", "data_err", "mesh_nodes"]].head(6))
 
 
 
@@ -858,21 +196,106 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
  .. code-block:: none
 
-    (13, 3, 3)
+                                         data  data_err mesh_nodes
+    sensorNameidx assimilation time                               
+    swc           86400.0            0.269164      0.01      [128]
+                  172800.0           0.258065      0.01      [128]
+                  259200.0           0.238733      0.01      [128]
+                  345600.0           0.294313      0.01      [128]
+                  432000.0           0.270131      0.01      [128]
+                  518400.0           0.252987      0.01      [128]
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-125
+.. GENERATED FROM PYTHON SOURCE LINES 80-84
+
+Covariance of the errors
+------------------------
+One matrix per time. The errors of two sensors are independent, so the matrix is diagonal, with the variance of
+the error (the square of the standard deviation).
+
+.. GENERATED FROM PYTHON SOURCE LINES 84-89
 
 .. code-block:: Python
 
-    import pickle
-    with open(os.path.join(simuWithDA.workdir, 'obs_prepared_SMC.pkl'), 'wb') as fp:  # read by plot_3
-        pickle.dump(dict_obs, fp)
+
+    simu = DA(dirName=FOLDER, prj_name="import_SMC", notebook=True)
+    covariance = make_data_cov(simu, observations, list_assimilated_obs="all")[-1]
+    print(np.asarray(covariance[0]))
 
 
 
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/DA_with_swc
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
+    [[0.0001 0.     0.    ]
+     [0.     0.0001 0.    ]
+     [0.     0.     0.0001]]
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 90-93
+
+Save
+----
+The next example reads these two files.
+
+.. GENERATED FROM PYTHON SOURCE LINES 93-98
+
+.. code-block:: Python
+
+
+    with open(os.path.join(FOLDER, "obs_prepared_SMC.pkl"), "wb") as file:
+        pickle.dump(observations, file)
+    true_swc.to_csv(os.path.join(FOLDER, "true_SMC.csv"))
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 99-103
+
+Checks
+------
+The run must reach its end. The prepared data must be the truth plus an error of the right size, and the
+covariance must hold its variance.
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-111
+
+.. code-block:: Python
+
+
+    assert true_swc.index[-1] == len(plot.RAIN), "the run stopped early"
+    prepared = np.array([[float(np.squeeze(sensor["data"])) for sensor in time.values()]
+                         for time in observations.values()])
+    error = prepared - true_swc.iloc[:, :-1].to_numpy()
+    print(f"error of the data: {error.std():.4f} m3/m3, for {plot.SENSOR_ERROR} asked")
+    assert np.isclose(error.std(), plot.SENSOR_ERROR, rtol=0.5)
+    assert all(np.allclose(np.asarray(c), np.eye(3) * plot.SENSOR_ERROR**2) for c in covariance)
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    error of the data: 0.0094 m3/m3, for 0.01 asked
 
 
 
@@ -880,7 +303,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.053 seconds)
+   **Total running time of the script:** (0 minutes 13.824 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_2_prepare_SMC_obs4DA.py:

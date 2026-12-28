@@ -19,7 +19,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This is the test case that comes with CATHY: a hillslope of 10 x 10 m from Weill et al. (2011), &quot;Coupling water flow and solute transport into a physically-based surface-subsurface hydrological model&quot;, https://doi.org/10.1016/j.advwatres.2010.10.001. It shows the usual steps with pyCATHY: set the inputs, run the model, plot the results.">
 
 .. only:: html
 
@@ -30,7 +30,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Weill et al example</div>
+      <div class="sphx-glr-thumbnail-title">First run: rain on a hillslope</div>
     </div>
 
 
@@ -53,24 +53,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
-
-.. only:: html
-
-  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3_meshing_from_Camporese_thumb.png
-    :alt:
-
-  :doc:`/content/SSHydro/plot_3_meshing_from_Camporese`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Meshing from a Digital Elevation Model (DEM)</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="pyCATHY builds the 3D mesh from a digital elevation model (DEM) and a list of layers. This example changes both, checks every mesh, and ends with the question that matters: how many layers does an infiltration run need?">
 
 .. only:: html
 
@@ -81,13 +64,13 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Changing mesh properties (resolution, coordinates, ...)</div>
+      <div class="sphx-glr-thumbnail-title">Changing the mesh: layers, resolution, extent and coordinates</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Create soil zones control">
+    <div class="sphx-glr-thumbcontainer" tooltip="A zone is a part of the map with its own soil. This example cuts the hillslope into four zones, gives each one its own conductivity, and shows what it changes when it rains.">
 
 .. only:: html
 
@@ -98,7 +81,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Create soil zones control</div>
+      <div class="sphx-glr-thumbnail-title">Soil zones</div>
     </div>
 
 
@@ -121,7 +104,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ». Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref), https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The atmospheric boundary condition can have one value per surface node. In this example, the rain only falls on the upper half of the hillslope.">
 
 .. only:: html
 
@@ -132,13 +115,13 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Spatially heterogeneous atmbc (Weil et al)</div>
+      <div class="sphx-glr-thumbnail-title">Rain that changes over the map</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This tutorial demonstrates how to update atmospheric boundary conditions (bc) using spatially and temporally distributed data in a hydrological model with nodata areas.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A real catchment is not a rectangle. The cells outside of it have the value -9999 in the DEM, and CATHY builds no mesh there. The atmospheric boundary condition then needs one value per node that exists.">
 
 .. only:: html
 
@@ -149,13 +132,13 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Atmbc update with no-data</div>
+      <div class="sphx-glr-thumbnail-title">Evaporation on a catchment with no-data cells</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Estimated time to run the notebook = 5min">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example reads the DEM of a small catchment from a raster file, builds the mesh, and runs a rainy day on it. rioxarray reads most raster formats, such as GeoTIFF or the .adf files used here.">
 
 .. only:: html
 
@@ -166,7 +149,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Meshing from a Digital Elevation Model (DEM) .adf file</div>
+      <div class="sphx-glr-thumbnail-title">Mesh of a real catchment, from a raster file</div>
     </div>
 
 
@@ -223,7 +206,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example reads the two main outputs, the saturation (``sw``) and the pressure head (``psi``), and follows them in time at two points of the mesh.">
 
 .. only:: html
 
@@ -234,13 +217,13 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Output plots part 1</div>
+      <div class="sphx-glr-thumbnail-title">Plot the results, part 1: saturation and pressure head</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example plots the outputs that describe the whole hillslope in time: the flow at the outlet, the exchange with the atmosphere, the seepage and the recharge.">
 
 .. only:: html
 
@@ -251,13 +234,13 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Output plots part 2</div>
+      <div class="sphx-glr-thumbnail-title">Plot the results, part 2: flows and recharge</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The water table is the depth where the pressure head is zero. This example computes it at every surface node from the pressure head, and draws its map.">
 
 .. only:: html
 
@@ -268,13 +251,13 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Plot Water Table</div>
+      <div class="sphx-glr-thumbnail-title">Map the water table</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example shows how to use pyCATHY object to update a 3d BC properties from a DEM and run the hydrological model.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Water can enter or leave the model through its sides and its bottom. This example runs the same rain on a flat plot with two boundary conditions:">
 
 .. only:: html
 
@@ -285,7 +268,7 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Update and show Boundary conditions</div>
+      <div class="sphx-glr-thumbnail-title">Boundary conditions: closed box, and water from below</div>
     </div>
 
 
@@ -318,7 +301,6 @@ Surface subsurface hydrological model
 
    /content/SSHydro/plot_1_pyCATHY_weilletal
    /content/SSHydro/plot_2_pyCATHY_inputs
-   /content/SSHydro/plot_3_meshing_from_Camporese
    /content/SSHydro/plot_3_meshing_from_weill
    /content/SSHydro/plot_3a_create_soil_withzones
    /content/SSHydro/plot_3b_soil_layers_recharge

@@ -18,26 +18,28 @@
 .. _sphx_glr_content_SSHydro_plot_4b_pyCATHY_outputs.py:
 
 
-Output plots part 2
-===================
+Plot the results, part 2: flows and recharge
+============================================
 
-Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ». 
-Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref), 
-https://doi.org/10.1016/j.advwatres.2010.10.001.
+This example plots the outputs that describe the whole hillslope in time: the flow at the outlet, the
+exchange with the atmosphere, the seepage and the recharge.
 
-This example shows how to use pyCATHY object to plot the most common ouputs of the hydrological model.
+**Reference:** a second run that differs only by its start. One soil starts wet and the other dry, and
+the same rain falls on both.
 
-*Estimated time to run the notebook = 5min*
+The hillslope is the one of Weill et al. (2011), https://doi.org/10.1016/j.advwatres.2010.10.001.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-19
+*Estimated time to run the example: 1 min*
 
-Here we need to import `cathy_tools` class that control the CATHY core files preprocessing and processing
-We also import `cathy_plots` to render the results
-
-.. GENERATED FROM PYTHON SOURCE LINES 19-25
+.. GENERATED FROM PYTHON SOURCE LINES 15-24
 
 .. code-block:: Python
 
+    import os
+
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
 
     from pyCATHY import cathy_tools
     from pyCATHY.plotters import cathy_plots as cplt
@@ -49,28 +51,37 @@ We also import `cathy_plots` to render the results
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 25-28
 
+Two runs
+--------
+The soil is 3 m deep. The water table starts at the surface in one run, and at 2.5 m in the other.
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-27
-
-if you add True to verbose, the processor log will be printed in the window shell
-
-.. GENERATED FROM PYTHON SOURCE LINES 27-40
+.. GENERATED FROM PYTHON SOURCE LINES 28-50
 
 .. code-block:: Python
 
 
+    RAIN, T_RAIN, T_END = 2e-6, 6 * 3600, 24 * 3600  # m/s, s, s
+    AREA = 100  # m2
 
 
-    path2prj = "../SSHydro/"  # add your local path here
-    simu = cathy_tools.CATHY(dirName=path2prj, 
-    			prj_name="weil_exemple_outputs_plot"
-    			)
+    def run(name, water_table):
+        simu = cathy_tools.CATHY(dirName="./", prj_name=name)
+        simu.update_prepo_inputs(base=3.0)
+        simu.create_mesh_vtk()
+        simu.update_ic(INDP=4, WTPOSITION=water_table)
+        times = [0, T_RAIN, T_END]
+        simu.update_atmbc(HSPATM=1, IETO=1, time=times, netValue=[RAIN, 0, 0])
+        for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
+            update_bc(time=times, no_flow=True)
+        simu.update_parm(TIMPRTi=[T_RAIN, T_END], VTKF=2)
+        simu.run_processor(IPRT1=2, DTMIN=1e-2, DTMAX=300, DELTAT=5, TRAFLAG=0)
+        return simu
 
-    simu.run_preprocessor()
-    # build the 3D mesh (output/grid3d), needed to read atmbc and set boundary conditions
-    simu.create_mesh_vtk()
 
+    runs = {"wet start": run("flows_wet_start", 0.0), "dry start": run("flows_dry_start", 2.5)}
+    simu = runs["wet start"]
 
 
 
@@ -83,79 +94,53 @@ if you add True to verbose, the processor log will be printed in the window shel
     🏁 Initiate CATHY object
     😟 src files not found
     working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
-    /
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dem_parameters file 
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
+    🛠  Recompile src files [1s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🔄 Update ic
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🛠  Recompile src files [1s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
     🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 41-59
-
-.. code-block:: Python
-
-
-    simu.read_inputs('atmbc')
-    # simu.create_mesh_bounds_df(
-    #     'nansfdirbc',
-    #     simu.grid3d["mesh3d_nodes"],
-    #     t_atmbc,
-    # )
-
-    # print(simu.mesh_bound_cond_df.head())
-    # print("BC columns:", list(simu.mesh_bound_cond_df.columns))
-
-    # Apply no-flow to all lateral/bottom boundaries
-    simu.update_nansfneubc(no_flow=True)
-    simu.update_nansfdirbc(no_flow=True)
-    simu.update_sfbc(no_flow=True)
-
-
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 60-69
-
-.. code-block:: Python
-
-    simu.run_processor(IPRT1=2, 
-                        DTMIN=1e-2,
-                        DTMAX=1e2,
-                        DELTAT=5,
-                       TRAFLAG=0,
-                       verbose=False
-                       )
-
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
+    🔄 Update ic
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
     🔄 Update parm file 
     🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
@@ -164,100 +149,80 @@ if you add True to verbose, the processor log will be printed in the window shel
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-72
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
+
+The plots of pyCATHY
+--------------------
+``show`` plots most outputs with one line. Here for the wet start: the seepage, the potential flux with
+the atmosphere, the flow at the outlet, and the cumulative volumes.
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-61
 
 .. code-block:: Python
+
 
     simu.show(prop="hgsfdet")
-
-
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_001.png
-   :alt: plot 4b pyCATHY outputs
-   :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_001.png
-   :class: sphx-glr-single-img
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 73-75
-
-.. code-block:: Python
-
     simu.show(prop="dtcoupling", yprop="Atmpot-d")
+    simu.show(prop="hgraph")
+    simu.show(prop="cumflowvol")
 
 
 
 
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_002.png
-   :alt: plot 4b pyCATHY outputs
-   :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_002.png
-   :class: sphx-glr-single-img
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_001.png
+         :alt: plot 4b pyCATHY outputs
+         :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_001.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_002.png
+         :alt: plot 4b pyCATHY outputs
+         :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_002.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_003.png
+         :alt: plot 4b pyCATHY outputs
+         :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_003.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_004.png
+         :alt: Cumulative flow volume
+         :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_004.png
+         :class: sphx-glr-multi-img
 
 
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:643: UserWarning: Input line 3 contained no data and will not be counted towards `max_rows=939`.  This differs from the behaviour in NumPy <=1.22 which counted lines rather than rows.  If desired, the previous behaviour can be achieved by using `itertools.islice`.
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:643: UserWarning: Input line 3 contained no data and will not be counted towards `max_rows=481`.  This differs from the behaviour in NumPy <=1.22 which counted lines rather than rows.  If desired, the previous behaviour can be achieved by using `itertools.islice`.
     Please see the 1.23 release notes for an example on how to do this.  If you wish to ignore this warning, use `warnings.filterwarnings`.  This warning is expected to be removed in the future and is given only once per `loadtxt` call.
       dtcoupling = np.loadtxt(dtcoupling_file, skiprows=2, max_rows=2 + nstep)
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-78
+.. GENERATED FROM PYTHON SOURCE LINES 62-63
+
+The pressure head in 3D, when the rain stops:
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
 
 .. code-block:: Python
 
-    simu.show(prop="hgraph")
 
-
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_003.png
-   :alt: plot 4b pyCATHY outputs
-   :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_003.png
-   :class: sphx-glr-single-img
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 79-81
-
-.. code-block:: Python
-
-    simu.show(prop="cumflowvol")
-
-
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_004.png
-   :alt: Cumulative flow volume
-   :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_004.png
-   :class: sphx-glr-single-img
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 82-83
-
-To select another time step change the value in the function argument
-
-.. GENERATED FROM PYTHON SOURCE LINES 83-90
-
-.. code-block:: Python
-
-    cplt.show_vtk(
-        unit="pressure",
-        timeStep=1,
-        notebook=False,
-        path=simu.workdir + "/weil_exemple_outputs_plot/vtk/",
-    )
+    cplt.show_vtk(unit="pressure", timeStep=1,
+                  path=os.path.join(simu.workdir, simu.project_name, "vtk/"))
 
 
 
@@ -280,81 +245,113 @@ To select another time step change the value in the function argument
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-97
+.. GENERATED FROM PYTHON SOURCE LINES 68-69
 
-cplt.show_vtk(
-    unit="saturation",
-    timeStep=1,
-    notebook=False,
-    path=simu.workdir + "/my_cathy_prj/vtk/",
-)
+``recharge`` has one value per surface node and time. ``to_xarray`` turns it into maps.
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-103
+.. GENERATED FROM PYTHON SOURCE LINES 69-74
 
 .. code-block:: Python
 
 
-    df_recharge = simu.read_outputs('recharge')
-    xr_recharge = df_recharge.set_index(['time','X','Y']).to_xarray()
+    recharge = simu.read_outputs("recharge").set_index(["time", "Y", "X"])["recharge"].to_xarray()
+    recharge.isel(time=-1).plot.imshow()
+    plt.show()
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_006.png
+   :alt: time = 1 days 00:00:00
+   :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_006.png
+   :class: sphx-glr-single-img
 
 
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 75-78
 
+Wet against dry
+---------------
+To compare two runs on the same plot, read the tables with ``read_outputs``.
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 104-117
+.. GENERATED FROM PYTHON SOURCE LINES 78-98
 
 .. code-block:: Python
 
-    import matplotlib.pyplot as plt
 
     fig, ax = plt.subplots()
-    xr_recharge['recharge'].isel(time=0).plot.imshow(ax=ax)
+    table = {}
+    for name, s in runs.items():
+        outlet = s.read_outputs("hgraph")
+        ax.plot(outlet["time"] / 3600, 1000 * outlet["streamflow"], label=name)
+        volume = (outlet["streamflow"] * np.diff(outlet["time"], prepend=0)).sum()  # m3
+        gained = s.read_outputs("mbeconv")["CUM.DSTORE"].iloc[-1]  # m3
+        table[name] = {"left at the outlet (mm)": 1000 * volume / AREA,
+                       "gained by the soil (mm)": 1000 * gained / AREA}
+    ax.axvspan(0, T_RAIN / 3600, color="lightblue", alpha=0.3)
+    ax.set(xlabel="time (h)", ylabel="flow at the outlet (L/s)")
+    ax.legend()
+    plt.show()
+
+    table = pd.DataFrame(table).T
+    rain = 1000 * RAIN * T_RAIN
+    print(f"Rain: {rain:.1f} mm")
+    print(table.round(1).to_string())
 
 
-    fig, ax = plt.subplots()
-    xr_recharge['recharge'].isel(time=1).plot.imshow(ax=ax)
 
 
-
-
-
-
-
-
-.. rst-class:: sphx-glr-horizontal
-
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_006.png
-         :alt: time = 0 days 00:00:00
-         :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_006.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_007.png
-         :alt: time = 0 days 00:30:00
-         :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_007.png
-         :class: sphx-glr-multi-img
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_007.png
+   :alt: plot 4b pyCATHY outputs
+   :srcset: /content/SSHydro/images/sphx_glr_plot_4b_pyCATHY_outputs_007.png
+   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
+    Rain: 43.2 mm
+               left at the outlet (mm)  gained by the soil (mm)
+    wet start                     84.7                    -42.1
+    dry start                      0.0                     43.2
 
-    <matplotlib.image.AxesImage object at 0x7fa0e6b32950>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 99-106
+
+The wet soil has no room for the rain, which runs off, and it also drains after the rain. The dry soil
+keeps all the rain.
+
+Checks
+------
+The runs must reach their end, the outlet and the soil must share all the rain (within 5 %), and the wet
+soil must give more water to the outlet.
+
+.. GENERATED FROM PYTHON SOURCE LINES 106-112
+
+.. code-block:: Python
+
+
+    for name, s in runs.items():
+        assert np.isclose(s.read_outputs("mbeconv")["TIME"].iloc[-1], T_END), f"{name}: stopped early"
+    assert np.allclose(table.sum(axis=1), rain, rtol=0.05)
+    outflow = table["left at the outlet (mm)"]
+    assert outflow["wet start"] > outflow["dry start"] + 0.5 * rain
+
+
+
+
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 23.445 seconds)
+   **Total running time of the script:** (0 minutes 46.439 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_pyCATHY_outputs.py:

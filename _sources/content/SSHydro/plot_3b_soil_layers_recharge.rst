@@ -160,164 +160,37 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
 
 
 
-
-
 .. rst-class:: sphx-glr-script-out
 
- .. code-block:: none
+.. code-block:: pytb
 
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [1s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🔄 Update soil
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update ic
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting NPRT with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Compilation successful!
-    👟 Run processor
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [1s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🔄 Update soil
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update ic
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting NPRT with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [1s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🔄 Update soil
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update ic
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting NPRT with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Compilation successful!
-    👟 Run processor
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [1s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🔄 Update soil
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update ic
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting NPRT with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Compilation successful!
-    👟 Run processor
+    Traceback (most recent call last):
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_3b_soil_layers_recharge.py", line 97, in <module>
+        runs = {case: run(case) for case in cases}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_3b_soil_layers_recharge.py", line 97, in <dictcomp>
+        runs = {case: run(case) for case in cases}
+                      ^^^^^^^^^
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_3b_soil_layers_recharge.py", line 81, in run
+        simu.create_mesh_vtk()
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 4941, in create_mesh_vtk
+        self.run_processor(IPRT1=3, verbose=verbose)
+      File "/home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py", line 932, in run_processor
+        raise RuntimeError(
+    RuntimeError: CATHY processor failed while building the mesh (IPRT1=3). Check that DEM, root_map, soil and dem_parameters are consistent with CATHY.H.
+    At line 530 of file datin.f (unit = 13, file = './input/soil')
+    Fortran runtime error: Bad real number in item 1 of list input
+
+    Error termination. Backtrace:
+    #0  0x7faaace2a454 in ???
+    #1  0x7faaace2b1f1 in ???
+    #2  0x7faaad13e044 in ???
+    #3  0x7faaad13f39d in ???
+    #4  0x7faaad1402a8 in ???
+    #5  0x557ee992231f in datin_
+    #6  0x557ee98fb55b in MAIN__
+    #7  0x557ee99087ad in main
+
 
 
 
@@ -338,17 +211,6 @@ The soils, on a west-east section through the middle of the hillslope.
     plt.show()
 
 
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3b_soil_layers_recharge_001.png
-   :alt: uniform, clay layer, clay with a gap, clay lens
-   :srcset: /content/SSHydro/images/sphx_glr_plot_3b_soil_layers_recharge_001.png
-   :class: sphx-glr-single-img
-
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 109-111
 
 CATHY has no 3D soil: it reads a 2D map of zones, with properties per zone and layer.
@@ -361,21 +223,6 @@ CATHY has no 3D soil: it reads a 2D map of zones, with properties per zone and l
 
     for case, (simu, soil) in runs.items():
         print(f"{soil}  ->  {simu.dem_parameters['nzone']} zone(s)")
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    SoilModel(15, 20, 20): sand (6000 cells)  ->  1 zone(s)
-    SoilModel(15, 20, 20): sand (4400 cells), clay (1600 cells)  ->  1 zone(s)
-    SoilModel(15, 20, 20): sand (4720 cells), clay (1280 cells)  ->  2 zone(s)
-    SoilModel(15, 20, 20): sand (5200 cells), clay (800 cells)  ->  3 zone(s)
-
-
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 116-120
@@ -427,23 +274,6 @@ thickness around each node, is the water gained (here in mm).
     print(table.round(1))
 
 
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Water gained after 15 days (mm), for 259 mm of rain
-                     above the clay  at the clay depth  recharge (below 1.7 m)
-    uniform                    58.3              100.2                   100.8
-    clay layer                201.1               40.0                    -0.7
-    clay with a gap            84.2               60.2                   114.8
-    clay lens                  60.6               78.7                   119.8
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 158-160
 
 The continuous clay layer keeps the rain above it, and part of it leaves at the surface. The section
@@ -467,17 +297,6 @@ below shows the saturation when the rain stops, along the middle of the hillslop
     plt.show()
 
 
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3b_soil_layers_recharge_002.png
-   :alt: uniform, clay layer, clay with a gap, clay lens
-   :srcset: /content/SSHydro/images/sphx_glr_plot_3b_soil_layers_recharge_002.png
-   :class: sphx-glr-single-img
-
-
-
-
-
 .. GENERATED FROM PYTHON SOURCE LINES 174-177
 
 On the map, the water that reaches the water table then flows downslope, to the lower right
@@ -498,17 +317,6 @@ hillslope drains without being refilled.
     axs[0].set_ylabel("y (m)")
     fig.colorbar(image, ax=axs, label="water gained below 1.7 m (mm)")
     plt.show()
-
-
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3b_soil_layers_recharge_003.png
-   :alt: uniform mean 101 mm, clay layer mean -1 mm, clay with a gap mean 115 mm, clay lens mean 120 mm
-   :srcset: /content/SSHydro/images/sphx_glr_plot_3b_soil_layers_recharge_003.png
-   :class: sphx-glr-single-img
-
-
-
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 189-195
@@ -536,15 +344,9 @@ The run must reach its end, the water must balance, and the layering must change
         assert recharge[case] > recharge["uniform"]
 
 
-
-
-
-
-
-
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 58.493 seconds)
+   **Total running time of the script:** (0 minutes 4.522 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3b_soil_layers_recharge.py:

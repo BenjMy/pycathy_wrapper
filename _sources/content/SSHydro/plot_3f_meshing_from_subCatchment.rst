@@ -18,34 +18,25 @@
 .. _sphx_glr_content_SSHydro_plot_3f_meshing_from_subCatchment.py:
 
 
-Meshing from a Digital Elevation Model (DEM) .adf file
-======================================================
+Mesh of a real catchment, from a raster file
+============================================
 
-*Estimated time to run the notebook = 5min*
+This example reads the DEM of a small catchment from a raster file, builds the mesh, and runs a rainy
+day on it. ``rioxarray`` reads most raster formats, such as GeoTIFF or the ``.adf`` files used here.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-32
+**Reference:** the original DEM. The surface of the mesh must follow it, and only cover its valid cells.
+
+*Estimated time to run the example: 2 min*
+
+.. GENERATED FROM PYTHON SOURCE LINES 12-18
 
 .. code-block:: Python
-
-
-
-    # !! run preprocessor change the DEM shape !
-    # dtm_13 does not have the same shape anymore!
-
-    import os
 
     import matplotlib.pyplot as plt
     import numpy as np
-    import pandas as pd
-
-    import pyCATHY.meshtools as mt
-    from pyCATHY import cathy_tools
-    from pyCATHY.importers import cathy_inputs as in_CT
-    from pyCATHY.importers import cathy_outputs as out_CT
-    from pyCATHY.plotters import cathy_plots as cplt
-
     import rioxarray
-    import pyvista as pv
+
+    from pyCATHY import cathy_tools
 
 
 
@@ -54,53 +45,64 @@ Meshing from a Digital Elevation Model (DEM) .adf file
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 19-23
 
+Read the raster
+---------------
+The raster is larger than the catchment. The empty rows and columns around it are left out, and the
+cells outside of the catchment get the value -9999.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-34
-
-------------------------
-
-.. GENERATED FROM PYTHON SOURCE LINES 34-69
+.. GENERATED FROM PYTHON SOURCE LINES 23-31
 
 .. code-block:: Python
 
-    path2prj = "../SSHydro/"  # add your local path here
-    simu = cathy_tools.CATHY(dirName=path2prj,
-                             prj_name="meshing_from_subcachment"
-                             )
 
-    rootpath = os.path.join(simu.workdir + simu.project_name)
-
-
-    # Path to the directory containing the .adf file (not the file itself)
-    adf_folder = "../../data/dtmplot1/"
-
-    # Open the raster (typically named 'hdr.adf', but you only need the folder)
-    raster_DEM = rioxarray.open_rasterio(adf_folder, masked=True).isel(band=0)
-
-    # Create a mask of valid (non-NaN) data
-    valid_mask = ~np.isnan(raster_DEM)
-
-    # Apply the mask to get valid coordinates
-    valid_x = raster_DEM['x'].where(valid_mask.any(dim='y'), drop=True)
-    valid_y = raster_DEM['y'].where(valid_mask.any(dim='x'), drop=True)
-
-    # Get min and max valid coordinates
-    min_lon, max_lon = float(valid_x.min()), float(valid_x.max())
-    min_lat, max_lat = float(valid_y.min()), float(valid_y.max())
-
-    raster_DEM_masked = raster_DEM.where(
-        (raster_DEM['x'] >= min_lon) & (raster_DEM['x'] <= max_lon), drop=True
-    ).where(
-        (raster_DEM['y'] >= min_lat) & (raster_DEM['y'] <= max_lat), drop=True
-    )
-
-    raster_DEM_masked = np.where(np.isnan(raster_DEM_masked), -9999, raster_DEM_masked)
-    np.shape(raster_DEM_masked)
-    np.shape(raster_DEM)
+    NODATA, CELL = -9999, 5.0  # -, m
+    raster = rioxarray.open_rasterio("../../data/dtmplot1/", masked=True).isel(band=0)
+    raster = raster.dropna("x", how="all").dropna("y", how="all")
+    dem = np.where(np.isnan(raster), NODATA, raster)
+    valid = dem != NODATA
+    print(f"{dem.shape[0]} x {dem.shape[1]} cells, {valid.sum()} in the catchment")
 
 
 
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    35 x 61 cells, 1174 in the catchment
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-35
+
+Build the mesh
+--------------
+``ivert=1`` makes every layer follow the surface while the bottom stays flat.
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-44
+
+.. code-block:: Python
+
+
+    simu = cathy_tools.CATHY(dirName="./", prj_name="meshing_from_subcachment")
+    simu.update_prepo_inputs(DEM=dem, delta_x=CELL, delta_y=CELL, ivert=1)
+    simu.create_mesh_vtk()
+
+    fig, ax = plt.subplots(subplot_kw={"projection": "3d"})
+    simu.show_input(prop="dem", ax=ax)
+    plt.show()
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_001.png
+   :alt: plot 3f meshing from subCatchment
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_001.png
+   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
@@ -110,74 +112,10 @@ Meshing from a Digital Elevation Model (DEM) .adf file
     🏁 Initiate CATHY object
     😟 src files not found
     working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
-    /
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
-
-    (161, 283)
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 70-89
-
-.. code-block:: Python
-
-
-    fig, ax = plt.subplots(1)
-    img = ax.imshow(raster_DEM_masked)
-    plt.colorbar(img)
-
-    simu.show_input(prop="dem")
-
-    simu.update_prepo_inputs(
-        DEM=raster_DEM_masked,
-        delta_x=5,
-        delta_y=5,
-        ivert=1,
-    )
-
-    fig = plt.figure()
-    ax = plt.axes(projection="3d")
-    simu.show_input(prop="dem", ax=ax)
-    simu.create_mesh_vtk(verbose=True)
-
-
-
-
-.. rst-class:: sphx-glr-horizontal
-
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_001.png
-         :alt: plot 3f meshing from subCatchment
-         :srcset: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_001.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_002.png
-         :alt: plot 3f meshing from subCatchment
-         :srcset: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_002.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_003.png
-         :alt: plot 3f meshing from subCatchment
-         :srcset: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_003.png
-         :class: sphx-glr-multi-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dtm_13 file
@@ -190,403 +128,96 @@ Meshing from a Digital Elevation Model (DEM) .adf file
     🔄 Update dem_parameters file 
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
-
-     wbb...
-
-     searching the dtm_13.val input file...
-     assigned nodata value =  -9999.0000000000000     
-
-     number of processed cells =        1174
-
-     ...wbb completed
-
-     rn...
-     csort I...
-     ...completed
-
-     depit...
-     dem modifications =            0
-     dem modifications =            0 (total)
-     ...completed
-
-     csort II...
-     ...completed
-
-     cca...
-
-     contour curvature threshold value =    9.99999996E+11
-     ...completed
-
-     smean...
-     mean (min,max) facet slope =  0.216937334 ( 0.012000000, 0.760631317)
-     ...completed
-
-     dsf...
-     weight w_1 less than 1.0E-06: set w_1 = 0 and w_2 = 1
-     weight w_1 less than 1.0E-06: set w_1 = 0 and w_2 = 1
-     the drainage direction of the outlet cell (           2 ) is used
-     ...completed
-
-     hg...
-     ...completed
-
-     saving the data in the basin_b/basin_i files...
-
-     ...rn completed
-
-     mrbb...
-
-
-     Select the header type:
-     0) None
-     1) ESRI ascii file
-     2) GRASS ascii file
-     (Ctrl C to exit)
-
-     -> 
-     Select the nodata value:
-     (Ctrl C to exit)
-
-     -> 
-     Select the pointer system:
-     1) HAP system
-     2) Arc/Gis system
-     (Ctrl C to exit)
-
-     ->  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dem file
-
-     min value = 0.567960E+03
-     max value = 0.628820E+03
-     number of cells =  1174
-     mean value = 0.592434E+03
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     lakes_map file
-
-     min value =     0
-     max value =     0
-     number of cells =  1174
-     mean value =     0.000000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     zone file
-
-     min value =     1
-     max value =     1
-     number of cells =  1174
-     mean value =     1.000000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_w_1 file
-
-     min value = 0.000000E+00
-     max value = 0.100000E+01
-     number of cells =  1174
-     mean value = 0.558963E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_w_2 file
-
-     min value = 0.000000E+00
-     max value = 0.100000E+01
-     number of cells =  1174
-     mean value = 0.441037E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_p_outflow_1 file
-
-     min value =     2
-     max value =     6
-     number of cells =  1174
-     mean value =     2.272573
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_p_outflow_2 file
-
-     min value =     0
-     max value =     9
-     number of cells =  1174
-     mean value =     1.447189
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     A_inflow file
-
-     min value = 0.000000000000E+00
-     max value = 0.293249992721E+05
-     number of cells =  1174
-     mean value = 0.770825256348E+03
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_local_slope_1 file
-
-     min value =-0.234000E+00
-     max value = 0.750000E+00
-     number of cells =  1174
-     mean value = 0.189089E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_local_slope_2 file
-
-     min value =-0.189505E+00
-     max value = 0.692965E+00
-     number of cells =  1174
-     mean value = 0.173164E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_epl_1 file
-
-     min value = 0.000000E+00
-     max value = 0.500000E+01
-     number of cells =  1174
-     mean value = 0.469762E+01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_epl_2 file
-
-     min value = 0.000000E+00
-     max value = 0.707107E+01
-     number of cells =  1174
-     mean value = 0.637239E+01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_kSs1_sf_1 file
-
-     min value = 0.000000E+00
-     max value = 0.665000E+02
-     number of cells =  1174
-     mean value = 0.288060E+02
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_kSs1_sf_2 file
-
-     min value = 0.000000E+00
-     max value = 0.665000E+02
-     number of cells =  1174
-     mean value = 0.274720E+02
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_Ws1_sf file
-
-     min value = 0.000000E+00
-     max value = 0.952684E+01
-     number of cells =  1174
-     mean value = 0.141419E+01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_Ws1_sf_2 file
-
-     min value = 0.000000E+00
-     max value = 0.667605E+01
-     number of cells =  1174
-     mean value = 0.126586E+01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_b1_sf file
-
-     min value = 0.000000E+00
-     max value = 0.260000E+00
-     number of cells =  1174
-     mean value = 0.538160E-01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_y1_sf file
-
-     min value = 0.000000E+00
-     max value = 0.000000E+00
-     number of cells =  1174
-     mean value = 0.000000E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_hcID file
-
-     min value =     0
-     max value =     1
-     number of cells =  1174
-     mean value =     0.206985
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_q_output file
-
-     min value =     0
-     max value =     0
-     number of cells =  1174
-     mean value =     0.000000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_nrc file
-
-     min value = 0.100000E+01
-     max value = 0.100000E+02
-     number of cells =  1174
-     mean value = 0.813714E+01
-
-     writing the output file...
-
-     ...mrbb completed
-
-     bb2shp...
-
-     writing file river_net.shp
-
-    Note: The following floating-point exceptions are signalling: 
-    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
-
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
 
 
-     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 45-49
 
+Compared with the DEM
+---------------------
+The DEM has one elevation per cell, and the mesh has nodes at the corners of the cells. The mean of the
+four corners is compared with the elevation of the cell.
 
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 90-91
-
-meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
-
-.. GENERATED FROM PYTHON SOURCE LINES 91-105
+.. GENERATED FROM PYTHON SOURCE LINES 49-74
 
 .. code-block:: Python
 
 
-    # mesh2plot = pv.read(meshfile)
+    n_surface = int(simu.grid3d["nnod"])
+    x, y, z = np.asarray(simu.grid3d["mesh3d_nodes"])[:n_surface].T
+    corner_row = np.rint((y.max() - y) / CELL).astype(int)
+    corner_col = np.rint((x - x.min()) / CELL).astype(int)
+    corners = np.full((dem.shape[0] + 1, dem.shape[1] + 1), np.nan)
+    corners[corner_row, corner_col] = z
+    surface = (corners[1:, 1:] + corners[1:, :-1] + corners[:-1, 1:] + corners[:-1, :-1]) / 4
+    difference = np.where(valid, surface - dem, np.nan)
+    relief = dem[valid].max() - dem[valid].min()
+    print(f"mesh minus DEM: mean {np.nanmean(difference):.3f} m, largest {np.nanmax(np.abs(difference)):.2f} m, "
+          f"for a relief of {relief:.1f} m")
 
-    # pl = pv.Plotter(off_screen=True)
-
-    # pl.add_mesh(mesh2plot)
-    # pl.show_bounds()
-
-    # pl.show()
-    # mesh2plot.plot(show_edges=True,
-    #                show_axes=True,
-    #                show_bounds=True
-    #                )
-
-
-
+    fig, axs = plt.subplots(1, 3, figsize=(13, 4), sharex=True, sharey=True, layout="constrained")
+    elevation = dict(vmin=dem[valid].min(), vmax=dem[valid].max(), cmap="terrain")
+    image = axs[0].imshow(np.where(valid, dem, np.nan), **elevation)
+    axs[1].imshow(np.where(valid, surface, np.nan), **elevation)
+    fig.colorbar(image, ax=axs[:2], label="elevation (m)")
+    limit = np.nanmax(np.abs(difference))
+    image = axs[2].imshow(difference, cmap="RdBu", vmin=-limit, vmax=limit)
+    fig.colorbar(image, ax=axs[2], label="difference (m)")
+    for ax, title in zip(axs, ("DEM", "surface of the mesh", "mesh minus DEM")):
+        ax.set_title(title)
+    plt.show()
 
 
 
 
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_002.png
+   :alt: DEM, surface of the mesh, mesh minus DEM
+   :srcset: /content/SSHydro/images/sphx_glr_plot_3f_meshing_from_subCatchment_002.png
+   :class: sphx-glr-single-img
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-155
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    mesh minus DEM: mean -0.000 m, largest 1.71 m, for a relief of 60.9 m
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 75-78
+
+A rainy day
+-----------
+A short run shows that the mesh works. The soil is sandy and starts dry, so it takes in all the rain.
+
+.. GENERATED FROM PYTHON SOURCE LINES 78-97
 
 .. code-block:: Python
 
 
-    simu.run_preprocessor(verbose=False)
-    # simu.run_processor(IPRT1=3,verbose=True)
-
-    # # simu.read_inputs('atmbc')
-    simu.update_parm(TIMPRTi=[1800,7200])
-
-    grid3d = simu.read_outputs('grid3d')
-
-    t_atmbc = [0,86400,86400*4]
-    v_atmbc_t_rain = 1e-7
-    netValue = np.zeros(len(t_atmbc))
-    netValue[0] = v_atmbc_t_rain
-    # fig, ax = plt.subplots()
-    # ax.imshow(v_atmbc)
-
-
-    #% Create an empty dataframe of SPP and set default SPP properties
-    df_SPP_map = simu.init_soil_SPP_map_df(nzones=1,nstr=15)
-    SPP_map = simu.set_SOIL_defaults(SPP_map_default=True)
-
-
-    SPP_map['PERMX'] = 6.88e-4
-    SPP_map['PERMY'] = 6.88e-4
-    SPP_map['PERMZ'] = 6.88e-4
-
-    #% Update soil file
+    RAIN, T_END = 1e-7, 86400  # m/s, s
+    soil = simu.set_SOIL_defaults(SPP_map_default=True)
+    soil[["PERMX", "PERMY", "PERMZ"]] = 6.88e-4
     simu.update_veg_map()
-    simu.update_soil(SPP_map=SPP_map)
+    simu.update_soil(SPP_map=soil)
+    simu.update_ic(INDP=0, IPOND=0, pressure_head_ini=-5.0)
+    times = [0, T_END]
+    simu.update_atmbc(HSPATM=1, IETO=1, time=times, netValue=[RAIN, RAIN])
+    for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
+        update_bc(time=times, no_flow=True)
+    simu.update_parm(TIMPRTi=[T_END / 2, T_END], VTKF=0)
+    simu.run_processor(IPRT1=2, DTMIN=1e-2, DTMAX=3600, DELTAT=60, TRAFLAG=0)
 
-
-    simu.update_ic(INDP=0,
-                   IPOND=0,
-                   pressure_head_ini=-15
-                      )
-
-
-    simu.update_atmbc(
-                        HSPATM=1,
-                        IETO=1,
-                        time=t_atmbc,
-                        netValue=netValue
-                      )
-
-    simu.update_parm(
-                            IPRT=4,
-                            VTKF=2, # dont write vtk files
-                            )
+    balance = simu.read_outputs("mbeconv")
+    rain = RAIN * T_END * valid.sum() * CELL**2
+    gained = balance["CUM.DSTORE"].iloc[-1]
+    print(f"rain {rain:.1f} m3, gained by the soil {gained:.1f} m3")
 
 
 
@@ -596,12 +227,6 @@ meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
 
  .. code-block:: none
 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting NPRT with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
     🔄 Update soil
     homogeneous soil
     🔄 Update ic
@@ -609,57 +234,31 @@ meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
     🔄 Update atmbc
     🔄 Update parm file 
     🔄 Update parm file 
+    🔄 Update parm file 
+    🛠  Recompile src files [7s]
+    ✅ Compilation successful!
+    👟 Run processor
+    rain 253.6 m3, gained by the soil 253.6 m3
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 156-168
+.. GENERATED FROM PYTHON SOURCE LINES 98-101
 
-.. code-block:: Python
+Checks
+------
+The mesh must cover the catchment and nothing else, stay close to the DEM, and keep the rain.
 
-
-    int(grid3d['nnod'])
-
-
-    # simu.run_processor(IPRT1=2,
-    #                     DTMIN=1e-2,
-    #                     DTMAX=1e3,
-    #                     DELTAT=1e2,
-    #                     TRAFLAG=0,
-    #                     verbose=True
-    #                     )
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    1271
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 169-183
+.. GENERATED FROM PYTHON SOURCE LINES 101-107
 
 .. code-block:: Python
 
 
-
-    # # pl = pv.Plotter(notebook=True)
-    # pl = pv.Plotter(off_screen=True)
-
-
-
-    # cplt.show_vtk(unit="pressure",
-    #               timeStep=1,
-    #               path=simu.workdir + "/meshing_from_subcachment/vtk/",
-    #               ax=pl,
-    #               )
-    # # pl.show()
-    # image = pl.screenshot('test.png')
+    assert np.isfinite(surface[valid]).all(), "some cells of the catchment have no mesh"
+    assert np.isfinite(corners).sum() == n_surface
+    assert abs(np.nanmean(difference)) < 0.01 * relief
+    assert np.isclose(balance["TIME"].iloc[-1], T_END), "the run stopped early"
+    assert np.isclose(gained, rain, rtol=0.03)
 
 
 
@@ -670,7 +269,7 @@ meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.964 seconds)
+   **Total running time of the script:** (0 minutes 34.849 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3f_meshing_from_subCatchment.py:

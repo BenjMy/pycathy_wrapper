@@ -18,32 +18,31 @@
 .. _sphx_glr_content_SSHydro_plot_4_pyCATHY_outputs.py:
 
 
-Output plots part 1
-===================
+Plot the results, part 1: saturation and pressure head
+======================================================
 
-Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ». 
-Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref), 
-https://doi.org/10.1016/j.advwatres.2010.10.001.
+This example reads the two main outputs, the saturation (``sw``) and the pressure head (``psi``), and
+follows them in time at two points of the mesh.
 
-This example shows how to use pyCATHY object to plot the most common ouputs of the hydrological model.
+**Reference:** a second run that differs only by its start. One soil starts wet and the other dry, and
+the same rain falls on both.
 
-*Estimated time to run the notebook = 5min*
+The hillslope is the one of Weill et al. (2011), https://doi.org/10.1016/j.advwatres.2010.10.001.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-19
+*Estimated time to run the example: 1 min*
 
-Here we need to import `cathy_tools` class that control the CATHY core files preprocessing and processing
-We also import `cathy_plots` to render the results
-
-.. GENERATED FROM PYTHON SOURCE LINES 19-26
+.. GENERATED FROM PYTHON SOURCE LINES 15-24
 
 .. code-block:: Python
 
+    import os
+
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pyvista as pv
 
     from pyCATHY import cathy_tools
     from pyCATHY.plotters import cathy_plots as cplt
-    import pyvista as pv
-    import os 
-    import matplotlib.pyplot as plt
 
 
 
@@ -52,26 +51,37 @@ We also import `cathy_plots` to render the results
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-28
+.. GENERATED FROM PYTHON SOURCE LINES 25-29
 
-if you add True to verbose, the processor log will be printed in the window shell
+Two runs
+--------
+The soil is 3 m deep. The water table starts at 0.5 m below the surface in one run, and at 2.5 m in the
+other.
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-41
+.. GENERATED FROM PYTHON SOURCE LINES 29-50
 
 .. code-block:: Python
 
-    path2prj = "weil_exemple_outputs_plot1"  # add your local path here
-    simu = cathy_tools.CATHY(dirName=path2prj)
-    simu.run_preprocessor()
-    simu.run_processor(IPRT1=2, 
-                        DTMIN=1e-2,
-                        DTMAX=1e2,
-                        DELTAT=5,
-                        TRAFLAG=0,
-                        verbose=False
-                        )
+
+    RAIN, T_RAIN, T_END = 5e-7, 86400, 3 * 86400  # m/s, s, s
 
 
+    def run(name, water_table):
+        simu = cathy_tools.CATHY(dirName="./", prj_name=name)
+        simu.update_prepo_inputs(base=3.0)
+        simu.create_mesh_vtk()
+        simu.update_ic(INDP=4, WTPOSITION=water_table)
+        times = [0, T_RAIN, T_END]
+        simu.update_atmbc(HSPATM=1, IETO=1, time=times, netValue=[RAIN, 0, 0])
+        for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
+            update_bc(time=times, no_flow=True)
+        simu.update_parm(TIMPRTi=[float(t) for t in range(21600, T_END + 1, 21600)], VTKF=2)
+        simu.run_processor(IPRT1=2, DTMIN=1e-2, DTMAX=1800, DELTAT=60, TRAFLAG=0)
+        return simu
+
+
+    runs = {"wet start": run("outputs_wet_start", 0.5), "dry start": run("outputs_dry_start", 2.5)}
+    simu = runs["wet start"]
 
 
 
@@ -84,671 +94,81 @@ if you add True to verbose, the processor log will be printed in the window shel
     🏁 Initiate CATHY object
     😟 src files not found
     working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/weil_exemp
-    le_outputs_plot1
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dem_parameters file 
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
+    🛠  Recompile src files [2s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🔄 Update ic
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting NPRT with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update parm file 
+    🛠  Recompile src files [2s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
     🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:182: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fa0e620d360>"
-      header = np.loadtxt(buf, max_rows=1)
+    🔄 Update ic
+    🔄 Update atmbc
     🔄 Update parm file 
-    🛠  Recompile src files [22s]
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting NPRT with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update parm file 
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-46
+.. GENERATED FROM PYTHON SOURCE LINES 51-54
+
+Read the results
+----------------
+``read_outputs`` gives tables with one row per time and one column per node.
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-59
 
 .. code-block:: Python
 
 
-    df_sw, _ = simu.read_outputs('sw')
-    df_sw.head()
-
-
-
-
-
-
-.. raw:: html
-
-    <div class="output_subarea output_html rendered_html output_result">
-    <div>
-    <style scoped>
-        .dataframe tbody tr th:only-of-type {
-            vertical-align: middle;
-        }
-
-        .dataframe tbody tr th {
-            vertical-align: top;
-        }
-
-        .dataframe thead th {
-            text-align: right;
-        }
-    </style>
-    <table border="1" class="dataframe">
-      <thead>
-        <tr style="text-align: right;">
-          <th></th>
-          <th>0</th>
-          <th>1</th>
-          <th>2</th>
-          <th>3</th>
-          <th>4</th>
-          <th>5</th>
-          <th>6</th>
-          <th>7</th>
-          <th>8</th>
-          <th>9</th>
-          <th>10</th>
-          <th>11</th>
-          <th>12</th>
-          <th>13</th>
-          <th>14</th>
-          <th>15</th>
-          <th>16</th>
-          <th>17</th>
-          <th>18</th>
-          <th>19</th>
-          <th>20</th>
-          <th>21</th>
-          <th>22</th>
-          <th>23</th>
-          <th>24</th>
-          <th>25</th>
-          <th>26</th>
-          <th>27</th>
-          <th>28</th>
-          <th>29</th>
-          <th>30</th>
-          <th>31</th>
-          <th>32</th>
-          <th>33</th>
-          <th>34</th>
-          <th>35</th>
-          <th>36</th>
-          <th>37</th>
-          <th>38</th>
-          <th>39</th>
-          <th>...</th>
-          <th>7016</th>
-          <th>7017</th>
-          <th>7018</th>
-          <th>7019</th>
-          <th>7020</th>
-          <th>7021</th>
-          <th>7022</th>
-          <th>7023</th>
-          <th>7024</th>
-          <th>7025</th>
-          <th>7026</th>
-          <th>7027</th>
-          <th>7028</th>
-          <th>7029</th>
-          <th>7030</th>
-          <th>7031</th>
-          <th>7032</th>
-          <th>7033</th>
-          <th>7034</th>
-          <th>7035</th>
-          <th>7036</th>
-          <th>7037</th>
-          <th>7038</th>
-          <th>7039</th>
-          <th>7040</th>
-          <th>7041</th>
-          <th>7042</th>
-          <th>7043</th>
-          <th>7044</th>
-          <th>7045</th>
-          <th>7046</th>
-          <th>7047</th>
-          <th>7048</th>
-          <th>7049</th>
-          <th>7050</th>
-          <th>7051</th>
-          <th>7052</th>
-          <th>7053</th>
-          <th>7054</th>
-          <th>7055</th>
-        </tr>
-        <tr>
-          <th>Time</th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>0.0</th>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>1.000000</td>
-          <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-        </tr>
-        <tr>
-          <th>1800.0</th>
-          <td>0.689277</td>
-          <td>0.691132</td>
-          <td>0.691930</td>
-          <td>0.692549</td>
-          <td>0.693046</td>
-          <td>0.693535</td>
-          <td>0.693919</td>
-          <td>0.694289</td>
-          <td>0.694702</td>
-          <td>0.695020</td>
-          <td>0.695451</td>
-          <td>0.695875</td>
-          <td>0.696351</td>
-          <td>0.696903</td>
-          <td>0.697647</td>
-          <td>0.698626</td>
-          <td>0.699928</td>
-          <td>0.701839</td>
-          <td>0.704388</td>
-          <td>0.710776</td>
-          <td>0.712943</td>
-          <td>0.692810</td>
-          <td>0.693230</td>
-          <td>0.695291</td>
-          <td>0.695755</td>
-          <td>0.696330</td>
-          <td>0.696821</td>
-          <td>0.697389</td>
-          <td>0.697847</td>
-          <td>0.698326</td>
-          <td>0.698826</td>
-          <td>0.699327</td>
-          <td>0.699904</td>
-          <td>0.700558</td>
-          <td>0.701392</td>
-          <td>0.702428</td>
-          <td>0.703759</td>
-          <td>0.705542</td>
-          <td>0.708109</td>
-          <td>0.711770</td>
-          <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-        </tr>
-        <tr>
-          <th>3600.0</th>
-          <td>0.656668</td>
-          <td>0.658106</td>
-          <td>0.658614</td>
-          <td>0.659044</td>
-          <td>0.659412</td>
-          <td>0.659784</td>
-          <td>0.660089</td>
-          <td>0.660421</td>
-          <td>0.660758</td>
-          <td>0.661065</td>
-          <td>0.661430</td>
-          <td>0.661810</td>
-          <td>0.662234</td>
-          <td>0.662711</td>
-          <td>0.663316</td>
-          <td>0.664082</td>
-          <td>0.665078</td>
-          <td>0.666500</td>
-          <td>0.668255</td>
-          <td>0.673025</td>
-          <td>0.674131</td>
-          <td>0.659198</td>
-          <td>0.659888</td>
-          <td>0.661453</td>
-          <td>0.661644</td>
-          <td>0.662007</td>
-          <td>0.662329</td>
-          <td>0.662706</td>
-          <td>0.663026</td>
-          <td>0.663359</td>
-          <td>0.663729</td>
-          <td>0.664100</td>
-          <td>0.664521</td>
-          <td>0.665026</td>
-          <td>0.665632</td>
-          <td>0.666404</td>
-          <td>0.667404</td>
-          <td>0.668741</td>
-          <td>0.670627</td>
-          <td>0.673162</td>
-          <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-        </tr>
-        <tr>
-          <th>7200.0</th>
-          <td>0.626672</td>
-          <td>0.627558</td>
-          <td>0.627819</td>
-          <td>0.628011</td>
-          <td>0.628174</td>
-          <td>0.628347</td>
-          <td>0.628485</td>
-          <td>0.628660</td>
-          <td>0.628834</td>
-          <td>0.629015</td>
-          <td>0.629230</td>
-          <td>0.629473</td>
-          <td>0.629771</td>
-          <td>0.630136</td>
-          <td>0.630616</td>
-          <td>0.631248</td>
-          <td>0.632085</td>
-          <td>0.633270</td>
-          <td>0.634588</td>
-          <td>0.638424</td>
-          <td>0.639136</td>
-          <td>0.628252</td>
-          <td>0.628781</td>
-          <td>0.629985</td>
-          <td>0.629927</td>
-          <td>0.630088</td>
-          <td>0.630242</td>
-          <td>0.630431</td>
-          <td>0.630606</td>
-          <td>0.630803</td>
-          <td>0.631038</td>
-          <td>0.631296</td>
-          <td>0.631610</td>
-          <td>0.632003</td>
-          <td>0.632489</td>
-          <td>0.633116</td>
-          <td>0.633934</td>
-          <td>0.635021</td>
-          <td>0.636504</td>
-          <td>0.638335</td>
-          <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-        </tr>
-        <tr>
-          <th>10800.0</th>
-          <td>0.610164</td>
-          <td>0.610858</td>
-          <td>0.611048</td>
-          <td>0.611171</td>
-          <td>0.611276</td>
-          <td>0.611391</td>
-          <td>0.611478</td>
-          <td>0.611595</td>
-          <td>0.611708</td>
-          <td>0.611829</td>
-          <td>0.611971</td>
-          <td>0.612132</td>
-          <td>0.612335</td>
-          <td>0.612587</td>
-          <td>0.612924</td>
-          <td>0.613377</td>
-          <td>0.613984</td>
-          <td>0.614858</td>
-          <td>0.615728</td>
-          <td>0.618780</td>
-          <td>0.619576</td>
-          <td>0.611442</td>
-          <td>0.611872</td>
-          <td>0.612923</td>
-          <td>0.612792</td>
-          <td>0.612880</td>
-          <td>0.612961</td>
-          <td>0.613067</td>
-          <td>0.613163</td>
-          <td>0.613276</td>
-          <td>0.613419</td>
-          <td>0.613582</td>
-          <td>0.613789</td>
-          <td>0.614062</td>
-          <td>0.614410</td>
-          <td>0.614873</td>
-          <td>0.615487</td>
-          <td>0.616308</td>
-          <td>0.617435</td>
-          <td>0.618764</td>
-          <td>...</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-          <td>1.0</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>5 rows × 7056 columns</p>
-    </div>
-    </div>
-    <br />
-    <br />
-
-.. GENERATED FROM PYTHON SOURCE LINES 47-52
-
-.. code-block:: Python
-
-
-    node, node_pos = simu.find_nearest_node([5,5,-1])
-    node2, node_pos2 = simu.find_nearest_node([5,5,1])
-    print(node_pos[0])
+    saturation = {name: s.read_outputs("sw")[0] for name, s in runs.items()}
+    pressure = {name: s.read_outputs("psi") for name, s in runs.items()}
+    print(saturation["wet start"].iloc[:, :5])
 
 
 
@@ -758,33 +178,48 @@ if you add True to verbose, the processor log will be printed in the window shel
 
  .. code-block:: none
 
-    [ 5.      5.     -1.0725]
+                     0         1         2         3         4
+    Time                                                      
+    0.0       0.474766  0.474766  0.474766  0.474766  0.474766
+    21600.0   0.684699  0.684653  0.684698  0.684692  0.684692
+    43200.0   0.692467  0.692388  0.692400  0.692396  0.692396
+    64800.0   0.693336  0.693164  0.693180  0.693180  0.693181
+    86400.0   0.693483  0.693393  0.693383  0.693389  0.693391
+    108000.0  0.577669  0.578748  0.578716  0.578720  0.578724
+    129600.0  0.555643  0.556673  0.556631  0.556638  0.556643
+    151200.0  0.542835  0.543868  0.543821  0.543829  0.543834
+    172800.0  0.533893  0.534941  0.534892  0.534902  0.534907
+    194400.0  0.527066  0.528126  0.528080  0.528090  0.528095
+    216000.0  0.521577  0.522645  0.522602  0.522613  0.522618
+    237600.0  0.517004  0.518073  0.518035  0.518046  0.518050
+    259200.0  0.513096  0.514161  0.514129  0.514139  0.514143
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-73
+.. GENERATED FROM PYTHON SOURCE LINES 60-63
+
+Choose two points
+-----------------
+``find_nearest_node`` gives the number and the position of the nearest node.
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-78
 
 .. code-block:: Python
 
 
-    pl = pv.Plotter(notebook=False)
-    cplt.show_vtk(unit="pressure", 
-                  timeStep=1, 
-                  path=os.path.join(simu.workdir,
-                                    simu.project_name,
-                                    'vtk'
-                                    ),
-                  style='wireframe',
-                  opacity=0.1,
-                  ax=pl,
-                  )
-    pl.add_points(node_pos[0],
-                  color='red'
-                  )
-    pl.add_points(node_pos2[0],
-                  color='red'
-                  )
+    mesh_nodes = np.asarray(simu.grid3d["mesh3d_nodes"])
+    top_z = mesh_nodes[(mesh_nodes[:, 0] == 5) & (mesh_nodes[:, 1] == 5), 2].max()
+    node_top, position_top = simu.find_nearest_node([5, 5, top_z])
+    node_deep, position_deep = simu.find_nearest_node([5, 5, top_z - 1.5])
+    points = {"surface": int(node_top[0]),
+              f"{top_z - float(position_deep[0][2]):.1f} m deep": int(node_deep[0])}
+    print(points)
+
+    pl = pv.Plotter()
+    cplt.show_vtk(unit="pressure", timeStep=1, style="wireframe", opacity=0.1, ax=pl,
+                  path=os.path.join(simu.workdir, simu.project_name, "vtk"))
+    pl.add_points(np.vstack([position_top[0], position_deep[0]]), color="red", point_size=12)
     pl.show()
 
 
@@ -803,22 +238,35 @@ if you add True to verbose, the processor log will be printed in the window shel
 
  .. code-block:: none
 
+    {'surface': 220, '1.7 m deep': 5953}
     plot pressure
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-82
+.. GENERATED FROM PYTHON SOURCE LINES 79-82
+
+Wet against dry
+---------------
+Solid lines are the wet start, and dashed lines the dry start.
+
+.. GENERATED FROM PYTHON SOURCE LINES 82-96
 
 .. code-block:: Python
 
 
-    fig, ax = plt.subplots()
-    df_sw[node].plot(ax=ax)
-    df_sw[node2].plot(ax=ax)
-    ax.set_xlabel('time (s)')
-    ax.set_ylabel('saturation (-)')
-
+    fig, axs = plt.subplots(2, 1, figsize=(7, 6), sharex=True, layout="constrained")
+    for name, style in (("wet start", "-"), ("dry start", "--")):
+        for (point, node), color in zip(points.items(), ("tab:blue", "tab:orange")):
+            for ax, table in zip(axs, (saturation[name], pressure[name])):
+                ax.plot(table.index / 86400, table.iloc[:, node], style, color=color, label=f"{point}, {name}")
+    axs[0].set_ylabel("saturation (-)")
+    axs[1].set_ylabel("pressure head (m)")
+    axs[1].set_xlabel("time (days)")
+    for ax in axs:
+        ax.axvspan(0, T_RAIN / 86400, color="lightblue", alpha=0.3)
+    axs[0].legend()
+    plt.show()
 
 
 
@@ -829,49 +277,39 @@ if you add True to verbose, the processor log will be printed in the window shel
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    Text(42.722222222222214, 0.5, 'saturation (-)')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-91
+.. GENERATED FROM PYTHON SOURCE LINES 97-103
+
+The blue band is the rain.
+
+Checks
+------
+The runs must reach their end, the wet soil must stay wetter at both points, and a node must be
+saturated where its pressure head is positive.
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-109
 
 .. code-block:: Python
 
 
-    df_psi = simu.read_outputs('psi')
-    # df_psi.head()
-    fig, ax = plt.subplots()
-    ax.plot(df_psi.index, df_psi.iloc[:,node[0]])
-    ax.plot(df_psi.index, df_psi.iloc[:,node2[0]])
-    ax.set_xlabel('time (s)')
-    ax.set_ylabel('pressure head (m)')
+    for name, s in runs.items():
+        assert np.isclose(s.read_outputs("mbeconv")["TIME"].iloc[-1], T_END), f"{name}: stopped early"
+        assert (saturation[name].to_numpy()[pressure[name].to_numpy() > 0] > 0.999).all(), name
+    for node in points.values():
+        assert (saturation["wet start"].iloc[:, node] >= saturation["dry start"].iloc[:, node] - 1e-3).all()
 
 
 
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_4_pyCATHY_outputs_003.png
-   :alt: plot 4 pyCATHY outputs
-   :srcset: /content/SSHydro/images/sphx_glr_plot_4_pyCATHY_outputs_003.png
-   :class: sphx-glr-single-img
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    Text(21.722222222222214, 0.5, 'pressure head (m)')
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 23.553 seconds)
+   **Total running time of the script:** (0 minutes 41.372 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4_pyCATHY_outputs.py:

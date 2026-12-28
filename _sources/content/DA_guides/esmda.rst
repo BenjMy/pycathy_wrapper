@@ -370,8 +370,8 @@ Troubleshooting
      - The list only names the state (a scenario made for the sequential filters).
      - Add the parameters to estimate, ``"ic"`` for the initial condition (see `Which parameters are estimated`_).
    * - ``'ic': a layered initial condition (pert_control_name='layers') is not supported by ES-MDA yet``
-     - The layered ic writer reads ``ini_ic_withLayers``, not the key the smoother rewrites.
-     - Use a global ic (``control = global`` in the scenario table).
+     - ES-MDA was not tested with this control.
+     - Use ``pert_control_name='material'`` with one group per layer, or a global ic (``control = global`` in the scenario table).
    * - ``list_parm2update entries [...] are not perturbed parameters``
      - An entry is neither a key of ``dict_parm_pert`` nor the root of numbered keys (no substring match).
      - Use the exact key (``"ic"``) or the root (``"SATCELL_VG"`` for ``SATCELL_VG0..``).

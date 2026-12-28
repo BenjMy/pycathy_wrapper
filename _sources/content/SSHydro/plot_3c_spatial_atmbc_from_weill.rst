@@ -18,26 +18,21 @@
 .. _sphx_glr_content_SSHydro_plot_3c_spatial_atmbc_from_weill.py:
 
 
-Spatially heterogeneous atmbc (Weil et al)
-==========================================
+Rain that changes over the map
+==============================
 
-Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».
-Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),
-https://doi.org/10.1016/j.advwatres.2010.10.001.
+The atmospheric boundary condition can have one value per surface node. In this example, the rain only
+falls on the upper half of the hillslope.
 
+**Reference:** the same volume of rain, spread evenly over the whole hillslope.
 
-This example shows how to use pyCATHY object to create spatially and temporally variable atmbc conditions
+The hillslope is the one of Weill et al. (2011), https://doi.org/10.1016/j.advwatres.2010.10.001.
 
-*Estimated time to run the notebook = 5min*
+*Estimated time to run the example: 2 min*
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-34
+.. GENERATED FROM PYTHON SOURCE LINES 14-39
 
 .. code-block:: Python
-
-
-
-    # !! run preprocessor change the DEM shape !
-    # dtm_13 does not have the same shape anymore!
 
     import os
 
@@ -45,11 +40,23 @@ This example shows how to use pyCATHY object to create spatially and temporally 
     import numpy as np
     import pandas as pd
 
-    import pyCATHY.meshtools as mt
     from pyCATHY import cathy_tools
     from pyCATHY.importers import cathy_inputs as in_CT
-    from pyCATHY.importers import cathy_outputs as out_CT
-    from pyCATHY.plotters import cathy_plots as cplt
+
+    NSTR, DEPTH = 10, 2.0
+    RAIN, T_RAIN, T_END = 4e-7, 86400, 2 * 86400  # m/s, s, s
+    times = [0, T_RAIN, T_END]
+
+
+    def new_project(name):
+        simu = cathy_tools.CATHY(dirName="./", prj_name=name)
+        project = os.path.join(simu.workdir, simu.project_name)
+        dem, _ = in_CT.read_dem(os.path.join(project, "prepro/dem"),
+                                os.path.join(project, "prepro/dtm_13.val"))
+        simu.update_prepo_inputs(DEM=dem, nstr=NSTR, zratio=[1 / NSTR] * NSTR, base=DEPTH)
+        simu.update_soil()
+        simu.create_mesh_vtk()
+        return simu
 
 
 
@@ -58,20 +65,24 @@ This example shows how to use pyCATHY object to create spatially and temporally 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-36
 
-------------------------
+.. GENERATED FROM PYTHON SOURCE LINES 40-44
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-43
+Rain at the surface nodes
+-------------------------
+The first nodes of the mesh are those of the surface, row by row from the north. Choosing them by
+their coordinates is safer than by their number.
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-51
 
 .. code-block:: Python
 
-    path2prj = "../SSHydro/"  # add your local path here
-    simu = cathy_tools.CATHY(dirName=path2prj,
-                             prj_name="atmbc_spatially_from_weill"
-                             )
 
-    simu.create_mesh_vtk(verbose=True)
+    simu_half = new_project("atmbc_spatially_from_weill")
+    n_surface = int(simu_half.grid3d["nnod"])
+    x, y, z = np.asarray(simu_half.grid3d["mesh3d_nodes"])[:n_surface].T
+
+    rain_half = np.where(y > 5, RAIN, 0.0)
 
 
 
@@ -84,394 +95,100 @@ This example shows how to use pyCATHY object to create spatially and temporally 
     🏁 Initiate CATHY object
     😟 src files not found
     working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
-    /
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-
-     wbb...
-
-     searching the dtm_13.val input file...
-     assigned nodata value =  -9999.0000000000000     
-
-     number of processed cells =         400
-
-     ...wbb completed
-
-     rn...
-     csort I...
-     ...completed
-
-     depit...
-     dem modifications =            0
-     dem modifications =            0 (total)
-     ...completed
-
-     csort II...
-     ...completed
-
-     cca...
-
-     contour curvature threshold value =    9.99999996E+11
-     ...completed
-
-     smean...
-     mean (min,max) facet slope =  0.052056253 ( 0.020000000, 0.053851648)
-     ...completed
-
-     dsf...
-     the drainage direction of the outlet cell (           8 ) is used
-     ...completed
-
-     hg...
-     ...completed
-
-     saving the data in the basin_b/basin_i files...
-
-     ...rn completed
-
-     mrbb...
-
-
-     Select the header type:
-     0) None
-     1) ESRI ascii file
-     2) GRASS ascii file
-     (Ctrl C to exit)
-
-     -> 
-     Select the nodata value:
-     (Ctrl C to exit)
-
-     -> 
-     Select the pointer system:
-     1) HAP system
-     2) Arc/Gis system
-     (Ctrl C to exit)
-
-     ->  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dem file
-
-     min value = 0.335000E+00
-     max value = 0.100000E+01
-     number of cells =   400
-     mean value = 0.667500E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     lakes_map file
-
-     min value =     0
-     max value =     0
-     number of cells =   400
-     mean value =     0.000000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     zone file
-
-     min value =     1
-     max value =     1
-     number of cells =   400
-     mean value =     1.000000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_w_1 file
-
-     min value = 0.515524E+00
-     max value = 0.100000E+01
-     number of cells =   400
-     mean value = 0.607575E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_w_2 file
-
-     min value = 0.000000E+00
-     max value = 0.484476E+00
-     number of cells =   400
-     mean value = 0.392425E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_p_outflow_1 file
-
-     min value =     4
-     max value =     8
-     number of cells =   400
-     mean value =     4.200000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_p_outflow_2 file
-
-     min value =     0
-     max value =     9
-     number of cells =   400
-     mean value =     6.792500
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     A_inflow file
-
-     min value = 0.000000000000E+00
-     max value = 0.997499787031E+02
-     number of cells =   400
-     mean value = 0.388447785378E+01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_local_slope_1 file
-
-     min value = 0.200000E-01
-     max value = 0.500000E-01
-     number of cells =   400
-     mean value = 0.485000E-01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_local_slope_2 file
-
-     min value = 0.000000E+00
-     max value = 0.494975E-01
-     number of cells =   400
-     mean value = 0.400930E-01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_epl_1 file
-
-     min value = 0.500000E+00
-     max value = 0.500000E+00
-     number of cells =   400
-     mean value = 0.500000E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_epl_2 file
-
-     min value = 0.000000E+00
-     max value = 0.707107E+00
-     number of cells =   400
-     mean value = 0.572757E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_kSs1_sf_1 file
-
-     min value = 0.240040E+02
-     max value = 0.240040E+02
-     number of cells =   400
-     mean value = 0.240040E+02
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_kSs1_sf_2 file
-
-     min value = 0.000000E+00
-     max value = 0.240040E+02
-     number of cells =   400
-     mean value = 0.194432E+02
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_Ws1_sf file
-
-     min value = 0.100000E+01
-     max value = 0.100000E+01
-     number of cells =   400
-     mean value = 0.100000E+01
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_Ws1_sf_2 file
-
-     min value = 0.000000E+00
-     max value = 0.100000E+01
-     number of cells =   400
-     mean value = 0.810000E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_b1_sf file
-
-     min value = 0.000000E+00
-     max value = 0.000000E+00
-     number of cells =   400
-     mean value = 0.000000E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_y1_sf file
-
-     min value = 0.000000E+00
-     max value = 0.000000E+00
-     number of cells =   400
-     mean value = 0.000000E+00
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_hcID file
-
-     min value =     0
-     max value =     0
-     number of cells =   400
-     mean value =     0.000000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_q_output file
-
-     min value =     0
-     max value =     0
-     number of cells =   400
-     mean value =     0.000000
-
-     writing the output file...
-
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-     dtm_nrc file
-
-     min value = 0.100000E+01
-     max value = 0.100000E+01
-     number of cells =   400
-     mean value = 0.100000E+01
-
-     writing the output file...
-
-     ...mrbb completed
-
-     bb2shp...
-
-     writing file river_net.shp
-
-    Note: The following floating-point exceptions are signalling: 
-    IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
-
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update hap.in file
     🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
-    🛠  Recompile src files [2s]
+    🔄 Update soil
+    homogeneous soil
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [3s]
     ✅ Executable reused from build cache
     👟 Run processor
 
 
-     IPRT1=3: Program terminating after output of X, Y, Z coordinate values
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 52-54
 
+A node stands for the area around it: 0.25 m2 inside the hillslope, half of it on the sides, and a
+quarter of it at the corners. The even rain has the same volume.
 
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 44-69
+.. GENERATED FROM PYTHON SOURCE LINES 54-67
 
 .. code-block:: Python
 
 
-    grid3d = simu.read_outputs('grid3d')
+    area = 0.25 * np.where((x == 0) | (x == 10), 0.5, 1) * np.where((y == 0) | (y == 10), 0.5, 1)
+    rain_even = np.full(n_surface, (rain_half * area).sum() / area.sum())
 
-    # np.shape(simu.DEM)
-
-    # DEM, dem_header = simu.read_inputs('dem')
-    t_atmbc = [0,86400]
-    v_atmbc = np.zeros(int(grid3d['nnod']))
-    v_atmbc[0:int(len(np.zeros(int(grid3d['nnod'])))/2)] = 1e-7
-
-    v_atmbc_mat = np.reshape(v_atmbc,[np.shape(simu.DEM)[0]+1,
-                                      np.shape(simu.DEM)[1]+1
-                                      ])
-    fig, ax = plt.subplots()
-    ax.imshow(v_atmbc_mat)
-
-    # np.shape([v_atmbc]*len(t_atmbc))
-
-    simu.update_atmbc(
-                        HSPATM=0,
-                        IETO=0,
-                        time=t_atmbc,
-                        netValue=[v_atmbc]*len(t_atmbc)
-                      )
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True, layout="constrained")
+    for ax, rain, title in zip(axs, (rain_half, rain_even), ("upper half", "even")):
+        points = ax.scatter(x, y, c=rain * 1000 * 86400, vmin=0, vmax=RAIN * 1000 * 86400, cmap="Blues",
+                            edgecolors="grey", linewidths=0.3)
+        ax.set(title=title, xlabel="x (m)", aspect="equal")
+    axs[0].set_ylabel("y (m)")
+    fig.colorbar(points, ax=axs, label="rain (mm/day)")
+    plt.show()
 
 
 
 
 .. image-sg:: /content/SSHydro/images/sphx_glr_plot_3c_spatial_atmbc_from_weill_001.png
-   :alt: plot 3c spatial atmbc from weill
+   :alt: upper half, even
    :srcset: /content/SSHydro/images/sphx_glr_plot_3c_spatial_atmbc_from_weill_001.png
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    🔄 Update atmbc
-    🔄 Update parm file 
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 68-72
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-80
+Two runs
+--------
+``HSPATM=0`` tells CATHY that the values change over the map: ``netValue`` has one list of node values
+per time.
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-96
 
 .. code-block:: Python
 
-    simu.run_processor(IPRT1=2,
-                        DTMIN=1e-2,
-                        DTMAX=1e2,
-                        DELTAT=5,
-                       TRAFLAG=0,
-                       verbose=False
-                       )
 
-    # cplt.show_spatial_atmbc()
+
+    def run(simu, rain):
+        """Run CATHY and return the water gained at every node (mm)."""
+        simu.update_ic(INDP=0, IPOND=0, pressure_head_ini=-2.0)
+        simu.update_atmbc(HSPATM=0, IETO=1, time=times, netValue=[rain, 0 * rain, 0 * rain])
+        for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
+            update_bc(time=times, no_flow=True)
+        simu.update_parm(TIMPRTi=[T_RAIN, T_END], VTKF=0, DELTAT=10, DTMAX=1800)
+        simu.run_processor(IPRT1=2, TRAFLAG=0)
+        assert np.isclose(simu.read_outputs("mbeconv")["TIME"].iloc[-1], T_END), "the run stopped early"
+
+        porosity = float(simu.read_inputs("soil")[0]["POROS"].iloc[0])
+        saturation = simu.read_outputs("sw")[0].to_numpy().reshape(-1, NSTR + 1, n_surface)
+        thickness = np.full(NSTR + 1, DEPTH / NSTR)
+        thickness[[0, -1]] /= 2
+        return 1000 * porosity * ((saturation[-1] - saturation[0]) * thickness[:, None]).sum(axis=0)
+
+
+    gained = {
+        "upper half": run(simu_half, rain_half),
+        "even": run(new_project("atmbc_even_from_weill"), rain_even),
+    }
 
 
 
@@ -481,91 +198,121 @@ This example shows how to use pyCATHY object to create spatially and temporally 
 
  .. code-block:: none
 
+    🔄 Update ic
+    Single value detected for ic ==> assumming it homogeneous
+    🔄 Update atmbc
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Compilation successful!
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🛠  Recompile src files [3s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update dem_parameters file 
+    🔄 Update soil
+    homogeneous soil
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [1s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🔄 Update ic
+    Single value detected for ic ==> assumming it homogeneous
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🛠  Recompile src files [1s]
+    ✅ Executable reused from build cache
     👟 Run processor
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-90
+.. GENERATED FROM PYTHON SOURCE LINES 97-99
+
+Same volume, other place
+------------------------
+
+.. GENERATED FROM PYTHON SOURCE LINES 99-120
 
 .. code-block:: Python
 
 
-    cplt.show_vtk(
-        unit="pressure",
-        timeStep=1,
-        notebook=False,
-        path=simu.workdir + simu.project_name + "/vtk/",
-        savefig=True,
-    )
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True, layout="constrained")
+    vmax = max(g.max() for g in gained.values())
+    for ax, (title, g) in zip(axs, gained.items()):
+        image = ax.tripcolor(x, y, g, shading="gouraud", vmin=0, vmax=vmax, cmap="viridis")
+        ax.set(title=title, xlabel="x (m)", aspect="equal")
+    axs[0].set_ylabel("y (m)")
+    fig.colorbar(image, ax=axs, label="water gained by the soil (mm)")
+    plt.show()
 
+    rain_mm = 1000 * T_RAIN * (rain_half * area).sum() / area.sum()
+    table = pd.DataFrame({
+        name: {
+            "whole hillslope": (g * area).sum() / area.sum(),
+            "upper half": (g * area)[y > 5].sum() / area[y > 5].sum(),
+            "lower half": (g * area)[y < 5].sum() / area[y < 5].sum(),
+        } for name, g in gained.items()
+    }).T
+    print(f"Water gained by the soil (mm), for {rain_mm:.1f} mm of rain over the hillslope")
+    print(table.round(1).to_string())
 
 
 
 
 .. image-sg:: /content/SSHydro/images/sphx_glr_plot_3c_spatial_atmbc_from_weill_002.png
-   :alt: plot 3c spatial atmbc from weill
+   :alt: upper half, even
    :srcset: /content/SSHydro/images/sphx_glr_plot_3c_spatial_atmbc_from_weill_002.png
    :class: sphx-glr-single-img
 
 
-
-
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
-    plot pressure
-    figure saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/101.vtkpressure.png
+    Water gained by the soil (mm), for 16.4 mm of rain over the hillslope
+                whole hillslope  upper half  lower half
+    upper half             16.5        34.3         0.0
+    even                   16.4        16.5        16.3
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-101
+.. GENERATED FROM PYTHON SOURCE LINES 121-125
+
+Checks
+------
+In both runs the soil must gain the rain, within 3 %. With rain on the upper half only, the upper half
+must gain most of it.
+
+.. GENERATED FROM PYTHON SOURCE LINES 125-128
 
 .. code-block:: Python
 
 
-    cplt.show_vtk_TL(
-                    unit="pressure",
-                    notebook=False,
-                    path=simu.workdir + simu.project_name + "/vtk/",
-                    show=False,
-                    x_units='days',
-                    clim = [0.55,0.70],
-                    savefig=True,
-                )
+    assert np.allclose(table["whole hillslope"], rain_mm, rtol=0.03)
+    assert table.loc["upper half", "upper half"] > 5 * table.loc["upper half", "lower half"]
 
 
 
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_3c_spatial_atmbc_from_weill_003.gif
-   :alt: plot 3c spatial atmbc from weill
-   :srcset: /content/SSHydro/images/sphx_glr_plot_3c_spatial_atmbc_from_weill_003.gif
-   :class: sphx-glr-single-img
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    days
-    plot pressure
-    Time= [0.]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/100.vtk
-    [0.]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/101.vtk
-    [0.03906]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/102.vtk
-    [86400.]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/103.vtk
-    [86400.]
-    gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/pressure.gif
 
 
 
@@ -573,7 +320,7 @@ This example shows how to use pyCATHY object to create spatially and temporally 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 29.236 seconds)
+   **Total running time of the script:** (0 minutes 10.501 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3c_spatial_atmbc_from_weill.py:

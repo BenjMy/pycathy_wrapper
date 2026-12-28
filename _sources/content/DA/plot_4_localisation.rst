@@ -29,9 +29,11 @@ covariance by a distance-dependent weight (Gaspari-Cohn) that vanishes beyond ``
 This example needs no CATHY run: a 1D field of 100 nodes, 10 members, 6 observations in the left
 half only. It calls the same analysis functions that ``DA.run_DA_sequential`` uses.
 
+**Reference:** the truth of the synthetic field, and the spread of the ensemble before the analysis.
+
 *Estimated time to run the notebook: a few seconds*
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-26
+.. GENERATED FROM PYTHON SOURCE LINES 18-28
 
 .. code-block:: Python
 
@@ -52,13 +54,13 @@ half only. It calls the same analysis functions that ``DA.run_DA_sequential`` us
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-30
+.. GENERATED FROM PYTHON SOURCE LINES 29-32
 
 Truth, prior ensemble and observations
 --------------------------------------
 Smooth truth; prior members = a biased mean plus correlated noise (exponential covariance).
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-40
+.. GENERATED FROM PYTHON SOURCE LINES 32-42
 
 .. code-block:: Python
 
@@ -79,12 +81,12 @@ Smooth truth; prior members = a biased mean plus correlated noise (exponential c
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
 
 Analysis without localisation
 -----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
+.. GENERATED FROM PYTHON SOURCE LINES 45-48
 
 .. code-block:: Python
 
@@ -98,14 +100,14 @@ Analysis without localisation
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-51
+.. GENERATED FROM PYTHON SOURCE LINES 49-53
 
 Analysis with localisation
 --------------------------
 ``L`` has shape (n_state, n_obs). ``build_localization_matrix`` gives Gaspari-Cohn weights from the
 coordinates of the observations and of the nodes (here 1D: one column). Weights are zero beyond 2 L.
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-54
+.. GENERATED FROM PYTHON SOURCE LINES 53-56
 
 .. code-block:: Python
 
@@ -119,12 +121,12 @@ coordinates of the observations and of the nodes (here 1D: one column). Weights 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-57
+.. GENERATED FROM PYTHON SOURCE LINES 57-59
 
 Compare
 -------
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-77
+.. GENERATED FROM PYTHON SOURCE LINES 59-79
 
 .. code-block:: Python
 
@@ -168,7 +170,7 @@ Compare
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-91
+.. GENERATED FROM PYTHON SOURCE LINES 80-93
 
 In a CATHY run
 --------------
@@ -184,10 +186,33 @@ Give one weight matrix per DA cycle to the ``DA`` object and choose the localise
 Without ``simu.localisationMatrix`` (the default) no localisation is applied. The weights must follow the order of
 the observations of each cycle. ``L`` is half of the support: nothing is updated beyond ``2 L``.
 
+.. GENERATED FROM PYTHON SOURCE LINES 95-99
+
+Checks
+------
+Near the data, both filters must reduce the error. Far from them, there is nothing to learn: the localised filter
+must leave the ensemble as it was, while the plain one loses a part of the spread.
+
+.. GENERATED FROM PYTHON SOURCE LINES 99-104
+
+.. code-block:: Python
+
+
+    for ens in (plain, loc):
+        assert rmse(ens, obs_zone) < 0.7 * rmse(prior, obs_zone)
+    assert np.allclose(loc[far], prior[far])
+    assert spread(plain, far) < 0.9 * spread(prior, far)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.142 seconds)
+   **Total running time of the script:** (0 minutes 0.223 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_4_localisation.py:

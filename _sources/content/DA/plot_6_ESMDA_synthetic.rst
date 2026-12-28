@@ -30,9 +30,11 @@ The same data are assimilated ``n_iter`` times with an observation error inflate
 ``alpha_i`` (``sum(1/alpha_i) = 1``); the forward model is re-run from t = 0 between
 iterations.
 
+**Reference:** the true parameters, which made the data.
+
 *Estimated time to run the notebook = a few seconds*
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-22
+.. GENERATED FROM PYTHON SOURCE LINES 18-24
 
 .. code-block:: Python
 
@@ -49,13 +51,13 @@ iterations.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-26
+.. GENERATED FROM PYTHON SOURCE LINES 25-28
 
 -------------------
 A decaying signal ``amplitude * exp(-rate * t)`` observed at 12 times: non-linear in
 ``rate``, so several iterations help.
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-40
+.. GENERATED FROM PYTHON SOURCE LINES 28-42
 
 .. code-block:: Python
 
@@ -80,11 +82,11 @@ A decaying signal ``amplitude * exp(-rate * t)`` observed at 12 times: non-linea
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-42
+.. GENERATED FROM PYTHON SOURCE LINES 43-44
 
 ----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-45
+.. GENERATED FROM PYTHON SOURCE LINES 44-47
 
 .. code-block:: Python
 
@@ -98,13 +100,13 @@ A decaying signal ``amplitude * exp(-rate * t)`` observed at 12 times: non-linea
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-49
+.. GENERATED FROM PYTHON SOURCE LINES 48-51
 
 ----------------
 ``constant``: alpha_i = n_iter. ``geometric``: large alphas first (small, safe updates),
 then smaller ones. Both satisfy sum(1/alpha) = 1.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-53
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
 
 .. code-block:: Python
 
@@ -126,14 +128,14 @@ then smaller ones. Both satisfy sum(1/alpha) = 1.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-58
+.. GENERATED FROM PYTHON SOURCE LINES 56-60
 
 ------------
 ``forward(param, valid)`` runs the model for the members flagged in ``valid`` and
 returns the predictions and a flag per member telling which ones ran correctly.
 With CATHY this is a full simulation of every member; here it is a formula.
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-83
+.. GENERATED FROM PYTHON SOURCE LINES 60-85
 
 .. code-block:: Python
 
@@ -177,13 +179,13 @@ With CATHY this is a full simulation of every member; here it is a formula.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-87
+.. GENERATED FROM PYTHON SOURCE LINES 86-89
 
 -------------
 Misfit per forward run (about 1 when the data are fitted within their error) and the
 ensemble of every parameter after each update.
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-90
+.. GENERATED FROM PYTHON SOURCE LINES 89-92
 
 .. code-block:: Python
 
@@ -202,11 +204,11 @@ ensemble of every parameter after each update.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-92
+.. GENERATED FROM PYTHON SOURCE LINES 93-94
 
 ----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-102
+.. GENERATED FROM PYTHON SOURCE LINES 94-105
 
 .. code-block:: Python
 
@@ -223,6 +225,7 @@ ensemble of every parameter after each update.
 
 
 
+
 .. image-sg:: /content/DA/images/sphx_glr_plot_6_ESMDA_synthetic_002.png
    :alt: plot 6 ESMDA synthetic
    :srcset: /content/DA/images/sphx_glr_plot_6_ESMDA_synthetic_002.png
@@ -232,10 +235,32 @@ ensemble of every parameter after each update.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 106-109
+
+--------
+The data must be fitted within their error (misfit close to 1), and the truth must lie within three standard
+deviations of the estimate, which must be much more certain than the prior.
+
+.. GENERATED FROM PYTHON SOURCE LINES 109-114
+
+.. code-block:: Python
+
+
+    assert 0.5 < result.misfit_history[-1] < 2
+    for row, before, true_value in zip(result.param, prior, truth.values()):
+        assert abs(row.mean() - true_value) < 3 * row.std()
+        assert row.std() < 0.2 * before.std()
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.280 seconds)
+   **Total running time of the script:** (0 minutes 0.450 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_6_ESMDA_synthetic.py:

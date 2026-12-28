@@ -186,7 +186,7 @@ their vertical axis is minus the depth.
 
 
 .. image-sg:: /content/SSHydro/images/sphx_glr_plot_3g_soil3d_from_ERT_EM_001.png
-   :alt: y = 12 m, chi² = 1.4, y = 20 m, chi² = 1.9, y = 28 m, chi² = 1.3, x = 20 m, chi² = 2.3
+   :alt: y = 12 m, chi² = 1.4, y = 20 m, chi² = 1.8, y = 28 m, chi² = 1.3, x = 20 m, chi² = 2.3
    :srcset: /content/SSHydro/images/sphx_glr_plot_3g_soil3d_from_ERT_EM_001.png
    :class: sphx-glr-single-img
 
@@ -343,7 +343,7 @@ The CATHY grid has cells of 2 x 2 m and 15 layers of 0.33 m. It must exist befor
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [3s]
     ✅ Compilation successful!
     👟 Run processor
     ERT: clay below 40 ohm.m, 89% of the borehole cells are right
@@ -521,7 +521,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [3s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -533,7 +533,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [3s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -568,7 +568,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -603,7 +603,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -638,7 +638,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -709,7 +709,7 @@ one in two ways: the cells with the right unit, and the recharge.
     no survey              0.0                       0.0                 4.0                           60.5
     ERT                   59.9                     113.3                33.1                           38.1
     EM                    44.8                       0.0                22.8                           56.9
-    ERT and EM            64.2                      54.7                28.7                           45.0
+    ERT and EM            64.2                      56.0                28.7                           45.0
 
 
 
@@ -757,7 +757,7 @@ surveys together must find the most clay.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 47.651 seconds)
+   **Total running time of the script:** (2 minutes 31.880 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3g_soil3d_from_ERT_EM.py:

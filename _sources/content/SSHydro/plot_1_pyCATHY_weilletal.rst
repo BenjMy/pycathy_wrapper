@@ -18,38 +18,53 @@
 .. _sphx_glr_content_SSHydro_plot_1_pyCATHY_weilletal.py:
 
 
-Weill et al example
-==================
+First run: rain on a hillslope
+==============================
 
-Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ». 
-Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref), 
-https://doi.org/10.1016/j.advwatres.2010.10.001.
+This is the test case that comes with CATHY: a hillslope of 10 x 10 m from Weill et al. (2011),
+"Coupling water flow and solute transport into a physically-based surface-subsurface hydrological
+model", https://doi.org/10.1016/j.advwatres.2010.10.001. It shows the usual steps with pyCATHY: set the
+inputs, run the model, plot the results.
 
-The CATHY gitbucket repository provides the Weill et al. dataset example to test the installation. On top of that, we provide a computational notebook code to reproduce the results using the **pyCATHY wrapper** (https://github.com/BenjMy/pycathy_wrapper). 
+**Reference:** the water balance. All the rain must end up in the soil or at the outlet.
 
-The notebook illustrate how to work interactively: execute single cell, see partial results at different processing steps (preprocessing, processing, output)... You can share it to work collaboratively on it by sharing the link and execute it from another PC without any installation required.
+*Estimated time to run the example: 1 min*
+
+.. GENERATED FROM PYTHON SOURCE LINES 14-24
+
+.. code-block:: Python
+
+    import os
+
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
+    import pyvista as pv
+
+    from pyCATHY import cathy_tools
+    from pyCATHY.plotters import cathy_plots as cplt
 
 
-*Estimated time to run the notebook = 5min*
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-32
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 25-28
+
+Create the project
+------------------
+A new project downloads the Fortran sources of CATHY and the input files of the hillslope.
+
+.. GENERATED FROM PYTHON SOURCE LINES 28-33
 
 .. code-block:: Python
 
 
-    # In[2]:
-
-    from pyCATHY import cathy_tools
-    from pyCATHY.plotters import cathy_plots as cplt
-    import pyvista as pv
-
-    # In[13]:
-
-    path2prj = "../SSHydro/"  # add your local path here
-    simu = cathy_tools.CATHY(dirName=path2prj, 
-    			prj_name="weill_exemple"
-    			)
-
+    simu = cathy_tools.CATHY(dirName="./", prj_name="weill_exemple")
+    simu.run_preprocessor()
+    simu.create_mesh_vtk()
 
 
 
@@ -62,42 +77,48 @@ The notebook illustrate how to work interactively: execute single cell, see part
     🏁 Initiate CATHY object
     😟 src files not found
     working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
-    /
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dem_parameters file 
+    🛠  Recompile src files [8s]
+    ✅ Compilation successful!
+    👟 Run processor
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-57
+.. GENERATED FROM PYTHON SOURCE LINES 34-38
+
+Set the inputs
+--------------
+It rains 20 mm per hour during 200 minutes, and the run goes on for 100 minutes after the rain. No
+water crosses the sides and the bottom.
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-48
 
 .. code-block:: Python
 
 
+    RAIN, T_RAIN, T_END = 5.5e-6, 12e3, 18e3  # m/s, s, s
 
-    simu.run_preprocessor(verbose=False)
-    # simu.run_processor(IPRT1=3,verbose=True)
-
-    # simu.read_inputs('atmbc')
-    simu.update_parm(TIMPRTi=[1800,7200],
-                     VTKF=2
-                     )
-
-    # simu.atmbc
-    # simu.parm
-    # simu.update_parm(VTKF=2)
-
-    # simu.grid3d
-    # len(simu.grid3d["mesh_tetra"])
-    simu.run_processor(IPRT1=2, 
-                        DTMIN=1e-2,
-                        DTMAX=1e2,
-                        DELTAT=5,
-                        TRAFLAG=0,
-                        verbose=False
-                        )
+    times = [0, T_RAIN, T_END]
+    simu.update_atmbc(HSPATM=1, IETO=1, time=times, netValue=[RAIN, 0, 0])
+    for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
+        update_bc(time=times, no_flow=True)
+    output_times = np.arange(1, 11) * 1800
+    simu.update_parm(TIMPRTi=list(output_times), VTKF=2)
 
 
 
@@ -107,49 +128,59 @@ The notebook illustrate how to work interactively: execute single cell, see part
 
  .. code-block:: none
 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
+    🔄 Update atmbc
+    🔄 Update parm file 
     🔄 Update parm file 
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    [
-        'Adjusting NPRT with respect to time of interests requested\n',
-        'Adjusting TMAX with respect to time of interests requested\n'
-    ]
-    [
-        'Adjusting NPRT with respect to time of interests requested\n',
-        'Adjusting TMAX with respect to time of interests requested\n'
-    ]
+    ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🛠  Recompile src files [5s]
-    ✅ Compilation successful!
-    👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:182: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fa1105501f0>"
-      header = np.loadtxt(buf, max_rows=1)
-    🔄 Update parm file 
-    🛠  Recompile src files [14s]
-    ✅ Executable reused from build cache
-    👟 Run processor
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-68
+.. GENERATED FROM PYTHON SOURCE LINES 49-51
+
+Run the model
+-------------
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-54
 
 .. code-block:: Python
 
 
-    pl = pv.Plotter(notebook=False)
-    cplt.show_vtk(unit="pressure", 
-                  timeStep=1, 
-                  path=simu.workdir + "/weill_exemple/vtk/",
-                  ax=pl,
-                  )
-    pl.show()
+    simu.run_processor(IPRT1=2, DTMIN=1e-2, DTMAX=1e2, DELTAT=5, TRAFLAG=0)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    🔄 Update parm file 
+    🛠  Recompile src files [12s]
+    ✅ Compilation successful!
+    👟 Run processor
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-58
+
+Show the pressure head
+----------------------
+``timeStep`` is the number of the output time.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-64
+
+.. code-block:: Python
+
+
+    vtk = os.path.join(simu.workdir, simu.project_name, "vtk/")
+    pl = pv.Plotter()
+    cplt.show_vtk(unit="pressure", timeStep=6, path=vtk, ax=pl)
+    pl.show()
 
 
 
@@ -172,67 +203,25 @@ The notebook illustrate how to work interactively: execute single cell, see part
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-77
+.. GENERATED FROM PYTHON SOURCE LINES 65-66
 
-.. code-block:: Python
+``show_vtk_TL`` makes an animation of all the times.
 
-    pl = pv.Plotter(notebook=True)
-    cplt.show_vtk(unit="pressure", 
-                  timeStep=1, 
-                  path=simu.workdir + "/weill_exemple/vtk/",
-                  ax=pl,
-                  )
-    pl.show()
-
-
-
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_002.png
-   :alt: plot 1 pyCATHY weilletal
-   :srcset: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_002.png
-   :class: sphx-glr-single-img
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    plot pressure
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_1_pyCATHY_weilletal.py:75: UserWarning: Using static image for notebook display.
-    Install trame for interactive backends: pip install pyvista[jupyter]
-      pl.show()
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7FA11A02D210>
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 78-91
+.. GENERATED FROM PYTHON SOURCE LINES 66-70
 
 .. code-block:: Python
 
 
-    cplt.show_vtk_TL(
-                    unit="pressure",
-                    notebook=False,
-                    path=simu.workdir + "/weill_exemple/vtk/",
-                    show=False,
-                    x_units='days',
-                    clim = [0.55,0.70],
-                    savefig=True,
-                )
+    cplt.show_vtk_TL(unit="pressure", notebook=False, path=vtk, show=False, x_units="days",
+                     clim=[0.55, 0.70], savefig=True)
 
 
 
 
 
-
-
-.. image-sg:: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_003.gif
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_002.gif
    :alt: plot 1 pyCATHY weilletal
-   :srcset: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_003.gif
+   :srcset: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_002.gif
    :class: sphx-glr-single-img
 
 
@@ -245,15 +234,130 @@ The notebook illustrate how to work interactively: execute single cell, see part
     days
     plot pressure
     Time= [0.]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/100.vtk
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/100.vtk
     [0.]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/101.vtk
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/101.vtk
     [1800.]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/102.vtk
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/102.vtk
+    [3600.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/103.vtk
+    [5400.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/104.vtk
     [7200.]
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/103.vtk
-    [7200.]
-    gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro//weill_exemple/vtk/pressure.gif
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/105.vtk
+    [9000.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/106.vtk
+    [10800.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/107.vtk
+    [12600.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/108.vtk
+    [14400.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/109.vtk
+    [16200.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/110.vtk
+    [18000.]
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/111.vtk
+    [18000.]
+    gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./weill_exemple/vtk/pressure.gif
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-78
+
+Where does the rain go?
+-----------------------
+The rain is known. The other two terms are computed from two different outputs:
+
+- the water stored in the soil, from the saturation at the nodes, the porosity and the volume of
+  the mesh elements;
+- the water that left, from the flow at the outlet (``hgraph``).
+
+.. GENERATED FROM PYTHON SOURCE LINES 78-109
+
+.. code-block:: Python
+
+
+    saturation = simu.read_outputs("sw")[0]
+    porosity = float(simu.read_inputs("soil")[0]["POROS"].iloc[0])
+    mesh = simu.mesh_pv_attributes
+    volume = np.abs(mesh.compute_cell_sizes()["Volume"])
+    tetrahedra = mesh.cells.reshape(-1, 5)[:, 1:]
+    stored = porosity * saturation.to_numpy()[:, tetrahedra].mean(axis=2) @ volume  # m3
+
+    outlet = simu.read_outputs("hgraph")
+    time_step = np.diff(outlet["time"], prepend=0)
+    left = np.cumsum(outlet["streamflow"] * time_step)  # m3
+
+    AREA = 100  # m2
+    t = saturation.index.to_numpy()
+    balance = pd.DataFrame({
+        "rain": 1000 * RAIN * np.minimum(t, T_RAIN),
+        "gained by the soil": 1000 * (stored - stored[0]) / AREA,
+        "left at the outlet": 1000 * np.interp(t, outlet["time"], left) / AREA,
+    }, index=pd.Index(t / 3600, name="time (h)"))
+    missing = balance["rain"] - balance["gained by the soil"] - balance["left at the outlet"]
+    print("Water balance (mm)")
+    print(balance.assign(missing=missing).round(2).to_string())
+
+    fig, ax = plt.subplots()
+    ax.stackplot(balance.index, balance["gained by the soil"], balance["left at the outlet"],
+                 labels=["gained by the soil", "left at the outlet"])
+    ax.plot(balance.index, balance["rain"], "k--", label="rain")
+    ax.set(xlabel="time (h)", ylabel="water (mm)")
+    ax.legend(loc="upper left")
+    plt.show()
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_003.png
+   :alt: plot 1 pyCATHY weilletal
+   :srcset: /content/SSHydro/images/sphx_glr_plot_1_pyCATHY_weilletal_003.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Water balance (mm)
+              rain  gained by the soil  left at the outlet  missing
+    time (h)                                                       
+    0.0        0.0                0.00                0.00     0.00
+    0.5        9.9               -0.72                9.38     1.24
+    1.0       19.8               -0.96               19.55     1.22
+    1.5       29.7               -1.06               29.56     1.21
+    2.0       39.6               -1.11               39.50     1.20
+    2.5       49.5               -1.12               49.42     1.21
+    3.0       59.4               -1.13               59.32     1.21
+    3.5       66.0               -2.45               67.88     0.57
+    4.0       66.0               -5.91               71.39     0.51
+    4.5       66.0               -8.83               74.35     0.48
+    5.0       66.0              -11.40               76.94     0.46
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 110-116
+
+The soil is already full of water at the start, so almost all the rain runs off. After the rain, the
+soil drains to the outlet. The balance misses about 1 mm: this water is still on the surface.
+
+Checks
+------
+The run must reach its end, and at most 2 % of the rain may be missing.
+
+.. GENERATED FROM PYTHON SOURCE LINES 116-119
+
+.. code-block:: Python
+
+
+    assert np.isclose(simu.read_outputs("mbeconv")["TIME"].iloc[-1], T_END), "the run stopped early"
+    assert abs(missing.iloc[-1]) < 0.02 * balance["rain"].iloc[-1]
+
+
+
 
 
 
@@ -261,7 +365,7 @@ The notebook illustrate how to work interactively: execute single cell, see part
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.912 seconds)
+   **Total running time of the script:** (0 minutes 47.898 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_1_pyCATHY_weilletal.py:

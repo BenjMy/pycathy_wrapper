@@ -107,7 +107,7 @@ The hillslope is 10 x 10 m and 3 m deep, with 15 layers.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -363,7 +363,7 @@ GemPy must find the unit of at least 95 % of the cells, and do better than the n
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.595 seconds)
+   **Total running time of the script:** (0 minutes 4.006 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3h_soil3d_from_GemPy.py:

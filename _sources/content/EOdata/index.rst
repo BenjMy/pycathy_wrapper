@@ -19,7 +19,7 @@ Working with Earth Observations datasets
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="- 1. create a CATHY object  - 2. create a CATHY mesh from a catchment DEM from a file .adf containing no values -9999 - 3. wrap the mesh properties (from hapin file) to an xarray dataset">
+    <div class="sphx-glr-thumbcontainer" tooltip="Satellites give maps of evapotranspiration (ET), as a grid of cells with one value per day. This example puts such a map on the surface nodes of a small catchment, and runs CATHY with it.">
 
 .. only:: html
 
@@ -30,13 +30,13 @@ Working with Earth Observations datasets
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Mapping atmbc from Earth Observation xarray dataset</div>
+      <div class="sphx-glr-thumbnail-title">Evapotranspiration from a satellite map</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="- 1. create a CATHY object  - 2. create a CATHY mesh from a catchment DEM from a file .adf containing no values -9999 - 3. wrap the mesh properties (from hapin file) to an xarray dataset">
+    <div class="sphx-glr-thumbcontainer" tooltip="The cells of a satellite map are often larger than the cells of the model. This example puts maps of evapotranspiration (ET) with cells of 25 m and 50 m on a mesh with cells of 5 m, and shows what is lost.">
 
 .. only:: html
 
@@ -47,7 +47,7 @@ Working with Earth Observations datasets
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Mapping atmbc from coarse EO</div>
+      <div class="sphx-glr-thumbnail-title">Evapotranspiration from a coarse satellite map</div>
     </div>
 
 

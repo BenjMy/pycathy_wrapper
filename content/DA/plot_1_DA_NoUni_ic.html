@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>DA with Random Initial Conditions on Soil Layers &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.2.0&lt;/span&gt;</title>
+    <title>Random initial conditions, layer by layer &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.2.0&lt;/span&gt;</title>
   
   
   
@@ -66,7 +66,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Creating and Managing Parameter Perturbation Scenarios for Data Assimilation" href="plot_1a_perturbate.html" />
+    <link rel="next" title="Describe and draw random parameters" href="plot_1a_perturbate.html" />
     <link rel="prev" title="Data Assimilation" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -156,6 +156,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -215,40 +219,39 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Gallery of examples</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../SSHydro/index.html">Surface subsurface hydrological model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_1_pyCATHY_weilletal.html">Weill et al example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_1_pyCATHY_weilletal.html">First run: rain on a hillslope</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_2_pyCATHY_inputs.html">Input plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3_meshing_from_weill.html">Changing the mesh: layers, resolution, extent and coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3a_create_soil_withzones.html">Soil zones</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3b_soil_layers_recharge.html">Soil layering changes the recharge</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3c_spatial_atmbc_from_weill.html">Rain that changes over the map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Evaporation on a catchment with no-data cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3f_meshing_from_subCatchment.html">Mesh of a real catchment, from a raster file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4_pyCATHY_outputs.html">Plot the results, part 1: saturation and pressure head</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_pyCATHY_outputs.html">Plot the results, part 2: flows and recharge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_waterTable_from_weill.html">Map the water table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_5a_infiltration_withBC.html">Boundary conditions: closed box, and water from below</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4_map_from_ET_EO.html">Evapotranspiration from a satellite map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4b_map_from_coarse_ET_EO.html">Evapotranspiration from a coarse satellite map</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Data Assimilation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">DA with Random Initial Conditions on Soil Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Random initial conditions, layer by layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_1a_perturbate.html">Describe and draw random parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_2_prepare_SMC_obs4DA.html">Prepare soil moisture data for assimilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3_run_sequentialDA_SMC.html">Assimilate soil moisture data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_7_EM_roots_grass_trees.html">Root depth of grass and trees from EM surveys</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_Weilletal_sensitivityAnalysis.html">Which soil parameter matters most?</a></li>
 </ul>
 </details></li>
 </ul>
@@ -793,7 +796,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -804,11 +809,24 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>DA with Random Initial Conditions on Soil Layers</h1>
+    <h1>Random initial conditions, layer by layer</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-scenario">The scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#draw-the-ensemble">Draw the ensemble</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-members">Two members</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compared-with-the-scenario">Compared with the scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks">Checks</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -823,53 +841,55 @@
 <p><a class="reference internal" href="#sphx-glr-download-content-da-plot-1-da-nouni-ic-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="da-with-random-initial-conditions-on-soil-layers">
-<span id="sphx-glr-content-da-plot-1-da-nouni-ic-py"></span><h1>DA with Random Initial Conditions on Soil Layers<a class="headerlink" href="#da-with-random-initial-conditions-on-soil-layers" title="Link to this heading">#</a></h1>
-<p>This notebook demonstrates how to create an ensemble of models with varying initial conditions for different soil layers. By introducing randomness into the initial conditions, we can better simulate the natural variability in soil properties and improve the robustness of data assimilation (DA) processes.</p>
-<p><em>Estimated time to run the notebook = 2min</em></p>
+<section class="sphx-glr-example-title" id="random-initial-conditions-layer-by-layer">
+<span id="sphx-glr-content-da-plot-1-da-nouni-ic-py"></span><h1>Random initial conditions, layer by layer<a class="headerlink" href="#random-initial-conditions-layer-by-layer" title="Link to this heading">#</a></h1>
+<p>Data assimilation (DA) needs an ensemble: many copies of the model that differ in what is not well known.
+Here every member starts from its own pressure head, drawn at random for each soil layer.</p>
+<p><strong>Reference:</strong> the mean and the standard deviation that are asked for in each layer. They are compared with
+the values read back from the input files of the members.</p>
+<p><em>Estimated time to run the example: 1 min</em></p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="nn">DA</span></a><span class="nn">.</span><span class="nn">perturbate</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate_parm.html#pyCATHY.DA.perturbate.perturbate_parm" title="pyCATHY.DA.perturbate.perturbate_parm"><span class="n">perturbate_parm</span></a><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="nn">DA</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">perturbate</span><span class="w">
+</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="nn">DA</span></a><span class="nn">.</span><span class="nn">cathy_DA</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">DA</span></a><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">plotters</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_plots</span> <span class="k">as</span> <span class="n">CTp</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="nn">DA</span></a><span class="nn">.</span><a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate.html#pyCATHY.DA.perturbate.perturbate" title="pyCATHY.DA.perturbate.perturbate"><span class="nn">perturbate</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate.html#pyCATHY.DA.perturbate.perturbate" title="pyCATHY.DA.perturbate.perturbate"><span class="n">perturbate</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate_parm.html#pyCATHY.DA.perturbate.perturbate_parm" title="pyCATHY.DA.perturbate.perturbate_parm"><span class="n">perturbate_parm</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">plotters</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_plots</span> <span class="k">as</span> <span class="n">cplt</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.seed.html#numpy.random.seed" title="numpy.random.seed"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span></a><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># the same ensemble at every run</span><span class="w">
 </span></pre></div></div>
-<hr class="docutils" />
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a> <span class="o">=</span> <span class="mi">6</span><span class="w">
+<section id="the-scenario">
+<h2>The scenario<a class="headerlink" href="#the-scenario" title="Link to this heading">#</a></h2>
+<p>The scenario describes the random draws. With <code class="docutils literal notranslate"><span class="pre">pert_control_name=&quot;layers&quot;</span></code> each list has one value per
+layer. Here the soil is dry at the surface and wetter below, and the surface is known less well.
+<code class="docutils literal notranslate"><span class="pre">per_type=None</span></code> draws the pressure head itself. The upper bound keeps the soil unsaturated.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">40</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">mean</span></a> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">6.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">]</span>  <span class="c1"># m</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sigma</span></a> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">]</span>  <span class="c1"># m</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">scenario</span></a> <span class="o">=</span> <span class="p">{</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">per_name</span><span class="s1">'</span><span class="p">:</span><span class="p">[</span><span class="s1">'</span><span class="s1">ic</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="c1"># 'per_type': [[None]*nlay],</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">per_type</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="s1">'</span><span class="s1">multiplicative</span><span class="s1">'</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">per_nom</span><span class="s1">'</span><span class="p">:</span><span class="p">[</span><span class="p">[</span><span class="o">-</span><span class="mi">15</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="c1"># 'per_mean':[[-15]*nlay],</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">per_mean</span><span class="s1">'</span><span class="p">:</span><span class="p">[</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">per_sigma</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="mf">3.75</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">per_bounds</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="s1">'</span><span class="s1">normal</span><span class="s1">'</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">transf_type</span><span class="s1">'</span><span class="p">:</span><span class="p">[</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">listUpdateParm</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">St. var.</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>            <span class="s1">'</span><span class="s1">pert_control_name</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">layers</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span>  <span class="c1"># one entry per perturbed parameter</span><span class="w">
-</span>            <span class="p">}</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">per_name</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">ic</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">per_type</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">per_nom</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">mean</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">per_mean</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">mean</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">per_sigma</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sigma</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">per_bounds</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">min</span><span class="s2">&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">max</span><span class="s2">&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">}</span><span class="p">]</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">sampling_type</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">normal</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">transf_type</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">listUpdateParm</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">St. var.</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">pert_control_name</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">layers</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
 </span></pre></div></div>
-<hr class="docutils" />
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">simuWithDA</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">DA</span></a><span class="p">(</span><span class="w">
-</span>                        <span class="n">dirName</span><span class="o">=</span><span class="s1">'</span><span class="s1">./</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                        <span class="n">prj_name</span><span class="o">=</span> <span class="s1">'</span><span class="s1">DA_with_non_uniform_ic</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                        <span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
-</span>                    <span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="c1"># linear z depth</span><span class="w">
-</span><span class="c1"># ---------------</span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">zb</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html#numpy.linspace" title="numpy.linspace"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nstr</span></a> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">zb</span></a><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">zr</span></a> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ones.html#numpy.ones" title="numpy.ones"><span class="n">np</span><span class="o">.</span><span class="n">ones</span></a><span class="p">(</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">zb</span></a><span class="p">)</span><span class="p">)</span><span class="o">/</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nstr</span></a><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_prepo_inputs.html#pyCATHY.cathy_tools.CATHY.update_prepo_inputs" title="pyCATHY.CATHY.update_prepo_inputs"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">update_prepo_inputs</span></a><span class="p">(</span><span class="w">
-</span>                                <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nstr</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nstr</span></a><span class="p">,</span><span class="w">
-</span>                                <span class="n">zratio</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">zr</span></a><span class="p">,</span><span class="w">
-</span>                                <span class="n">base</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">zb</span></a><span class="p">)</span><span class="p">,</span><span class="w">
-</span>                                <span class="p">)</span><span class="w">
+</section>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">simu</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">DA</span></a><span class="p">(</span><span class="n">dirName</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">./</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">prj_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">DA_with_non_uniform_ic</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_prepo_inputs.html#pyCATHY.cathy_tools.CATHY.update_prepo_inputs" title="pyCATHY.CATHY.update_prepo_inputs"><span class="n">simu</span><span class="o">.</span><span class="n">update_prepo_inputs</span></a><span class="p">(</span><span class="n">nstr</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">,</span> <span class="n">zratio</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">]</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_dem_parameters.html#pyCATHY.cathy_tools.CATHY.update_dem_parameters" title="pyCATHY.CATHY.update_dem_parameters"><span class="n">simu</span><span class="o">.</span><span class="n">update_dem_parameters</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_veg_map.html#pyCATHY.cathy_tools.CATHY.update_veg_map" title="pyCATHY.CATHY.update_veg_map"><span class="n">simu</span><span class="o">.</span><span class="n">update_veg_map</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_soil.html#pyCATHY.cathy_tools.CATHY.update_soil" title="pyCATHY.CATHY.update_soil"><span class="n">simu</span><span class="o">.</span><span class="n">update_soil</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🏁 Initiate CATHY object
 😟 src files not found
@@ -881,14 +901,7 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./
 🔄 Update hap.in file
 🔄 Update dem_parameters file
 🔄 Update dem_parameters file
-</pre></div>
-</div>
-<hr class="docutils" />
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_dem_parameters.html#pyCATHY.cathy_tools.CATHY.update_dem_parameters" title="pyCATHY.CATHY.update_dem_parameters"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">update_dem_parameters</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_veg_map.html#pyCATHY.cathy_tools.CATHY.update_veg_map" title="pyCATHY.CATHY.update_veg_map"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">update_veg_map</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_soil.html#pyCATHY.cathy_tools.CATHY.update_soil" title="pyCATHY.CATHY.update_soil"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">update_soil</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update dem_parameters file
+🔄 Update dem_parameters file
 ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
 
                             The parm dictionnary is empty
@@ -904,193 +917,1541 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./
 homogeneous soil
 </pre></div>
 </div>
-<hr class="docutils" />
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">NENS</span></a> <span class="o">=</span> <span class="mi">3</span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">list_pert</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate.html#pyCATHY.DA.perturbate.perturbate" title="pyCATHY.DA.perturbate.perturbate"><span class="n">perturbate</span><span class="o">.</span><span class="n">perturbate</span></a><span class="p">(</span><span class="w">
-</span>                                    <a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">simuWithDA</span></a><span class="p">,</span><span class="w">
-</span>                                    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">scenario</span></a><span class="p">,</span><span class="w">
-</span>                                    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">NENS</span></a><span class="p">,</span><span class="w">
-</span>                                 <span class="p">)</span><span class="w">
+</section>
+<section id="draw-the-ensemble">
+<h2>Draw the ensemble<a class="headerlink" href="#draw-the-ensemble" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">perturbate</span></code> reads the scenario and <code class="docutils literal notranslate"><span class="pre">perturbate_parm</span></code> draws the values. <code class="docutils literal notranslate"><span class="pre">run_DA_sequential</span></code> then
+writes them in the input files of the members. Here these two steps are called directly, to look at the
+files without any run.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simu</span><span class="o">.</span><span class="n">NENS</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">ensemble</span></a> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate.html#pyCATHY.DA.perturbate.perturbate" title="pyCATHY.DA.perturbate.perturbate"><span class="n">perturbate</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">simu</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">scenario</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">ensemble</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate_parm.html#pyCATHY.DA.perturbate.perturbate_parm" title="pyCATHY.DA.perturbate.perturbate_parm"><span class="n">perturbate_parm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">ensemble</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a><span class="p">,</span> <span class="n">type_parm</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">type_parm</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">mean</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">mean</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">sd</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">sd</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                               <span class="n">sampling_type</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">sampling_type</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">ensemble_size</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a><span class="p">,</span><span class="w">
+</span>                               <span class="n">per_type</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">parm</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">per_type</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">nlayers</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.close.html#matplotlib.pyplot.close" title="matplotlib.pyplot.close"><span class="n">plt</span><span class="o">.</span><span class="n">close</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">all</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># one histogram per layer, replaced by the figure below</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
-</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">list_pert</span></a><span class="p">:</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-DA-perturbate sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.DA.perturbate.perturbate_parm.html#pyCATHY.DA.perturbate.perturbate_parm" title="pyCATHY.DA.perturbate.perturbate_parm"><span class="n">perturbate_parm</span></a><span class="p">(</span><span class="w">
-</span>                                <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="p">,</span><span class="w">
-</span>                                <span class="n">parm</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">,</span><span class="w">
-</span>                                <span class="n">type_parm</span> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">type_parm</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># can also be VAN GENUCHTEN PARAMETERS</span><span class="w">
-</span>                                <span class="n">mean</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">sd</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">sd</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">sampling_type</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">sampling_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">ensemble_size</span> <span class="o">=</span>  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">ensemble_size</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="c1"># size of the ensemble</span><span class="w">
-</span>                                <span class="n">per_type</span><span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">per_type</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                                <span class="n">nlayers</span> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">nlay</span></a><span class="p">,</span><span class="w">
-</span>                                <span class="n">savefig</span><span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span><span class="w">
-</span>                                                      <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">,</span><span class="w">
-</span>                                                      <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dp</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">savefig</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span>                                <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">simu</span><span class="o">.</span><span class="n">ens_valid</span></a> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">simu</span></a><span class="o">.</span><span class="n">_create_subfolders_ensemble</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates.html#pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates" title="pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates"><span class="n">simu</span><span class="o">.</span><span class="n">apply_ensemble_updates</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">ensemble</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">ensemble</span></a><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">cycle_nb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<ul class="sphx-glr-horizontal">
-<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_001.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_001.png" alt="Histogram of ic0" class = "sphx-glr-multi-img"/></li>
-<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_002.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_002.png" alt="Histogram of ic1" class = "sphx-glr-multi-img"/></li>
-<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_003.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_003.png" alt="Histogram of ic2" class = "sphx-glr-multi-img"/></li>
-<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_004.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_004.png" alt="Histogram of ic3" class = "sphx-glr-multi-img"/></li>
-<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_005.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_005.png" alt="Histogram of ic4" class = "sphx-glr-multi-img"/></li>
-<li><img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_006.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_006.png" alt="Histogram of ic5" class = "sphx-glr-multi-img"/></li>
-</ul>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[DA-PARAM] perturbate: 6 layer/material entries sampled with the SEEDABLE random sampler (np.random.seed reproduces the prior; the Sobol sampler is no longer the default)
-</pre></div>
-</div>
-<p>This in normally directly called when using run_DA_sequential()</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">ens_valid</span></a> <span class="o">=</span>  <span class="nb">list</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">NENS</span></a><span class="p">)</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.html#pyCATHY.DA.cathy_DA.DA" title="pyCATHY.DA.cathy_DA.DA"><span class="n">simuWithDA</span></a><span class="o">.</span><span class="n">_create_subfolders_ensemble</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY-DA-cathy_DA sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates.html#pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates" title="pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">apply_ensemble_updates</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="p">,</span><span class="w">
-</span>                                  <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">var_per_dict_stacked</span></a><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
-</span>                                  <span class="n">cycle_nb</span><span class="o">=</span><span class="mi">0</span><span class="w">
-</span>                                  <span class="p">)</span><span class="w">
-</span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🍳 Fortran compilation (preprocessor)
+🍳 Fortran compilation (preprocessor)
 👟 Run preprocessor
 🔄 Update parm file
-🛠  Recompile src files [3s]
+🛠  Recompile src files [2s]
 ✅ Compilation successful!
 👟 Run processor
-0 -36.336107272520536
-1 38.09564205897941
-2 -1.7548144882831034
-3 -133.58337674017088
-4 -75.13607721582757
-5 -60.920803195877546
-0 36.53339788565747
-1 -2.003328288281109
-2 -125.46276817177805
-3 -34.608890799330844
-4 -32.12225237323049
-5 -5.49949787641313
-0 11.022127339770236
-1 24.473220111252406
-2 11.25783994368601
-3 2.9099630279471334
-4 22.580942396381023
-5 5.537962132893998
-0 9.702108205847622
-1 -64.0257125373525
-2 -13.296696160959993
-3 35.556477455386045
-4 -7.379396703460545
-5 -30.540410481621514
-0 -44.07270168102251
-1 15.26245598556587
-2 -74.60737448428341
-3 -27.127245552536433
-4 -94.74851022339142
-5 -41.694634533764315
-0 19.700662436519334
-1 -21.23375640390644
-2 -83.5120324808901
-3 -86.51569231519416
-4 17.953605440070252
-5 26.89324803037246
-0 108.9664583695468
-1 7.736971705943513
-2 7.901586223491972
-3 -44.385573997288496
-4 -43.2685121801411
-5 3.3806346249177444
-0 -3.1716621211923246
-1 -58.38730734323151
-2 44.618714078026095
-3 -42.652243784451564
-4 27.062418540395033
-5 5.87038946591654
-0 -101.74615300379317
-1 37.62821521035959
-2 -47.24673022318846
-3 22.341057334784743
-4 -4.311717660123996
-5 73.58079520142554
-0 -33.9122426505429
-1 -36.41826961071854
-2 -16.999071258086285
-3 -9.752795860470394
-4 40.590060296194586
-5 -71.99468229145994
-0 -45.68788349476349
-1 38.68497530163978
-2 -79.79815563631257
-3 -4.926018013618576
-4 7.826883553956493
-5 -62.40798264553447
-0 -31.238518864356124
-1 43.433003462634204
-2 35.64755685670393
-3 -14.617778127441792
-4 20.862692352376303
-5 -4.597284198937535
-0 -30.274612224412977
-1 14.992578825867128
-2 -34.18510608064699
-3 -139.51652493369107
-4 42.88483317856233
-5 -10.577398439506759
-0 44.40455496356948
-1 -75.6798258600976
-2 49.77515781770257
-3 -106.60770708575153
-4 -35.03208030684553
-5 -4.797777971411305
-0 -16.35558492795936
-1 -39.99362291261308
-2 -10.849190545155832
-3 -35.92984506371609
-4 -24.300418002537455
-5 -29.14447914434052
-0 -73.29211419208545
-1 -95.85627197557201
-2 75.92738763478432
-3 54.743558678989565
-4 17.01523352660397
-5 -39.505546836957144
-0 -53.13872197857805
-1 70.28376254610733
-2 32.44262633472658
-3 -32.72634206132619
-4 71.96976884197248
-5 2.3931069446746687
-0 -26.264504508514065
-1 -148.88177213565325
-2 -4.039324315180584
-3 78.63585120168167
-4 -45.06841540333994
-5 34.75707009461648
+0 -6.20951784285828
+1 -4.060017412269262
+2 -5.397867272906551
+3 -3.4941338703932736
+4 -2.705920825652917
+5 -1.9864351005598788
+0 -5.416194259623247
+1 -3.9569935582884876
+2 -3.9665046317743013
+3 -3.202905633135932
+4 -3.3104502134369556
+5 -2.0973745397765957
+0 -9.684947670000913
+1 -4.664082045657677
+2 -3.3855017407251915
+3 -3.318779488910232
+4 -1.3779579335881853
+5 -1.8336737377253318
+0 -6.517703516810367
+1 -5.4897465983255955
+2 -5.566745175447536
+3 -2.4933806077176297
+4 -2.4171642442114565
+5 -2.033424657637716
+0 -7.050448882818813
+1 -5.533648508720264
+2 -3.687279606053391
+3 -2.578595714561605
+4 -2.7174191971488355
+5 -1.9199409302714179
+0 -7.3264907736837745
+1 -4.153860839804668
+2 -3.659223696949376
+3 -3.092468586701885
+4 -1.912795368918021
+5 -1.2974402229286475
+0 -6.89176217080797
+1 -4.944378968977488
+2 -4.089295265533577
+3 -2.8642256717336267
+4 -2.492861322223578
+5 -1.7744580837901158
+0 -6.397333627547595
+1 -4.320507439692132
+2 -3.0404070856635332
+3 -3.528040489620876
+4 -2.5455259966571018
+5 -2.128440510860352
+0 -6.261723077815533
+1 -4.853829346327342
+2 -3.7409016873215255
+3 -2.9879503583143174
+4 -2.4111707653676526
+5 -2.4040849021523347
+0 -5.9025468449606455
+1 -4.502123893813346
+2 -5.791710597664528
+3 -3.266600702096887
+4 -2.752256397891259
+5 -2.2690481324170437
+0 -6.203954535749167
+1 -4.961861492629778
+2 -4.0273294212273125
+3 -2.4606237765247942
+4 -2.703700229420342
+5 -1.9797924281510275
+0 -5.517655164177304
+1 -4.406591234254174
+2 -3.245918442910269
+3 -2.777834466079502
+4 -2.6309897333550514
+5 -2.0627935417735275
+0 -6.825823011047894
+1 -4.861226048121118
+2 -3.3309782220800765
+3 -2.8294657265177494
+4 -2.776826326121882
+5 -1.7468060548594595
+0 -4.834372614083957
+1 -5.068846957623702
+2 -3.7318734314611106
+3 -3.575779181607903
+4 -2.4145838337685466
+5 -1.5499779029161074
+0 -7.9206552379929045
+1 -5.324108506144347
+2 -3.684895857359126
+3 -3.0368960860039995
+4 -2.29500378064402
+5 -2.27705990888946
+0 -5.558795536398188
+1 -6.1914086677985765
+2 -3.8613604468460356
+3 -1.8931864925480368
+4 -3.0845764229347203
+5 -1.675814186186848
+0 -6.208793298305532
+1 -5.248749765669802
+2 -4.42028015171023
+3 -2.1857092851918623
+4 -1.7412164397994663
+5 -1.4836327391766477
+0 -5.8523517129457545
+1 -6.126072958349724
+2 -3.893380865436347
+3 -2.813956935639879
+4 -2.2263262133830297
+5 -1.476627346434575
+0 -7.078582521011198
+1 -3.3073971589788984
+2 -3.6887137558626515
+3 -3.5145318515467676
+4 -2.1544624600315614
+5 -2.532814091494333
+0 -6.848422031200691
+1 -5.727388591822496
+2 -4.2651384489261455
+3 -2.8219370667690313
+4 -2.2281356364318503
+5 -2.472616271726741
+0 -5.15571625205864
+1 -4.29218683613999
+2 -3.256765894340139
+3 -2.9173296201382803
+4 -3.0618646066965147
+5 -2.757272801207018
+0 -4.1441634005557635
+1 -4.079869538879926
+2 -4.601636993207541
+3 -3.0393120158247013
+4 -2.518358689702803
+5 -2.146479430925786
+0 -6.486167580205675
+1 -4.60691386186389
+2 -3.533742281441551
+3 -3.090686419840182
+4 -2.554640538702712
+5 -2.477583817418471
+0 -5.497555340639804
+1 -4.85993030026543
+2 -4.388181942667421
+3 -2.874271299065111
+4 -2.321299514812938
+5 -2.1626407344096394
+0 -4.8428759904134004
+1 -5.792378574221156
+2 -3.474007762793703
+3 -2.4818478798910224
+4 -2.5515409221463305
+5 -2.110738137340256
+0 -4.748594786767189
+1 -5.06649205406527
+2 -4.127496403688724
+3 -2.6609891418962417
+4 -2.285261142862456
+5 -1.49551927747333
+0 -7.371919746640299
+1 -5.3187105086204784
+2 -3.391387761833209
+3 -2.899871073491827
+4 -2.311078125633494
+5 -2.017342294884532
+0 -7.7617617116588296
+1 -5.60422544147049
+2 -4.263056112888138
+3 -2.2812775932368794
+4 -2.2935132490420957
+5 -2.1764247652060362
+0 -6.9548356053484985
+1 -4.812791018667746
+2 -4.555570321799543
+3 -3.7580778901478658
+4 -2.379276844137237
+5 -1.9977401066066791
+0 -4.834248660378718
+1 -5.391541316986594
+2 -3.4890467429642245
+3 -1.8099398732228174
+4 -2.912894492249074
+5 -1.8897653095278326
+0 -7.291028868631493
+1 -3.8954859607959555
+2 -4.349792430319757
+3 -3.80824344645589
+4 -2.2164455131627703
+5 -2.3659790529882043
+0 -6.199060718339558
+1 -3.9291888275782894
+2 -3.5641400335504496
+3 -3.421712235269623
+4 -2.189707955654126
+5 -1.7899756823079143
+0 -4.273296591323336
+1 -5.52180412050883
+2 -3.5399615102248982
+3 -3.097428230099998
+4 -1.9778838966673882
+5 -1.6865554849428495
+0 -5.916770972241078
+1 -5.977441411084478
+2 -4.5372392785536855
+3 -3.6199427447768686
+4 -2.7905966859589393
+5 -1.6963762992151097
+0 -5.498821884399892
+1 -5.693624158580334
+2 -4.554563774662173
+3 -2.8424325177341463
+4 -2.8712383911609223
+5 -1.6312316014269475
+0 -6.480275846988479
+1 -5.000833864232214
+2 -4.591769593892869
+3 -3.8323186781454206
+4 -2.6105821940832197
+5 -2.0901936650417112
+0 -5.514043696106209
+1 -4.513167131034758
+2 -4.748351262892296
+3 -3.2845798549605845
+4 -2.6864481681457413
+5 -2.0423985648874114
+0 -5.027392993885499
+1 -5.650161680410124
+2 -4.21920639554537
+3 -3.7730646127668024
+4 -2.1406953930875843
+5 -2.381777521422373
+0 -8.090459368746547
+1 -5.544552693556542
+2 -5.352988808757146
+3 -2.732725199787362
+4 -2.3845917274691
+5 -2.225818168302106
+0 -5.325056044850563
+1 -4.165095383646232
+2 -4.855153661567794
+3 -2.7821729200592364
+4 -2.2174767210788677
+5 -1.4298306101628562
+0 -6.20951784285828
+1 -4.060017412269262
+2 -5.397867272906551
+3 -3.4941338703932736
+4 -2.705920825652917
+5 -1.9864351005598788
+0 -5.416194259623247
+1 -3.9569935582884876
+2 -3.9665046317743013
+3 -3.202905633135932
+4 -3.3104502134369556
+5 -2.0973745397765957
+0 -9.684947670000913
+1 -4.664082045657677
+2 -3.3855017407251915
+3 -3.318779488910232
+4 -1.3779579335881853
+5 -1.8336737377253318
+0 -6.517703516810367
+1 -5.4897465983255955
+2 -5.566745175447536
+3 -2.4933806077176297
+4 -2.4171642442114565
+5 -2.033424657637716
+0 -7.050448882818813
+1 -5.533648508720264
+2 -3.687279606053391
+3 -2.578595714561605
+4 -2.7174191971488355
+5 -1.9199409302714179
+0 -7.3264907736837745
+1 -4.153860839804668
+2 -3.659223696949376
+3 -3.092468586701885
+4 -1.912795368918021
+5 -1.2974402229286475
+0 -6.89176217080797
+1 -4.944378968977488
+2 -4.089295265533577
+3 -2.8642256717336267
+4 -2.492861322223578
+5 -1.7744580837901158
+0 -6.397333627547595
+1 -4.320507439692132
+2 -3.0404070856635332
+3 -3.528040489620876
+4 -2.5455259966571018
+5 -2.128440510860352
+0 -6.261723077815533
+1 -4.853829346327342
+2 -3.7409016873215255
+3 -2.9879503583143174
+4 -2.4111707653676526
+5 -2.4040849021523347
+0 -5.9025468449606455
+1 -4.502123893813346
+2 -5.791710597664528
+3 -3.266600702096887
+4 -2.752256397891259
+5 -2.2690481324170437
+0 -6.203954535749167
+1 -4.961861492629778
+2 -4.0273294212273125
+3 -2.4606237765247942
+4 -2.703700229420342
+5 -1.9797924281510275
+0 -5.517655164177304
+1 -4.406591234254174
+2 -3.245918442910269
+3 -2.777834466079502
+4 -2.6309897333550514
+5 -2.0627935417735275
+0 -6.825823011047894
+1 -4.861226048121118
+2 -3.3309782220800765
+3 -2.8294657265177494
+4 -2.776826326121882
+5 -1.7468060548594595
+0 -4.834372614083957
+1 -5.068846957623702
+2 -3.7318734314611106
+3 -3.575779181607903
+4 -2.4145838337685466
+5 -1.5499779029161074
+0 -7.9206552379929045
+1 -5.324108506144347
+2 -3.684895857359126
+3 -3.0368960860039995
+4 -2.29500378064402
+5 -2.27705990888946
+0 -5.558795536398188
+1 -6.1914086677985765
+2 -3.8613604468460356
+3 -1.8931864925480368
+4 -3.0845764229347203
+5 -1.675814186186848
+0 -6.208793298305532
+1 -5.248749765669802
+2 -4.42028015171023
+3 -2.1857092851918623
+4 -1.7412164397994663
+5 -1.4836327391766477
+0 -5.8523517129457545
+1 -6.126072958349724
+2 -3.893380865436347
+3 -2.813956935639879
+4 -2.2263262133830297
+5 -1.476627346434575
+0 -7.078582521011198
+1 -3.3073971589788984
+2 -3.6887137558626515
+3 -3.5145318515467676
+4 -2.1544624600315614
+5 -2.532814091494333
+0 -6.848422031200691
+1 -5.727388591822496
+2 -4.2651384489261455
+3 -2.8219370667690313
+4 -2.2281356364318503
+5 -2.472616271726741
+0 -5.15571625205864
+1 -4.29218683613999
+2 -3.256765894340139
+3 -2.9173296201382803
+4 -3.0618646066965147
+5 -2.757272801207018
+0 -4.1441634005557635
+1 -4.079869538879926
+2 -4.601636993207541
+3 -3.0393120158247013
+4 -2.518358689702803
+5 -2.146479430925786
+0 -6.486167580205675
+1 -4.60691386186389
+2 -3.533742281441551
+3 -3.090686419840182
+4 -2.554640538702712
+5 -2.477583817418471
+0 -5.497555340639804
+1 -4.85993030026543
+2 -4.388181942667421
+3 -2.874271299065111
+4 -2.321299514812938
+5 -2.1626407344096394
+0 -4.8428759904134004
+1 -5.792378574221156
+2 -3.474007762793703
+3 -2.4818478798910224
+4 -2.5515409221463305
+5 -2.110738137340256
+0 -4.748594786767189
+1 -5.06649205406527
+2 -4.127496403688724
+3 -2.6609891418962417
+4 -2.285261142862456
+5 -1.49551927747333
+0 -7.371919746640299
+1 -5.3187105086204784
+2 -3.391387761833209
+3 -2.899871073491827
+4 -2.311078125633494
+5 -2.017342294884532
+0 -7.7617617116588296
+1 -5.60422544147049
+2 -4.263056112888138
+3 -2.2812775932368794
+4 -2.2935132490420957
+5 -2.1764247652060362
+0 -6.9548356053484985
+1 -4.812791018667746
+2 -4.555570321799543
+3 -3.7580778901478658
+4 -2.379276844137237
+5 -1.9977401066066791
+0 -4.834248660378718
+1 -5.391541316986594
+2 -3.4890467429642245
+3 -1.8099398732228174
+4 -2.912894492249074
+5 -1.8897653095278326
+0 -7.291028868631493
+1 -3.8954859607959555
+2 -4.349792430319757
+3 -3.80824344645589
+4 -2.2164455131627703
+5 -2.3659790529882043
+0 -6.199060718339558
+1 -3.9291888275782894
+2 -3.5641400335504496
+3 -3.421712235269623
+4 -2.189707955654126
+5 -1.7899756823079143
+0 -4.273296591323336
+1 -5.52180412050883
+2 -3.5399615102248982
+3 -3.097428230099998
+4 -1.9778838966673882
+5 -1.6865554849428495
+0 -5.916770972241078
+1 -5.977441411084478
+2 -4.5372392785536855
+3 -3.6199427447768686
+4 -2.7905966859589393
+5 -1.6963762992151097
+0 -5.498821884399892
+1 -5.693624158580334
+2 -4.554563774662173
+3 -2.8424325177341463
+4 -2.8712383911609223
+5 -1.6312316014269475
+0 -6.480275846988479
+1 -5.000833864232214
+2 -4.591769593892869
+3 -3.8323186781454206
+4 -2.6105821940832197
+5 -2.0901936650417112
+0 -5.514043696106209
+1 -4.513167131034758
+2 -4.748351262892296
+3 -3.2845798549605845
+4 -2.6864481681457413
+5 -2.0423985648874114
+0 -5.027392993885499
+1 -5.650161680410124
+2 -4.21920639554537
+3 -3.7730646127668024
+4 -2.1406953930875843
+5 -2.381777521422373
+0 -8.090459368746547
+1 -5.544552693556542
+2 -5.352988808757146
+3 -2.732725199787362
+4 -2.3845917274691
+5 -2.225818168302106
+0 -5.325056044850563
+1 -4.165095383646232
+2 -4.855153661567794
+3 -2.7821729200592364
+4 -2.2174767210788677
+5 -1.4298306101628562
+0 -6.20951784285828
+1 -4.060017412269262
+2 -5.397867272906551
+3 -3.4941338703932736
+4 -2.705920825652917
+5 -1.9864351005598788
+0 -5.416194259623247
+1 -3.9569935582884876
+2 -3.9665046317743013
+3 -3.202905633135932
+4 -3.3104502134369556
+5 -2.0973745397765957
+0 -9.684947670000913
+1 -4.664082045657677
+2 -3.3855017407251915
+3 -3.318779488910232
+4 -1.3779579335881853
+5 -1.8336737377253318
+0 -6.517703516810367
+1 -5.4897465983255955
+2 -5.566745175447536
+3 -2.4933806077176297
+4 -2.4171642442114565
+5 -2.033424657637716
+0 -7.050448882818813
+1 -5.533648508720264
+2 -3.687279606053391
+3 -2.578595714561605
+4 -2.7174191971488355
+5 -1.9199409302714179
+0 -7.3264907736837745
+1 -4.153860839804668
+2 -3.659223696949376
+3 -3.092468586701885
+4 -1.912795368918021
+5 -1.2974402229286475
+0 -6.89176217080797
+1 -4.944378968977488
+2 -4.089295265533577
+3 -2.8642256717336267
+4 -2.492861322223578
+5 -1.7744580837901158
+0 -6.397333627547595
+1 -4.320507439692132
+2 -3.0404070856635332
+3 -3.528040489620876
+4 -2.5455259966571018
+5 -2.128440510860352
+0 -6.261723077815533
+1 -4.853829346327342
+2 -3.7409016873215255
+3 -2.9879503583143174
+4 -2.4111707653676526
+5 -2.4040849021523347
+0 -5.9025468449606455
+1 -4.502123893813346
+2 -5.791710597664528
+3 -3.266600702096887
+4 -2.752256397891259
+5 -2.2690481324170437
+0 -6.203954535749167
+1 -4.961861492629778
+2 -4.0273294212273125
+3 -2.4606237765247942
+4 -2.703700229420342
+5 -1.9797924281510275
+0 -5.517655164177304
+1 -4.406591234254174
+2 -3.245918442910269
+3 -2.777834466079502
+4 -2.6309897333550514
+5 -2.0627935417735275
+0 -6.825823011047894
+1 -4.861226048121118
+2 -3.3309782220800765
+3 -2.8294657265177494
+4 -2.776826326121882
+5 -1.7468060548594595
+0 -4.834372614083957
+1 -5.068846957623702
+2 -3.7318734314611106
+3 -3.575779181607903
+4 -2.4145838337685466
+5 -1.5499779029161074
+0 -7.9206552379929045
+1 -5.324108506144347
+2 -3.684895857359126
+3 -3.0368960860039995
+4 -2.29500378064402
+5 -2.27705990888946
+0 -5.558795536398188
+1 -6.1914086677985765
+2 -3.8613604468460356
+3 -1.8931864925480368
+4 -3.0845764229347203
+5 -1.675814186186848
+0 -6.208793298305532
+1 -5.248749765669802
+2 -4.42028015171023
+3 -2.1857092851918623
+4 -1.7412164397994663
+5 -1.4836327391766477
+0 -5.8523517129457545
+1 -6.126072958349724
+2 -3.893380865436347
+3 -2.813956935639879
+4 -2.2263262133830297
+5 -1.476627346434575
+0 -7.078582521011198
+1 -3.3073971589788984
+2 -3.6887137558626515
+3 -3.5145318515467676
+4 -2.1544624600315614
+5 -2.532814091494333
+0 -6.848422031200691
+1 -5.727388591822496
+2 -4.2651384489261455
+3 -2.8219370667690313
+4 -2.2281356364318503
+5 -2.472616271726741
+0 -5.15571625205864
+1 -4.29218683613999
+2 -3.256765894340139
+3 -2.9173296201382803
+4 -3.0618646066965147
+5 -2.757272801207018
+0 -4.1441634005557635
+1 -4.079869538879926
+2 -4.601636993207541
+3 -3.0393120158247013
+4 -2.518358689702803
+5 -2.146479430925786
+0 -6.486167580205675
+1 -4.60691386186389
+2 -3.533742281441551
+3 -3.090686419840182
+4 -2.554640538702712
+5 -2.477583817418471
+0 -5.497555340639804
+1 -4.85993030026543
+2 -4.388181942667421
+3 -2.874271299065111
+4 -2.321299514812938
+5 -2.1626407344096394
+0 -4.8428759904134004
+1 -5.792378574221156
+2 -3.474007762793703
+3 -2.4818478798910224
+4 -2.5515409221463305
+5 -2.110738137340256
+0 -4.748594786767189
+1 -5.06649205406527
+2 -4.127496403688724
+3 -2.6609891418962417
+4 -2.285261142862456
+5 -1.49551927747333
+0 -7.371919746640299
+1 -5.3187105086204784
+2 -3.391387761833209
+3 -2.899871073491827
+4 -2.311078125633494
+5 -2.017342294884532
+0 -7.7617617116588296
+1 -5.60422544147049
+2 -4.263056112888138
+3 -2.2812775932368794
+4 -2.2935132490420957
+5 -2.1764247652060362
+0 -6.9548356053484985
+1 -4.812791018667746
+2 -4.555570321799543
+3 -3.7580778901478658
+4 -2.379276844137237
+5 -1.9977401066066791
+0 -4.834248660378718
+1 -5.391541316986594
+2 -3.4890467429642245
+3 -1.8099398732228174
+4 -2.912894492249074
+5 -1.8897653095278326
+0 -7.291028868631493
+1 -3.8954859607959555
+2 -4.349792430319757
+3 -3.80824344645589
+4 -2.2164455131627703
+5 -2.3659790529882043
+0 -6.199060718339558
+1 -3.9291888275782894
+2 -3.5641400335504496
+3 -3.421712235269623
+4 -2.189707955654126
+5 -1.7899756823079143
+0 -4.273296591323336
+1 -5.52180412050883
+2 -3.5399615102248982
+3 -3.097428230099998
+4 -1.9778838966673882
+5 -1.6865554849428495
+0 -5.916770972241078
+1 -5.977441411084478
+2 -4.5372392785536855
+3 -3.6199427447768686
+4 -2.7905966859589393
+5 -1.6963762992151097
+0 -5.498821884399892
+1 -5.693624158580334
+2 -4.554563774662173
+3 -2.8424325177341463
+4 -2.8712383911609223
+5 -1.6312316014269475
+0 -6.480275846988479
+1 -5.000833864232214
+2 -4.591769593892869
+3 -3.8323186781454206
+4 -2.6105821940832197
+5 -2.0901936650417112
+0 -5.514043696106209
+1 -4.513167131034758
+2 -4.748351262892296
+3 -3.2845798549605845
+4 -2.6864481681457413
+5 -2.0423985648874114
+0 -5.027392993885499
+1 -5.650161680410124
+2 -4.21920639554537
+3 -3.7730646127668024
+4 -2.1406953930875843
+5 -2.381777521422373
+0 -8.090459368746547
+1 -5.544552693556542
+2 -5.352988808757146
+3 -2.732725199787362
+4 -2.3845917274691
+5 -2.225818168302106
+0 -5.325056044850563
+1 -4.165095383646232
+2 -4.855153661567794
+3 -2.7821729200592364
+4 -2.2174767210788677
+5 -1.4298306101628562
+0 -6.20951784285828
+1 -4.060017412269262
+2 -5.397867272906551
+3 -3.4941338703932736
+4 -2.705920825652917
+5 -1.9864351005598788
+0 -5.416194259623247
+1 -3.9569935582884876
+2 -3.9665046317743013
+3 -3.202905633135932
+4 -3.3104502134369556
+5 -2.0973745397765957
+0 -9.684947670000913
+1 -4.664082045657677
+2 -3.3855017407251915
+3 -3.318779488910232
+4 -1.3779579335881853
+5 -1.8336737377253318
+0 -6.517703516810367
+1 -5.4897465983255955
+2 -5.566745175447536
+3 -2.4933806077176297
+4 -2.4171642442114565
+5 -2.033424657637716
+0 -7.050448882818813
+1 -5.533648508720264
+2 -3.687279606053391
+3 -2.578595714561605
+4 -2.7174191971488355
+5 -1.9199409302714179
+0 -7.3264907736837745
+1 -4.153860839804668
+2 -3.659223696949376
+3 -3.092468586701885
+4 -1.912795368918021
+5 -1.2974402229286475
+0 -6.89176217080797
+1 -4.944378968977488
+2 -4.089295265533577
+3 -2.8642256717336267
+4 -2.492861322223578
+5 -1.7744580837901158
+0 -6.397333627547595
+1 -4.320507439692132
+2 -3.0404070856635332
+3 -3.528040489620876
+4 -2.5455259966571018
+5 -2.128440510860352
+0 -6.261723077815533
+1 -4.853829346327342
+2 -3.7409016873215255
+3 -2.9879503583143174
+4 -2.4111707653676526
+5 -2.4040849021523347
+0 -5.9025468449606455
+1 -4.502123893813346
+2 -5.791710597664528
+3 -3.266600702096887
+4 -2.752256397891259
+5 -2.2690481324170437
+0 -6.203954535749167
+1 -4.961861492629778
+2 -4.0273294212273125
+3 -2.4606237765247942
+4 -2.703700229420342
+5 -1.9797924281510275
+0 -5.517655164177304
+1 -4.406591234254174
+2 -3.245918442910269
+3 -2.777834466079502
+4 -2.6309897333550514
+5 -2.0627935417735275
+0 -6.825823011047894
+1 -4.861226048121118
+2 -3.3309782220800765
+3 -2.8294657265177494
+4 -2.776826326121882
+5 -1.7468060548594595
+0 -4.834372614083957
+1 -5.068846957623702
+2 -3.7318734314611106
+3 -3.575779181607903
+4 -2.4145838337685466
+5 -1.5499779029161074
+0 -7.9206552379929045
+1 -5.324108506144347
+2 -3.684895857359126
+3 -3.0368960860039995
+4 -2.29500378064402
+5 -2.27705990888946
+0 -5.558795536398188
+1 -6.1914086677985765
+2 -3.8613604468460356
+3 -1.8931864925480368
+4 -3.0845764229347203
+5 -1.675814186186848
+0 -6.208793298305532
+1 -5.248749765669802
+2 -4.42028015171023
+3 -2.1857092851918623
+4 -1.7412164397994663
+5 -1.4836327391766477
+0 -5.8523517129457545
+1 -6.126072958349724
+2 -3.893380865436347
+3 -2.813956935639879
+4 -2.2263262133830297
+5 -1.476627346434575
+0 -7.078582521011198
+1 -3.3073971589788984
+2 -3.6887137558626515
+3 -3.5145318515467676
+4 -2.1544624600315614
+5 -2.532814091494333
+0 -6.848422031200691
+1 -5.727388591822496
+2 -4.2651384489261455
+3 -2.8219370667690313
+4 -2.2281356364318503
+5 -2.472616271726741
+0 -5.15571625205864
+1 -4.29218683613999
+2 -3.256765894340139
+3 -2.9173296201382803
+4 -3.0618646066965147
+5 -2.757272801207018
+0 -4.1441634005557635
+1 -4.079869538879926
+2 -4.601636993207541
+3 -3.0393120158247013
+4 -2.518358689702803
+5 -2.146479430925786
+0 -6.486167580205675
+1 -4.60691386186389
+2 -3.533742281441551
+3 -3.090686419840182
+4 -2.554640538702712
+5 -2.477583817418471
+0 -5.497555340639804
+1 -4.85993030026543
+2 -4.388181942667421
+3 -2.874271299065111
+4 -2.321299514812938
+5 -2.1626407344096394
+0 -4.8428759904134004
+1 -5.792378574221156
+2 -3.474007762793703
+3 -2.4818478798910224
+4 -2.5515409221463305
+5 -2.110738137340256
+0 -4.748594786767189
+1 -5.06649205406527
+2 -4.127496403688724
+3 -2.6609891418962417
+4 -2.285261142862456
+5 -1.49551927747333
+0 -7.371919746640299
+1 -5.3187105086204784
+2 -3.391387761833209
+3 -2.899871073491827
+4 -2.311078125633494
+5 -2.017342294884532
+0 -7.7617617116588296
+1 -5.60422544147049
+2 -4.263056112888138
+3 -2.2812775932368794
+4 -2.2935132490420957
+5 -2.1764247652060362
+0 -6.9548356053484985
+1 -4.812791018667746
+2 -4.555570321799543
+3 -3.7580778901478658
+4 -2.379276844137237
+5 -1.9977401066066791
+0 -4.834248660378718
+1 -5.391541316986594
+2 -3.4890467429642245
+3 -1.8099398732228174
+4 -2.912894492249074
+5 -1.8897653095278326
+0 -7.291028868631493
+1 -3.8954859607959555
+2 -4.349792430319757
+3 -3.80824344645589
+4 -2.2164455131627703
+5 -2.3659790529882043
+0 -6.199060718339558
+1 -3.9291888275782894
+2 -3.5641400335504496
+3 -3.421712235269623
+4 -2.189707955654126
+5 -1.7899756823079143
+0 -4.273296591323336
+1 -5.52180412050883
+2 -3.5399615102248982
+3 -3.097428230099998
+4 -1.9778838966673882
+5 -1.6865554849428495
+0 -5.916770972241078
+1 -5.977441411084478
+2 -4.5372392785536855
+3 -3.6199427447768686
+4 -2.7905966859589393
+5 -1.6963762992151097
+0 -5.498821884399892
+1 -5.693624158580334
+2 -4.554563774662173
+3 -2.8424325177341463
+4 -2.8712383911609223
+5 -1.6312316014269475
+0 -6.480275846988479
+1 -5.000833864232214
+2 -4.591769593892869
+3 -3.8323186781454206
+4 -2.6105821940832197
+5 -2.0901936650417112
+0 -5.514043696106209
+1 -4.513167131034758
+2 -4.748351262892296
+3 -3.2845798549605845
+4 -2.6864481681457413
+5 -2.0423985648874114
+0 -5.027392993885499
+1 -5.650161680410124
+2 -4.21920639554537
+3 -3.7730646127668024
+4 -2.1406953930875843
+5 -2.381777521422373
+0 -8.090459368746547
+1 -5.544552693556542
+2 -5.352988808757146
+3 -2.732725199787362
+4 -2.3845917274691
+5 -2.225818168302106
+0 -5.325056044850563
+1 -4.165095383646232
+2 -4.855153661567794
+3 -2.7821729200592364
+4 -2.2174767210788677
+5 -1.4298306101628562
+0 -6.20951784285828
+1 -4.060017412269262
+2 -5.397867272906551
+3 -3.4941338703932736
+4 -2.705920825652917
+5 -1.9864351005598788
+0 -5.416194259623247
+1 -3.9569935582884876
+2 -3.9665046317743013
+3 -3.202905633135932
+4 -3.3104502134369556
+5 -2.0973745397765957
+0 -9.684947670000913
+1 -4.664082045657677
+2 -3.3855017407251915
+3 -3.318779488910232
+4 -1.3779579335881853
+5 -1.8336737377253318
+0 -6.517703516810367
+1 -5.4897465983255955
+2 -5.566745175447536
+3 -2.4933806077176297
+4 -2.4171642442114565
+5 -2.033424657637716
+0 -7.050448882818813
+1 -5.533648508720264
+2 -3.687279606053391
+3 -2.578595714561605
+4 -2.7174191971488355
+5 -1.9199409302714179
+0 -7.3264907736837745
+1 -4.153860839804668
+2 -3.659223696949376
+3 -3.092468586701885
+4 -1.912795368918021
+5 -1.2974402229286475
+0 -6.89176217080797
+1 -4.944378968977488
+2 -4.089295265533577
+3 -2.8642256717336267
+4 -2.492861322223578
+5 -1.7744580837901158
+0 -6.397333627547595
+1 -4.320507439692132
+2 -3.0404070856635332
+3 -3.528040489620876
+4 -2.5455259966571018
+5 -2.128440510860352
+0 -6.261723077815533
+1 -4.853829346327342
+2 -3.7409016873215255
+3 -2.9879503583143174
+4 -2.4111707653676526
+5 -2.4040849021523347
+0 -5.9025468449606455
+1 -4.502123893813346
+2 -5.791710597664528
+3 -3.266600702096887
+4 -2.752256397891259
+5 -2.2690481324170437
+0 -6.203954535749167
+1 -4.961861492629778
+2 -4.0273294212273125
+3 -2.4606237765247942
+4 -2.703700229420342
+5 -1.9797924281510275
+0 -5.517655164177304
+1 -4.406591234254174
+2 -3.245918442910269
+3 -2.777834466079502
+4 -2.6309897333550514
+5 -2.0627935417735275
+0 -6.825823011047894
+1 -4.861226048121118
+2 -3.3309782220800765
+3 -2.8294657265177494
+4 -2.776826326121882
+5 -1.7468060548594595
+0 -4.834372614083957
+1 -5.068846957623702
+2 -3.7318734314611106
+3 -3.575779181607903
+4 -2.4145838337685466
+5 -1.5499779029161074
+0 -7.9206552379929045
+1 -5.324108506144347
+2 -3.684895857359126
+3 -3.0368960860039995
+4 -2.29500378064402
+5 -2.27705990888946
+0 -5.558795536398188
+1 -6.1914086677985765
+2 -3.8613604468460356
+3 -1.8931864925480368
+4 -3.0845764229347203
+5 -1.675814186186848
+0 -6.208793298305532
+1 -5.248749765669802
+2 -4.42028015171023
+3 -2.1857092851918623
+4 -1.7412164397994663
+5 -1.4836327391766477
+0 -5.8523517129457545
+1 -6.126072958349724
+2 -3.893380865436347
+3 -2.813956935639879
+4 -2.2263262133830297
+5 -1.476627346434575
+0 -7.078582521011198
+1 -3.3073971589788984
+2 -3.6887137558626515
+3 -3.5145318515467676
+4 -2.1544624600315614
+5 -2.532814091494333
+0 -6.848422031200691
+1 -5.727388591822496
+2 -4.2651384489261455
+3 -2.8219370667690313
+4 -2.2281356364318503
+5 -2.472616271726741
+0 -5.15571625205864
+1 -4.29218683613999
+2 -3.256765894340139
+3 -2.9173296201382803
+4 -3.0618646066965147
+5 -2.757272801207018
+0 -4.1441634005557635
+1 -4.079869538879926
+2 -4.601636993207541
+3 -3.0393120158247013
+4 -2.518358689702803
+5 -2.146479430925786
+0 -6.486167580205675
+1 -4.60691386186389
+2 -3.533742281441551
+3 -3.090686419840182
+4 -2.554640538702712
+5 -2.477583817418471
+0 -5.497555340639804
+1 -4.85993030026543
+2 -4.388181942667421
+3 -2.874271299065111
+4 -2.321299514812938
+5 -2.1626407344096394
+0 -4.8428759904134004
+1 -5.792378574221156
+2 -3.474007762793703
+3 -2.4818478798910224
+4 -2.5515409221463305
+5 -2.110738137340256
+0 -4.748594786767189
+1 -5.06649205406527
+2 -4.127496403688724
+3 -2.6609891418962417
+4 -2.285261142862456
+5 -1.49551927747333
+0 -7.371919746640299
+1 -5.3187105086204784
+2 -3.391387761833209
+3 -2.899871073491827
+4 -2.311078125633494
+5 -2.017342294884532
+0 -7.7617617116588296
+1 -5.60422544147049
+2 -4.263056112888138
+3 -2.2812775932368794
+4 -2.2935132490420957
+5 -2.1764247652060362
+0 -6.9548356053484985
+1 -4.812791018667746
+2 -4.555570321799543
+3 -3.7580778901478658
+4 -2.379276844137237
+5 -1.9977401066066791
+0 -4.834248660378718
+1 -5.391541316986594
+2 -3.4890467429642245
+3 -1.8099398732228174
+4 -2.912894492249074
+5 -1.8897653095278326
+0 -7.291028868631493
+1 -3.8954859607959555
+2 -4.349792430319757
+3 -3.80824344645589
+4 -2.2164455131627703
+5 -2.3659790529882043
+0 -6.199060718339558
+1 -3.9291888275782894
+2 -3.5641400335504496
+3 -3.421712235269623
+4 -2.189707955654126
+5 -1.7899756823079143
+0 -4.273296591323336
+1 -5.52180412050883
+2 -3.5399615102248982
+3 -3.097428230099998
+4 -1.9778838966673882
+5 -1.6865554849428495
+0 -5.916770972241078
+1 -5.977441411084478
+2 -4.5372392785536855
+3 -3.6199427447768686
+4 -2.7905966859589393
+5 -1.6963762992151097
+0 -5.498821884399892
+1 -5.693624158580334
+2 -4.554563774662173
+3 -2.8424325177341463
+4 -2.8712383911609223
+5 -1.6312316014269475
+0 -6.480275846988479
+1 -5.000833864232214
+2 -4.591769593892869
+3 -3.8323186781454206
+4 -2.6105821940832197
+5 -2.0901936650417112
+0 -5.514043696106209
+1 -4.513167131034758
+2 -4.748351262892296
+3 -3.2845798549605845
+4 -2.6864481681457413
+5 -2.0423985648874114
+0 -5.027392993885499
+1 -5.650161680410124
+2 -4.21920639554537
+3 -3.7730646127668024
+4 -2.1406953930875843
+5 -2.381777521422373
+0 -8.090459368746547
+1 -5.544552693556542
+2 -5.352988808757146
+3 -2.732725199787362
+4 -2.3845917274691
+5 -2.225818168302106
+0 -5.325056044850563
+1 -4.165095383646232
+2 -4.855153661567794
+3 -2.7821729200592364
+4 -2.2174767210788677
+5 -1.4298306101628562
+0 -6.20951784285828
+1 -4.060017412269262
+2 -5.397867272906551
+3 -3.4941338703932736
+4 -2.705920825652917
+5 -1.9864351005598788
+0 -5.416194259623247
+1 -3.9569935582884876
+2 -3.9665046317743013
+3 -3.202905633135932
+4 -3.3104502134369556
+5 -2.0973745397765957
+0 -9.684947670000913
+1 -4.664082045657677
+2 -3.3855017407251915
+3 -3.318779488910232
+4 -1.3779579335881853
+5 -1.8336737377253318
+0 -6.517703516810367
+1 -5.4897465983255955
+2 -5.566745175447536
+3 -2.4933806077176297
+4 -2.4171642442114565
+5 -2.033424657637716
+0 -7.050448882818813
+1 -5.533648508720264
+2 -3.687279606053391
+3 -2.578595714561605
+4 -2.7174191971488355
+5 -1.9199409302714179
+0 -7.3264907736837745
+1 -4.153860839804668
+2 -3.659223696949376
+3 -3.092468586701885
+4 -1.912795368918021
+5 -1.2974402229286475
+0 -6.89176217080797
+1 -4.944378968977488
+2 -4.089295265533577
+3 -2.8642256717336267
+4 -2.492861322223578
+5 -1.7744580837901158
+0 -6.397333627547595
+1 -4.320507439692132
+2 -3.0404070856635332
+3 -3.528040489620876
+4 -2.5455259966571018
+5 -2.128440510860352
+0 -6.261723077815533
+1 -4.853829346327342
+2 -3.7409016873215255
+3 -2.9879503583143174
+4 -2.4111707653676526
+5 -2.4040849021523347
+0 -5.9025468449606455
+1 -4.502123893813346
+2 -5.791710597664528
+3 -3.266600702096887
+4 -2.752256397891259
+5 -2.2690481324170437
+0 -6.203954535749167
+1 -4.961861492629778
+2 -4.0273294212273125
+3 -2.4606237765247942
+4 -2.703700229420342
+5 -1.9797924281510275
+0 -5.517655164177304
+1 -4.406591234254174
+2 -3.245918442910269
+3 -2.777834466079502
+4 -2.6309897333550514
+5 -2.0627935417735275
+0 -6.825823011047894
+1 -4.861226048121118
+2 -3.3309782220800765
+3 -2.8294657265177494
+4 -2.776826326121882
+5 -1.7468060548594595
+0 -4.834372614083957
+1 -5.068846957623702
+2 -3.7318734314611106
+3 -3.575779181607903
+4 -2.4145838337685466
+5 -1.5499779029161074
+0 -7.9206552379929045
+1 -5.324108506144347
+2 -3.684895857359126
+3 -3.0368960860039995
+4 -2.29500378064402
+5 -2.27705990888946
+0 -5.558795536398188
+1 -6.1914086677985765
+2 -3.8613604468460356
+3 -1.8931864925480368
+4 -3.0845764229347203
+5 -1.675814186186848
+0 -6.208793298305532
+1 -5.248749765669802
+2 -4.42028015171023
+3 -2.1857092851918623
+4 -1.7412164397994663
+5 -1.4836327391766477
+0 -5.8523517129457545
+1 -6.126072958349724
+2 -3.893380865436347
+3 -2.813956935639879
+4 -2.2263262133830297
+5 -1.476627346434575
+0 -7.078582521011198
+1 -3.3073971589788984
+2 -3.6887137558626515
+3 -3.5145318515467676
+4 -2.1544624600315614
+5 -2.532814091494333
+0 -6.848422031200691
+1 -5.727388591822496
+2 -4.2651384489261455
+3 -2.8219370667690313
+4 -2.2281356364318503
+5 -2.472616271726741
+0 -5.15571625205864
+1 -4.29218683613999
+2 -3.256765894340139
+3 -2.9173296201382803
+4 -3.0618646066965147
+5 -2.757272801207018
+0 -4.1441634005557635
+1 -4.079869538879926
+2 -4.601636993207541
+3 -3.0393120158247013
+4 -2.518358689702803
+5 -2.146479430925786
+0 -6.486167580205675
+1 -4.60691386186389
+2 -3.533742281441551
+3 -3.090686419840182
+4 -2.554640538702712
+5 -2.477583817418471
+0 -5.497555340639804
+1 -4.85993030026543
+2 -4.388181942667421
+3 -2.874271299065111
+4 -2.321299514812938
+5 -2.1626407344096394
+0 -4.8428759904134004
+1 -5.792378574221156
+2 -3.474007762793703
+3 -2.4818478798910224
+4 -2.5515409221463305
+5 -2.110738137340256
+0 -4.748594786767189
+1 -5.06649205406527
+2 -4.127496403688724
+3 -2.6609891418962417
+4 -2.285261142862456
+5 -1.49551927747333
+0 -7.371919746640299
+1 -5.3187105086204784
+2 -3.391387761833209
+3 -2.899871073491827
+4 -2.311078125633494
+5 -2.017342294884532
+0 -7.7617617116588296
+1 -5.60422544147049
+2 -4.263056112888138
+3 -2.2812775932368794
+4 -2.2935132490420957
+5 -2.1764247652060362
+0 -6.9548356053484985
+1 -4.812791018667746
+2 -4.555570321799543
+3 -3.7580778901478658
+4 -2.379276844137237
+5 -1.9977401066066791
+0 -4.834248660378718
+1 -5.391541316986594
+2 -3.4890467429642245
+3 -1.8099398732228174
+4 -2.912894492249074
+5 -1.8897653095278326
+0 -7.291028868631493
+1 -3.8954859607959555
+2 -4.349792430319757
+3 -3.80824344645589
+4 -2.2164455131627703
+5 -2.3659790529882043
+0 -6.199060718339558
+1 -3.9291888275782894
+2 -3.5641400335504496
+3 -3.421712235269623
+4 -2.189707955654126
+5 -1.7899756823079143
+0 -4.273296591323336
+1 -5.52180412050883
+2 -3.5399615102248982
+3 -3.097428230099998
+4 -1.9778838966673882
+5 -1.6865554849428495
+0 -5.916770972241078
+1 -5.977441411084478
+2 -4.5372392785536855
+3 -3.6199427447768686
+4 -2.7905966859589393
+5 -1.6963762992151097
+0 -5.498821884399892
+1 -5.693624158580334
+2 -4.554563774662173
+3 -2.8424325177341463
+4 -2.8712383911609223
+5 -1.6312316014269475
+0 -6.480275846988479
+1 -5.000833864232214
+2 -4.591769593892869
+3 -3.8323186781454206
+4 -2.6105821940832197
+5 -2.0901936650417112
+0 -5.514043696106209
+1 -4.513167131034758
+2 -4.748351262892296
+3 -3.2845798549605845
+4 -2.6864481681457413
+5 -2.0423985648874114
+0 -5.027392993885499
+1 -5.650161680410124
+2 -4.21920639554537
+3 -3.7730646127668024
+4 -2.1406953930875843
+5 -2.381777521422373
+0 -8.090459368746547
+1 -5.544552693556542
+2 -5.352988808757146
+3 -2.732725199787362
+4 -2.3845917274691
+5 -2.225818168302106
+0 -5.325056044850563
+1 -4.165095383646232
+2 -4.855153661567794
+3 -2.7821729200592364
+4 -2.2174767210788677
+5 -1.4298306101628562
 </pre></div>
 </div>
-<hr class="docutils" />
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span></a><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">ensi</span></a> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">DApath</span></a> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">DA_Ensemble/cathy_</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">ensi</span></a><span class="si">}</span><span class="s1">/vtk/</span><span class="s1">'</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span><span class="w">
-</span>                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">,</span><span class="w">
-</span>                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">DApath</span></a><span class="p">,</span><span class="w">
-</span>                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <span class="s1">'</span><span class="s1">.vtk</span><span class="s1">'</span><span class="w">
-</span>                        <span class="p">)</span><span class="w">
-</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.subplot.html#pyvista.Plotter.subplot" title="pyvista.Plotter.subplot"><span class="n">pl</span><span class="o">.</span><span class="n">subplot</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">)</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-pyCATHY-plotters-cathy_plots sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_vtk.html#pyCATHY.plotters.cathy_plots.show_vtk" title="pyCATHY.plotters.cathy_plots.show_vtk"><span class="n">CTp</span><span class="o">.</span><span class="n">show_vtk</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a><span class="p">,</span><span class="w">
-</span>                 <span class="s1">'</span><span class="s1">ic_nodes</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                 <span class="n">ax</span><span class="o">=</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a><span class="p">,</span><span class="w">
-</span>                 <span class="n">clim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">25</span><span class="p">,</span><span class="o">-</span><span class="mi">5</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                 <span class="c1">#show_scalar_bar=True,</span><span class="w">
-</span>                 <span class="p">)</span><span class="w">
-</span>    <span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_legend.html#pyvista.Plotter.add_legend" title="pyvista.Plotter.add_legend"><span class="n">pl</span><span class="o">.</span><span class="n">add_legend</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_title.html#pyvista.Plotter.add_title" title="pyvista.Plotter.add_title"><span class="n">pl</span><span class="o">.</span><span class="n">add_title</span></a><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Ensemble nb:</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">ensi</span></a><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="w">
+</section>
+<section id="two-members">
+<h2>Two members<a class="headerlink" href="#two-members" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span></a><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">member</span></a> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.subplot.html#pyvista.Plotter.subplot" title="pyvista.Plotter.subplot"><span class="n">pl</span><span class="o">.</span><span class="n">subplot</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">DA_Ensemble/cathy_</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">member</span></a><span class="si">}</span><span class="s2">/vtk/</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">project_name</span></a><span class="si">}</span><span class="s2">.vtk</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyCATHY-plotters-cathy_plots sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_vtk.html#pyCATHY.plotters.cathy_plots.show_vtk" title="pyCATHY.plotters.cathy_plots.show_vtk"><span class="n">cplt</span><span class="o">.</span><span class="n">show_vtk</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">ic_nodes</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_title.html#pyvista.Plotter.add_title" title="pyvista.Plotter.add_title"><span class="n">pl</span><span class="o">.</span><span class="n">add_title</span></a><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">member </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">member</span></a><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.show.html#pyvista.Plotter.show" title="pyvista.Plotter.show"><span class="n">pl</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_007.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_007.png" alt="plot 1 DA NoUni ic" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>plot ic_nodes
+<img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_001.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_001.png" alt="plot 1 DA NoUni ic" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>plot ic_nodes
 plot ic_nodes
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.002 seconds)</p>
+</section>
+<section id="compared-with-the-scenario">
+<h2>Compared with the scenario<a class="headerlink" href="#compared-with-the-scenario" title="Link to this heading">#</a></h2>
+<p>The file <code class="docutils literal notranslate"><span class="pre">ic</span></code> of a member has one pressure head per node, level by level from the surface. The last
+level is the bottom of the last layer.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_surface</span></a> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">simu</span><span class="o">.</span><span class="n">grid3d</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">nnod</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">read_member</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">member</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Pressure head of each level (m) in the input file of a member.&quot;&quot;&quot;</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">project_name</span></a><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">DA_Ensemble/cathy_</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">member</span></a><span class="si">}</span><span class="s2">/input/ic</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">levels</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html#numpy.loadtxt" title="numpy.loadtxt"><span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path</span></a><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_surface</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ptp.html#numpy.ptp" title="numpy.ptp"><span class="n">np</span><span class="o">.</span><span class="n">ptp</span></a><span class="p">(</span><span class="n">levels</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">a layer must have a single value</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">levels</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">written</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="n">read_member</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">member</span></a><span class="p">)</span> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">member</span></a> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">table</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">mean asked</span><span class="s2">&quot;</span><span class="p">:</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">mean</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">mean drawn</span><span class="s2">&quot;</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">written</span></a><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                      <span class="s2">&quot;</span><span class="s2">std asked</span><span class="s2">&quot;</span><span class="p">:</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sigma</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">std drawn</span><span class="s2">&quot;</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">written</span></a><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">index</span><span class="o">=</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.RangeIndex.html#pandas.RangeIndex" title="pandas.RangeIndex"><span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">layer</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-method reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.round.html#pandas.DataFrame.round" title="pandas.DataFrame.round"><span class="n">table</span><span class="o">.</span><span class="n">round</span></a><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">depth</span></a> <span class="o">=</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html#matplotlib.axes.Axes.plot" title="matplotlib.axes.Axes.plot"><span class="n">ax</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">written</span><span class="o">.</span><span class="n">T</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">depth</span></a><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tab:blue</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html#matplotlib.axes.Axes.plot" title="matplotlib.axes.Axes.plot"><span class="n">ax</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tab:blue</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">members</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html#matplotlib.axes.Axes.errorbar" title="matplotlib.axes.Axes.errorbar"><span class="n">ax</span><span class="o">.</span><span class="n">errorbar</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">mean</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">depth</span></a><span class="p">,</span> <span class="n">xerr</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sigma</span></a><span class="p">)</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ko</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">capsize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">asked: mean and 2 std</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set.html#matplotlib.axes.Axes.set" title="matplotlib.axes.Axes.set"><span class="n">ax</span><span class="o">.</span><span class="n">set</span></a><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">initial pressure head (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">depth (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.invert_yaxis.html#matplotlib.axes.Axes.invert_yaxis" title="matplotlib.axes.Axes.invert_yaxis"><span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.legend.html#matplotlib.axes.Axes.legend" title="matplotlib.axes.Axes.legend"><span class="n">ax</span><span class="o">.</span><span class="n">legend</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_1_DA_NoUni_ic_002.png" srcset="../../_images/sphx_glr_plot_1_DA_NoUni_ic_002.png" alt="plot 1 DA NoUni ic" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>       mean asked  mean drawn  std asked  std drawn
+layer
+1            -6.0       -6.20        1.0       1.14
+2            -5.0       -4.94        0.8       0.70
+3            -4.0       -4.10        0.7       0.67
+4            -3.0       -2.99        0.5       0.50
+5            -2.5       -2.45        0.4       0.37
+6            -2.0       -1.99        0.3       0.34
+</pre></div>
+</div>
+</section>
+<section id="checks">
+<h2>Checks<a class="headerlink" href="#checks" title="Link to this heading">#</a></h2>
+<p>A random sample never has exactly the mean and the standard deviation of its law. With 40 members, a gap
+larger than three standard errors would show a mistake. The draws of two layers must also be independent.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">assert</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">abs</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">table</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">mean drawn</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">-</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">mean</span></a><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sigma</span></a><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">abs</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">table</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">std drawn</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sigma</span></a> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NENS</span></a> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">between_layers</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.corrcoef.html#numpy.corrcoef" title="numpy.corrcoef"><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">written</span><span class="o">.</span><span class="n">T</span></a><span class="p">)</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.triu_indices.html#numpy.triu_indices" title="numpy.triu_indices"><span class="n">np</span><span class="o">.</span><span class="n">triu_indices</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NLAY</span></a><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">abs</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">between_layers</span></a><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.6</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 20.140 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-da-plot-1-da-nouni-ic-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/c4e8d2ec65d120ce1884e236c753bcf8/plot_1_DA_NoUni_ic.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_1_DA_NoUni_ic.ipynb</span></code></a></p>
@@ -1103,6 +2464,7 @@ plot ic_nodes
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1149,7 +2511,7 @@ plot ic_nodes
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</p>
+        <p class="prev-next-title">Describe and draw random parameters</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1159,6 +2521,28 @@ plot ic_nodes
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-scenario">The scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#draw-the-ensemble">Draw the ensemble</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-members">Two members</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compared-with-the-scenario">Compared with the scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks">Checks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

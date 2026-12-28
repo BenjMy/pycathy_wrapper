@@ -196,7 +196,7 @@ can only leave through the surface, at the outlet.
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -422,7 +422,7 @@ given to CATHY, to within 0.001 (-).
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 45.689 seconds)
+   **Total running time of the script:** (1 minutes 4.708 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3g_soil_from_texture_rosetta.py:

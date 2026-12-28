@@ -28,11 +28,13 @@ estimates both root depths from the surveys, with the EnKF and with ES-MDA.
 The prediction of a survey is: CATHY saturation, Archie law, then a 1D layered profile below every surface node and the
 forward model of `emagpy <https://gitlab.com/hkex/emagpy>`_ (``pip install emagpy``).
 
+**Reference:** the true root depths, which made the surveys.
+
 The inputs of the plot are written by ``utils_grass_trees.py``, in the same folder.
 
 *Estimated time to run the example = 4 min on 4 cores*
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-35
+.. GENERATED FROM PYTHON SOURCE LINES 18-37
 
 .. code-block:: Python
 
@@ -62,11 +64,11 @@ The inputs of the plot are written by ``utils_grass_trees.py``, in the same fold
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-37
+.. GENERATED FROM PYTHON SOURCE LINES 38-39
 
 ----------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-56
+.. GENERATED FROM PYTHON SOURCE LINES 39-58
 
 .. code-block:: Python
 
@@ -128,14 +130,14 @@ The inputs of the plot are written by ``utils_grass_trees.py``, in the same fold
     👟 Run preprocessor
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🔄 Update ic
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [4s]
+    🛠  Recompile src files [7s]
     ✅ Executable reused from build cache
     👟 Run processor
     Single value detected for ic ==> assumming it homogeneous
@@ -150,20 +152,20 @@ The inputs of the plot are written by ``utils_grass_trees.py``, in the same fold
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [5s]
+    🛠  Recompile src files [7s]
     ✅ Compilation successful!
     👟 Run processor
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-60
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
 
 --------------
 Both methods start from the same prior. The EnKF corrects the water and the root depths at every survey. ES-MDA
 corrects the root depths and the initial water from all the surveys at once, ``N_ITER`` times.
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-84
+.. GENERATED FROM PYTHON SOURCE LINES 62-86
 
 .. code-block:: Python
 
@@ -249,11 +251,11 @@ corrects the root depths and the initial water from all the surveys at once, ``N
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     ╭─ [DA-PARAM] parameter update settings ───────────────────────────────────────────────────────────────────────────────────────────────────╮
     │ out-of-bounds handling after analysis : CLIP                                                                                             │
@@ -356,11 +358,11 @@ corrects the root depths and the initial water from all the surveys at once, ``N
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     ╭─ [DA-PARAM] parameter update settings ───────────────────────────────────────────────────────────────────────────────────────────────────╮
     │ out-of-bounds handling after analysis : CLIP                                                                                             │
@@ -370,11 +372,11 @@ corrects the root depths and the initial water from all the surveys at once, ``N
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-86
+.. GENERATED FROM PYTHON SOURCE LINES 87-88
 
 -------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-107
+.. GENERATED FROM PYTHON SOURCE LINES 88-110
 
 .. code-block:: Python
 
@@ -402,6 +404,7 @@ corrects the root depths and the initial water from all the surveys at once, ``N
 
 
 
+
 .. image-sg:: /content/DA/images/sphx_glr_plot_7_EM_roots_grass_trees_002.png
    :alt: EnKF, ES-MDA
    :srcset: /content/DA/images/sphx_glr_plot_7_EM_roots_grass_trees_002.png
@@ -420,10 +423,31 @@ corrects the root depths and the initial water from all the surveys at once, ``N
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 111-113
+
+--------
+Both methods must bring each root depth closer to the truth than the prior, and be more certain of it.
+
+.. GENERATED FROM PYTHON SOURCE LINES 113-118
+
+.. code-block:: Python
+
+    for method, estimate in estimates.items():
+        for name, true_depth in plot.ROOT_DEPTH.items():
+            first, last = (estimate[name].reshape(len(steps[method]), -1)[i] for i in (0, -1))
+            assert abs(last.mean() - true_depth) < 0.5 * abs(first.mean() - true_depth), (method, name)
+            assert last.std() < 0.5 * first.std(), (method, name)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (3 minutes 5.411 seconds)
+   **Total running time of the script:** (4 minutes 12.536 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_7_EM_roots_grass_trees.py:

@@ -186,7 +186,7 @@ resistivity. The cementation exponent ``m`` has one value per soil unit, matched
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🔄 Update soil
@@ -289,7 +289,7 @@ the bottom.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -304,7 +304,7 @@ the bottom.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -327,82 +327,6 @@ the bottom.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🔄 Update soil
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update ic
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting NPRT with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🔄 Update soil
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update ic
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting NPRT with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update parm file 
-    🛠  Recompile src files [2s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
     🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
@@ -495,6 +419,82 @@ the bottom.
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
     🛠  Recompile src files [1s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update dem_parameters file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [2s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🔄 Update soil
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update ic
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting NPRT with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update parm file 
+    🛠  Recompile src files [2s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update dem_parameters file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [2s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🔄 Update soil
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update ic
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting NPRT with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update parm file 
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -640,7 +640,7 @@ rain, and a drier start must give less recharge.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 24.590 seconds)
+   **Total running time of the script:** (0 minutes 29.865 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_6_archie_recharge.py:

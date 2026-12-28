@@ -31,9 +31,11 @@ In a CATHY run you only set ``localisation='zones'`` (or ``'veg_map'``, ``'nodes
 configuration. This example needs no CATHY run: it builds a small mesh, calls the same mask function
 (``pyCATHY.DA.localisation.create_mask_localisation``) and the same EnKF analysis as ``DA._analyse_by_zones``.
 
+**Reference:** the truth of the synthetic field, and the ensemble before the analysis.
+
 *Estimated time to run the notebook: a few seconds*
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-25
+.. GENERATED FROM PYTHON SOURCE LINES 20-27
 
 .. code-block:: Python
 
@@ -51,14 +53,14 @@ configuration. This example needs no CATHY run: it builds a small mesh, calls th
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-30
+.. GENERATED FROM PYTHON SOURCE LINES 28-32
 
 A small mesh with two zones
 ---------------------------
 10 x 10 cells (11 x 11 surface nodes), 3 layers, two zones of equal size (for example two soil units).
 ``mesh3d_nodes`` follows the CATHY order: columns ``[x, y, z]``, x varying fastest and y decreasing from the north.
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-39
+.. GENERATED FROM PYTHON SOURCE LINES 32-41
 
 .. code-block:: Python
 
@@ -78,13 +80,13 @@ A small mesh with two zones
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-43
+.. GENERATED FROM PYTHON SOURCE LINES 42-45
 
 The zone masks used by pyCATHY
 ------------------------------
 One array of 3D node numbers per zone (the surface node is extruded through all the layers).
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
+.. GENERATED FROM PYTHON SOURCE LINES 45-48
 
 .. code-block:: Python
 
@@ -104,14 +106,14 @@ One array of 3D node numbers per zone (the surface node is extruded through all 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-51
+.. GENERATED FROM PYTHON SOURCE LINES 49-53
 
 Prior ensemble and observations
 -------------------------------
 The two zones are independent (block covariance): data in zone 1 say nothing about zone 2. 20 members only,
 so the sample covariance between the zones is noise.
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-71
+.. GENERATED FROM PYTHON SOURCE LINES 53-73
 
 .. code-block:: Python
 
@@ -142,12 +144,12 @@ so the sample covariance between the zones is noise.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-74
+.. GENERATED FROM PYTHON SOURCE LINES 74-76
 
 Global analysis (no localisation)
 ---------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-76
+.. GENERATED FROM PYTHON SOURCE LINES 76-78
 
 .. code-block:: Python
 
@@ -160,14 +162,14 @@ Global analysis (no localisation)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-81
+.. GENERATED FROM PYTHON SOURCE LINES 79-83
 
 Domain localisation: one analysis per zone
 ------------------------------------------
 Same logic as ``DA._analyse_by_zones``: for each zone keep the observations located in it; a zone with no
 observation is skipped, so its nodes keep the prior.
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-91
+.. GENERATED FROM PYTHON SOURCE LINES 83-93
 
 .. code-block:: Python
 
@@ -194,12 +196,12 @@ observation is skipped, so its nodes keep the prior.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-94
+.. GENERATED FROM PYTHON SOURCE LINES 94-96
 
 Compare
 -------
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-113
+.. GENERATED FROM PYTHON SOURCE LINES 96-115
 
 .. code-block:: Python
 
@@ -242,7 +244,7 @@ Compare
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 114-129
+.. GENERATED FROM PYTHON SOURCE LINES 116-131
 
 Reading the result
 ------------------
@@ -260,10 +262,33 @@ In a CATHY run (the observations must be mapped to nodes of the mesh, e.g. soil 
 
 Each zone updates its own parameters (``ZROOT0`` belongs to zone 0, etc.).
 
+.. GENERATED FROM PYTHON SOURCE LINES 133-137
+
+Checks
+------
+Zone 1 has data: its error must decrease, and be the same with and without localisation. Zone 2 has none: the
+localised analysis must not change it.
+
+.. GENERATED FROM PYTHON SOURCE LINES 137-142
+
+.. code-block:: Python
+
+
+    with_data, without_data = nodes_per_zone
+    assert rmse(dom, with_data) < 0.8 * rmse(prior, with_data)
+    assert np.array_equal(dom[without_data], prior[without_data])
+    assert spread(glob, without_data) < spread(prior, without_data)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.151 seconds)
+   **Total running time of the script:** (0 minutes 0.226 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_4_localisation_domain.py:

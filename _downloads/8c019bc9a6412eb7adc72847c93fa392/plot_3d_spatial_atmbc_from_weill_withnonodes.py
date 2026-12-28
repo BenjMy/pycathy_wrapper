@@ -1,154 +1,109 @@
 """
-Atmbc update with no-data
-=====================================================================================================
+Evaporation on a catchment with no-data cells
+=============================================
 
-This tutorial demonstrates how to update atmospheric boundary conditions (bc) using spatially
-and temporally distributed data in a hydrological model with nodata areas.
+A real catchment is not a rectangle. The cells outside of it have the value -9999 in the DEM, and CATHY
+builds no mesh there. The atmospheric boundary condition then needs one value per node *that exists*.
 
-Reference:
-Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface
-Hydrological Model ». Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),
-https://doi.org/10.1016/j.advwatres.2010.10.001.
+This example cuts two corners out of a flat plot, and gives the rest an evaporation that increases from
+north to south.
 
-This example uses the **pyCATHY wrapper** for the CATHY model to reproduce results from the Weill et al. dataset.
-The notebook is interactive and can be executed in sections to observe the intermediate results. It can also
-be shared for collaborative work without any installation required.
+**Reference:** the volume of evaporation computed by hand over the valid cells.
 
-*Estimated time to run the notebook = 5 minutes*
+*Estimated time to run the example: 1 min*
 """
-
-# Import necessary libraries
-import os
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 import pyvista as pv
 
-# Import pyCATHY modules for handling mesh, inputs, and outputs
-import pyCATHY.meshtools as mt
 from pyCATHY import cathy_tools
-from pyCATHY.importers import cathy_inputs as in_CT
-from pyCATHY.importers import cathy_outputs as out_CT
+from pyCATHY.importers.cathy_outputs import read_hgatmsf
 from pyCATHY.plotters import cathy_plots as cplt
 
-#%% Initialize CATHY model
-# Define the project directory and model name. This example uses 'atmbc_spatially_from_weill'.
-path2prj = "../SSHydro/"  # Replace with your local project path
-simu = cathy_tools.CATHY(dirName=path2prj, prj_name="atmbc_spatially_from_weill_withnodata")
+#%%
+# A DEM with no-data cells
+# ------------------------
 
-#%% Load and manipulate the DEM (Digital Elevation Model)
-# Read the DEM input file
-DEM, dem_header = simu.read_inputs('dem')
+NODATA = -9999
+simu = cathy_tools.CATHY(dirName="./", prj_name="atmbc_spatially_from_weill_withnodata")
+dem = np.ones((20, 20))
+dem[-1, -1] -= 1e-3  # the preprocessor needs a lowest point, for the outlet
+dem[10:20, 0:10] = NODATA
+dem[0:3, 15:20] = NODATA
 
-# Create a new DEM array filled with ones and add irregular boundary and invalid values (-9999)
-DEM_new = np.ones(np.shape(DEM))  # Initialize new DEM with ones
-DEM_new[-1, -1] = 1 - 1e-3  # Adjust a specific corner value
-DEM_new[10:20, 0:10] = -9999  # Add an interior block of invalid values to simulate an irregular boundary
-DEM_new[0:3, 15:20] = -9999  # Add an interior block of invalid values to simulate an irregular boundary
+simu.update_prepo_inputs(dem)
+simu.show_input("dem")
+simu.create_mesh_vtk()
 
-# Update the CATHY inputs with the modified DEM
-simu.update_prepo_inputs(DEM_new)
+#%%
+# Evaporation at the nodes
+# ------------------------
+# The surface nodes come first in the mesh. Their coordinates give the value of each one, so there is no
+# need to work out which nodes are missing. Evaporation is negative.
 
-# Visualize the updated DEM
-simu.show_input('dem')
+n_surface = int(simu.grid3d["nnod"])
+x, y, _ = np.asarray(simu.grid3d["mesh3d_nodes"])[:n_surface].T
+evaporation = -2e-7 * (1 + 0.5 * (10 - y) / 10)  # m/s
 
-#%% Preprocess and mesh generation
-# Run the preprocessor to handle inputs and generate the mesh
-simu.run_preprocessor()
-
-# Create a 3D mesh visualization (VTK format)
-simu.create_mesh_vtk(verbose=True)
-
-# Load the 3D grid output
-grid3d = simu.read_outputs('grid3d')
-
-# Set parameters for elevation
-simu.dem_parameters
-elevation_increment = 0.5 / 21  # Define elevation increment per row
-elevation_matrix = np.ones([21, 21])  # Initialize the elevation matrix
-
-# Populate elevation_matrix with incremental values based on row index
-for row in range(21):
-    elevation_matrix[row, :] += row * elevation_increment
-
-#%% Define spatially variable atmospheric boundary condition inputs
-
-# Set up time intervals and cycles for the boundary condition
-interval = 5  # Number of intervals
-ncycles = 7   # Number of cycles
-t_atmbc = np.linspace(1e-3, 36e3 * ncycles, interval * ncycles)  # Time vector
-
-# Atmospheric boundary condition value
-v_atmbc_value = -2e-7  # Set the boundary condition value
-
-# Check if the number of nodes matches the flattened elevation matrix
-if int(grid3d['nnod']) == len(np.ravel(elevation_matrix)):
-    # Calculate the atmospheric boundary condition for each node based on elevation
-    v_atmbc = np.ones(int(grid3d['nnod'])) * v_atmbc_value * np.ravel(elevation_matrix)
-else:
-    # For cases where the number of nodes doesn't match, calculate for all nodes
-    v_atmbc_all_nodes = np.ones(len(np.ravel(elevation_matrix))) * v_atmbc_value * np.ravel(np.exp(elevation_matrix**2))
-
-    # Reshape the boundary condition values to match the DEM shape
-    v_atmbc_mat = np.reshape(v_atmbc_all_nodes, [np.shape(simu.DEM)[0] + 1, np.shape(simu.DEM)[0] + 1])
-
-    # Mask invalid values in the DEM (-9999) by setting them to NaN
-    maskDEM_novalid = np.where(DEM_new == -9999)
-    v_atmbc_mat[maskDEM_novalid] = np.nan
-
-    # Flatten the masked matrix and remove NaN values
-    v_atmbc = np.ravel(v_atmbc_mat)
-    v_atmbc = v_atmbc[~np.isnan(v_atmbc)]  # Use ~np.isnan to filter out NaN values
-
-# Visualize the spatial variation of the atmospheric boundary condition
+print(f"{n_surface} surface nodes, instead of {21 * 21} without no-data")
 fig, ax = plt.subplots()
-img = ax.imshow(v_atmbc_mat)
-plt.colorbar(img)
+points = ax.scatter(x, y, c=evaporation * 1000 * 86400)
+ax.set(xlabel="x (m)", ylabel="y (m)", aspect="equal")
+fig.colorbar(points, label="atmospheric flux (mm/day)")
+plt.show()
 
-# Update the atmospheric boundary condition (ATMB) parameters in CATHY
-simu.update_atmbc(
-    HSPATM=0,
-    IETO=0,
-    time=t_atmbc,
-    netValue=[v_atmbc] * len(t_atmbc)  # Apply the same boundary condition at all times
-)
+#%%
+# Run
+# ---
+# ``IETO=1`` keeps each value constant until the next time.
 
-# Update the model parameters (time control) in CATHY
-simu.update_parm(TIMPRTi=t_atmbc)
+T_END = 2 * 86400  # s
+times = [0, T_END]
+simu.update_atmbc(HSPATM=0, IETO=1, time=times, netValue=[evaporation, evaporation])
+for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
+    update_bc(time=times, no_flow=True)
+simu.update_parm(TIMPRTi=[T_END / 2, T_END], VTKF=2)
+simu.run_processor(IPRT1=2, DTMIN=1e-2, DTMAX=600, DELTAT=5, TRAFLAG=0)
 
-#%% Run the CATHY processor with defined settings
+pl = pv.Plotter()
+cplt.show_vtk(unit="pressure", timeStep=2, ax=pl,
+              path=f"{simu.workdir}/{simu.project_name}/vtk/")
+pl.show()
 
-# Run the model processor with specified parameters for time stepping and output control
-simu.run_processor(
-    IPRT1=2,  # Print results at time step 2
-    DTMIN=1e-2,  # Minimum time step
-    DTMAX=1e2,  # Maximum time step
-    DELTAT=5,  # Time increment
-    TRAFLAG=0,  # Transport flag off
-    VTKF=2,  # Output VTK format
-    verbose=True  # Turn off verbose mode
-)
+#%%
+# Compared with a calculation by hand
+# -----------------------------------
+# Every valid cell has an area of 0.25 m2, and gives a quarter of it to each of its corners. CATHY writes
+# the flux that it applied over the surface in ``hgatmsf``.
 
-#%% Visualize results
+row, col = np.nonzero(dem != NODATA)
+node = {(round(a, 3), round(b, 3)): i for i, (a, b) in enumerate(zip(x, y))}
+area = np.zeros(n_surface)
+for i, j in zip(row, col):
+    for dx in (0, 0.5):
+        for dy in (0, 0.5):
+            area[node[round(0.5 * j + dx, 3), round(9.5 - 0.5 * i + dy, 3)]] += 0.25 / 4
 
-# Visualize the atmospheric boundary conditions in space using vtk
-cplt.show_vtk(
-    unit="pressure",
-    timeStep=1,  # Time step to display
-    notebook=False,
-    path=simu.workdir + "/atmbc_spatially_from_weill_withnodata/vtk/",  # Path to VTK files
-    savefig=True,  # Save the figure
-)
+by_hand = (evaporation * area).sum()  # m3/s
+fluxes = read_hgatmsf(f"{simu.workdir}/{simu.project_name}/output/hgatmsf")
+print(f"valid area: {area.sum():.1f} m2 of 100 m2")
+print(f"potential evaporation by hand:   {by_hand:.4e} m3/s")
+print(f"potential evaporation in CATHY:  {fluxes['POT. FLUX'].iloc[-1]:.4e} m3/s")
 
-#%% Generate time-lapse visualization of pressure
+fig, ax = plt.subplots()
+ax.plot(fluxes["TIME"] / 3600, fluxes["POT. FLUX"], label="CATHY, potential")
+ax.plot(fluxes["TIME"] / 3600, fluxes["ACT. FLUX"], label="CATHY, actual")
+ax.axhline(by_hand, color="k", ls="--", label="by hand, potential")
+ax.set(xlabel="time (h)", ylabel="flux over the surface (m3/s)")
+ax.legend()
+plt.show()
 
-# Create a time-lapse visualization of pressure distribution over time
-# cplt.show_vtk_TL(
-#     unit="saturation",
-#     notebook=False,
-#     path=simu.workdir + simu.project_name + "/vtk/",  # Path to VTK files
-#     show=False,  # Disable showing the plot
-#     x_units='days',  # Time units
-#     clim=[0.55, 0.70],  # Color limits for pressure values
-#     savefig=True,  # Save the figure
-# )
+#%%
+# Checks
+# ------
+# The run must reach its end, no node may lie outside of the valid cells, and CATHY must apply the
+# evaporation computed by hand.
+
+assert np.isclose(fluxes["TIME"].iloc[-1], T_END, rtol=1e-3), "the run stopped early"
+assert (area > 0).all(), "some nodes belong to no valid cell"
+assert np.isclose(fluxes["POT. FLUX"].iloc[-1], by_hand, rtol=0.01)

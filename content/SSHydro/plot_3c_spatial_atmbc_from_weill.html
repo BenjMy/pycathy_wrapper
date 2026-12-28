@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Spatially heterogeneous atmbc (Weil et al) &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.2.0&lt;/span&gt;</title>
+    <title>Rain that changes over the map &#8212; pyCATHY &lt;span class=&#34;project-release&#34;&gt;0.2.0&lt;/span&gt;</title>
   
   
   
@@ -66,7 +66,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Atmbc update with no-data" href="plot_3d_spatial_atmbc_from_weill_withnonodes.html" />
+    <link rel="next" title="Evaporation on a catchment with no-data cells" href="plot_3d_spatial_atmbc_from_weill_withnonodes.html" />
     <link rel="prev" title="Soil layering changes the recharge" href="plot_3b_soil_layers_recharge.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -156,6 +156,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -215,40 +219,39 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Gallery of examples</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Surface subsurface hydrological model</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="plot_1_pyCATHY_weilletal.html">Weill et al example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_1_pyCATHY_weilletal.html">First run: rain on a hillslope</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_2_pyCATHY_inputs.html">Input plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_3_meshing_from_Camporese.html">Meshing from a Digital Elevation Model (DEM)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_3_meshing_from_weill.html">Changing mesh properties (resolution, coordinates, …)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_3a_create_soil_withzones.html">Create soil zones control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3_meshing_from_weill.html">Changing the mesh: layers, resolution, extent and coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3a_create_soil_withzones.html">Soil zones</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_3b_soil_layers_recharge.html">Soil layering changes the recharge</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Spatially heterogeneous atmbc (Weil et al)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Rain that changes over the map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3d_spatial_atmbc_from_weill_withnonodes.html">Evaporation on a catchment with no-data cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_3f_meshing_from_subCatchment.html">Mesh of a real catchment, from a raster file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4_pyCATHY_outputs.html">Plot the results, part 1: saturation and pressure head</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4b_pyCATHY_outputs.html">Plot the results, part 2: flows and recharge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_4b_waterTable_from_weill.html">Map the water table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_5a_infiltration_withBC.html">Boundary conditions: closed box, and water from below</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4_map_from_ET_EO.html">Mapping atmbc from Earth Observation xarray dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4b_map_from_coarse_ET_EO.html">Mapping atmbc from coarse EO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4_map_from_ET_EO.html">Evapotranspiration from a satellite map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../EOdata/plot_4b_map_from_coarse_ET_EO.html">Evapotranspiration from a coarse satellite map</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../DA/index.html">Data Assimilation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1_DA_NoUni_ic.html">DA with Random Initial Conditions on Soil Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1a_perturbate.html">Creating and Managing Parameter Perturbation Scenarios for Data Assimilation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_2_prepare_SMC_obs4DA.html">Read SMC sensors observations to assimilate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_3_run_sequentialDA_SMC.html">Assimilate SMC sensors observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1_DA_NoUni_ic.html">Random initial conditions, layer by layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_1a_perturbate.html">Describe and draw random parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_2_prepare_SMC_obs4DA.html">Prepare soil moisture data for assimilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_3_run_sequentialDA_SMC.html">Assimilate soil moisture data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation.html">Covariance localisation in the EnKF: with and without</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_4_localisation_domain.html">Domain localisation in the EnKF: one analysis per zone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_6_ESMDA_synthetic.html">ES-MDA on a synthetic problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../DA/plot_7_EM_roots_grass_trees.html">Root depth of grass and trees from EM surveys</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DA/plot_Weilletal_sensitivityAnalysis.html">Sensitivity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DA/plot_Weilletal_sensitivityAnalysis.html">Which soil parameter matters most?</a></li>
 </ul>
 </details></li>
 </ul>
@@ -793,7 +796,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -804,11 +809,22 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Spatially heterogeneous atmbc (Weil et al)</h1>
+    <h1>Rain that changes over the map</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rain-at-the-surface-nodes">Rain at the surface nodes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-runs">Two runs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#same-volume-other-place">Same volume, other place</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks">Checks</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -823,443 +839,198 @@
 <p><a class="reference internal" href="#sphx-glr-download-content-sshydro-plot-3c-spatial-atmbc-from-weill-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="spatially-heterogeneous-atmbc-weil-et-al">
-<span id="sphx-glr-content-sshydro-plot-3c-spatial-atmbc-from-weill-py"></span><h1>Spatially heterogeneous atmbc (Weil et al)<a class="headerlink" href="#spatially-heterogeneous-atmbc-weil-et-al" title="Link to this heading">#</a></h1>
-<p>Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».
-Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),
-<a class="reference external" href="https://doi.org/10.1016/j.advwatres.2010.10.001">https://doi.org/10.1016/j.advwatres.2010.10.001</a>.</p>
-<p>This example shows how to use pyCATHY object to create spatially and temporally variable atmbc conditions</p>
-<p><em>Estimated time to run the notebook = 5min</em></p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># !! run preprocessor change the DEM shape !</span><span class="w">
-</span><span class="c1"># dtm_13 does not have the same shape anymore!</span><span class="w">
-</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+<section class="sphx-glr-example-title" id="rain-that-changes-over-the-map">
+<span id="sphx-glr-content-sshydro-plot-3c-spatial-atmbc-from-weill-py"></span><h1>Rain that changes over the map<a class="headerlink" href="#rain-that-changes-over-the-map" title="Link to this heading">#</a></h1>
+<p>The atmospheric boundary condition can have one value per surface node. In this example, the rain only
+falls on the upper half of the hillslope.</p>
+<p><strong>Reference:</strong> the same volume of rain, spread evenly over the whole hillslope.</p>
+<p>The hillslope is the one of Weill et al. (2011), <a class="reference external" href="https://doi.org/10.1016/j.advwatres.2010.10.001">https://doi.org/10.1016/j.advwatres.2010.10.001</a>.</p>
+<p><em>Estimated time to run the example: 2 min</em></p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
 </span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
 </span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">meshtools</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mt</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_tools</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_inputs</span> <span class="k">as</span> <span class="n">in_CT</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_outputs</span> <span class="k">as</span> <span class="n">out_CT</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY</span><span class="nn">.</span><span class="nn">plotters</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_plots</span> <span class="k">as</span> <span class="n">cplt</span><span class="w">
-</span></pre></div></div>
-<hr class="docutils" />
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path2prj</span></a> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">../SSHydro/</span><span class="s2">&quot;</span>  <span class="c1"># add your local path here</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">cathy_tools</span><span class="o">.</span><span class="n">CATHY</span></a><span class="p">(</span><span class="n">dirName</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">path2prj</span></a><span class="p">,</span><span class="w">
-</span>                         <span class="n">prj_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">atmbc_spatially_from_weill</span><span class="s2">&quot;</span><span class="w">
-</span>                         <span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.create_mesh_vtk.html#pyCATHY.cathy_tools.CATHY.create_mesh_vtk" title="pyCATHY.CATHY.create_mesh_vtk"><span class="n">simu</span><span class="o">.</span><span class="n">create_mesh_vtk</span></a><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">DEPTH</span></a> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">2.0</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a> <span class="o">=</span> <span class="mf">4e-7</span><span class="p">,</span> <span class="mi">86400</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">86400</span>  <span class="c1"># m/s, s, s</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">times</span></a> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">new_project</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">simu</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">cathy_tools</span><span class="o">.</span><span class="n">CATHY</span></a><span class="p">(</span><span class="n">dirName</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">./</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">prj_name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span>    <span class="n">project</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">simu</span><span class="o">.</span><span class="n">workdir</span><span class="p">,</span> <span class="n">simu</span><span class="o">.</span><span class="n">project_name</span><span class="p">)</span><span class="w">
+</span>    <span class="n">dem</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY-importers sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.importers.cathy_inputs.read_dem.html#pyCATHY.importers.cathy_inputs.read_dem" title="pyCATHY.importers.read_dem"><span class="n">in_CT</span><span class="o">.</span><span class="n">read_dem</span></a><span class="p">(</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">prepro/dem</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                            <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">prepro/dtm_13.val</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">simu</span><span class="o">.</span><span class="n">update_prepo_inputs</span><span class="p">(</span><span class="n">DEM</span><span class="o">=</span><span class="n">dem</span><span class="p">,</span> <span class="n">nstr</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">,</span> <span class="n">zratio</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">]</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">,</span> <span class="n">base</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">DEPTH</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">simu</span><span class="o">.</span><span class="n">update_soil</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">simu</span><span class="o">.</span><span class="n">create_mesh_vtk</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">simu</span><span class="w">
+</span></pre></div></div>
+<section id="rain-at-the-surface-nodes">
+<h2>Rain at the surface nodes<a class="headerlink" href="#rain-at-the-surface-nodes" title="Link to this heading">#</a></h2>
+<p>The first nodes of the mesh are those of the surface, row by row from the north. Choosing them by
+their coordinates is safer than by their number.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu_half</span></a> <span class="o">=</span> <span class="n">new_project</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">atmbc_spatially_from_weill</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_surface</span></a> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">simu_half</span><span class="o">.</span><span class="n">grid3d</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">nnod</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">z</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy.asarray" title="numpy.asarray"><span class="n">np</span><span class="o">.</span><span class="n">asarray</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">simu_half</span><span class="o">.</span><span class="n">grid3d</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">mesh3d_nodes</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_surface</span></a><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_half</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.where.html#numpy.where" title="numpy.where"><span class="n">np</span><span class="o">.</span><span class="n">where</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">RAIN</span></a><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🏁 Initiate CATHY object
 😟 src files not found
 working directory
-is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro
-/
+is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
 📥 Fetch cathy src files
 📥 Fetch cathy prepro src files
 📥 Fetch cathy input files
-🍳 Fortran compilation (preprocessor)
-👟 Run preprocessor
-
- wbb...
-
- searching the dtm_13.val input file...
- assigned nodata value =  -9999.0000000000000
-
- number of processed cells =         400
-
- ...wbb completed
-
- rn...
- csort I...
- ...completed
-
- depit...
- dem modifications =            0
- dem modifications =            0 (total)
- ...completed
-
- csort II...
- ...completed
-
- cca...
-
- contour curvature threshold value =    9.99999996E+11
- ...completed
-
- smean...
- mean (min,max) facet slope =  0.052056253 ( 0.020000000, 0.053851648)
- ...completed
-
- dsf...
- the drainage direction of the outlet cell (           8 ) is used
- ...completed
-
- hg...
- ...completed
-
- saving the data in the basin_b/basin_i files...
-
- ...rn completed
-
- mrbb...
-
-
- Select the header type:
- 0) None
- 1) ESRI ascii file
- 2) GRASS ascii file
- (Ctrl C to exit)
-
- -&gt;
- Select the nodata value:
- (Ctrl C to exit)
-
- -&gt;
- Select the pointer system:
- 1) HAP system
- 2) Arc/Gis system
- (Ctrl C to exit)
-
- -&gt;  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dem file
-
- min value = 0.335000E+00
- max value = 0.100000E+01
- number of cells =   400
- mean value = 0.667500E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- lakes_map file
-
- min value =     0
- max value =     0
- number of cells =   400
- mean value =     0.000000
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- zone file
-
- min value =     1
- max value =     1
- number of cells =   400
- mean value =     1.000000
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_w_1 file
-
- min value = 0.515524E+00
- max value = 0.100000E+01
- number of cells =   400
- mean value = 0.607575E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_w_2 file
-
- min value = 0.000000E+00
- max value = 0.484476E+00
- number of cells =   400
- mean value = 0.392425E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_p_outflow_1 file
-
- min value =     4
- max value =     8
- number of cells =   400
- mean value =     4.200000
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_p_outflow_2 file
-
- min value =     0
- max value =     9
- number of cells =   400
- mean value =     6.792500
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- A_inflow file
-
- min value = 0.000000000000E+00
- max value = 0.997499787031E+02
- number of cells =   400
- mean value = 0.388447785378E+01
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_local_slope_1 file
-
- min value = 0.200000E-01
- max value = 0.500000E-01
- number of cells =   400
- mean value = 0.485000E-01
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_local_slope_2 file
-
- min value = 0.000000E+00
- max value = 0.494975E-01
- number of cells =   400
- mean value = 0.400930E-01
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_epl_1 file
-
- min value = 0.500000E+00
- max value = 0.500000E+00
- number of cells =   400
- mean value = 0.500000E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_epl_2 file
-
- min value = 0.000000E+00
- max value = 0.707107E+00
- number of cells =   400
- mean value = 0.572757E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_kSs1_sf_1 file
-
- min value = 0.240040E+02
- max value = 0.240040E+02
- number of cells =   400
- mean value = 0.240040E+02
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_kSs1_sf_2 file
-
- min value = 0.000000E+00
- max value = 0.240040E+02
- number of cells =   400
- mean value = 0.194432E+02
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_Ws1_sf file
-
- min value = 0.100000E+01
- max value = 0.100000E+01
- number of cells =   400
- mean value = 0.100000E+01
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_Ws1_sf_2 file
-
- min value = 0.000000E+00
- max value = 0.100000E+01
- number of cells =   400
- mean value = 0.810000E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_b1_sf file
-
- min value = 0.000000E+00
- max value = 0.000000E+00
- number of cells =   400
- mean value = 0.000000E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_y1_sf file
-
- min value = 0.000000E+00
- max value = 0.000000E+00
- number of cells =   400
- mean value = 0.000000E+00
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_hcID file
-
- min value =     0
- max value =     0
- number of cells =   400
- mean value =     0.000000
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_q_output file
-
- min value =     0
- max value =     0
- number of cells =   400
- mean value =     0.000000
-
- writing the output file...
-
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- dtm_nrc file
-
- min value = 0.100000E+01
- max value = 0.100000E+01
- number of cells =   400
- mean value = 0.100000E+01
-
- writing the output file...
-
- ...mrbb completed
-
- bb2shp...
-
- writing file river_net.shp
-
-Note: The following floating-point exceptions are signalling:
-IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
-
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dtm_13 file
+🔄 update zone file
+🔄 Update dem_parameters file
 🔄 Update parm file
 ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
 ['Adjusting TMAX with respect to time of interests requested\n']
 ────────────────────────────────────────────────────────────────────────────────
-🔄 Update hap.in file
 🔄 Update dem_parameters file
-🔄 Update dem_parameters file
-🛠  Recompile src files [2s]
+🔄 Update soil
+homogeneous soil
+🍳 Fortran compilation (preprocessor)
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [3s]
 ✅ Executable reused from build cache
 👟 Run processor
-
-
- IPRT1=3: Program terminating after output of X, Y, Z coordinate values
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">grid3d</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.read_outputs.html#pyCATHY.cathy_tools.CATHY.read_outputs" title="pyCATHY.CATHY.read_outputs"><span class="n">simu</span><span class="o">.</span><span class="n">read_outputs</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">grid3d</span><span class="s1">'</span><span class="p">)</span><span class="w">
+<p>A node stands for the area around it: 0.25 m2 inside the hillslope, half of it on the sides, and a
+quarter of it at the corners. The even rain has the same volume.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.where.html#numpy.where" title="numpy.where"><span class="n">np</span><span class="o">.</span><span class="n">where</span></a><span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x</span></a> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x</span></a> <span class="o">==</span> <span class="mi">10</span><span class="p">)</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.where.html#numpy.where" title="numpy.where"><span class="n">np</span><span class="o">.</span><span class="n">where</span></a><span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a> <span class="o">==</span> <span class="mi">10</span><span class="p">)</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_even</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.full.html#numpy.full" title="numpy.full"><span class="n">np</span><span class="o">.</span><span class="n">full</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_surface</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_half</span></a> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="c1"># np.shape(simu.DEM)</span><span class="w">
-</span><span class="w">
-</span><span class="c1"># DEM, dem_header = simu.read_inputs('dem')</span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">t_atmbc</span></a> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">86400</span><span class="p">]</span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">v_atmbc</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="nb">int</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">grid3d</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">nnod</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">v_atmbc</span></a><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="nb">int</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">grid3d</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">nnod</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e-7</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">v_atmbc_mat</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.reshape.html#numpy.reshape" title="numpy.reshape"><span class="n">np</span><span class="o">.</span><span class="n">reshape</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">v_atmbc</span></a><span class="p">,</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.shape.html#numpy.shape" title="numpy.shape"><span class="n">np</span><span class="o">.</span><span class="n">shape</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">simu</span><span class="o">.</span><span class="n">DEM</span></a><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="w">
-</span>                                  <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.shape.html#numpy.shape" title="numpy.shape"><span class="n">np</span><span class="o">.</span><span class="n">shape</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">simu</span><span class="o">.</span><span class="n">DEM</span></a><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="w">
-</span>                                  <span class="p">]</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.imshow.html#matplotlib.axes.Axes.imshow" title="matplotlib.axes.Axes.imshow"><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">v_atmbc_mat</span></a><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="c1"># np.shape([v_atmbc]*len(t_atmbc))</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_atmbc.html#pyCATHY.cathy_tools.CATHY.update_atmbc" title="pyCATHY.CATHY.update_atmbc"><span class="n">simu</span><span class="o">.</span><span class="n">update_atmbc</span></a><span class="p">(</span><span class="w">
-</span>                    <span class="n">HSPATM</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
-</span>                    <span class="n">IETO</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
-</span>                    <span class="n">time</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">t_atmbc</span></a><span class="p">,</span><span class="w">
-</span>                    <span class="n">netValue</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">v_atmbc</span></a><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">t_atmbc</span></a><span class="p">)</span><span class="w">
-</span>                  <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">title</span></a> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_half</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_even</span></a><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">upper half</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">even</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-collections sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/collections_api.html#matplotlib.collections.PathCollection" title="matplotlib.collections.PathCollection"><span class="n">points</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.scatter.html#matplotlib.axes.Axes.scatter" title="matplotlib.axes.Axes.scatter"><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a><span class="p">,</span> <span class="n">c</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain</span></a> <span class="o">*</span> <span class="mi">1000</span> <span class="o">*</span> <span class="mi">86400</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">RAIN</span></a> <span class="o">*</span> <span class="mi">1000</span> <span class="o">*</span> <span class="mi">86400</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Blues</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">edgecolors</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">grey</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set.html#matplotlib.axes.Axes.set" title="matplotlib.axes.Axes.set"><span class="n">ax</span><span class="o">.</span><span class="n">set</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">title</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">title</span></a><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">y (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar" title="matplotlib.figure.Figure.colorbar"><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span></a><span class="p">(</span><a class="sphx-glr-backref-module-matplotlib-collections sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/collections_api.html#matplotlib.collections.PathCollection" title="matplotlib.collections.PathCollection"><span class="n">points</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">rain (mm/day)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_001.png" srcset="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_001.png" alt="plot 3c spatial atmbc from weill" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update atmbc
+<img src="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_001.png" srcset="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_001.png" alt="upper half, even" class = "sphx-glr-single-img"/></section>
+<section id="two-runs">
+<h2>Two runs<a class="headerlink" href="#two-runs" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">HSPATM=0</span></code> tells CATHY that the values change over the map: <code class="docutils literal notranslate"><span class="pre">netValue</span></code> has one list of node values
+per time.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">simu</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Run CATHY and return the water gained at every node (mm).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">simu</span><span class="o">.</span><span class="n">update_ic</span><span class="p">(</span><span class="n">INDP</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">IPOND</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">pressure_head_ini</span><span class="o">=</span><span class="o">-</span><span class="mf">2.0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">simu</span><span class="o">.</span><span class="n">update_atmbc</span><span class="p">(</span><span class="n">HSPATM</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">IETO</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">times</span></a><span class="p">,</span> <span class="n">netValue</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain</span></a><span class="p">,</span> <span class="mi">0</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain</span></a><span class="p">,</span> <span class="mi">0</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain</span></a><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">update_bc</span> <span class="ow">in</span> <span class="p">(</span><span class="n">simu</span><span class="o">.</span><span class="n">update_nansfdirbc</span><span class="p">,</span> <span class="n">simu</span><span class="o">.</span><span class="n">update_nansfneubc</span><span class="p">,</span> <span class="n">simu</span><span class="o">.</span><span class="n">update_sfbc</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">update_bc</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">times</span></a><span class="p">,</span> <span class="n">no_flow</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">simu</span><span class="o">.</span><span class="n">update_parm</span><span class="p">(</span><span class="n">TIMPRTi</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a><span class="p">]</span><span class="p">,</span> <span class="n">VTKF</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">DELTAT</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">DTMAX</span><span class="o">=</span><span class="mi">1800</span><span class="p">)</span><span class="w">
+</span>    <span class="n">simu</span><span class="o">.</span><span class="n">run_processor</span><span class="p">(</span><span class="n">IPRT1</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">TRAFLAG</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.isclose.html#numpy.isclose" title="numpy.isclose"><span class="n">np</span><span class="o">.</span><span class="n">isclose</span></a><span class="p">(</span><span class="n">simu</span><span class="o">.</span><span class="n">read_outputs</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">mbeconv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">TIME</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_END</span></a><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">the run stopped early</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">porosity</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">simu</span><span class="o">.</span><span class="n">read_inputs</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">soil</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">POROS</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">saturation</span> <span class="o">=</span> <span class="n">simu</span><span class="o">.</span><span class="n">read_outputs</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">sw</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_surface</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">thickness</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.full.html#numpy.full" title="numpy.full"><span class="n">np</span><span class="o">.</span><span class="n">full</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">DEPTH</span></a> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">NSTR</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">thickness</span><span class="p">[</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">]</span> <span class="o">/</span><span class="o">=</span> <span class="mi">2</span><span class="w">
+</span>    <span class="k">return</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">porosity</span> <span class="o">*</span> <span class="p">(</span><span class="p">(</span><span class="n">saturation</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">saturation</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">thickness</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gained</span></a> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">upper half</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">run</span><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.html#pyCATHY.cathy_tools.CATHY" title="pyCATHY.CATHY"><span class="n">simu_half</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_half</span></a><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">even</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">run</span><span class="p">(</span><span class="n">new_project</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">atmbc_even_from_weill</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_even</span></a><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update ic
+Single value detected for ic ==&gt; assumming it homogeneous
+🔄 Update atmbc
 🔄 Update parm file
-</pre></div>
-</div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.run_processor.html#pyCATHY.cathy_tools.CATHY.run_processor" title="pyCATHY.CATHY.run_processor"><span class="n">simu</span><span class="o">.</span><span class="n">run_processor</span></a><span class="p">(</span><span class="n">IPRT1</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
-</span>                    <span class="n">DTMIN</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span><span class="w">
-</span>                    <span class="n">DTMAX</span><span class="o">=</span><span class="mf">1e2</span><span class="p">,</span><span class="w">
-</span>                    <span class="n">DELTAT</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="w">
-</span>                   <span class="n">TRAFLAG</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
-</span>                   <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="w">
-</span>                   <span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="c1"># cplt.show_spatial_atmbc()</span><span class="w">
-</span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update parm file
-🛠  Recompile src files [2s]
-✅ Compilation successful!
+🔄 Update parm file
+🔄 Update parm file
+🛠  Recompile src files [3s]
+✅ Executable reused from build cache
+👟 Run processor
+🏁 Initiate CATHY object
+😟 src files not found
+working directory
+is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+📥 Fetch cathy src files
+📥 Fetch cathy prepro src files
+📥 Fetch cathy input files
+🔄 Update hap.in file
+🔄 Update dem_parameters file
+🔄 Update dtm_13 file
+🔄 update zone file
+🔄 Update dem_parameters file
+🔄 Update parm file
+────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+['Adjusting TMAX with respect to time of interests requested\n']
+────────────────────────────────────────────────────────────────────────────────
+🔄 Update dem_parameters file
+🔄 Update soil
+homogeneous soil
+🍳 Fortran compilation (preprocessor)
+👟 Run preprocessor
+🔄 Update parm file
+🛠  Recompile src files [1s]
+✅ Executable reused from build cache
+👟 Run processor
+🔄 Update ic
+Single value detected for ic ==&gt; assumming it homogeneous
+🔄 Update atmbc
+🔄 Update parm file
+🔄 Update parm file
+🔄 Update parm file
+🛠  Recompile src files [1s]
+✅ Executable reused from build cache
 👟 Run processor
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY-plotters-cathy_plots sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_vtk.html#pyCATHY.plotters.cathy_plots.show_vtk" title="pyCATHY.plotters.cathy_plots.show_vtk"><span class="n">cplt</span><span class="o">.</span><span class="n">show_vtk</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">pressure</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
-</span>    <span class="n">timeStep</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
-</span>    <span class="n">notebook</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
-</span>    <span class="n">path</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">workdir</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">/vtk/</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
-</span>    <span class="n">savefig</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
+</section>
+<section id="same-volume-other-place">
+<h2>Same volume, other place<a class="headerlink" href="#same-volume-other-place" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gained</span></a><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">title</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gained</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-collections sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/collections_api.html#matplotlib.collections.TriMesh" title="matplotlib.collections.TriMesh"><span class="n">image</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.tripcolor.html#matplotlib.axes.Axes.tripcolor" title="matplotlib.axes.Axes.tripcolor"><span class="n">ax</span><span class="o">.</span><span class="n">tripcolor</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">gouraud</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">vmax</span></a><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set.html#matplotlib.axes.Axes.set" title="matplotlib.axes.Axes.set"><span class="n">ax</span><span class="o">.</span><span class="n">set</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">title</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">title</span></a><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">y (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar" title="matplotlib.figure.Figure.colorbar"><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span></a><span class="p">(</span><a class="sphx-glr-backref-module-matplotlib-collections sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/collections_api.html#matplotlib.collections.TriMesh" title="matplotlib.collections.TriMesh"><span class="n">image</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">water gained by the soil (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rain_mm</span></a> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T_RAIN</span></a> <span class="o">*</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rain_half</span></a> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">table</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="n">name</span><span class="p">:</span> <span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">whole hillslope</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">upper half</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="p">)</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">lower half</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="p">)</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">area</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y</span></a> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">g</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">gained</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Water gained by the soil (mm), for </span><span class="si">{</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rain_mm</span></a><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> mm of rain over the hillslope</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-method reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.round.html#pandas.DataFrame.round" title="pandas.DataFrame.round"><span class="n">table</span><span class="o">.</span><span class="n">round</span></a><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_002.png" srcset="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_002.png" alt="plot 3c spatial atmbc from weill" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>plot pressure
-figure saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/101.vtkpressure.png
+<img src="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_002.png" srcset="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_002.png" alt="upper half, even" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Water gained by the soil (mm), for 16.4 mm of rain over the hillslope
+            whole hillslope  upper half  lower half
+upper half             16.5        34.3         0.0
+even                   16.4        16.5        16.3
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY-plotters-cathy_plots sphx-glr-backref-type-py-function reference internal" href="../api/generated/pyCATHY.plotters.cathy_plots.show_vtk_TL.html#pyCATHY.plotters.cathy_plots.show_vtk_TL" title="pyCATHY.plotters.cathy_plots.show_vtk_TL"><span class="n">cplt</span><span class="o">.</span><span class="n">show_vtk_TL</span></a><span class="p">(</span><span class="w">
-</span>                <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">pressure</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
-</span>                <span class="n">notebook</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
-</span>                <span class="n">path</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">workdir</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simu</span><span class="o">.</span><span class="n">project_name</span></a> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">/vtk/</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
-</span>                <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
-</span>                <span class="n">x_units</span><span class="o">=</span><span class="s1">'</span><span class="s1">days</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>                <span class="n">clim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.55</span><span class="p">,</span><span class="mf">0.70</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>                <span class="n">savefig</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
-</span>            <span class="p">)</span><span class="w">
+</section>
+<section id="checks">
+<h2>Checks<a class="headerlink" href="#checks" title="Link to this heading">#</a></h2>
+<p>In both runs the soil must gain the rain, within 3 %. With rain on the upper half only, the upper half
+must gain most of it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.allclose.html#numpy.allclose" title="numpy.allclose"><span class="n">np</span><span class="o">.</span><span class="n">allclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">table</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">whole hillslope</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rain_mm</span></a><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.03</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-property reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.loc.html#pandas.DataFrame.loc" title="pandas.DataFrame.loc"><span class="n">table</span><span class="o">.</span><span class="n">loc</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">upper half</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">upper half</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5</span> <span class="o">*</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-property reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.loc.html#pandas.DataFrame.loc" title="pandas.DataFrame.loc"><span class="n">table</span><span class="o">.</span><span class="n">loc</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">upper half</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">lower half</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_003.gif" srcset="../../_images/sphx_glr_plot_3c_spatial_atmbc_from_weill_003.gif" alt="plot 3c spatial atmbc from weill" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>days
-plot pressure
-Time= [0.]
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/100.vtk
-[0.]
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/101.vtk
-[0.03906]
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/102.vtk
-[86400.]
-/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/103.vtk
-[86400.]
-gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../SSHydro/atmbc_spatially_from_weill/vtk/pressure.gif
-</pre></div>
-</div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 29.236 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 10.501 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-sshydro-plot-3c-spatial-atmbc-from-weill-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/b7e3785d481cfaa2909fb7664ce4d1d7/plot_3c_spatial_atmbc_from_weill.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_3c_spatial_atmbc_from_weill.ipynb</span></code></a></p>
@@ -1272,6 +1043,7 @@ gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../S
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1318,7 +1090,7 @@ gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../S
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Atmbc update with no-data</p>
+        <p class="prev-next-title">Evaporation on a catchment with no-data cells</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1328,6 +1100,26 @@ gif saved/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/../S
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rain-at-the-surface-nodes">Rain at the surface nodes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-runs">Two runs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#same-volume-other-place">Same volume, other place</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks">Checks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

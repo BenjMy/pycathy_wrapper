@@ -45,7 +45,7 @@ This example shows how to use pyCATHY object to plot inputs of the hydrological 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-26
+.. GENERATED FROM PYTHON SOURCE LINES 20-25
 
 .. code-block:: Python
 
@@ -53,7 +53,6 @@ This example shows how to use pyCATHY object to plot inputs of the hydrological 
     import numpy as np
 
     from pyCATHY import cathy_tools
-    from pyCATHY.plotters import cathy_plots as cplt
 
 
 
@@ -62,7 +61,7 @@ This example shows how to use pyCATHY object to plot inputs of the hydrological 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-34
+.. GENERATED FROM PYTHON SOURCE LINES 26-33
 
 .. code-block:: Python
 
@@ -93,11 +92,11 @@ This example shows how to use pyCATHY object to plot inputs of the hydrological 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-36
+.. GENERATED FROM PYTHON SOURCE LINES 34-35
 
 simu.show_input(prop="dem")
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-46
+.. GENERATED FROM PYTHON SOURCE LINES 37-45
 
 .. code-block:: Python
 
@@ -116,11 +115,11 @@ simu.show_input(prop="dem")
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-51
+.. GENERATED FROM PYTHON SOURCE LINES 49-50
 
 Add a new zone
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-60
+.. GENERATED FROM PYTHON SOURCE LINES 50-59
 
 .. code-block:: Python
 
@@ -167,7 +166,7 @@ Add a new zone
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-66
+.. GENERATED FROM PYTHON SOURCE LINES 60-65
 
 .. code-block:: Python
 
@@ -188,11 +187,11 @@ Add a new zone
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-68
+.. GENERATED FROM PYTHON SOURCE LINES 66-67
 
 Feddes is a dictionnary with 6 entries, and for each a list
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-86
+.. GENERATED FROM PYTHON SOURCE LINES 67-85
 
 .. code-block:: Python
 
@@ -221,7 +220,7 @@ Feddes is a dictionnary with 6 entries, and for each a list
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-96
+.. GENERATED FROM PYTHON SOURCE LINES 86-95
 
 .. code-block:: Python
 
@@ -262,11 +261,11 @@ Feddes is a dictionnary with 6 entries, and for each a list
     🔄 Update soil
     homogeneous soil
 
-    <matplotlib.collections.QuadMesh object at 0x7fa113fc89d0>
+    <matplotlib.collections.QuadMesh object at 0x7f5065224dd0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-100
+.. GENERATED FROM PYTHON SOURCE LINES 96-99
 
 .. code-block:: Python
 
@@ -288,12 +287,12 @@ Feddes is a dictionnary with 6 entries, and for each a list
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-103
+.. GENERATED FROM PYTHON SOURCE LINES 100-102
 
 This will automatically create a new vtk mesh containing the zone flags
 error --> number of tretra in grid3d < n of tretra in the mesh (mission one element)
 
-.. GENERATED FROM PYTHON SOURCE LINES 103-105
+.. GENERATED FROM PYTHON SOURCE LINES 102-104
 
 .. code-block:: Python
 
@@ -314,7 +313,7 @@ error --> number of tretra in grid3d < n of tretra in the mesh (mission one elem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-110
+.. GENERATED FROM PYTHON SOURCE LINES 105-109
 
 .. code-block:: Python
 
@@ -348,15 +347,15 @@ error --> number of tretra in grid3d < n of tretra in the mesh (mission one elem
  .. code-block:: none
 
 
-    <matplotlib.collections.QuadMesh object at 0x7fa112506890>
+    <matplotlib.collections.QuadMesh object at 0x7f505ff8f6d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-112
+.. GENERATED FROM PYTHON SOURCE LINES 110-111
 
 Show layer number 10
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-115
+.. GENERATED FROM PYTHON SOURCE LINES 111-114
 
 .. code-block:: Python
 
@@ -377,11 +376,11 @@ Show layer number 10
  .. code-block:: none
 
 
-    <matplotlib.collections.QuadMesh object at 0x7fa112546250>
+    <matplotlib.collections.QuadMesh object at 0x7f505f324dd0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-120
+.. GENERATED FROM PYTHON SOURCE LINES 115-119
 
 .. code-block:: Python
 
@@ -402,7 +401,7 @@ Show layer number 10
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 121-127
+.. GENERATED FROM PYTHON SOURCE LINES 120-126
 
 .. code-block:: Python
 
@@ -430,12 +429,12 @@ Show layer number 10
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-130
+.. GENERATED FROM PYTHON SOURCE LINES 127-129
 
 we just need to build a dictionnary as: {property: [value_zone1, value_zone2]}
 or a panda dataframe
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-138
+.. GENERATED FROM PYTHON SOURCE LINES 129-137
 
 .. code-block:: Python
 
@@ -443,7 +442,7 @@ or a panda dataframe
     df_SPP_map = simu.init_soil_SPP_map_df(nzones=2,nstr=15)
     SPP_map_2zones = simu.set_SOIL_defaults(SPP_map_default=True)
 
-    SPP_map_2zones.xs(2).loc[:,'PERMX'] = 0.000188/5
+    SPP_map_2zones.loc[2, 'PERMX'] = 0.000188/5
 
     simu.update_soil(SPP_map=SPP_map_2zones)
 
@@ -455,19 +454,12 @@ or a panda dataframe
 
  .. code-block:: none
 
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_2_pyCATHY_inputs.py:134: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment.
-    Such chained assignment never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
-
-    Try using '.loc[row_indexer, col_indexer] = value' instead, to perform the assignment in a single step.
-
-    See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#chained-assignment
-      SPP_map_2zones.xs(2).loc[:,'PERMX'] = 0.000188/5
     🔄 Update soil
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 139-141
+.. GENERATED FROM PYTHON SOURCE LINES 138-140
 
 .. code-block:: Python
 
@@ -487,15 +479,16 @@ or a panda dataframe
  .. code-block:: none
 
 
-    <matplotlib.collections.QuadMesh object at 0x7fa113183090>
+    <matplotlib.collections.QuadMesh object at 0x7f505f26ea10>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 142-143
+.. GENERATED FROM PYTHON SOURCE LINES 141-143
 
 .. code-block:: Python
 
     simu.show_input(prop="soil", yprop="PERMX", layer_nb=12)
+
 
 
 
@@ -510,14 +503,84 @@ or a panda dataframe
  .. code-block:: none
 
 
-    <matplotlib.collections.QuadMesh object at 0x7fa11248c8d0>
+    <matplotlib.collections.QuadMesh object at 0x7f505f394dd0>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 144-148
+
+Compared with the files
+-----------------------
+The maps above show what pyCATHY keeps in memory. CATHY only sees the files. So they are read back
+here, and compared with the values that were asked for.
+
+.. GENERATED FROM PYTHON SOURCE LINES 148-171
+
+.. code-block:: Python
+
+
+    import matplotlib.pyplot as plt
+
+    zone_file = np.asarray(simu.read_inputs("zone")[0], dtype=int)
+    soil_file = simu.read_inputs("soil")[0]
+
+
+    def conductivity_map(zones, table, layer):
+        """Conductivity of every cell of a layer (m/s)."""
+        values = np.array([float(table.xs(zone)["PERMX"].iloc[layer]) for zone in (1, 2)])
+        return values[np.asarray(zones, dtype=int) - 1]
+
+
+    asked = conductivity_map(zones, SPP_map_2zones, layer=2)
+    in_files = conductivity_map(zone_file, soil_file, layer=2)
+
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), layout="constrained")
+    for ax, values, title in zip(axs, (asked, in_files), ("asked for", "read from the files")):
+        image = ax.imshow(values, vmin=0, vmax=2e-4)
+        ax.set_title(title)
+    fig.colorbar(image, ax=axs, label="conductivity of the third layer (m/s)")
+    plt.show()
+
+
+
+
+.. image-sg:: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_010.png
+   :alt: asked for, read from the files
+   :srcset: /content/SSHydro/images/sphx_glr_plot_2_pyCATHY_inputs_010.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 172-175
+
+Checks
+------
+The files must hold the zones and the soil properties that were asked for.
+
+.. GENERATED FROM PYTHON SOURCE LINES 175-182
+
+.. code-block:: Python
+
+
+    assert np.array_equal(zone_file, zones)
+    assert np.allclose(in_files, asked, rtol=1e-3)
+    for zone in (1, 2):
+        for name in ("PERMX", "POROS", "VGNCELL"):
+            written = soil_file.xs(zone)[name].astype(float)
+            assert np.allclose(written, SPP_map_2zones.xs(zone)[name].astype(float), rtol=1e-3), (zone, name)
+
+
+
+
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.018 seconds)
+   **Total running time of the script:** (0 minutes 2.833 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_2_pyCATHY_inputs.py:

@@ -18,37 +18,166 @@
 .. _sphx_glr_content_DA_plot_1a_perturbate.py:
 
 
-Creating and Managing Parameter Perturbation Scenarios for Data Assimilation
-============================================================================
+Describe and draw random parameters
+===================================
 
-This notebook illustrates how to create, read, and prepare parameter perturbation scenarios
-(using placeholders or suggested values) for Data Assimilation (DA) in pyCATHY.
+In data assimilation (DA), a scenario says which parameters are random and how. This example writes
+scenarios to a file, reads them, and draws an ensemble of parameters.
 
-The notebook explains how to:
+**Reference:** the distributions that the scenario asks for. The mean, the spread and the shape of the
+ensemble are compared with them.
 
-1. **Initialize a DA simulation**
-2. **Create scenario files** with placeholders or suggested values
-3. **Read and inspect scenario files**
-4. **Apply perturbations to the simulation**
+*Estimated time to run the example: a few seconds*
 
-*Estimated time to run the notebook: ~2 min*
-
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
-
-Initialize the DA simulation
-----------------------------
-Create a DA object that will manage your simulations, parameter ensembles, and perturbations.
-
-.. GENERATED FROM PYTHON SOURCE LINES 21-28
+.. GENERATED FROM PYTHON SOURCE LINES 13-24
 
 .. code-block:: Python
 
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
+    from scipy import stats
+
+    from pyCATHY import cathy_utils
+    from pyCATHY.DA import perturbate
     from pyCATHY.DA.cathy_DA import DA
 
-    simu = DA(
-        dirName='.',
-        prj_name='test_parameters_perturbation'
-    )
+    np.random.seed(1)  # the same ensemble at every run
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 25-28
+
+An empty scenario
+-----------------
+This file only has the structure, with marks such as ``<value>`` to replace.
+
+.. GENERATED FROM PYTHON SOURCE LINES 28-31
+
+.. code-block:: Python
+
+
+    cathy_utils.create_scenario_file("scenario_placeholders", param_names=["ic", "Ks"], use_common_values=False)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Scenario file 'scenario_placeholders.json' created successfully for parameters: ['ic', 'Ks']
+
+    'scenario_placeholders.json'
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-37
+
+A scenario with suggested values
+--------------------------------
+Here ``ic`` is the initial pressure head (m) and ``Ks`` the hydraulic conductivity (m/s). ``Ks`` follows
+a lognormal law, so it is never negative: ``mean`` is then the median, and ``sigma`` the standard
+deviation of its natural logarithm.
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-42
+
+.. code-block:: Python
+
+
+    cathy_utils.create_scenario_file_single_control("scenario", parameters=["ic", "Ks"])
+    scenario = cathy_utils.read_scenario_file("scenario.json")["scenario"]
+    print(cathy_utils.scenario_dict_to_df_list({"scenario": scenario}, "scenario"))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Scenario file 'scenario.json' created successfully with parameters ['ic', 'Ks'] and control 'None'.
+                  ic         Ks
+    nom         -5.0     0.0004
+    mean        -5.0     0.0004
+    sigma       1.75        0.5
+    bounds      None       None
+    type        None       None
+    sampling  normal  lognormal
+    transf      None       None
+    control     None       None
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 43-47
+
+One value per soil zone
+-----------------------
+``control_type`` gives one value per zone (``"zone"``), layer (``"layers"``) or vegetation class
+(``"root_map"``). Every value can then be edited in the file.
+
+.. GENERATED FROM PYTHON SOURCE LINES 47-53
+
+.. code-block:: Python
+
+
+    cathy_utils.create_scenario_file_single_control("scenario_zone", parameters=["ic", "Ks"], control_type="zone",
+                                                    nzones=2)
+    by_zone = cathy_utils.read_scenario_file("scenario_zone.json")
+    print(cathy_utils.scenario_dict_to_df_list(by_zone, "scenario_zone"))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Scenario file 'scenario_zone.json' created successfully with parameters ['ic', 'Ks'] and control 'zone'.
+                            ic                      Ks
+    nom               [-5, -5]        [0.0004, 0.0004]
+    mean              [-5, -5]        [0.0004, 0.0004]
+    sigma         [1.75, 1.75]              [0.5, 0.5]
+    bounds        [None, None]            [None, None]
+    type          [None, None]            [None, None]
+    sampling  [normal, normal]  [lognormal, lognormal]
+    transf        [None, None]            [None, None]
+    control               zone                    zone
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
+
+Draw the ensemble
+-----------------
+The project has a single zone, so the first scenario is used.
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-70
+
+.. code-block:: Python
+
+
+    NENS = 256
+    simu = DA(dirName=".", prj_name="test_parameters_perturbation")
+    simu.MAXVEG = 1
+    ensemble = {}
+    for parm in perturbate.perturbate(simu, scenario, NENS):
+        ensemble = perturbate.perturbate_parm(ensemble, parm=parm, type_parm=parm["type_parm"], mean=parm["mean"],
+                                              sd=parm["sd"], sampling_type=parm["sampling_type"], ensemble_size=NENS,
+                                              per_type=parm["per_type"])
+    plt.close("all")  # the histograms are drawn again below, with the reference
+    drawn = {name: np.asarray(entry["ini_perturbation"], dtype=float) for name, entry in ensemble.items()}
+    print({name: values.shape for name, values in drawn.items()})
 
 
 
@@ -65,30 +194,80 @@ Create a DA object that will manage your simulations, parameter ensembles, and p
     📥 Fetch cathy src files
     📥 Fetch cathy prepro src files
     📥 Fetch cathy input files
+    {'ic': (256,), 'Ks': (256,)}
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-33
+.. GENERATED FROM PYTHON SOURCE LINES 71-73
 
-Create a scenario file using placeholders
------------------------------------------
-This creates a generic scenario where parameters are indicated with placeholders
-like <value>, <sigma>, etc. It is useful for template purposes.
+Compared with the scenario
+--------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-42
+.. GENERATED FROM PYTHON SOURCE LINES 73-95
 
 .. code-block:: Python
 
-    from pyCATHY import cathy_utils
 
-    cathy_utils.create_scenario_file(
-        scenario_name="scenario_placeholders",
-        param_names=["ic", "Ks"],
-        use_common_values=False,  # Use placeholders instead of suggested values
-        filetype="json"
-    )
+    ic, ks = (scenario["per_name"].index(name) for name in ("ic", "Ks"))
+    laws = {
+        "ic": stats.norm(scenario["per_mean"][ic], scenario["per_sigma"][ic]),
+        "Ks": stats.lognorm(s=scenario["per_sigma"][ks], scale=scenario["per_mean"][ks]),
+    }
+    values = {name: next(v for key, v in drawn.items() if key.startswith(name)) for name in laws}
+    table = pd.DataFrame({name: {"median asked": law.median(), "median drawn": np.median(values[name]),
+                                 "std asked": law.std(), "std drawn": values[name].std(ddof=1)}
+                          for name, law in laws.items()}).T
+    print(table.to_string(float_format="{:.3g}".format))
 
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), layout="constrained")
+    for ax, (name, law), unit in zip(axs, laws.items(), ("m", "m/s")):
+        ax.hist(values[name], bins=25, density=True, alpha=0.5, label="ensemble")
+        grid = np.linspace(*law.ppf([0.001, 0.999]), 200)
+        ax.plot(grid, law.pdf(grid), "k", label="scenario")
+        ax.set(xlabel=f"{name} ({unit})", yticks=[])
+        ax.locator_params(axis="x", nbins=5)
+    axs[0].legend()
+    plt.show()
+
+
+
+
+.. image-sg:: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
+   :alt: plot 1a perturbate
+   :srcset: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+        median asked  median drawn  std asked  std drawn
+    ic            -5         -4.89       1.75        1.7
+    Ks        0.0004      0.000402   0.000242   0.000239
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 96-100
+
+Checks
+------
+The Kolmogorov-Smirnov test compares the whole shape: a probability close to zero would mean that the
+ensemble does not follow the law. The two parameters must also be independent.
+
+.. GENERATED FROM PYTHON SOURCE LINES 100-107
+
+.. code-block:: Python
+
+
+    for name, law in laws.items():
+        probability = stats.kstest(values[name], law.cdf).pvalue
+        print(f"{name}: probability {probability:.2f}")
+        assert probability > 0.01, name
+    assert (values["Ks"] > 0).all()
+    assert abs(np.corrcoef(values["ic"], np.log(values["Ks"]))[0, 1]) < 0.2
 
 
 
@@ -97,198 +276,8 @@ like <value>, <sigma>, etc. It is useful for template purposes.
 
  .. code-block:: none
 
-    Scenario file 'scenario_placeholders.json' created successfully for parameters: ['ic', 'Ks']
-
-    'scenario_placeholders.json'
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
-
-Create a scenario file using suggested values
----------------------------------------------
-Here we create a scenario with realistic suggested values for parameters.
-
-.. GENERATED FROM PYTHON SOURCE LINES 46-58
-
-.. code-block:: Python
-
-    cathy_utils.create_scenario_file_single_control(
-        "scenario",
-        parameters=["ic", "Ks"],
-        use_suggested=True,
-        control_type=None  # 'layers', 'zone', 'root_map', or None
-    )
-
-    # Read the scenario file and convert it to a DataFrame for inspection
-    scenario = cathy_utils.read_scenario_file('scenario.json')
-    scenario_df = cathy_utils.scenario_dict_to_df_list(scenario, 'scenario')
-    print(scenario_df)
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Scenario file 'scenario.json' created successfully with parameters ['ic', 'Ks'] and control 'None'.
-                  ic              Ks
-    nom         -5.0          0.0004
-    mean          -5               1
-    sigma       1.75             0.5
-    bounds      None          [0, 1]
-    type        None  multiplicative
-    sampling  normal          normal
-    transf      None            None
-    control     None            None
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 59-62
-
-Scenario with perturbations by zones
------------------------------------
-Generate a scenario where perturbations are controlled per zone.
-
-.. GENERATED FROM PYTHON SOURCE LINES 62-74
-
-.. code-block:: Python
-
-    cathy_utils.create_scenario_file_single_control(
-        "scenario_zone",
-        parameters=["ic", "Ks"],
-        use_suggested=True,
-        control_type='zone',  # Control perturbations per zone
-        nzones=2
-    )
-
-    scenario_multipleZones = cathy_utils.read_scenario_file('scenario_zone.json')
-    scenario_df = cathy_utils.scenario_dict_to_df_list(scenario_multipleZones, 'scenario_zone')
-    print(scenario_df)
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Scenario file 'scenario_zone.json' created successfully with parameters ['ic', 'Ks'] and control 'zone'.
-                            ic                                Ks
-    nom               [-5, -5]                  [0.0004, 0.0004]
-    mean              [-5, -5]                            [1, 1]
-    sigma         [1.75, 1.75]                        [0.5, 0.5]
-    bounds        [None, None]                  [[0, 1], [0, 1]]
-    type          [None, None]  [multiplicative, multiplicative]
-    sampling  [normal, normal]                  [normal, normal]
-    transf        [None, None]                      [None, None]
-    control               zone                              zone
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 75-78
-
-Scenario with perturbations by root map
---------------------------------------
-Create a scenario where perturbations are controlled per root map element.
-
-.. GENERATED FROM PYTHON SOURCE LINES 78-90
-
-.. code-block:: Python
-
-    cathy_utils.create_scenario_file_single_control(
-        "scenario_root_map",
-        parameters=["ic", "porosity"],
-        use_suggested=False,  # Use placeholders
-        control_type='root_map',
-        nveg=2
-    )
-
-    scenario_multipleLayers = cathy_utils.read_scenario_file('scenario_root_map.json')
-    scenario_df = cathy_utils.scenario_dict_to_df_list(scenario_multipleLayers, 'scenario_root_map')
-    print(scenario_df)
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Scenario file 'scenario_root_map.json' created successfully with parameters ['ic', 'porosity'] and control 'root_map'.
-                    ic  porosity
-    nom       [[], []]  [[], []]
-    mean      [[], []]  [[], []]
-    sigma     [[], []]  [[], []]
-    bounds    [[], []]  [[], []]
-    type      [[], []]  [[], []]
-    sampling  [[], []]  [[], []]
-    transf    [[], []]  [[], []]
-    control   root_map  root_map
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 91-94
-
-Apply perturbations to the DA simulation
-----------------------------------------
-This step generates ensembles of perturbed parameters according to the scenario.
-
-.. GENERATED FROM PYTHON SOURCE LINES 94-118
-
-.. code-block:: Python
-
-    from pyCATHY.DA import perturbate
-
-    # The project has a single zone, so we apply the scenario without control
-    # (the zone scenario above needs a zone map with 2 zones).
-    simu.MAXVEG = 1  # Example configuration
-    list_pert = perturbate.perturbate(
-        simu,
-        scenario['scenario'],
-        256  # Ensemble size
-    )
-
-    var_per_dict_stacked = {}
-    for dp in list_pert:
-        var_per_dict_stacked = perturbate.perturbate_parm(
-            var_per_dict_stacked,
-            parm=dp,
-            type_parm=dp['type_parm'],  # Can also be VAN GENUCHTEN parameters
-            mean=dp['mean'],
-            sd=dp['sd'],
-            sampling_type=dp['sampling_type'],
-            ensemble_size=dp['ensemble_size'],  # Size of the ensemble
-            per_type=dp['per_type'],
-            savefig=dp['savefig']
-        )
-
-
-
-.. rst-class:: sphx-glr-horizontal
-
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
-         :alt: Histogram of ic
-         :srcset: /content/DA/images/sphx_glr_plot_1a_perturbate_001.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /content/DA/images/sphx_glr_plot_1a_perturbate_002.png
-         :alt: Histogram of Ks
-         :srcset: /content/DA/images/sphx_glr_plot_1a_perturbate_002.png
-         :class: sphx-glr-multi-img
-
+    ic: probability 0.44
+    Ks: probability 0.56
 
 
 
@@ -296,7 +285,7 @@ This step generates ensembles of perturbed parameters according to the scenario.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.175 seconds)
+   **Total running time of the script:** (0 minutes 1.310 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1a_perturbate.py:
