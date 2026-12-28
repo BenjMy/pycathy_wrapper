@@ -21,7 +21,6 @@ This example shows how to use pyCATHY object to plot inputs of the hydrological 
 import numpy as np
 
 from pyCATHY import cathy_tools
-from pyCATHY.plotters import cathy_plots as cplt
 
 #%% add CATHY object
 path2prj = "../SSHydro/"  # add your local path here

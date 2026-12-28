@@ -11,6 +11,8 @@ The same data are assimilated ``n_iter`` times with an observation error inflate
 ``alpha_i`` (``sum(1/alpha_i) = 1``); the forward model is re-run from t = 0 between
 iterations.
 
+**Reference:** the true parameters, which made the data.
+
 *Estimated time to run the notebook = a few seconds*
 """
 import matplotlib.pyplot as plt
@@ -99,3 +101,13 @@ ax.set_xlabel("time")
 ax.set_ylabel("observation")
 ax.legend(frameon=False)
 plt.show()
+
+#%% Checks
+# --------
+# The data must be fitted within their error (misfit close to 1), and the truth must lie within three standard
+# deviations of the estimate, which must be much more certain than the prior.
+
+assert 0.5 < result.misfit_history[-1] < 2
+for row, before, true_value in zip(result.param, prior, truth.values()):
+    assert abs(row.mean() - true_value) < 3 * row.std()
+    assert row.std() < 0.2 * before.std()

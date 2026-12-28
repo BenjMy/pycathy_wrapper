@@ -6,7 +6,7 @@
         ],
         "per_type": [
             "None",
-            "multiplicative"
+            "None"
         ],
         "per_nom": [
             -5,
@@ -14,7 +14,7 @@
         ],
         "per_mean": [
             -5,
-            1
+            0.0004
         ],
         "per_sigma": [
             1.75,
@@ -22,14 +22,11 @@
         ],
         "per_bounds": [
             "None",
-            [
-                0,
-                1
-            ]
+            "None"
         ],
         "sampling_type": [
             "normal",
-            "normal"
+            "lognormal"
         ],
         "transf_type": [
             "None",

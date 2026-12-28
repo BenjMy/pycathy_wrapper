@@ -88,6 +88,7 @@ for ax, (name, law), unit in zip(axs, laws.items(), ("m", "m/s")):
     grid = np.linspace(*law.ppf([0.001, 0.999]), 200)
     ax.plot(grid, law.pdf(grid), "k", label="scenario")
     ax.set(xlabel=f"{name} ({unit})", yticks=[])
+    ax.locator_params(axis="x", nbins=5)
 axs[0].legend()
 plt.show()
 

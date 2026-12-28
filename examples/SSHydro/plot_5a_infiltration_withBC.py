@@ -13,7 +13,6 @@ plus the flux from below in the second.
 
 *Estimated time to run the example: 2 min*
 """
-import os
 
 import matplotlib.pyplot as plt
 import numpy as np
