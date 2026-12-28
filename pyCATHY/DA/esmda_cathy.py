@@ -996,12 +996,11 @@ def run_esmda_on_cathy(
     names = resolve_parameter_names(sim.dict_parm_pert, list_parm2update)
     prior_key, posterior_key = _update_key(0), _update_key(1)
     for n in names:
-        # the layered ic writer reads dict[n]["ini_<n>_withLayers"], not the key the smoother rewrites:
-        # the iterates would silently never reach the member files
+        # not tested with ES-MDA; one 'material' group per layer gives the same thing
         if re.split(r"(\d+)", n)[0].casefold() == "ic" and sim.dict_parm_pert[n].get("pert_control_name") == "layers":
             raise NotImplementedError(
                 f"{n!r}: a layered initial condition (pert_control_name='layers') is not supported by ES-MDA "
-                "yet (DA._update_ic_member reads 'ini_ic_withLayers'); use a global ic."
+                "yet; use pert_control_name='material' with one group per layer, or a global ic."
             )
     if uses_ert(plan) or uses_em(plan):
         archie = getattr(sim, "Archie_parms", None)

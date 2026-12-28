@@ -10,6 +10,8 @@ covariance by a distance-dependent weight (Gaspari-Cohn) that vanishes beyond ``
 This example needs no CATHY run: a 1D field of 100 nodes, 10 members, 6 observations in the left
 half only. It calls the same analysis functions that ``DA.run_DA_sequential`` uses.
 
+**Reference:** the truth of the synthetic field, and the spread of the ensemble before the analysis.
+
 *Estimated time to run the notebook: a few seconds*
 """
 #%%
@@ -88,3 +90,14 @@ plt.show()
 #
 # Without ``simu.localisationMatrix`` (the default) no localisation is applied. The weights must follow the order of
 # the observations of each cycle. ``L`` is half of the support: nothing is updated beyond ``2 L``.
+
+#%%
+# Checks
+# ------
+# Near the data, both filters must reduce the error. Far from them, there is nothing to learn: the localised filter
+# must leave the ensemble as it was, while the plain one loses a part of the spread.
+
+for ens in (plain, loc):
+    assert rmse(ens, obs_zone) < 0.7 * rmse(prior, obs_zone)
+assert np.allclose(loc[far], prior[far])
+assert spread(plain, far) < 0.9 * spread(prior, far)

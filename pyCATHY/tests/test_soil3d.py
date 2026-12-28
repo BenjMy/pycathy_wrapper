@@ -205,3 +205,12 @@ def test_plot():
     soil = with_clay()
     assert soil.plot().get_xlabel() == "x (m)"
     assert soil.plot("PERMX", col=1).get_xlabel() == "y (m)"
+
+
+def test_update_soil_refuses_path():
+    """``path`` used to be ignored: the soil of the project was overwritten instead."""
+    from pyCATHY.cathy_tools import CATHY
+
+    simu = CATHY.__new__(CATHY)
+    with pytest.raises(TypeError, match="filename"):
+        simu.update_soil(path="somewhere/input/")

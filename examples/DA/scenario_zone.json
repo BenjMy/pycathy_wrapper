@@ -10,8 +10,8 @@
                 "None"
             ],
             [
-                "multiplicative",
-                "multiplicative"
+                "None",
+                "None"
             ]
         ],
         "per_nom": [
@@ -30,8 +30,8 @@
                 -5
             ],
             [
-                1,
-                1
+                0.0004,
+                0.0004
             ]
         ],
         "per_sigma": [
@@ -50,14 +50,8 @@
                 "None"
             ],
             [
-                [
-                    0,
-                    1
-                ],
-                [
-                    0,
-                    1
-                ]
+                "None",
+                "None"
             ]
         ],
         "sampling_type": [
@@ -66,8 +60,8 @@
                 "normal"
             ],
             [
-                "normal",
-                "normal"
+                "lognormal",
+                "lognormal"
             ]
         ],
         "transf_type": [

@@ -12,6 +12,8 @@ In a CATHY run you only set ``localisation='zones'`` (or ``'veg_map'``, ``'nodes
 configuration. This example needs no CATHY run: it builds a small mesh, calls the same mask function
 (``pyCATHY.DA.localisation.create_mask_localisation``) and the same EnKF analysis as ``DA._analyse_by_zones``.
 
+**Reference:** the truth of the synthetic field, and the ensemble before the analysis.
+
 *Estimated time to run the notebook: a few seconds*
 """
 #%%
@@ -126,3 +128,14 @@ plt.show()
 #     simu.run_DA_sequential(DA_type='enkf', localisation='zones', ...)   # or 'veg_map' / 'nodes'
 #
 # Each zone updates its own parameters (``ZROOT0`` belongs to zone 0, etc.).
+
+#%%
+# Checks
+# ------
+# Zone 1 has data: its error must decrease, and be the same with and without localisation. Zone 2 has none: the
+# localised analysis must not change it.
+
+with_data, without_data = nodes_per_zone
+assert rmse(dom, with_data) < 0.8 * rmse(prior, with_data)
+assert np.array_equal(dom[without_data], prior[without_data])
+assert spread(glob, without_data) < spread(prior, without_data)

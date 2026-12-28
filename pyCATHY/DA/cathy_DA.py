@@ -2790,12 +2790,15 @@ class DA(CATHY):
                           "(it applies at cycle 0 only; the analysed state is kept)", flush=True)
                 return
 
-            # if match_ic_withLayers:
+            # ic0, ic1, ... hold the draws of layers 0, 1, ..., each with its own mean and sd. The array
+            # ini_<key>_withLayers must not be used: it repeats the law of one layer over all of them.
+            root = re.split(r"(\d+)", key)[0]
+            nlayers = sum(re.fullmatch(rf"{root}\d+", name) is not None for name in dict_parm_pert)
             DApath = os.getcwd()
             saveMeshPath = os.path.join(DApath, "vtk", self.project_name + ".vtk")
-            ic_values_by_layers = dict_parm_pert[key][f"ini_{key}_withLayers"][
-                :, ens_nb
-            ]
+            ic_values_by_layers = np.array(
+                [dict_parm_pert[f"{root}{layer}"]["ini_perturbation"][ens_nb] for layer in range(nlayers)]
+            )
             ic_nodes = self.map_prop_2mesh_markers(
                 "ic",
                 ic_values_by_layers,
@@ -2840,7 +2843,8 @@ class DA(CATHY):
             cycle_nb: int, optional
                 Data assimilation cycle number (0 = prior).
             analysis: np.ndarray, optional
-                State analysis results to update the pressure head.
+                Pressure head at the start of the next window: the analysis, or the forecast after a
+                window without observation. Leave it out to write the prior.
 
         Returns
         -------
@@ -2865,6 +2869,13 @@ class DA(CATHY):
             for pp in dict_parm_pert:
                 list_parm2update.append(pp)
         self._update_states_from_analysis(list_parm2update, cycle_nb, analysis)
+        if cycle_nb == 0 and np.size(analysis if analysis is not None else []):
+            # a window ended before the first observation: its final state is the start of the next one,
+            # so the initial condition of the prior must not be written again
+            list_parm2update = [
+                key for key in list_parm2update
+                if re.split(r"\d+", key)[0].casefold() not in ("ic", "wtposition")
+            ]
 
         # accumulators shared by all keys and members of this call
         ctx = _EnsembleUpdate(
@@ -2904,19 +2915,21 @@ class DA(CATHY):
     ) -> None:
         """Write the analysed pressure heads into the `input/ic` of the valid members.
 
-        Always done: the pressure head is the state variable. Nothing is written
-        in the prior cycle (``cycle_nb == 0``).
+        Always done: the pressure head is the state variable. In the prior cycle (``cycle_nb == 0``)
+        there is nothing to write before the first window (``analysis`` is empty). After a window without
+        observation, ``analysis`` is the state at its end: the next window starts from it.
         """
+        has_state = np.size(analysis if analysis is not None else []) > 0
         for i, ens_nb in enumerate(self.ens_valid):
             with _working_directory(self._member_dir(ens_nb)):
-                if "St. var." in list_parm2update:
-                    if cycle_nb > 0:
+                if "St. var." in list_parm2update or (cycle_nb == 0 and has_state):
+                    if cycle_nb > 0 or has_state:
                         self.update_ic(
                             INDP=1,
                             IPOND=0,
                             pressure_head_ini=analysis[:, ens_nb],
                             filename=os.path.join(os.getcwd(), "input/ic"),
-                            backup=True,
+                            backup=cycle_nb > 0,
                             shellprint_update=(
                                 i == 0
                             ),  # echo for the first member only

@@ -24,6 +24,10 @@ Changes that affect the results:
 * Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
 * ``petro.predict_unsat_soil_hydr_param`` (Rosetta) now returns ``VGPSATCELL`` as 1/alpha (m), as CATHY expects. It returned alpha (1/m) before: runs that used this value need repeating
 * ``read_wtdepth`` names its column ``water table elevation (m)``: CATHY writes the elevation of the water table in the file ``wtdepth``, not its depth. The values do not change
+* Data assimilation: a random initial condition per layer (``pert_control_name = "layers"``) now follows the mean and the standard deviation of each layer. All the layers used to take those of the last one: earlier runs that perturbed ``ic`` by layer need repeating
+* Data assimilation: the time before the first observation is now simulated without going back to the initial condition. Every time window without observation used to start again from the initial condition, so the rain and the evaporation of the previous windows were lost: earlier runs with several ``atmbc`` times before the first observation, or without observations, need repeating
+* ``update_soil(path=...)`` raises an error, use ``filename=...``. ``path`` was ignored and the soil of the project was overwritten, so the sensitivity example compared identical runs
+* The suggested scenario values draw ``Ks`` from a lognormal law with a median of 4e-4 m/s. The previous bounds kept every draw below this value
 * Data assimilation of ERT: the noise now differs between all members, and ``seed`` reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for ``pert_sigma_Archie`` and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before
 * ``petro.Archie_rho2sat`` uses the tortuosity factor ``a``, which it used to ignore. ``simulate_ERT.Archie_ERT`` uses its arguments instead of fixed values, with the correct formula
 * ``DA.set_Archie_parm``: a list now means one value per row (zone, layer) of the soil file, and another length raises an error. It used to be read as one value per ensemble member, so with several soils the value of another soil could be taken. For values per member, perturb the parameter or give an array of shape (members, 1)
@@ -37,6 +41,7 @@ Bugs corrected:
 
 Enhancements made:
 
+* Every example compares its result with a reference, and stops with an error if they disagree or if a run ends early. The example ``plot_3_meshing_from_Camporese.py`` is merged into ``plot_3_meshing_from_weill.py``
 * New ``petro.Archie_resistivity``, the inverse of ``Archie_rho2sat``
 * Archie parameters can differ between soils: ``set_Archie_parm(m_Archie={"sand": 1.5, "clay": 2.1})`` uses the unit names of ``SoilModel``. This works for ERT and EM observations, with the sequential filters and ES-MDA
 * Archie parameters can be perturbed and updated per layer or per zone (``pert_control_name``)

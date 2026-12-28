@@ -102,7 +102,7 @@ def _update_CATHY_inputs(samples):
         "VGPSATCELL": SPP["VGPSATCELL"],
     }
 
-    simu.update_soil(SPP=SoilPhysProp, path=pathexe_list[ii] + "/input/")
+    simu.update_soil(SPP=SoilPhysProp, filename=pathexe_list[ii] + "/input/soil")
     pass
 
 

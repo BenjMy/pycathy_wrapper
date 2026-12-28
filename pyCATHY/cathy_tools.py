@@ -3230,6 +3230,9 @@ class CATHY:
         **kwargs
             Other variables of the ``soil`` file, for example ``PMIN`` or ``HUPSIA``.
 
+            ``filename`` : str
+                Path of the file to write. The default is the ``soil`` file of the project.
+
         Notes
         -----
         Soil properties:
@@ -3266,6 +3269,8 @@ class CATHY:
         >>> SPP_map.loc[1, "PERMX"] = 1e-5
         >>> simu.update_soil(SPP_map=SPP_map)
         """
+        if "path" in kwargs:  # it was ignored: the soil of the project was overwritten instead
+            raise TypeError("update_soil has no argument 'path': give the path of the file with 'filename'")
         if kwargs.get("shellprint_update", True) is not False:
             self.console.print(":arrows_counterclockwise: [b]Update soil[/b]")
 

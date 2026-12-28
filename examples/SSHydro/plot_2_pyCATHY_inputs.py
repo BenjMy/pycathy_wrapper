@@ -21,7 +21,6 @@ This example shows how to use pyCATHY object to plot inputs of the hydrological 
 import numpy as np
 
 from pyCATHY import cathy_tools
-from pyCATHY.plotters import cathy_plots as cplt
 
 #%% add CATHY object
 path2prj = "../SSHydro/"  # add your local path here
@@ -131,7 +130,7 @@ simu.show_input(prop="zone")
 df_SPP_map = simu.init_soil_SPP_map_df(nzones=2,nstr=15)
 SPP_map_2zones = simu.set_SOIL_defaults(SPP_map_default=True)
 
-SPP_map_2zones.xs(2).loc[:,'PERMX'] = 0.000188/5
+SPP_map_2zones.loc[2, 'PERMX'] = 0.000188/5
 
 simu.update_soil(SPP_map=SPP_map_2zones)
 
@@ -140,3 +139,43 @@ simu.show_input(prop="soil", yprop="PERMX", layer_nb=2)
 
 #%%
 simu.show_input(prop="soil", yprop="PERMX", layer_nb=12)
+
+#%%
+# Compared with the files
+# -----------------------
+# The maps above show what pyCATHY keeps in memory. CATHY only sees the files. So they are read back
+# here, and compared with the values that were asked for.
+
+import matplotlib.pyplot as plt
+
+zone_file = np.asarray(simu.read_inputs("zone")[0], dtype=int)
+soil_file = simu.read_inputs("soil")[0]
+
+
+def conductivity_map(zones, table, layer):
+    """Conductivity of every cell of a layer (m/s)."""
+    values = np.array([float(table.xs(zone)["PERMX"].iloc[layer]) for zone in (1, 2)])
+    return values[np.asarray(zones, dtype=int) - 1]
+
+
+asked = conductivity_map(zones, SPP_map_2zones, layer=2)
+in_files = conductivity_map(zone_file, soil_file, layer=2)
+
+fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), layout="constrained")
+for ax, values, title in zip(axs, (asked, in_files), ("asked for", "read from the files")):
+    image = ax.imshow(values, vmin=0, vmax=2e-4)
+    ax.set_title(title)
+fig.colorbar(image, ax=axs, label="conductivity of the third layer (m/s)")
+plt.show()
+
+#%%
+# Checks
+# ------
+# The files must hold the zones and the soil properties that were asked for.
+
+assert np.array_equal(zone_file, zones)
+assert np.allclose(in_files, asked, rtol=1e-3)
+for zone in (1, 2):
+    for name in ("PERMX", "POROS", "VGNCELL"):
+        written = soil_file.xs(zone)[name].astype(float)
+        assert np.allclose(written, SPP_map_2zones.xs(zone)[name].astype(float), rtol=1e-3), (zone, name)

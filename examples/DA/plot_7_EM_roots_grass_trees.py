@@ -9,6 +9,8 @@ estimates both root depths from the surveys, with the EnKF and with ES-MDA.
 The prediction of a survey is: CATHY saturation, Archie law, then a 1D layered profile below every surface node and the
 forward model of `emagpy <https://gitlab.com/hkex/emagpy>`_ (``pip install emagpy``).
 
+**Reference:** the true root depths, which made the surveys.
+
 The inputs of the plot are written by ``utils_grass_trees.py``, in the same folder.
 
 *Estimated time to run the example = 4 min on 4 cores*
@@ -104,3 +106,12 @@ for col, (method, title, label) in enumerate((("enkf", "EnKF", "days after the r
 axes[0, 0].legend()
 fig.tight_layout()
 plt.show()
+
+#%% Checks
+# --------
+# Both methods must bring each root depth closer to the truth than the prior, and be more certain of it.
+for method, estimate in estimates.items():
+    for name, true_depth in plot.ROOT_DEPTH.items():
+        first, last = (estimate[name].reshape(len(steps[method]), -1)[i] for i in (0, -1))
+        assert abs(last.mean() - true_depth) < 0.5 * abs(first.mean() - true_depth), (method, name)
+        assert last.std() < 0.5 * first.std(), (method, name)
