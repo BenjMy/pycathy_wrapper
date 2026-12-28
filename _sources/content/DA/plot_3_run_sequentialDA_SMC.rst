@@ -292,7 +292,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [77s]
+    🛠  Recompile src files [62s]
     ✅ Executable reused from build cache
     👟 Run processor
     [DA-PARAM] cycle 1: parameter update                                            
@@ -385,7 +385,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (11 minutes 51.779 seconds)
+   **Total running time of the script:** (9 minutes 45.882 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_3_run_sequentialDA_SMC.py:

@@ -235,7 +235,7 @@ ensemble of every parameter after each update.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.366 seconds)
+   **Total running time of the script:** (0 minutes 0.280 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_6_ESMDA_synthetic.py:

@@ -186,13 +186,13 @@ Generate date range for two days at hourly intervals
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_2_prepare_SMC_obs4DA.py:86: UserWarning: Using static image for notebook display.
     Install trame for interactive backends: pip install pyvista[jupyter]
       pl.show()
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7F914F8FAC90>
+    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7FA0C6598210>
 
 
 
@@ -880,7 +880,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.465 seconds)
+   **Total running time of the script:** (0 minutes 3.053 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_2_prepare_SMC_obs4DA.py:

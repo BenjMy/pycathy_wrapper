@@ -124,13 +124,13 @@ The notebook illustrate how to work interactively: execute single cell, see part
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
+    🛠  Recompile src files [5s]
     ✅ Compilation successful!
     👟 Run processor
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:182: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7f91562d7ac0>"
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:182: UserWarning: loadtxt: input contained no data: "<_io.StringIO object at 0x7fa1105501f0>"
       header = np.loadtxt(buf, max_rows=1)
     🔄 Update parm file 
-    🛠  Recompile src files [19s]
+    🛠  Recompile src files [14s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -204,7 +204,7 @@ The notebook illustrate how to work interactively: execute single cell, see part
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/plot_1_pyCATHY_weilletal.py:75: UserWarning: Using static image for notebook display.
     Install trame for interactive backends: pip install pyvista[jupyter]
       pl.show()
-    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7F915C79E890>
+    <PIL.Image.Image image mode=RGB size=2048x1536 at 0x7FA11A02D210>
 
 
 
@@ -261,7 +261,7 @@ The notebook illustrate how to work interactively: execute single cell, see part
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 28.592 seconds)
+   **Total running time of the script:** (0 minutes 19.912 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_1_pyCATHY_weilletal.py:

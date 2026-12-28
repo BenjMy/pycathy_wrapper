@@ -827,7 +827,7 @@ Mapping atmbc from Earth Observation xarray dataset
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [18s]
+    🛠  Recompile src files [15s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -81026,7 +81026,7 @@ Mapping atmbc from Earth Observation xarray dataset
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (8 minutes 55.775 seconds)
+   **Total running time of the script:** (7 minutes 7.130 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4_map_from_ET_EO.py:

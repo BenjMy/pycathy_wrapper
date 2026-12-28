@@ -496,7 +496,7 @@ Run the preprocessor to handle inputs and generate the mesh
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -604,7 +604,7 @@ Run the preprocessor to handle inputs and generate the mesh
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -33633,7 +33633,7 @@ Run the preprocessor to handle inputs and generate the mesh
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 3.605 seconds)
+   **Total running time of the script:** (0 minutes 51.462 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3d_spatial_atmbc_from_weill_withnonodes.py:

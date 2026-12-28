@@ -343,7 +343,7 @@ The CATHY grid has cells of 2 x 2 m and 15 layers of 0.33 m. It must exist befor
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
     ERT: clay below 40 ohm.m, 89% of the borehole cells are right
@@ -521,7 +521,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -533,7 +533,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -556,7 +556,7 @@ The rain is 26 mm per day during 15 days, followed by 5 dry days.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -757,7 +757,7 @@ surveys together must find the most clay.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 15.622 seconds)
+   **Total running time of the script:** (1 minutes 47.651 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3g_soil3d_from_ERT_EM.py:

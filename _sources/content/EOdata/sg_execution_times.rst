@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**14:09.346** total execution time for 2 files **from content/EOdata**:
+**11:10.024** total execution time for 2 files **from content/EOdata**:
 
 .. container::
 
@@ -33,8 +33,8 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_content_EOdata_plot_4_map_from_ET_EO.py` (``plot_4_map_from_ET_EO.py``)
-     - 08:55.775
+     - 07:07.130
      - 0.0
    * - :ref:`sphx_glr_content_EOdata_plot_4b_map_from_coarse_ET_EO.py` (``plot_4b_map_from_coarse_ET_EO.py``)
-     - 05:13.571
+     - 04:02.894
      - 0.0

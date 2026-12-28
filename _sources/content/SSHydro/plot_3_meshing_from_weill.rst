@@ -560,7 +560,7 @@ the dimension of the mesh is squared (20,20)
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -941,7 +941,7 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
+    🛠  Recompile src files [6s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -1361,7 +1361,7 @@ the dimension of the mesh is squared (20,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [8s]
+    🛠  Recompile src files [7s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -1752,7 +1752,7 @@ the new dimension of the mesh is rectangle (10,20)
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [9s]
+    🛠  Recompile src files [7s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -1862,7 +1862,7 @@ the new dimension of the mesh is rectangle (10,20)
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [14s]
+    🛠  Recompile src files [11s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -1939,7 +1939,7 @@ the new dimension of the mesh is rectangle (10,20)
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [15s]
+    🛠  Recompile src files [12s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -1990,7 +1990,7 @@ the new dimension of the mesh is rectangle (10,20)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 15.969 seconds)
+   **Total running time of the script:** (0 minutes 12.944 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_weill.py:

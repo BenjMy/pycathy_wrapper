@@ -450,7 +450,7 @@ This in normally directly called when using run_DA_sequential()
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.171 seconds)
+   **Total running time of the script:** (0 minutes 8.002 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1_DA_NoUni_ic.py:

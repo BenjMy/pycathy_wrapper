@@ -363,7 +363,7 @@ GemPy must find the unit of at least 95 % of the cells, and do better than the n
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.957 seconds)
+   **Total running time of the script:** (0 minutes 2.595 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3h_soil3d_from_GemPy.py:
