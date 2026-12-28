@@ -172,6 +172,57 @@ Surface subsurface hydrological model
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Electrical resistivity tomography (ERT) gives detailed sections along a few lines. Electromagnetic induction (EM) covers the whole field quickly, with less detail in depth. This example turns both into a 3D soil for CATHY, and asks which survey is good enough to predict the recharge.">
+
+.. only:: html
+
+  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3g_soil3d_from_ERT_EM_thumb.png
+    :alt:
+
+  :doc:`/content/SSHydro/plot_3g_soil3d_from_ERT_EM`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">3D soil from ERT lines and an EM grid</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same storm falls on the same hillslope, first with a sand and then with a silt loam. How much water enters the soil, and how much runs off?">
+
+.. only:: html
+
+  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3g_soil_from_texture_rosetta_thumb.png
+    :alt:
+
+  :doc:`/content/SSHydro/plot_3g_soil_from_texture_rosetta`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">One storm on two soils, from their texture</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy builds a 3D geological model from a few contacts between units. This example turns such a model into a soil for CATHY with from_gempy: GemPy gives the unit at the centre of every CATHY cell, so nothing is interpolated twice.">
+
+.. only:: html
+
+  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_3h_soil3d_from_GemPy_thumb.png
+    :alt:
+
+  :doc:`/content/SSHydro/plot_3h_soil3d_from_GemPy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">3D soil from boreholes, with GemPy</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Weill, S., et al. « Coupling Water Flow and Solute Transport into a Physically-Based Surface–Subsurface Hydrological Model ».  Advances in Water Resources, vol. 34, no 1, janvier 2011, p. 128‑36. DOI.org (Crossref),  https://doi.org/10.1016/j.advwatres.2010.10.001.">
 
 .. only:: html
@@ -238,6 +289,23 @@ Surface subsurface hydrological model
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="CATHY does not use Archie&#x27;s law. Its parameters matter when a resistivity survey is used to feed the model: they turn the resistivity into a saturation, and the saturation is where the simulation starts.">
+
+.. only:: html
+
+  .. image:: /content/SSHydro/images/thumb/sphx_glr_plot_6_archie_recharge_thumb.png
+    :alt:
+
+  :doc:`/content/SSHydro/plot_6_archie_recharge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Archie's parameters change the recharge</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -257,10 +325,14 @@ Surface subsurface hydrological model
    /content/SSHydro/plot_3c_spatial_atmbc_from_weill
    /content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes
    /content/SSHydro/plot_3f_meshing_from_subCatchment
+   /content/SSHydro/plot_3g_soil3d_from_ERT_EM
+   /content/SSHydro/plot_3g_soil_from_texture_rosetta
+   /content/SSHydro/plot_3h_soil3d_from_GemPy
    /content/SSHydro/plot_4_pyCATHY_outputs
    /content/SSHydro/plot_4b_pyCATHY_outputs
    /content/SSHydro/plot_4b_waterTable_from_weill
    /content/SSHydro/plot_5a_infiltration_withBC
+   /content/SSHydro/plot_6_archie_recharge
 
 
 

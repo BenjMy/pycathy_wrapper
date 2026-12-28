@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -223,10 +223,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -306,6 +310,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -347,6 +352,12 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -520,10 +531,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -783,9 +799,10 @@
     <span class="s2">"ic"</span><span class="p">:</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"layers"</span><span class="p">,</span> <span class="s2">"zone"</span><span class="p">,</span> <span class="s2">"material"</span><span class="p">),</span>
     <span class="s2">"WTPOSITION"</span><span class="p">:</span> <span class="p">(</span><span class="kc">None</span><span class="p">,),</span>
     <span class="s2">"porosity"</span><span class="p">:</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"layers"</span><span class="p">,</span> <span class="s2">"zone"</span><span class="p">),</span>
+    <span class="o">**</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="s2">"rFluid_Archie"</span><span class="p">,</span> <span class="s2">"a_Archie"</span><span class="p">,</span> <span class="s2">"m_Archie"</span><span class="p">,</span> <span class="s2">"n_Archie"</span><span class="p">),</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"layers"</span><span class="p">,</span> <span class="s2">"zone"</span><span class="p">)),</span>
 <span class="p">}</span>
 <span class="n">LIST_KEYS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"per_type"</span><span class="p">,</span> <span class="s2">"per_name"</span><span class="p">,</span> <span class="s2">"per_nom"</span><span class="p">,</span> <span class="s2">"per_mean"</span><span class="p">,</span> <span class="s2">"per_sigma"</span><span class="p">,</span> <span class="s2">"sampling_type"</span><span class="p">,</span> <span class="s2">"transf_type"</span><span class="p">)</span>
-<span class="n">CONTROLS</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"None"</span><span class="p">,</span> <span class="s2">"layers"</span><span class="p">,</span> <span class="s2">"zone"</span><span class="p">,</span> <span class="s2">"root_map"</span><span class="p">,</span> <span class="s2">"material"</span><span class="p">,</span> <span class="s2">"zone_material"</span><span class="p">)</span>
+<span class="n">CONTROLS</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"None"</span><span class="p">,</span> <span class="s2">"layers"</span><span class="p">,</span> <span class="s2">"zone"</span><span class="p">,</span> <span class="s2">"root_map"</span><span class="p">,</span> <span class="s2">"material"</span><span class="p">,</span> <span class="s2">"zone_material"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">)</span>
 <span class="n">MATERIAL_PARAMETERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"SATCELL_VG"</span><span class="p">,</span> <span class="s2">"n_VG"</span><span class="p">,</span> <span class="s2">"thetar_VG"</span><span class="p">,</span> <span class="s2">"Ks"</span><span class="p">)</span>  <span class="c1"># the ones with a per-material write</span>
 <span class="n">IC_MATERIAL</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ic"</span><span class="p">,)</span>  <span class="c1"># initial pressure head: one value per group of layers (DA._update_ic_member)</span>
 <span class="n">SAMPLING</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"lognormal"</span><span class="p">,</span> <span class="s2">"uniform"</span><span class="p">)</span>
@@ -938,6 +955,23 @@
                         <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"zone_material_layers: </span><span class="si">{</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> (zone, layer) soil rows belong to no group, "</span>
                                       <span class="s2">"so their value is undefined: add them to a group (a group may span zones: "</span>
                                       <span class="s2">"[[1, 2], [layers]])"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">control</span> <span class="o">==</span> <span class="s2">"unit"</span><span class="p">:</span>
+            <span class="n">units</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"unit_layers"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">MATERIAL_PARAMETERS</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: pert_control_name 'unit' is only supported for </span><span class="si">{</span><span class="n">MATERIAL_PARAMETERS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: 'unit' needs the scenario key 'unit_layers': use SoilModel.unit_layers()"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">l</span><span class="p">))</span> <span class="k">for</span> <span class="n">groups</span> <span class="ow">in</span> <span class="n">units</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">ls</span> <span class="ow">in</span> <span class="n">groups</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">listed</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">units</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nom</span><span class="p">):</span>
+                    <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">nom</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries but the soil has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="si">}</span><span class="s2"> units </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">rows</span><span class="p">)):</span>
+                    <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"unit_layers: a (zone, layer) belongs to several units"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">nlayers</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">n_zone_classes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">table</span> <span class="o">=</span> <span class="p">{(</span><span class="n">z</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_zone_classes</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nlayers</span><span class="p">)}</span>
+                    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">!=</span> <span class="n">table</span><span class="p">:</span>
+                        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unit_layers does not match the </span><span class="si">{</span><span class="n">n_zone_classes</span><span class="si">}</span><span class="s2"> zones and </span><span class="si">{</span><span class="n">nlayers</span><span class="si">}</span><span class="s2"> layers of "</span>
+                                      <span class="s2">"the project: write the soil with update_soil(soil=...) first"</span><span class="p">)</span>
         <span class="n">feddes</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">FEDDES_LIST</span> <span class="o">+</span> <span class="n">FEDDES_SCALAR</span>
 
         <span class="k">if</span> <span class="n">feddes</span><span class="p">:</span>
@@ -971,13 +1005,13 @@
             <span class="k">elif</span> <span class="n">control</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">listed</span><span class="p">:</span>
                 <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: pert_control_name '</span><span class="si">{</span><span class="n">control</span><span class="si">}</span><span class="s2">' needs one entry per "</span>
-                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'layer'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'layers'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'zone'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'zone'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'material'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="p">(</span><span class="s1">'material'</span><span class="p">,</span><span class="w"> </span><span class="s1">'zone_material'</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'class'</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'layer'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'layers'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'zone'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'zone'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'material'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="p">(</span><span class="s1">'material'</span><span class="p">,</span><span class="w"> </span><span class="s1">'zone_material'</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'unit'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'unit'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'class'</span><span class="si">}</span><span class="s2"> "</span>
                     <span class="s2">"(a list) in per_nom, per_mean and per_sigma"</span>
                 <span class="p">)</span>
             <span class="k">elif</span> <span class="n">control</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">listed</span><span class="p">:</span>
                 <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: per_nom is a list but pert_control_name is not set: a list needs "</span>
-                    <span class="s2">"'layers', 'material', 'zone_material', 'zone' or 'root_map' (otherwise it fails inside numpy)"</span>
+                    <span class="s2">"'layers', 'material', 'zone_material', 'unit', 'zone' or 'root_map' (otherwise it fails inside numpy)"</span>
                 <span class="p">)</span>
         <span class="k">if</span> <span class="n">listed</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">feddes</span><span class="p">:</span>
             <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"layers"</span><span class="p">:</span> <span class="n">nlayers</span><span class="p">,</span> <span class="s2">"zone"</span><span class="p">:</span> <span class="n">n_zone_classes</span><span class="p">,</span> <span class="s2">"root_map"</span><span class="p">:</span> <span class="n">n_veg_classes</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">control</span><span class="p">)</span>
@@ -1275,7 +1309,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

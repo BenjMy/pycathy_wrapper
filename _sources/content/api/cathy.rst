@@ -164,5 +164,6 @@ Save and reload
    :toctree: generated/
    :nosignatures:
 
+   CATHY.backup_simu
    CATHY.backup_results_DA
    CATHY.load_backup

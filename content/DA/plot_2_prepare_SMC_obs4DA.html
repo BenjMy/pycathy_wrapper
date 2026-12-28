@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -224,10 +224,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -307,6 +311,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -348,6 +353,12 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -521,10 +532,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -840,7 +856,7 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">date_range</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-function reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.date_range.html#pandas.date_range" title="pandas.date_range"><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span></a><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">'</span><span class="s1">2023-01-01 00:00</span><span class="s1">'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'</span><span class="s1">2023-01-01 12:00</span><span class="s1">'</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'</span><span class="s1">h</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># Create smoother soil moisture data using cumulative sum of random changes</span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">sm_data</span></a> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s1">'</span><span class="s1">SM</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="si">}</span><span class="s1">'</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html#numpy.cumsum" title="numpy.cumsum"><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html#numpy.random.normal" title="numpy.random.normal"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">date_range</span></a><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">+</span> <span class="mi">10</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">sm_data</span></a> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s1">'</span><span class="s1">SM</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="si">}</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">date_range</span></a><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">+</span> <span class="mi">10</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">}</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># Create a dataframe with smoother data</span><span class="w">
 </span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">sm_smooth</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">sm_data</span></a><span class="p">,</span> <span class="n">index</span><span class="o">=</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><span class="n">date_range</span></a><span class="p">)</span><span class="w">
@@ -865,16 +881,16 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
 </span><span class="c1"># find the altitudes of the nodes at the mesh position x, y = (0.05,0.25)</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">_</span></a> <span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.find_nearest_node.html#pyCATHY.cathy_tools.CATHY.find_nearest_node" title="pyCATHY.CATHY.find_nearest_node"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">find_nearest_node</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_XY</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="n">nodes_SMC</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closestPos</span></a> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
 </span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">d</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_depths</span></a><span class="p">:</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_XYZi</span></a> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">d</span></a><span class="p">]</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">nodeId</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.find_nearest_node.html#pyCATHY.cathy_tools.CATHY.find_nearest_node" title="pyCATHY.CATHY.find_nearest_node"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">find_nearest_node</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">SMC_XYZi</span></a><span class="p">)</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span><span class="o">.</span><span class="n">append</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">nodeId</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">nodes_SMC</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">nodeId</span></a><span class="p">)</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closestPos</span></a><span class="o">.</span><span class="n">append</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closest</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.hstack.html#numpy.hstack" title="numpy.hstack"><span class="n">np</span><span class="o">.</span><span class="n">hstack</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">SMC_XYZ</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.vstack.html#numpy.vstack" title="numpy.vstack"><span class="n">np</span><span class="o">.</span><span class="n">vstack</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closestPos</span></a><span class="p">)</span><span class="w">
+</span><span class="n">nodes_SMC</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">nodes_SMC</span><span class="p">)</span><span class="w">
+</span><span class="n">SMC_XYZ</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">closestPos</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pl</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html#pyvista.Plotter" title="pyvista.Plotter"><span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span></a><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
@@ -886,7 +902,7 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
 </span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_mesh.html#pyvista.Plotter.add_mesh" title="pyvista.Plotter.add_mesh"><span class="n">pl</span><span class="o">.</span><span class="n">add_mesh</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pyvista.org/api/core/_autosummary/pyvista.UnstructuredGrid.html#pyvista.UnstructuredGrid" title="pyvista.UnstructuredGrid"><span class="n">mesh</span></a><span class="p">,</span><span class="w">
 </span>           <span class="n">opacity</span><span class="o">=</span><span class="mf">0.7</span><span class="w">
 </span>           <span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_points.html#pyvista.Plotter.add_points" title="pyvista.Plotter.add_points"><span class="n">pl</span><span class="o">.</span><span class="n">add_points</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">SMC_XYZ</span></a><span class="p">,</span><span class="w">
+</span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_points.html#pyvista.Plotter.add_points" title="pyvista.Plotter.add_points"><span class="n">pl</span><span class="o">.</span><span class="n">add_points</span></a><span class="p">(</span><span class="n">SMC_XYZ</span><span class="p">,</span><span class="w">
 </span>             <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">red</span><span class="s1">'</span><span class="w">
 </span>             <span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-pyvista sphx-glr-backref-type-py-method reference external" href="https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.show_grid.html#pyvista.Plotter.show_grid" title="pyvista.Plotter.show_grid"><span class="n">pl</span><span class="o">.</span><span class="n">show_grid</span></a><span class="p">(</span><span class="p">)</span><span class="w">
@@ -901,13 +917,13 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/./DA_with_swc
 🔄 Update hap.in file
 🔄 Update dem_parameters file
 🔄 Update dem_parameters file
-🛠  Recompile src files [1s]
+🛠  Recompile src files [2s]
 ✅ Executable reused from build cache
 👟 Run processor
 /home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/DA/plot_2_prepare_SMC_obs4DA.py:86: UserWarning: Using static image for notebook display.
 Install trame for interactive backends: pip install pyvista[jupyter]
   pl.show()
-&lt;PIL.Image.Image image mode=RGB size=2048x1536 at 0x7F14298A9110&gt;
+&lt;PIL.Image.Image image mode=RGB size=2048x1536 at 0x7F914F8FAC90&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">abs_data_err</span></a> <span class="o">=</span> <span class="mf">1e-1</span> <span class="c1"># constant error does not vary with time</span><span class="w">
@@ -919,7 +935,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
 </span>                                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a><span class="p">,</span><span class="w">
 </span>                                        <span class="n">obs_2_add</span><span class="o">=</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">sm_smooth</span></a><span class="p">[</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><span class="n">sm_smooth</span><span class="o">.</span><span class="n">columns</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">j</span></a><span class="p">]</span><span class="p">,</span><span class="w">
 </span>                                        <span class="n">tA</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">assimilation_time_sec</span></a><span class="p">,</span><span class="w">
-</span>                                        <span class="n">mesh_nodes</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">nodes_SMC</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                        <span class="n">mesh_nodes</span> <span class="o">=</span> <span class="n">nodes_SMC</span><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">i</span></a><span class="p">]</span><span class="p">,</span><span class="w">
 </span>                                        <span class="n">data_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">swc</span><span class="s1">'</span><span class="p">,</span><span class="w">
 </span>                                        <span class="n">data_err</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">abs_data_err</span></a><span class="p">,</span><span class="w">
 </span>                                        <span class="n">colname</span><span class="o">=</span><span class="s1">'</span><span class="s1"> m³/m³ Water Content</span><span class="s1">'</span><span class="p">,</span><span class="w">
@@ -984,7 +1000,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>36.800884</td>
+      <td>35.680979</td>
       <td>0.1</td>
       <td>1984</td>
       <td>0.0</td>
@@ -998,7 +1014,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>35.943165</td>
+      <td>37.443588</td>
       <td>0.1</td>
       <td>1984</td>
       <td>3600.0</td>
@@ -1012,7 +1028,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>35.017725</td>
+      <td>37.086074</td>
       <td>0.1</td>
       <td>1984</td>
       <td>7200.0</td>
@@ -1026,7 +1042,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>35.119743</td>
+      <td>37.608729</td>
       <td>0.1</td>
       <td>1984</td>
       <td>10800.0</td>
@@ -1040,7 +1056,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>34.795954</td>
+      <td>37.253315</td>
       <td>0.1</td>
       <td>1984</td>
       <td>14400.0</td>
@@ -1054,7 +1070,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>34.275925</td>
+      <td>37.352258</td>
       <td>0.1</td>
       <td>1984</td>
       <td>18000.0</td>
@@ -1068,7 +1084,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>34.227098</td>
+      <td>38.480009</td>
       <td>0.1</td>
       <td>1984</td>
       <td>21600.0</td>
@@ -1082,7 +1098,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>33.570562</td>
+      <td>38.530302</td>
       <td>0.1</td>
       <td>1984</td>
       <td>25200.0</td>
@@ -1096,7 +1112,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>34.287722</td>
+      <td>37.714755</td>
       <td>0.1</td>
       <td>1984</td>
       <td>28800.0</td>
@@ -1110,7 +1126,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>34.636564</td>
+      <td>36.984828</td>
       <td>0.1</td>
       <td>1984</td>
       <td>32400.0</td>
@@ -1124,7 +1140,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>34.525067</td>
+      <td>36.368082</td>
       <td>0.1</td>
       <td>1984</td>
       <td>36000.0</td>
@@ -1138,7 +1154,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>31.818244</td>
+      <td>36.354778</td>
       <td>0.1</td>
       <td>1984</td>
       <td>39600.0</td>
@@ -1152,7 +1168,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>31.649738</td>
+      <td>37.212789</td>
       <td>0.1</td>
       <td>1984</td>
       <td>43200.0</td>
@@ -1167,7 +1183,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>44.441016</td>
+      <td>43.641203</td>
       <td>0.1</td>
       <td>3748</td>
       <td>0.0</td>
@@ -1181,7 +1197,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>45.260848</td>
+      <td>42.603914</td>
       <td>0.1</td>
       <td>3748</td>
       <td>3600.0</td>
@@ -1195,7 +1211,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>46.038717</td>
+      <td>41.679373</td>
       <td>0.1</td>
       <td>3748</td>
       <td>7200.0</td>
@@ -1209,7 +1225,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>46.241993</td>
+      <td>39.929967</td>
       <td>0.1</td>
       <td>3748</td>
       <td>10800.0</td>
@@ -1223,7 +1239,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>47.474885</td>
+      <td>41.255890</td>
       <td>0.1</td>
       <td>3748</td>
       <td>14400.0</td>
@@ -1237,7 +1253,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>47.804268</td>
+      <td>41.219511</td>
       <td>0.1</td>
       <td>3748</td>
       <td>18000.0</td>
@@ -1251,7 +1267,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>48.145674</td>
+      <td>43.120291</td>
       <td>0.1</td>
       <td>3748</td>
       <td>21600.0</td>
@@ -1265,7 +1281,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>47.486785</td>
+      <td>41.695957</td>
       <td>0.1</td>
       <td>3748</td>
       <td>25200.0</td>
@@ -1279,7 +1295,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>48.299624</td>
+      <td>42.990139</td>
       <td>0.1</td>
       <td>3748</td>
       <td>28800.0</td>
@@ -1293,7 +1309,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>47.740388</td>
+      <td>42.288491</td>
       <td>0.1</td>
       <td>3748</td>
       <td>32400.0</td>
@@ -1307,7 +1323,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>47.751718</td>
+      <td>41.881121</td>
       <td>0.1</td>
       <td>3748</td>
       <td>36000.0</td>
@@ -1321,7 +1337,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>48.772979</td>
+      <td>40.892157</td>
       <td>0.1</td>
       <td>3748</td>
       <td>39600.0</td>
@@ -1335,7 +1351,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>49.316298</td>
+      <td>39.942293</td>
       <td>0.1</td>
       <td>3748</td>
       <td>43200.0</td>
@@ -1350,7 +1366,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>58.188923</td>
+      <td>53.676255</td>
       <td>0.1</td>
       <td>5512</td>
       <td>0.0</td>
@@ -1364,7 +1380,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>57.460904</td>
+      <td>53.892588</td>
       <td>0.1</td>
       <td>5512</td>
       <td>3600.0</td>
@@ -1378,7 +1394,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>58.302343</td>
+      <td>52.578387</td>
       <td>0.1</td>
       <td>5512</td>
       <td>7200.0</td>
@@ -1392,7 +1408,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>59.574302</td>
+      <td>52.336585</td>
       <td>0.1</td>
       <td>5512</td>
       <td>10800.0</td>
@@ -1406,7 +1422,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>58.968366</td>
+      <td>52.327383</td>
       <td>0.1</td>
       <td>5512</td>
       <td>14400.0</td>
@@ -1420,7 +1436,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>58.871638</td>
+      <td>52.993994</td>
       <td>0.1</td>
       <td>5512</td>
       <td>18000.0</td>
@@ -1434,7 +1450,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>59.512611</td>
+      <td>53.094386</td>
       <td>0.1</td>
       <td>5512</td>
       <td>21600.0</td>
@@ -1448,7 +1464,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>59.882889</td>
+      <td>53.415711</td>
       <td>0.1</td>
       <td>5512</td>
       <td>25200.0</td>
@@ -1462,7 +1478,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>57.748816</td>
+      <td>53.930123</td>
       <td>0.1</td>
       <td>5512</td>
       <td>28800.0</td>
@@ -1476,7 +1492,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>57.944501</td>
+      <td>53.912872</td>
       <td>0.1</td>
       <td>5512</td>
       <td>32400.0</td>
@@ -1490,7 +1506,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>58.922887</td>
+      <td>54.276220</td>
       <td>0.1</td>
       <td>5512</td>
       <td>36000.0</td>
@@ -1504,7 +1520,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>59.674266</td>
+      <td>53.296500</td>
       <td>0.1</td>
       <td>5512</td>
       <td>39600.0</td>
@@ -1518,7 +1534,7 @@ Install trame for interactive backends: pip install pyvista[jupyter]
       <td>None</td>
       <td>swc</td>
       <td>$m^{3}/m^{3}$</td>
-      <td>60.464979</td>
+      <td>52.521029</td>
       <td>0.1</td>
       <td>5512</td>
       <td>43200.0</td>
@@ -1539,7 +1555,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 </span>                                        <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a><span class="p">,</span><span class="w">
 </span>                                        <span class="n">list_assimilated_obs</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">swc</span><span class="s1">'</span><span class="p">,</span><span class="w">
 </span>                                        <span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.shape.html#numpy.shape" title="numpy.shape"><span class="n">np</span><span class="o">.</span><span class="n">shape</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">stacked_data_cov</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">stacked_data_cov</span></a><span class="p">)</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">stacked_data_cov</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">stacked_data_cov</span></a><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>(13, 3, 3)
@@ -1549,7 +1565,7 @@ Therefore, the covariance matrices are diagonal with the error values on the dia
 </span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">simuWithDA</span><span class="o">.</span><span class="n">workdir</span></a><span class="p">,</span> <span class="s1">'</span><span class="s1">obs_prepared_SMC.pkl</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">wb</span><span class="s1">'</span><span class="p">)</span> <span class="k">as</span> <a class="sphx-glr-backref-module-io sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/io.html#io.BufferedWriter" title="io.BufferedWriter"><span class="n">fp</span></a><span class="p">:</span>  <span class="c1"># read by plot_3</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-pickle sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/pickle.html#pickle.dump" title="pickle.dump"><span class="n">pickle</span><span class="o">.</span><span class="n">dump</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">dict_obs</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-io sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/io.html#io.BufferedWriter" title="io.BufferedWriter"><span class="n">fp</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.490 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.465 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-da-plot-2-prepare-smc-obs4da-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/e1190ef384d67134e5b32219d356a1b1/plot_2_prepare_SMC_obs4DA.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_2_prepare_SMC_obs4DA.ipynb</span></code></a></p>
@@ -1647,7 +1663,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

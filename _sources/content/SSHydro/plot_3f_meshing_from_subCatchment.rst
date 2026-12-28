@@ -494,7 +494,7 @@ Meshing from a Digital Elevation Model (DEM) .adf file
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -670,7 +670,7 @@ meshfile = rootpath + "/vtk/" + simu.project_name + ".vtk"
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.743 seconds)
+   **Total running time of the script:** (0 minutes 7.485 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3f_meshing_from_subCatchment.py:

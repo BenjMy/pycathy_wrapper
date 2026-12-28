@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -228,10 +228,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -311,6 +315,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -352,6 +357,12 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -525,10 +536,15 @@
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -822,21 +838,33 @@
 <dt class="sig sig-object py" id="pyCATHY.DA.cathy_DA.DA.set_Archie_parm">
 <span class="sig-prename descclassname"><span class="pre">DA.</span></span><span class="sig-name descname"><span class="pre">set_Archie_parm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">porosity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rFluid_Archie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_Archie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_Archie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_Archie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pert_sigma_Archie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pyCATHY/DA/cathy_DA.html#DA.set_Archie_parm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyCATHY.DA.cathy_DA.DA.set_Archie_parm" title="Link to this definition">#</a></dt>
 <dd><p>Set the parameters of Archie’s law, used to predict the resistivity.</p>
-<p>Each parameter is a list with one value, or with one value per ensemble member. One value per
-soil is not supported yet: a list is always read as one value per member. The porosity can
-vary in 3D, since the one of the soil file of each member is used.</p>
+<p>Each parameter is given as:</p>
+<ul class="simple">
+<li><p>a number: the same everywhere;</p></li>
+<li><p>a dict <code class="docutils literal notranslate"><span class="pre">{unit:</span> <span class="pre">value}</span></code>: one value per unit of the <a class="reference internal" href="pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel" title="pyCATHY.soil3d.SoilModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SoilModel</span></code></a> given
+to <code class="docutils literal notranslate"><span class="pre">update_soil</span></code>. Call this method after <code class="docutils literal notranslate"><span class="pre">update_soil</span></code>;</p></li>
+<li><p>a list with one value per row (zone, layer) of the soil file, all the layers of zone 1 first;</p></li>
+<li><p>an array of shape (members, 1) or (members, rows of the soil file), for values that you
+draw yourself. Otherwise, the differences between members come from the perturbation.</p></li>
+</ul>
+<p>At the limit between two soils, a mesh node takes the mean of the cells around it, as for the
+porosity.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>porosity</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>)</p></li>
-<li><p><strong>rFluid_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – Resistivity of the pore water (ohm.m). The default is <code class="docutils literal notranslate"><span class="pre">[1.0]</span></code>.</p></li>
-<li><p><strong>a_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – Tortuosity factor. The default is <code class="docutils literal notranslate"><span class="pre">[1.0]</span></code>.</p></li>
-<li><p><strong>m_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – Cementation exponent, usually 1.3 to 2.5 for sandstones. The default is <code class="docutils literal notranslate"><span class="pre">[2.0]</span></code>.</p></li>
-<li><p><strong>n_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – Saturation exponent. The default is <code class="docutils literal notranslate"><span class="pre">[2.0]</span></code>.</p></li>
-<li><p><strong>pert_sigma_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – Relative Gaussian noise added to the conductivity (0.05 is 5 %). The default is no noise.</p></li>
+<li><p><strong>porosity</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – Not used to predict the resistivity, which takes the porosity of the soil file of each member.</p></li>
+<li><p><strong>rFluid_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> or </em><em>np.ndarray</em><em>, </em><em>optional</em>) – Resistivity of the pore water (ohm.m). The default is 1.</p></li>
+<li><p><strong>a_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> or </em><em>np.ndarray</em><em>, </em><em>optional</em>) – Tortuosity factor. The default is 1.</p></li>
+<li><p><strong>m_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> or </em><em>np.ndarray</em><em>, </em><em>optional</em>) – Cementation exponent, usually 1.3 to 2.5 for sandstones. The default is 2.</p></li>
+<li><p><strong>n_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> or </em><em>np.ndarray</em><em>, </em><em>optional</em>) – Saturation exponent. The default is 2.</p></li>
+<li><p><strong>pert_sigma_Archie</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> or </em><em>np.ndarray</em><em>, </em><em>optional</em>) – Relative Gaussian noise added to the conductivity (0.05 is 5 %). The default is no noise.</p></li>
 </ul>
 </dd>
 </dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">DA</span><span class="o">.</span><span class="n">set_Archie_parm</span><span class="p">(</span><span class="n">rFluid_Archie</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span> <span class="n">m_Archie</span><span class="o">=</span><span class="p">{</span><span class="s2">"sand"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"clay"</span><span class="p">:</span> <span class="mf">2.1</span><span class="p">})</span>
+</pre></div>
+</div>
 <p class="rubric">Notes</p>
 <p>Tso et al. (doi:10.1029/2019WR024964) describe how to estimate the uncertainty of the
 parameters: fit a straight line to <code class="docutils literal notranslate"><span class="pre">log10(S)</span></code> and <code class="docutils literal notranslate"><span class="pre">log10(rho)</span></code> by least squares, and use the
@@ -945,7 +973,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

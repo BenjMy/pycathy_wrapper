@@ -488,7 +488,7 @@ Mapping atmbc from coarse EO
     IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [3s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -764,7 +764,7 @@ Mapping atmbc from coarse EO
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [23s]
+    🛠  Recompile src files [20s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -73616,28 +73616,28 @@ Mapping atmbc from coarse EO
     Fortran runtime error: End of file
 
     Error termination. Backtrace:
-    #0  0x7f513d82a454 in ???
-    #1  0x7f513d82b1f1 in ???
-    #2  0x7f513db47a2b in ???
-    #3  0x7f513db3f382 in ???
-    #4  0x7f513db402a8 in ???
-    #5  0x55c5b1a86dd8 in sfvnxt_
-    #6  0x55c5b1a37231 in MAIN__
-    #7  0x55c5b1a41203 in main
+    #0  0x7f00f382a454 in ???
+    #1  0x7f00f382b1f1 in ???
+    #2  0x7f00f3b47a2b in ???
+    #3  0x7f00f3b3f382 in ???
+    #4  0x7f00f3b402a8 in ???
+    #5  0x55cf5bad6dd8 in sfvnxt_
+    #6  0x55cf5ba87231 in MAIN__
+    #7  0x55cf5ba91203 in main
 
     /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/cathy_tools.py:938: UserWarning: CATHY processor exited with code 2:
     At line 60 of file sfvnxt.f (unit = 16, file = './input/sfbc')
     Fortran runtime error: End of file
 
     Error termination. Backtrace:
-    #0  0x7f513d82a454 in ???
-    #1  0x7f513d82b1f1 in ???
-    #2  0x7f513db47a2b in ???
-    #3  0x7f513db3f382 in ???
-    #4  0x7f513db402a8 in ???
-    #5  0x55c5b1a86dd8 in sfvnxt_
-    #6  0x55c5b1a37231 in MAIN__
-    #7  0x55c5b1a41203 in main
+    #0  0x7f00f382a454 in ???
+    #1  0x7f00f382b1f1 in ???
+    #2  0x7f00f3b47a2b in ???
+    #3  0x7f00f3b3f382 in ???
+    #4  0x7f00f3b402a8 in ???
+    #5  0x55cf5bad6dd8 in sfvnxt_
+    #6  0x55cf5ba87231 in MAIN__
+    #7  0x55cf5ba91203 in main
 
       warnings.warn(
 
@@ -73647,7 +73647,7 @@ Mapping atmbc from coarse EO
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (5 minutes 29.870 seconds)
+   **Total running time of the script:** (5 minutes 13.571 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4b_map_from_coarse_ET_EO.py:

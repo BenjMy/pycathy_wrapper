@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -228,10 +228,14 @@
 <li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -311,6 +315,7 @@
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -352,6 +357,12 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -525,10 +536,15 @@
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -837,15 +853,28 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">update_soil(zone3d=...,</span> <span class="pre">SPP_map={...})</span></code> now gives the 3D soil that was asked for. CATHY used to read the properties of the first layer only, which made the soil homogeneous: check earlier runs that used <code class="docutils literal notranslate"><span class="pre">zone3d</span></code></p></li>
 <li><p>Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see <a class="reference external" href="https://github.com/BenjMy/pycathy_wrapper/pull/48">#PR48</a>)</p></li>
 <li><p>Data assimilation: <code class="docutils literal notranslate"><span class="pre">sampling_type</span></code> (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see <a class="reference external" href="https://github.com/BenjMy/pycathy_wrapper/pull/42">#PR42</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">petro.predict_unsat_soil_hydr_param</span></code> (Rosetta) now returns <code class="docutils literal notranslate"><span class="pre">VGPSATCELL</span></code> as 1/alpha (m), as CATHY expects. It returned alpha (1/m) before: runs that used this value need repeating</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_wtdepth</span></code> names its column <code class="docutils literal notranslate"><span class="pre">water</span> <span class="pre">table</span> <span class="pre">elevation</span> <span class="pre">(m)</span></code>: CATHY writes the elevation of the water table in the file <code class="docutils literal notranslate"><span class="pre">wtdepth</span></code>, not its depth. The values do not change</p></li>
 <li><p>Data assimilation of ERT: the noise now differs between all members, and <code class="docutils literal notranslate"><span class="pre">seed</span></code> reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for <code class="docutils literal notranslate"><span class="pre">pert_sigma_Archie</span></code> and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">petro.Archie_rho2sat</span></code> uses the tortuosity factor <code class="docutils literal notranslate"><span class="pre">a</span></code>, which it used to ignore. <code class="docutils literal notranslate"><span class="pre">simulate_ERT.Archie_ERT</span></code> uses its arguments instead of fixed values, with the correct formula</p></li>
-<li><p>Archie parameters: a list that is neither one value nor one value per ensemble member raises an error, and so does a perturbation per layer. The value of another soil used to be taken. One value per soil is not supported yet</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DA.set_Archie_parm</span></code>: a list now means one value per row (zone, layer) of the soil file, and another length raises an error. It used to be read as one value per ensemble member, so with several soils the value of another soil could be taken. For values per member, perturb the parameter or give an array of shape (members, 1)</p></li>
 <li><p>If an Archie parameter of a member is NaN, only this member keeps its previous value: the update used to be skipped for all members</p></li>
+</ul>
+<p>Bugs corrected:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">petro.predict_unsat_soil_hydr_param</span></code> works with the recent versions of <code class="docutils literal notranslate"><span class="pre">rosetta-soil</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_outputs(&quot;wtdepth&quot;)</span></code> returns the table, so <code class="docutils literal notranslate"><span class="pre">show(&quot;wtdepth&quot;)</span></code> works, also with several output nodes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">backup_simu</span></code> saves the simulation object, which can be loaded again with <code class="docutils literal notranslate"><span class="pre">pickle</span></code>. It saved an empty reference before</p></li>
 </ul>
 <p>Enhancements made:</p>
 <ul class="simple">
 <li><p>New <code class="docutils literal notranslate"><span class="pre">petro.Archie_resistivity</span></code>, the inverse of <code class="docutils literal notranslate"><span class="pre">Archie_rho2sat</span></code></p></li>
+<li><p>Archie parameters can differ between soils: <code class="docutils literal notranslate"><span class="pre">set_Archie_parm(m_Archie={&quot;sand&quot;:</span> <span class="pre">1.5,</span> <span class="pre">&quot;clay&quot;:</span> <span class="pre">2.1})</span></code> uses the unit names of <code class="docutils literal notranslate"><span class="pre">SoilModel</span></code>. This works for ERT and EM observations, with the sequential filters and ES-MDA</p></li>
+<li><p>Archie parameters can be perturbed and updated per layer or per zone (<code class="docutils literal notranslate"><span class="pre">pert_control_name</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyCATHY.ERT.petro_Archie</span></code> is renamed <code class="docutils literal notranslate"><span class="pre">pyCATHY.ERT.archie</span></code>. The former name still works</p></li>
 <li><p>New <code class="docutils literal notranslate"><span class="pre">pyCATHY.soil3d.SoilModel</span></code> to build a soil in layers or in 3D, with named units, and <code class="docutils literal notranslate"><span class="pre">update_soil(soil=...)</span></code> to write it. It replaces <code class="docutils literal notranslate"><span class="pre">zone3d</span></code>, which still works</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SoilModel</span></code> can be built from ERT sections (pyGIMLi), EM surveys (EMagPy), GemPy models, boreholes, and PyVista or meshio meshes. See <code class="docutils literal notranslate"><span class="pre">pyCATHY.soil_sources</span></code></p></li>
+<li><p>Data assimilation: <code class="docutils literal notranslate"><span class="pre">pert_control_name</span> <span class="pre">=</span> <span class="pre">&quot;unit&quot;</span></code> gives one value per unit of a <code class="docutils literal notranslate"><span class="pre">SoilModel</span></code>, over all its zones and layers</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SPP_map</span></code> can be a dict with one value per zone, or one value per layer if there is one zone</p></li>
 <li><p>ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations</p></li>
 <li><p>The particle filter can update the state only</p></li>
@@ -859,8 +888,11 @@
 <p>Documentation:</p>
 <ul class="simple">
 <li><p>Two examples of domain and covariance localisation in data assimilation</p></li>
+<li><p>New example: one storm on a sand and on a silt loam, with soil parameters predicted from the texture (Rosetta)</p></li>
 <li><p>New API reference: functions grouped by task, one page per function and <code class="docutils literal notranslate"><span class="pre">CATHY</span></code> method, with short examples and links to the gallery</p></li>
 <li><p>New example: soil layering changes the recharge</p></li>
+<li><p>New example: Archie’s parameters change the recharge</p></li>
+<li><p>New examples: 3D soil from ERT lines and an EM grid, and from boreholes with GemPy</p></li>
 <li><p>New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see <a class="reference external" href="https://github.com/BenjMy/pycathy_wrapper/pull/19">#PR19</a>)</p></li>
 <li><p>pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see <a class="reference internal" href="installing.html#installing"><span class="std std-ref">Installing</span></a></p></li>
 </ul>
@@ -999,7 +1031,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

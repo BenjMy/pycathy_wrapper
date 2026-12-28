@@ -22,15 +22,28 @@ Changes that affect the results:
 * ``update_soil(zone3d=..., SPP_map={...})`` now gives the 3D soil that was asked for. CATHY used to read the properties of the first layer only, which made the soil homogeneous: check earlier runs that used ``zone3d``
 * Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see `#PR48 <https://github.com/BenjMy/pycathy_wrapper/pull/48>`__)
 * Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
+* ``petro.predict_unsat_soil_hydr_param`` (Rosetta) now returns ``VGPSATCELL`` as 1/alpha (m), as CATHY expects. It returned alpha (1/m) before: runs that used this value need repeating
+* ``read_wtdepth`` names its column ``water table elevation (m)``: CATHY writes the elevation of the water table in the file ``wtdepth``, not its depth. The values do not change
 * Data assimilation of ERT: the noise now differs between all members, and ``seed`` reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for ``pert_sigma_Archie`` and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before
 * ``petro.Archie_rho2sat`` uses the tortuosity factor ``a``, which it used to ignore. ``simulate_ERT.Archie_ERT`` uses its arguments instead of fixed values, with the correct formula
-* Archie parameters: a list that is neither one value nor one value per ensemble member raises an error, and so does a perturbation per layer. The value of another soil used to be taken. One value per soil is not supported yet
+* ``DA.set_Archie_parm``: a list now means one value per row (zone, layer) of the soil file, and another length raises an error. It used to be read as one value per ensemble member, so with several soils the value of another soil could be taken. For values per member, perturb the parameter or give an array of shape (members, 1)
 * If an Archie parameter of a member is NaN, only this member keeps its previous value: the update used to be skipped for all members
+
+Bugs corrected:
+
+* ``petro.predict_unsat_soil_hydr_param`` works with the recent versions of ``rosetta-soil``
+* ``read_outputs("wtdepth")`` returns the table, so ``show("wtdepth")`` works, also with several output nodes
+* ``backup_simu`` saves the simulation object, which can be loaded again with ``pickle``. It saved an empty reference before
 
 Enhancements made:
 
 * New ``petro.Archie_resistivity``, the inverse of ``Archie_rho2sat``
+* Archie parameters can differ between soils: ``set_Archie_parm(m_Archie={"sand": 1.5, "clay": 2.1})`` uses the unit names of ``SoilModel``. This works for ERT and EM observations, with the sequential filters and ES-MDA
+* Archie parameters can be perturbed and updated per layer or per zone (``pert_control_name``)
+* ``pyCATHY.ERT.petro_Archie`` is renamed ``pyCATHY.ERT.archie``. The former name still works
 * New ``pyCATHY.soil3d.SoilModel`` to build a soil in layers or in 3D, with named units, and ``update_soil(soil=...)`` to write it. It replaces ``zone3d``, which still works
+* ``SoilModel`` can be built from ERT sections (pyGIMLi), EM surveys (EMagPy), GemPy models, boreholes, and PyVista or meshio meshes. See ``pyCATHY.soil_sources``
+* Data assimilation: ``pert_control_name = "unit"`` gives one value per unit of a ``SoilModel``, over all its zones and layers
 * ``SPP_map`` can be a dict with one value per zone, or one value per layer if there is one zone
 * ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations
 * The particle filter can update the state only
@@ -44,8 +57,11 @@ Enhancements made:
 Documentation:
 
 * Two examples of domain and covariance localisation in data assimilation
+* New example: one storm on a sand and on a silt loam, with soil parameters predicted from the texture (Rosetta)
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New example: soil layering changes the recharge
+* New example: Archie's parameters change the recharge
+* New examples: 3D soil from ERT lines and an EM grid, and from boreholes with GemPy
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
 

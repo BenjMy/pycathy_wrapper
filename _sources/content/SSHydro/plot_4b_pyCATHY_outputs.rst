@@ -99,7 +99,7 @@ if you add True to verbose, the processor log will be printed in the window shel
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -201,7 +201,7 @@ if you add True to verbose, the processor log will be printed in the window shel
 
  .. code-block:: none
 
-    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:635: UserWarning: Input line 3 contained no data and will not be counted towards `max_rows=939`.  This differs from the behaviour in NumPy <=1.22 which counted lines rather than rows.  If desired, the previous behaviour can be achieved by using `itertools.islice`.
+    /home/runner/work/pycathy_wrapper/pycathy_wrapper/pyCATHY/importers/cathy_outputs.py:643: UserWarning: Input line 3 contained no data and will not be counted towards `max_rows=939`.  This differs from the behaviour in NumPy <=1.22 which counted lines rather than rows.  If desired, the previous behaviour can be achieved by using `itertools.islice`.
     Please see the 1.23 release notes for an example on how to do this.  If you wish to ignore this warning, use `warnings.filterwarnings`.  This warning is expected to be removed in the future and is given only once per `loadtxt` call.
       dtcoupling = np.loadtxt(dtcoupling_file, skiprows=2, max_rows=2 + nstep)
 
@@ -347,14 +347,14 @@ cplt.show_vtk(
  .. code-block:: none
 
 
-    <matplotlib.image.AxesImage object at 0x7f13f8e45c90>
+    <matplotlib.image.AxesImage object at 0x7f911eb3c2d0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 35.535 seconds)
+   **Total running time of the script:** (0 minutes 28.975 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_pyCATHY_outputs.py:

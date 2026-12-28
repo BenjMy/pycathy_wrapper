@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -228,10 +228,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -311,6 +315,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -352,6 +357,12 @@
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../mesh.html">Mesh, layers and maps</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -525,10 +536,15 @@
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -927,7 +943,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -223,10 +223,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../content/SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../content/EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -306,6 +310,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -347,6 +352,12 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../content/api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -520,10 +531,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../content/api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -754,6 +770,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
@@ -779,7 +796,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.DA.observations</span><span class="w"> </span><span class="kn">import</span> <span class="n">select_sensors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.DA</span><span class="w"> </span><span class="kn">import</span> <span class="n">mapper</span><span class="p">,</span> <span class="n">localisation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.ERT</span><span class="w"> </span><span class="kn">import</span> <span class="n">ERT_checks</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.ERT.petro_Archie</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_archie_lengths</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.ERT.archie</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_ARCHIE_LAW_PARMS</span><span class="p">,</span>
+    <span class="n">archie_table</span><span class="p">,</span>
+    <span class="n">check_archie_parms</span><span class="p">,</span>
+    <span class="n">soil_row_weights</span><span class="p">,</span>
+    <span class="n">values_per_soil_row</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_inputs</span> <span class="k">as</span> <span class="n">in_CT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.importers</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_outputs</span> <span class="k">as</span> <span class="n">out_CT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyCATHY.plotters</span><span class="w"> </span><span class="kn">import</span> <span class="n">cathy_plots</span> <span class="k">as</span> <span class="n">plt_CT</span>
@@ -1108,7 +1131,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">ert_check_reports</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># ERT checks (see ERT_checks), saved every cycle</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rejection_log</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># who was rejected, when and why (saved as json)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">issue_log</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">IssueLog</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># light log of the problems of the run (see issues.py)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms_mat_ens</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># list, then an array (n_param, n_members)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">count_atmbc_cycle</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_DA_init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dict_obs</span><span class="p">,</span> <span class="n">dict_parm_pert</span><span class="p">,</span> <span class="n">list_parm2update</span><span class="o">=</span><span class="s2">"all"</span><span class="p">):</span>
@@ -1327,7 +1349,10 @@
         <span class="n">mode</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"param_bounds_mode"</span><span class="p">,</span> <span class="s2">"clip"</span><span class="p">)</span>
         <span class="n">mat</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dict_parm_pert</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="n">val</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pert_control_name"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"material"</span><span class="p">,</span> <span class="s2">"zone_material"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="n">val</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pert_control_name"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"unit"</span><span class="p">:</span>
+                <span class="n">rows</span> <span class="o">=</span> <span class="n">val</span><span class="p">[</span><span class="s2">"layer_groups"</span><span class="p">][</span><span class="nb">int</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)$"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))]</span>
+                <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> -&gt; soil unit, </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">layers</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> (zone, layer) rows"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="n">val</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pert_control_name"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"material"</span><span class="p">,</span> <span class="s2">"zone_material"</span><span class="p">):</span>
                 <span class="n">idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)$"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
                 <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> -&gt; "</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"zone </span><span class="si">{</span><span class="n">val</span><span class="p">[</span><span class="s1">'layer_groups'</span><span class="p">][</span><span class="n">idx</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, layers </span><span class="si">{</span><span class="n">val</span><span class="p">[</span><span class="s1">'layer_groups'</span><span class="p">][</span><span class="n">idx</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
                                            <span class="k">if</span> <span class="n">val</span><span class="p">[</span><span class="s2">"pert_control_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"zone_material"</span>
@@ -1946,7 +1971,10 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backupfort777</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">backup_fort777</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">backup_results_DA</span><span class="p">(</span><span class="n">meta_DA</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">backup_simu</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">backup_simu</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>  <span class="c1"># the results are saved above: do not lose the end of the run</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the DA object was not saved (</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_save_ert_check_reports</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">save_results</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_save_results_to_disk</span><span class="p">()</span>
@@ -2136,6 +2164,16 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">df_DA</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_df_DA_legacy</span> <span class="o">=</span> <span class="n">value</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_state_store</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">backup_simu</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Save the object in ``&lt;project&gt;/&lt;project&gt;.pkl``, without the states of the ensemble.</span>
+
+<span class="sd">        The states can be very large, and ``backup_results_DA`` and the state files already hold them:</span>
+<span class="sd">        read them with :meth:`~pyCATHY.cathy_tools.CATHY.load_backup`.</span>
+<span class="sd">        """</span>
+        <span class="n">light_copy</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">light_copy</span><span class="o">.</span><span class="n">df_DA</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>  <span class="c1"># also drops the state store of the copy</span>
+        <span class="k">return</span> <span class="n">CATHY</span><span class="o">.</span><span class="n">backup_simu</span><span class="p">(</span><span class="n">light_copy</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_compact_states_on</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="n">cfg</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"config"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -3178,7 +3216,7 @@
 
         <span class="k">elif</span> <span class="nb">any</span><span class="p">(</span><span class="s2">"ERT"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"EM"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dict_obs</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">obs</span><span class="p">):</span>
             <span class="c1"># stop before the first ensemble run, not at the first ERT / EM prediction</span>
-            <span class="n">check_archie_lengths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">)</span>
+            <span class="n">check_archie_parms</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_soil_rows</span><span class="p">())</span>
 
         <span class="c1"># check if VGN parameters exists</span>
         <span class="c1"># ---------------------------------</span>
@@ -3410,38 +3448,61 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Update a single Archie parameter for a given ensemble member.</span>
 
+<span class="sd">        The values go to the soils that the perturbation controls (``pert_control_name``: a layer,</span>
+<span class="sd">        a zone, ...), as for the soil parameters. ``Archie_parms`` then holds a table (members, soils).</span>
 <span class="sd">        A NaN value is not applied: the member keeps its previous value.</span>
 <span class="sd">        """</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Update Archie parameters"</span><span class="p">)</span>
-
         <span class="n">name</span> <span class="o">=</span> <span class="n">key_root</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"porosity"</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">key_root</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">key_root</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="c1"># (a porosity per layer is applied through the soil file)</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: an Archie parameter has one value per member, not one per layer or zone. "</span>
-                <span class="sa">f</span><span class="s2">"Perturb </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> without pert_control_name."</span>
-            <span class="p">)</span>
-        <span class="n">idArchie</span> <span class="o">=</span> <span class="n">Archie_p_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">key_root</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="n">dict_parm_pert</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="n">control</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pert_control_name"</span><span class="p">)</span>
+        <span class="n">control</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">control</span> <span class="o">==</span> <span class="s2">"None"</span> <span class="k">else</span> <span class="n">control</span>
+        <span class="n">number</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+$"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">number</span><span class="o">.</span><span class="n">group</span><span class="p">())</span> <span class="k">if</span> <span class="n">number</span> <span class="k">else</span> <span class="kc">None</span>  <span class="c1"># None: every soil</span>
+        <span class="k">if</span> <span class="n">control</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">index</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: pert_control_name is needed to know which soil it applies to"</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms_mat_ens</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">check_archie_lengths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Archie_p_names</span><span class="p">:</span>
-                <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="n">p</span><span class="p">])</span>
-                <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">size</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">):</span>  <span class="c1"># porosity only: replaced by the soil files</span>
-                    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">values</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms_mat_ens</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">Archie_p_names</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">])</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms_mat_ens</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">archie_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">n_soils</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_soil_rows</span><span class="p">()</span> <span class="k">if</span> <span class="n">control</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">,</span> <span class="n">n_soils</span><span class="p">):</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">,</span> <span class="n">n_soils</span><span class="p">))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span>
 
-        <span class="n">value</span> <span class="o">=</span> <span class="n">dict_parm_pert</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="n">update_key</span><span class="p">][</span><span class="n">ens_nb</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms_mat_ens</span><span class="p">[</span><span class="n">idArchie</span><span class="p">,</span> <span class="n">ens_nb</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="n">update_key</span><span class="p">][</span><span class="n">ens_nb</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">"</span><span class="si">%s</span><span class="s2"> of member </span><span class="si">%d</span><span class="s2"> is NaN: the previous value (</span><span class="si">%.4g</span><span class="s2">) is kept"</span><span class="p">,</span>
-                <span class="n">name</span><span class="p">,</span> <span class="n">ens_nb</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">ens_nb</span><span class="p">],</span>
+                <span class="s2">"</span><span class="si">%s</span><span class="s2"> of member </span><span class="si">%d</span><span class="s2"> is NaN: the previous value is kept"</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">ens_nb</span> <span class="o">+</span> <span class="mi">1</span>
             <span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">ens_nb</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">control</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="k">return</span>
+        <span class="n">nstr</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s2">"nstr"</span><span class="p">])</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="kc">False</span><span class="p">,</span>
+            <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_product</span><span class="p">([</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_soils</span> <span class="o">//</span> <span class="n">nstr</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstr</span><span class="p">)]),</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"selected"</span><span class="p">],</span>
+        <span class="p">)</span>
+        <span class="n">root_map</span> <span class="o">=</span> <span class="n">control</span> <span class="o">==</span> <span class="s2">"root_map"</span>
+        <span class="n">_assign_soil_value</span><span class="p">(</span>
+            <span class="n">rows</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="p">[</span><span class="s2">"selected"</span><span class="p">],</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">veg_map</span> <span class="k">if</span> <span class="n">root_map</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">zone</span> <span class="k">if</span> <span class="n">root_map</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"layer_groups"</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">table</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"selected"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_n_soil_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Number of rows (zone, layer) of the soil file."""</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nzone"</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">[</span><span class="s2">"nstr"</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set_archie_node_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Give the Archie parameters the soil of each mesh node, if one of them varies between soils.</span>
+
+<span class="sd">        Needs the markers written by ``map_prop_2mesh_markers`` for the soil table.</span>
+<span class="sd">        """</span>
+        <span class="n">n_soils</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_soil_rows</span><span class="p">()</span>
+        <span class="n">check_archie_parms</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">,</span> <span class="n">n_soils</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">archie_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">_ARCHIE_LAW_PARMS</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="s2">"node_weights"</span><span class="p">]</span> <span class="o">=</span> <span class="n">soil_row_weights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mesh_pv_attributes</span><span class="p">,</span> <span class="n">n_soils</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_atmbc_member</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dict_parm_pert</span><span class="p">,</span> <span class="n">ens_nb</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Update the atmbc of one ensemble member (only the first perturbed node updates the stacked parameters)."""</span>
@@ -3592,7 +3653,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_states_from_analysis</span><span class="p">(</span><span class="n">list_parm2update</span><span class="p">,</span> <span class="n">cycle_nb</span><span class="p">,</span> <span class="n">analysis</span><span class="p">)</span>
 
         <span class="c1"># accumulators shared by all keys and members of this call</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms_mat_ens</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># matrice of ensemble for Archie parameters</span>
         <span class="n">ctx</span> <span class="o">=</span> <span class="n">_EnsembleUpdate</span><span class="p">(</span>
             <span class="n">cycle_nb</span><span class="o">=</span><span class="n">cycle_nb</span><span class="p">,</span>
             <span class="n">update_key</span><span class="o">=</span><span class="n">update_key</span><span class="p">,</span>
@@ -3690,10 +3750,7 @@
         <span class="k">elif</span> <span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"porosity"</span><span class="p">:</span>
             <span class="n">ctx</span><span class="o">.</span><span class="n">soil</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_soil_params_from_perturbations</span><span class="p">(</span>
                 <span class="n">dict_parm_pert</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">soil</span><span class="p">,</span> <span class="n">key_root</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">update_key</span><span class="p">,</span> <span class="n">ens_nb</span><span class="p">,</span> <span class="kc">False</span>
-            <span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">update_archie_parameter</span><span class="p">(</span>
-                <span class="n">_ARCHIE_PARM_NAMES</span><span class="p">,</span> <span class="n">key_root</span><span class="p">,</span> <span class="n">update_key</span><span class="p">,</span> <span class="n">ens_nb</span><span class="p">,</span> <span class="n">dict_parm_pert</span><span class="p">,</span> <span class="n">key</span>
-            <span class="p">)</span>
+            <span class="p">)</span>  <span class="c1"># (Archie's law reads the porosity in this file)</span>
 
         <span class="c1"># VG parameters update</span>
         <span class="k">elif</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_VG_PARM_NAMES</span><span class="p">:</span>
@@ -4034,9 +4091,10 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_ert_ensemble_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Paths and mesh-node porosities of the valid members, for the ERT and EM forward models."""</span>
         <span class="n">ensemble_fwd_paths</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># list of ensemble paths</span>
-        <span class="n">ensemble_porosity_arrays</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="s2">"porosity"</span><span class="p">]</span>
-        <span class="p">)</span>  <span class="c1"># preallocate object array</span>
+        <span class="c1"># object array: the nodal porosity of the valid members, the mean porosity for the others</span>
+        <span class="n">ensemble_porosity_arrays</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">NENS</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span><span class="p">[</span><span class="s2">"porosity"</span><span class="p">])),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span>
+        <span class="p">)</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"valid members: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ens_valid</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">ens_nb</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ens_valid</span><span class="p">:</span>  <span class="c1"># loop over ensemble files</span>
@@ -4055,6 +4113,7 @@
                 <span class="s2">"POROS"</span><span class="p">,</span> <span class="n">SPP_ensi</span><span class="p">[</span><span class="s2">"POROS"</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">(),</span> <span class="n">to_nodes</span><span class="o">=</span><span class="kc">False</span>
             <span class="p">)</span>
             <span class="n">ensemble_porosity_arrays</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">]</span> <span class="o">=</span> <span class="n">POROS_mesh_nodes_ensi</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_archie_node_weights</span><span class="p">()</span>
 
         <span class="n">first_porosity</span> <span class="o">=</span> <span class="n">ensemble_porosity_arrays</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">ens_valid</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
         <span class="c1"># distinct porosities of a member (3 decimals: rounding to integers always gave 1)</span>
@@ -4672,23 +4731,36 @@
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Set the parameters of Archie's law, used to predict the resistivity.</span>
 
-<span class="sd">        Each parameter is a list with one value, or with one value per ensemble member. One value per</span>
-<span class="sd">        soil is not supported yet: a list is always read as one value per member. The porosity can</span>
-<span class="sd">        vary in 3D, since the one of the soil file of each member is used.</span>
+<span class="sd">        Each parameter is given as:</span>
+
+<span class="sd">        - a number: the same everywhere;</span>
+<span class="sd">        - a dict ``{unit: value}``: one value per unit of the :class:`~pyCATHY.soil3d.SoilModel` given</span>
+<span class="sd">          to ``update_soil``. Call this method after ``update_soil``;</span>
+<span class="sd">        - a list with one value per row (zone, layer) of the soil file, all the layers of zone 1 first;</span>
+<span class="sd">        - an array of shape (members, 1) or (members, rows of the soil file), for values that you</span>
+<span class="sd">          draw yourself. Otherwise, the differences between members come from the perturbation.</span>
+
+<span class="sd">        At the limit between two soils, a mesh node takes the mean of the cells around it, as for the</span>
+<span class="sd">        porosity.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        porosity : list, optional</span>
-<span class="sd">        rFluid_Archie : list, optional</span>
-<span class="sd">            Resistivity of the pore water (ohm.m). The default is ``[1.0]``.</span>
-<span class="sd">        a_Archie : list, optional</span>
-<span class="sd">            Tortuosity factor. The default is ``[1.0]``.</span>
-<span class="sd">        m_Archie : list, optional</span>
-<span class="sd">            Cementation exponent, usually 1.3 to 2.5 for sandstones. The default is ``[2.0]``.</span>
-<span class="sd">        n_Archie : list, optional</span>
-<span class="sd">            Saturation exponent. The default is ``[2.0]``.</span>
-<span class="sd">        pert_sigma_Archie : list, optional</span>
+<span class="sd">        porosity : float or list, optional</span>
+<span class="sd">            Not used to predict the resistivity, which takes the porosity of the soil file of each member.</span>
+<span class="sd">        rFluid_Archie : float, dict, list or np.ndarray, optional</span>
+<span class="sd">            Resistivity of the pore water (ohm.m). The default is 1.</span>
+<span class="sd">        a_Archie : float, dict, list or np.ndarray, optional</span>
+<span class="sd">            Tortuosity factor. The default is 1.</span>
+<span class="sd">        m_Archie : float, dict, list or np.ndarray, optional</span>
+<span class="sd">            Cementation exponent, usually 1.3 to 2.5 for sandstones. The default is 2.</span>
+<span class="sd">        n_Archie : float, dict, list or np.ndarray, optional</span>
+<span class="sd">            Saturation exponent. The default is 2.</span>
+<span class="sd">        pert_sigma_Archie : float, dict, list or np.ndarray, optional</span>
 <span class="sd">            Relative Gaussian noise added to the conductivity (0.05 is 5 %). The default is no noise.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; DA.set_Archie_parm(rFluid_Archie=17, m_Archie={"sand": 1.5, "clay": 2.1})</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -4696,32 +4768,25 @@
 <span class="sd">        parameters: fit a straight line to ``log10(S)`` and ``log10(rho)`` by least squares, and use the</span>
 <span class="sd">        covariance of the fit.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">porosity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">porosity</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">if</span> <span class="n">rFluid_Archie</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">rFluid_Archie</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">a_Archie</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">a_Archie</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">m_Archie</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">m_Archie</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">n_Archie</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">n_Archie</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">pert_sigma_Archie</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">pert_sigma_Archie</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">porosity</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">porosity</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">porosity</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">porosity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">soil_SPP</span><span class="p">[</span><span class="s2">"SPP"</span><span class="p">][</span><span class="s2">"POROS"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">porosity</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="n">porosity</span> <span class="o">=</span> <span class="p">[</span><span class="n">porosity</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"porosity"</span><span class="p">:</span> <span class="n">porosity</span><span class="p">,</span>
-            <span class="s2">"rFluid_Archie"</span><span class="p">:</span> <span class="n">rFluid_Archie</span><span class="p">,</span>
-            <span class="s2">"a_Archie"</span><span class="p">:</span> <span class="n">a_Archie</span><span class="p">,</span>
-            <span class="s2">"m_Archie"</span><span class="p">:</span> <span class="n">m_Archie</span><span class="p">,</span>
-            <span class="s2">"n_Archie"</span><span class="p">:</span> <span class="n">n_Archie</span><span class="p">,</span>
-            <span class="s2">"pert_sigma_Archie"</span><span class="p">:</span> <span class="n">pert_sigma_Archie</span><span class="p">,</span>
+        <span class="n">given</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"rFluid_Archie"</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">rFluid_Archie</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rFluid_Archie</span><span class="p">,</span>
+            <span class="s2">"a_Archie"</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">a_Archie</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">a_Archie</span><span class="p">,</span>
+            <span class="s2">"m_Archie"</span><span class="p">:</span> <span class="mf">2.0</span> <span class="k">if</span> <span class="n">m_Archie</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">m_Archie</span><span class="p">,</span>
+            <span class="s2">"n_Archie"</span><span class="p">:</span> <span class="mf">2.0</span> <span class="k">if</span> <span class="n">n_Archie</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">n_Archie</span><span class="p">,</span>
+            <span class="s2">"pert_sigma_Archie"</span><span class="p">:</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">pert_sigma_Archie</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pert_sigma_Archie</span><span class="p">,</span>
         <span class="p">}</span>
-        <span class="k">pass</span></div>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">given</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="n">soil</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_soil_model_in_use</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">soil</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: values by soil unit need update_soil(soil=...) first"</span><span class="p">)</span>
+                <span class="n">given</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">values_per_soil_row</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">soil</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">zone</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">given</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">values</span><span class="p">]</span>
+        <span class="n">check_archie_parms</span><span class="p">(</span><span class="n">given</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_soil_rows</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Archie_parms</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"porosity"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">porosity</span><span class="p">)),</span> <span class="o">**</span><span class="n">given</span><span class="p">}</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_performance_assessment_pq</span><span class="p">(</span>
@@ -4846,7 +4911,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

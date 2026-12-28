@@ -290,19 +290,13 @@ This step generates ensembles of perturbed parameters according to the scenario.
          :class: sphx-glr-multi-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    scenario: Ks: per_type 'multiplicative' with per_bounds: the bounds limit the sampled FACTOR at sampling time but the PHYSICAL value when the analysed values are clipped; use per_type 'None' (bounds on the physical value) or 'additive'
-
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.329 seconds)
+   **Total running time of the script:** (0 minutes 2.702 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1a_perturbate.py:

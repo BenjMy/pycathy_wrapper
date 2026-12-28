@@ -186,7 +186,7 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [0s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -201,7 +201,7 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -224,7 +224,7 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [3s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -239,7 +239,7 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [3s]
     ✅ Executable reused from build cache
     👟 Run processor
     🏁 Initiate CATHY object
@@ -262,7 +262,7 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -277,7 +277,7 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [1s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -544,7 +544,7 @@ The run must reach its end, the water must balance, and the layering must change
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 22.860 seconds)
+   **Total running time of the script:** (1 minutes 14.038 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3b_soil_layers_recharge.py:

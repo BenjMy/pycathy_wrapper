@@ -32,6 +32,24 @@ Soil in layers or in 3D
    SoilModel
    layer_thickness
 
+Soil from geophysical and geological data
+-----------------------------------------
+
+.. automodule:: pyCATHY.soil_sources
+
+.. currentmodule:: pyCATHY.soil_sources
+
+.. autosummary::
+   :toctree: generated/
+   :nosignatures:
+
+   section_to_points
+   pygimli_to_points
+   profiles_to_points
+   emagpy_to_points
+   mesh_to_points
+   boreholes_to_points
+
 Layers and zones
 ----------------
 

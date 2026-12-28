@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -223,10 +223,14 @@
 <li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="content/SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="content/EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -306,6 +310,7 @@
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -347,6 +352,12 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="content/api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -520,10 +531,15 @@
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="content/api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -792,10 +808,10 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.vgp_correlation.apply_botto_vgp.html#pyCATHY.DA.vgp_correlation.apply_botto_vgp">apply_botto_vgp() (in module pyCATHY.DA.vgp_correlation)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="content/api/generated/pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates.html#pyCATHY.DA.cathy_DA.DA.apply_ensemble_updates">apply_ensemble_updates() (pyCATHY.DA.cathy_DA.DA method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="content/api/generated/pyCATHY.DA.vgp_correlation.apply_vgp_correlation.html#pyCATHY.DA.vgp_correlation.apply_vgp_correlation">apply_vgp_correlation() (in module pyCATHY.DA.vgp_correlation)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.ERT.simulate_ERT.Archie_ERT.html#pyCATHY.ERT.simulate_ERT.Archie_ERT">Archie_ERT() (in module pyCATHY.ERT.simulate_ERT)</a>
@@ -806,9 +822,11 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.petro.Archie_rho2sat.html#pyCATHY.petro.Archie_rho2sat">Archie_rho2sat() (in module pyCATHY.petro)</a>
 </li>
-      <li><a href="content/api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html#pyCATHY.ERT.petro_Archie.Archie_rho_DA">Archie_rho_DA() (in module pyCATHY.ERT.petro_Archie)</a>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.Archie_rho_DA.html#pyCATHY.ERT.archie.Archie_rho_DA">Archie_rho_DA() (in module pyCATHY.ERT.archie)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.petro.Archie_sat2rho.html#pyCATHY.petro.Archie_sat2rho">Archie_sat2rho() (in module pyCATHY.petro)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.archie_table.html#pyCATHY.ERT.archie.archie_table">archie_table() (in module pyCATHY.ERT.archie)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.state_store.StateStore.html#pyCATHY.DA.state_store.StateStore.arrays">arrays() (pyCATHY.DA.state_store.StateStore method)</a>
 </li>
@@ -826,16 +844,20 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="content/api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html#pyCATHY.cathy_tools.CATHY.backup_results_DA">backup_results_DA() (pyCATHY.cathy_tools.CATHY method)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.cathy_tools.CATHY.backup_simu.html#pyCATHY.cathy_tools.CATHY.backup_simu">backup_simu() (pyCATHY.cathy_tools.CATHY method)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.cathy_utils.backup_simulog_DA.html#pyCATHY.cathy_utils.backup_simulog_DA">backup_simulog_DA() (in module pyCATHY.cathy_utils)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil_sources.boreholes_to_points.html#pyCATHY.soil_sources.boreholes_to_points">boreholes_to_points() (in module pyCATHY.soil_sources)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.vgp_correlation.botto_covariance.html#pyCATHY.DA.vgp_correlation.botto_covariance">botto_covariance() (in module pyCATHY.DA.vgp_correlation)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.bottom">bottom (pyCATHY.soil3d.SoilModel attribute)</a>
 </li>
-      <li><a href="content/api/generated/pyCATHY.fortran_build.build_cathy.html#pyCATHY.fortran_build.build_cathy">build_cathy() (in module pyCATHY.fortran_build)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="content/api/generated/pyCATHY.fortran_build.build_cathy.html#pyCATHY.fortran_build.build_cathy">build_cathy() (in module pyCATHY.fortran_build)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.DA.mapper.build_forward_profiles.html#pyCATHY.DA.mapper.build_forward_profiles">build_forward_profiles() (in module pyCATHY.DA.mapper)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.localisation.build_localization_EM_matrix.html#pyCATHY.DA.localisation.build_localization_EM_matrix">build_localization_EM_matrix() (in module pyCATHY.DA.localisation)</a>
@@ -870,6 +892,8 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.ERT.ERT_checks.check_archie_inputs.html#pyCATHY.ERT.ERT_checks.check_archie_inputs">check_archie_inputs() (in module pyCATHY.ERT.ERT_checks)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.check_archie_parms.html#pyCATHY.ERT.archie.check_archie_parms">check_archie_parms() (in module pyCATHY.ERT.archie)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.DA.vgp_correlation.check_correlation.html#pyCATHY.DA.vgp_correlation.check_correlation">check_correlation() (in module pyCATHY.DA.vgp_correlation)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.ERT.ERT_checks.check_ensemble_predictions.html#pyCATHY.ERT.ERT_checks.check_ensemble_predictions">check_ensemble_predictions() (in module pyCATHY.ERT.ERT_checks)</a>
@@ -901,6 +925,8 @@
       <li><a href="content/api/generated/pyCATHY.DA.time_alignment.check_time_alignment.html#pyCATHY.DA.time_alignment.check_time_alignment">check_time_alignment() (in module pyCATHY.DA.time_alignment)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.scenario.check_update_parameters.html#pyCATHY.DA.scenario.check_update_parameters">check_update_parameters() (in module pyCATHY.DA.scenario)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.classify">classify() (pyCATHY.soil3d.SoilModel method)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.cathy_tools.CATHY.clean_project.html#pyCATHY.cathy_tools.CATHY.clean_project">clean_project() (pyCATHY.cathy_tools.CATHY method)</a>
 </li>
@@ -954,9 +980,13 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.plotters.cathy_plots.DA_RMS.html#pyCATHY.plotters.cathy_plots.DA_RMS">DA_RMS() (in module pyCATHY.plotters.cathy_plots)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.DA.analysis.DAConfig.html#pyCATHY.DA.analysis.DAConfig">DAConfig (class in pyCATHY.DA.analysis)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="content/api/generated/pyCATHY.DA.analysis.DAConfig.html#pyCATHY.DA.analysis.DAConfig">DAConfig (class in pyCATHY.DA.analysis)</a>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.data_distance">data_distance (pyCATHY.soil3d.SoilModel attribute)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.data_values">data_values (pyCATHY.soil3d.SoilModel attribute)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.plotters.cathy_plots.dem_plot_2d_top.html#pyCATHY.plotters.cathy_plots.dem_plot_2d_top">dem_plot_2d_top() (in module pyCATHY.plotters.cathy_plots)</a>
 </li>
@@ -980,6 +1010,8 @@
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="content/api/generated/pyCATHY.soil_sources.emagpy_to_points.html#pyCATHY.soil_sources.emagpy_to_points">emagpy_to_points() (in module pyCATHY.soil_sources)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.DA.enkf.enkf_analysis.html#pyCATHY.DA.enkf.enkf_analysis">enkf_analysis() (in module pyCATHY.DA.enkf)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.enkf.enkf_analysis_inflation.html#pyCATHY.DA.enkf.enkf_analysis_inflation">enkf_analysis_inflation() (in module pyCATHY.DA.enkf)</a>
@@ -1028,11 +1060,15 @@
       </ul></li>
       <li><a href="content/api/generated/pyCATHY.petro.fit_Archie.html#pyCATHY.petro.fit_Archie">fit_Archie() (in module pyCATHY.petro)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="content/api/generated/pyCATHY.petro.fit_Archie_TsoetAl.html#pyCATHY.petro.fit_Archie_TsoetAl">fit_Archie_TsoetAl() (in module pyCATHY.petro)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.petro.fit_VGP.html#pyCATHY.petro.fit_VGP">fit_VGP() (in module pyCATHY.petro)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.from_emagpy">from_emagpy() (pyCATHY.soil3d.SoilModel class method)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.from_gempy">from_gempy() (pyCATHY.soil3d.SoilModel class method)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.analysis.AnalysisConfig.html#pyCATHY.DA.analysis.AnalysisConfig.from_legacy_kwargs">from_legacy_kwargs() (pyCATHY.DA.analysis.AnalysisConfig class method)</a>
 
@@ -1040,6 +1076,12 @@
         <li><a href="content/api/generated/pyCATHY.DA.analysis.DAConfig.html#pyCATHY.DA.analysis.DAConfig.from_legacy_kwargs">(pyCATHY.DA.analysis.DAConfig class method)</a>
 </li>
       </ul></li>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.from_mesh">from_mesh() (pyCATHY.soil3d.SoilModel class method)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.from_points">from_points() (pyCATHY.soil3d.SoilModel class method)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.from_pygimli">from_pygimli() (pyCATHY.soil3d.SoilModel class method)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.from_zone3d">from_zone3d() (pyCATHY.soil3d.SoilModel class method)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html#pyCATHY.ERT.simulate_ERT.fwd_ERT_survey">fwd_ERT_survey() (in module pyCATHY.ERT.simulate_ERT)</a>
@@ -1052,14 +1094,16 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="content/api/generated/pyCATHY.DA.localisation.gaspari_cohn.html#pyCATHY.DA.localisation.gaspari_cohn">gaspari_cohn() (in module pyCATHY.DA.localisation)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.get_Archie_ens_i.html#pyCATHY.ERT.archie.get_Archie_ens_i">get_Archie_ens_i() (in module pyCATHY.ERT.archie)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.plotters.cathy_plots.get_dem_coords.html#pyCATHY.plotters.cathy_plots.get_dem_coords">get_dem_coords() (in module pyCATHY.plotters.cathy_plots)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.get_field">get_field() (pyCATHY.soil3d.SoilModel method)</a>
 </li>
-      <li><a href="content/api/generated/pyCATHY.meshtools.get_layer_depth.html#pyCATHY.meshtools.get_layer_depth">get_layer_depth() (in module pyCATHY.meshtools)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="content/api/generated/pyCATHY.meshtools.get_layer_depth.html#pyCATHY.meshtools.get_layer_depth">get_layer_depth() (in module pyCATHY.meshtools)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.meshtools.get_layer_depths.html#pyCATHY.meshtools.get_layer_depths">get_layer_depths() (in module pyCATHY.meshtools)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.cathy_tools.CATHY.get_outlet_node.html#pyCATHY.cathy_tools.CATHY.get_outlet_node">get_outlet_node() (pyCATHY.cathy_tools.CATHY method)</a>
@@ -1080,9 +1124,11 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.run_status.inspect_run.html#pyCATHY.DA.run_status.inspect_run">inspect_run() (in module pyCATHY.DA.run_status)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.DA.run_status.inspect_runs.html#pyCATHY.DA.run_status.inspect_runs">inspect_runs() (in module pyCATHY.DA.run_status)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="content/api/generated/pyCATHY.DA.run_status.inspect_runs.html#pyCATHY.DA.run_status.inspect_runs">inspect_runs() (in module pyCATHY.DA.run_status)</a>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.interpolate">interpolate() (pyCATHY.soil3d.SoilModel method)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.mesh_properties.interpolate_to_points.html#pyCATHY.mesh_properties.interpolate_to_points">interpolate_to_points() (in module pyCATHY.mesh_properties)</a>
 </li>
@@ -1160,6 +1206,8 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.localisation.mesh_nodes_local_valid.html#pyCATHY.DA.localisation.mesh_nodes_local_valid">mesh_nodes_local_valid() (in module pyCATHY.DA.localisation)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.soil_sources.mesh_to_points.html#pyCATHY.soil_sources.mesh_to_points">mesh_to_points() (in module pyCATHY.soil_sources)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.mesh_properties.mesh_to_xarray.html#pyCATHY.mesh_properties.mesh_to_xarray">mesh_to_xarray() (in module pyCATHY.mesh_properties)</a>
 </li>
       <li>
@@ -1194,9 +1242,9 @@
 </li>
         <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.alignment">pyCATHY.ERT.alignment</a>
 </li>
-        <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.ERT_checks">pyCATHY.ERT.ERT_checks</a>
+        <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.archie">pyCATHY.ERT.archie</a>
 </li>
-        <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.petro_Archie">pyCATHY.ERT.petro_Archie</a>
+        <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.ERT_checks">pyCATHY.ERT.ERT_checks</a>
 </li>
         <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.simulate_ERT">pyCATHY.ERT.simulate_ERT</a>
 </li>
@@ -1226,6 +1274,8 @@
 </li>
         <li><a href="content/api/mesh.html#module-pyCATHY.soil3d">pyCATHY.soil3d</a>
 </li>
+        <li><a href="content/api/mesh.html#module-pyCATHY.soil_sources">pyCATHY.soil_sources</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1237,7 +1287,7 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="content/api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html#pyCATHY.ERT.petro_Archie.nodal_porosity">nodal_porosity() (in module pyCATHY.ERT.petro_Archie)</a>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.nodal_porosity.html#pyCATHY.ERT.archie.nodal_porosity">nodal_porosity() (in module pyCATHY.ERT.archie)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1302,6 +1352,8 @@
       <li><a href="content/api/generated/pyCATHY.DA.observations.prepare_observations.html#pyCATHY.DA.observations.prepare_observations">prepare_observations() (in module pyCATHY.DA.observations)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.importers.cathy_outputs.print_stats_ensemble_ET.html#pyCATHY.importers.cathy_outputs.print_stats_ensemble_ET">print_stats_ensemble_ET() (in module pyCATHY.importers.cathy_outputs)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil_sources.profiles_to_points.html#pyCATHY.soil_sources.profiles_to_points">profiles_to_points() (in module pyCATHY.soil_sources)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.properties">properties (pyCATHY.soil3d.SoilModel property)</a>
 </li>
@@ -1408,17 +1460,17 @@
 </li>
       </ul></li>
       <li>
+    pyCATHY.ERT.archie
+
+      <ul>
+        <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.archie">module</a>
+</li>
+      </ul></li>
+      <li>
     pyCATHY.ERT.ERT_checks
 
       <ul>
         <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.ERT_checks">module</a>
-</li>
-      </ul></li>
-      <li>
-    pyCATHY.ERT.petro_Archie
-
-      <ul>
-        <li><a href="content/api/ert_petro.html#module-pyCATHY.ERT.petro_Archie">module</a>
 </li>
       </ul></li>
       <li>
@@ -1519,6 +1571,15 @@
         <li><a href="content/api/mesh.html#module-pyCATHY.soil3d">module</a>
 </li>
       </ul></li>
+      <li>
+    pyCATHY.soil_sources
+
+      <ul>
+        <li><a href="content/api/mesh.html#module-pyCATHY.soil_sources">module</a>
+</li>
+      </ul></li>
+      <li><a href="content/api/generated/pyCATHY.soil_sources.pygimli_to_points.html#pyCATHY.soil_sources.pygimli_to_points">pygimli_to_points() (in module pyCATHY.soil_sources)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -1645,6 +1706,8 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.cathy_utils.scenario_dict_to_multiindex_df.html#pyCATHY.cathy_utils.scenario_dict_to_multiindex_df">scenario_dict_to_multiindex_df() (in module pyCATHY.cathy_utils)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.soil_sources.section_to_points.html#pyCATHY.soil_sources.section_to_points">section_to_points() (in module pyCATHY.soil_sources)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.DA.observations.select_sensors.html#pyCATHY.DA.observations.select_sensors">select_sensors() (in module pyCATHY.DA.observations)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.cathy_DA.DA.set_Archie_parm.html#pyCATHY.DA.cathy_DA.DA.set_Archie_parm">set_Archie_parm() (pyCATHY.DA.cathy_DA.DA method)</a>
@@ -1705,6 +1768,8 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.plotters.cathy_plots.show_zone.html#pyCATHY.plotters.cathy_plots.show_zone">show_zone() (in module pyCATHY.plotters.cathy_plots)</a>
 </li>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.soil_row_weights.html#pyCATHY.ERT.archie.soil_row_weights">soil_row_weights() (in module pyCATHY.ERT.archie)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel">SoilModel (class in pyCATHY.soil3d)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.cathy_DA.DA.states_dataset.html#pyCATHY.DA.cathy_DA.DA.states_dataset">states_dataset() (pyCATHY.DA.cathy_DA.DA method)</a>
@@ -1719,9 +1784,9 @@
 </li>
       <li><a href="content/api/generated/pyCATHY.mesh_properties.surface_to_nodes.html#pyCATHY.mesh_properties.surface_to_nodes">surface_to_nodes() (in module pyCATHY.mesh_properties)</a>
 </li>
-      <li><a href="content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html#pyCATHY.ERT.petro_Archie.SW_2_ER0_DA">SW_2_ER0_DA() (in module pyCATHY.ERT.petro_Archie)</a>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.SW_2_ER0_DA.html#pyCATHY.ERT.archie.SW_2_ER0_DA">SW_2_ER0_DA() (in module pyCATHY.ERT.archie)</a>
 </li>
-      <li><a href="content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html#pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA">SW_2_ERT_ERa_DA() (in module pyCATHY.ERT.petro_Archie)</a>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html#pyCATHY.ERT.archie.SW_2_ERT_ERa_DA">SW_2_ERT_ERa_DA() (in module pyCATHY.ERT.archie)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.DA.mapper.swc_mapper.html#pyCATHY.DA.mapper.swc_mapper">swc_mapper() (in module pyCATHY.DA.mapper)</a>
 </li>
@@ -1768,6 +1833,8 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.unit_index">unit_index (pyCATHY.soil3d.SoilModel attribute)</a>
+</li>
+      <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.unit_layers">unit_layers() (pyCATHY.soil3d.SoilModel method)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.soil3d.SoilModel.html#pyCATHY.soil3d.SoilModel.units">units (pyCATHY.soil3d.SoilModel attribute)</a>
 </li>
@@ -1819,6 +1886,8 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="content/api/generated/pyCATHY.ERT.archie.values_per_soil_row.html#pyCATHY.ERT.archie.values_per_soil_row">values_per_soil_row() (in module pyCATHY.ERT.archie)</a>
+</li>
       <li><a href="content/api/generated/pyCATHY.DA.perturbate.VG_pert_rules.html#pyCATHY.DA.perturbate.VG_pert_rules">VG_pert_rules() (in module pyCATHY.DA.perturbate)</a>
 </li>
       <li><a href="content/api/generated/pyCATHY.petro.VGN_Nielsen_1985.html#pyCATHY.petro.VGN_Nielsen_1985">VGN_Nielsen_1985() (in module pyCATHY.petro)</a>
@@ -1923,7 +1992,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

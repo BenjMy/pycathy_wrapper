@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -223,10 +223,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3c_spatial_atmbc_from_weill.html">Spatially heterogeneous atmbc (Weil et al)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3d_spatial_atmbc_from_weill_withnonodes.html">Atmbc update with no-data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3f_meshing_from_subCatchment.html">Meshing from a Digital Elevation Model (DEM) .adf file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3g_soil3d_from_ERT_EM.html">3D soil from ERT lines and an EM grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3g_soil_from_texture_rosetta.html">One storm on two soils, from their texture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_3h_soil3d_from_GemPy.html">3D soil from boreholes, with GemPy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_4_pyCATHY_outputs.html">Output plots part 1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_4b_pyCATHY_outputs.html">Output plots part 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_4b_waterTable_from_weill.html">Plot Water Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_5a_infiltration_withBC.html">Update and show Boundary conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../content/SSHydro/plot_6_archie_recharge.html">Archie’s parameters change the recharge</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../content/EOdata/index.html">Working with Earth Observations datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -306,6 +310,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.cathy_tools.CATHY.map_prop_2mesh_markers.html">CATHY.map_prop_2mesh_markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.cathy_tools.CATHY.update_mesh_vtk.html">CATHY.update_mesh_vtk</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.cathy_tools.CATHY.mesh_as_xarray.html">CATHY.mesh_as_xarray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.cathy_tools.CATHY.backup_simu.html">CATHY.backup_simu</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.cathy_tools.CATHY.backup_results_DA.html">CATHY.backup_results_DA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.cathy_tools.CATHY.load_backup.html">CATHY.load_backup</a></li>
 </ul>
@@ -347,6 +352,12 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../content/api/mesh.html">Mesh, layers and maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil3d.SoilModel.html">SoilModel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil3d.layer_thickness.html">layer_thickness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil_sources.section_to_points.html">section_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil_sources.pygimli_to_points.html">pygimli_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil_sources.profiles_to_points.html">profiles_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil_sources.emagpy_to_points.html">emagpy_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil_sources.mesh_to_points.html">mesh_to_points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.soil_sources.boreholes_to_points.html">boreholes_to_points</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.meshtools.map_layers_2_DEM.html">map_layers_2_DEM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.meshtools.get_layer_depth.html">get_layer_depth</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.meshtools.get_layer_depths.html">get_layer_depths</a></li>
@@ -520,10 +531,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.petro.VGN_Nielsen_1985.html">VGN_Nielsen_1985</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.petro.Melo_Lier_2021.html">Melo_Lier_2021</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.petro.Feddes_litterature.html">Feddes_litterature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.petro_Archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.petro_Archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.petro_Archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.Archie_rho_DA.html">Archie_rho_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.SW_2_ER0_DA.html">SW_2_ER0_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.SW_2_ERT_ERa_DA.html">SW_2_ERT_ERa_DA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.nodal_porosity.html">nodal_porosity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.archie_table.html">archie_table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.check_archie_parms.html">check_archie_parms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.values_per_soil_row.html">values_per_soil_row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.soil_row_weights.html">soil_row_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.archie.get_Archie_ens_i.html">get_Archie_ens_i</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_pg.html">create_ERT_survey_pg</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.simulate_ERT.create_ERT_survey_Resipy.html">create_ERT_survey_Resipy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../content/api/generated/pyCATHY.ERT.simulate_ERT.fwd_ERT_survey.html">fwd_ERT_survey</a></li>
@@ -1047,17 +1063,22 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    data : list of list</span>
-<span class="sd">        Sand, silt and clay (%). The default is ``[[20, 20, 60]]``.</span>
+<span class="sd">        Sand, silt and clay (%), optionally followed by the bulk density (g/cm3) and the water</span>
+<span class="sd">        contents at 33 and 1500 kPa. The default is ``[[20, 20, 60]]``. Only the first soil is used.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    dict</span>
-<span class="sd">        ``POROS``, ``VGNCELL`` (n), ``VGRMCCELL`` (residual water content), ``VGPSATCELL``,</span>
-<span class="sd">        ``PERMX``, ``PERMY``, ``PERMZ`` (m/s) and ``ELSTOR``.</span>
+<span class="sd">        ``POROS``, ``VGNCELL`` (n), ``VGRMCCELL`` (residual water content), ``VGPSATCELL``</span>
+<span class="sd">        (1/alpha, in m), ``PERMX``, ``PERMY``, ``PERMZ`` (m/s) and ``ELSTOR`` (1/m, a typical value).</span>
+<span class="sd">        These are the names and units of the ``soil`` file, see</span>
+<span class="sd">        :meth:`~pyCATHY.cathy_tools.CATHY.update_soil`.</span>
 
-<span class="sd">        .. warning::</span>
-<span class="sd">            ``VGPSATCELL`` is returned as alpha (1/m), while the ``soil`` file of CATHY expects</span>
-<span class="sd">            1/alpha (m).</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; soil = predict_unsat_soil_hydr_param([[40, 40, 20]])  # a loam</span>
+<span class="sd">    &gt;&gt;&gt; round(soil["VGNCELL"], 2), round(soil["VGPSATCELL"], 2)</span>
+<span class="sd">    (1.42, 1.5)</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -1071,9 +1092,13 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">rosetta</span><span class="w"> </span><span class="kn">import</span> <span class="n">rosetta</span><span class="p">,</span> <span class="n">SoilData</span>
 
-    <span class="c1"># Prepare soil data</span>
-    <span class="n">soildata</span> <span class="o">=</span> <span class="n">SoilData</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-    <span class="n">mean</span><span class="p">,</span> <span class="n">stdev</span><span class="p">,</span> <span class="n">codes</span> <span class="o">=</span> <span class="n">rosetta</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">soildata</span><span class="p">)</span>  <span class="c1"># Rosetta version 3</span>
+    <span class="c1"># alpha, n and Ksat are read as log10 below</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">SoilData</span><span class="p">,</span> <span class="s2">"from_array"</span><span class="p">):</span>  <span class="c1"># older rosetta-soil: always returns log10</span>
+        <span class="n">mean</span><span class="p">,</span> <span class="n">stdev</span><span class="p">,</span> <span class="n">codes</span> <span class="o">=</span> <span class="n">rosetta</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">SoilData</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>  <span class="c1"># recent rosetta-soil: returns the values themselves by default</span>
+        <span class="n">mean</span><span class="p">,</span> <span class="n">stdev</span><span class="p">,</span> <span class="n">codes</span> <span class="o">=</span> <span class="n">rosetta</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">SoilData</span><span class="o">.</span><span class="n">from_iter</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">estimate_type</span><span class="o">=</span><span class="s2">"log"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">codes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rosetta cannot use this soil: </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> (sand, silt and clay must sum to 100 %)"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">mean</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Warning: Rosetta returned </span><span class="si">{</span><span class="n">mean</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows. Only the first sample will be used."</span><span class="p">)</span>
@@ -1090,9 +1115,7 @@
     <span class="n">VGP_predict_CATHY</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">VGP_predict_CATHY</span><span class="p">[</span><span class="s2">"VGNCELL"</span><span class="p">]</span> <span class="o">=</span> <span class="n">n</span>              <span class="c1"># Van Genuchten n</span>
     <span class="n">VGP_predict_CATHY</span><span class="p">[</span><span class="s2">"VGRMCCELL"</span><span class="p">]</span> <span class="o">=</span> <span class="n">theta_r</span>         <span class="c1"># residual water content</span>
-    <span class="c1"># VGP_predict_CATHY["VGPSATCELL"] = -1 / alpha / 100.0  # convert from cm to m</span>
-    <span class="c1"># VGP_predict_CATHY["VGPSATCELL"] = -1 / alpha / 100.0  # convert from cm to m</span>
-    <span class="n">VGP_predict_CATHY</span><span class="p">[</span><span class="s2">"VGPSATCELL"</span><span class="p">]</span> <span class="o">=</span>  <span class="n">alpha</span><span class="o">*</span><span class="mf">100.0</span>  <span class="c1"># convert from cm-1 to m-1</span>
+    <span class="n">VGP_predict_CATHY</span><span class="p">[</span><span class="s2">"VGPSATCELL"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">)</span>  <span class="c1"># CATHY uses psi/VGPSAT: 1/alpha, in m</span>
     
     <span class="n">VGP_predict_CATHY</span><span class="p">[</span><span class="s2">"POROS"</span><span class="p">]</span> <span class="o">=</span> <span class="n">theta_s</span>          <span class="c1"># use theta_s as effective porosity</span>
     <span class="c1"># Convert Ksat from cm/day to m/s: 1 cm/day = 1e-2 m / 86400 s</span>
@@ -1548,7 +1571,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>
