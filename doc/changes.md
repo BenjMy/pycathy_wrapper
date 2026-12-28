@@ -21,6 +21,8 @@ EM observations (ECa):
 * EM can be assimilated together with other sensors by the sequential filters.
 * ``pip install pycathy-wrapper[em]`` installs ``emagpy``.
 * New example ``plot_7_EM_roots_grass_trees.py``: root depth of grass and trees from EM surveys.
+* ``examples/DA/study_EM_uncertainty.py``: the same plot with a heterogeneous soil, uneven starting water, and uncertain Archie
+  law, forcing and coil calibration.
 
 Light runs, for machines that limit the number of files (HPC):
 

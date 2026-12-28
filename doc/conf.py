@@ -184,8 +184,8 @@ sphinx_gallery_conf = {
     #"filename_pattern": "example_.+.ipynb",
     #"filename_pattern": {'py'|'ipynb'},
     "example_extensions": {'.py'},
-    # modules that the examples import, not examples
-    "ignore_pattern": r"__init__\.py|utils_",
+    # modules that the examples import, and studies too long for the gallery
+    "ignore_pattern": r"__init__\.py|utils_|study_",
     #"dont_preprocess": [],
     # Remove the "Download all examples" button from the top level gallery
     "download_all_examples": False,
