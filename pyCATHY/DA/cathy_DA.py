@@ -40,7 +40,13 @@ from pyCATHY.cathy_tools import CATHY, subprocess_run_multi
 from pyCATHY.DA.observations import select_sensors
 from pyCATHY.DA import mapper, localisation
 from pyCATHY.ERT import ERT_checks
-from pyCATHY.ERT.petro_Archie import check_archie_lengths
+from pyCATHY.ERT.archie import (
+    _ARCHIE_LAW_PARMS,
+    archie_table,
+    check_archie_parms,
+    soil_row_weights,
+    values_per_soil_row,
+)
 from pyCATHY.importers import cathy_inputs as in_CT
 from pyCATHY.importers import cathy_outputs as out_CT
 from pyCATHY.plotters import cathy_plots as plt_CT
@@ -367,7 +373,6 @@ class DA(CATHY):
         self.ert_check_reports: List[dict] = []  # ERT checks (see ERT_checks), saved every cycle
         self.rejection_log: List[dict] = []  # who was rejected, when and why (saved as json)
         self.issue_log: Optional[IssueLog] = None  # light log of the problems of the run (see issues.py)
-        self.Archie_parms_mat_ens: Any = []  # list, then an array (n_param, n_members)
         self.count_atmbc_cycle = 0
 
     def _DA_init(self, dict_obs, dict_parm_pert, list_parm2update="all"):
@@ -2413,7 +2418,7 @@ class DA(CATHY):
 
         elif any("ERT" in str(k) or "EM" in str(k) for obs in self.dict_obs.values() for k in obs):
             # stop before the first ensemble run, not at the first ERT / EM prediction
-            check_archie_lengths(self.Archie_parms, self.NENS)
+            check_archie_parms(self.Archie_parms, self.NENS, self._n_soil_rows())
 
         # check if VGN parameters exists
         # ---------------------------------
@@ -2645,38 +2650,61 @@ class DA(CATHY):
         """
         Update a single Archie parameter for a given ensemble member.
 
+        The values go to the soils that the perturbation controls (``pert_control_name``: a layer,
+        a zone, ...), as for the soil parameters. ``Archie_parms`` then holds a table (members, soils).
         A NaN value is not applied: the member keeps its previous value.
         """
-        logger.debug("Update Archie parameters")
-
         name = key_root[0]
-        if name != "porosity" and len(key_root) > 1 and int(key_root[1]) > 0:
-            # (a porosity per layer is applied through the soil file)
-            raise NotImplementedError(
-                f"{key}: an Archie parameter has one value per member, not one per layer or zone. "
-                f"Perturb {name} without pert_control_name."
-            )
-        idArchie = Archie_p_names.index(key_root[0])
+        entry = dict_parm_pert[key]
+        control = entry.get("pert_control_name")
+        control = None if control == "None" else control
+        number = re.search(r"\d+$", key)
+        index = int(number.group()) if number else None  # None: every soil
+        if control is None and index:
+            raise ValueError(f"{key}: pert_control_name is needed to know which soil it applies to")
 
-        if len(self.Archie_parms_mat_ens) == 0:
-            check_archie_lengths(self.Archie_parms, self.NENS)
-            for p in Archie_p_names:
-                values = np.ravel(self.Archie_parms[p])
-                if values.size not in (1, self.NENS):  # porosity only: replaced by the soil files
-                    values = np.mean(values)
-                self.Archie_parms[p] = list(values * np.ones(self.NENS))
-            self.Archie_parms_mat_ens = np.zeros([len(Archie_p_names), self.NENS])
-            self.Archie_parms_mat_ens[:] = np.nan
+        table = archie_table(self.Archie_parms[name], name)
+        n_soils = self._n_soil_rows() if control is not None else table.shape[1]
+        if table.shape != (self.NENS, n_soils):
+            table = np.broadcast_to(table, (self.NENS, n_soils)).copy()
+        self.Archie_parms[name] = table
 
-        value = dict_parm_pert[key][update_key][ens_nb]
-        self.Archie_parms_mat_ens[idArchie, ens_nb] = value
+        value = entry[update_key][ens_nb]
         if np.isnan(value):
             logger.warning(
-                "%s of member %d is NaN: the previous value (%.4g) is kept",
-                name, ens_nb + 1, self.Archie_parms[name][ens_nb],
+                "%s of member %d is NaN: the previous value is kept", key, ens_nb + 1
             )
-        else:
-            self.Archie_parms[name][ens_nb] = value
+            return
+        if control is None:
+            table[ens_nb] = value
+            return
+        nstr = int(self.dem_parameters["nstr"])
+        rows = pd.DataFrame(
+            False,
+            index=pd.MultiIndex.from_product([range(1, n_soils // nstr + 1), range(nstr)]),
+            columns=["selected"],
+        )
+        root_map = control == "root_map"
+        _assign_soil_value(
+            rows, control, index, ["selected"], True,
+            self.veg_map if root_map else None, self.zone if root_map else None,
+            entry.get("layer_groups"),
+        )
+        table[ens_nb, rows["selected"].to_numpy(dtype=bool)] = value
+
+    def _n_soil_rows(self) -> int:
+        """Number of rows (zone, layer) of the soil file."""
+        return int(self.dem_parameters.get("nzone", 1)) * int(self.dem_parameters["nstr"])
+
+    def _set_archie_node_weights(self) -> None:
+        """Give the Archie parameters the soil of each mesh node, if one of them varies between soils.
+
+        Needs the markers written by ``map_prop_2mesh_markers`` for the soil table.
+        """
+        n_soils = self._n_soil_rows()
+        check_archie_parms(self.Archie_parms, self.NENS, n_soils)
+        if any(archie_table(self.Archie_parms[p], p).shape[1] > 1 for p in _ARCHIE_LAW_PARMS):
+            self.Archie_parms["node_weights"] = soil_row_weights(self.mesh_pv_attributes, n_soils)
 
     def _update_atmbc_member(self, dict_parm_pert, ens_nb, key):
         """Update the atmbc of one ensemble member (only the first perturbed node updates the stacked parameters)."""
@@ -2825,7 +2853,6 @@ class DA(CATHY):
         self._update_states_from_analysis(list_parm2update, cycle_nb, analysis)
 
         # accumulators shared by all keys and members of this call
-        self.Archie_parms_mat_ens = []  # matrice of ensemble for Archie parameters
         ctx = _EnsembleUpdate(
             cycle_nb=cycle_nb,
             update_key=update_key,
@@ -2922,10 +2949,7 @@ class DA(CATHY):
         elif name.casefold() == "porosity":
             ctx.soil = self._update_soil_params_from_perturbations(
                 dict_parm_pert, ctx.soil, key_root, key, update_key, ens_nb, False
-            )
-            self.update_archie_parameter(
-                _ARCHIE_PARM_NAMES, key_root, update_key, ens_nb, dict_parm_pert, key
-            )
+            )  # (Archie's law reads the porosity in this file)
 
         # VG parameters update
         elif name in _VG_PARM_NAMES:
@@ -3266,9 +3290,10 @@ class DA(CATHY):
     def _ert_ensemble_inputs(self) -> Tuple[List[str], np.ndarray]:
         """Paths and mesh-node porosities of the valid members, for the ERT and EM forward models."""
         ensemble_fwd_paths = []  # list of ensemble paths
-        ensemble_porosity_arrays = (
-            np.ones(self.NENS, dtype=object) * self.Archie_parms["porosity"]
-        )  # preallocate object array
+        # object array: the nodal porosity of the valid members, the mean porosity for the others
+        ensemble_porosity_arrays = np.full(
+            self.NENS, float(np.mean(self.Archie_parms["porosity"])), dtype=object
+        )
         logger.debug("valid members: %s", self.ens_valid)
 
         for ens_nb in self.ens_valid:  # loop over ensemble files
@@ -3287,6 +3312,7 @@ class DA(CATHY):
                 "POROS", SPP_ensi["POROS"].to_list(), to_nodes=False
             )
             ensemble_porosity_arrays[ens_nb] = POROS_mesh_nodes_ensi
+        self._set_archie_node_weights()
 
         first_porosity = ensemble_porosity_arrays[self.ens_valid[0]]
         # distinct porosities of a member (3 decimals: rounding to integers always gave 1)
@@ -3902,23 +3928,36 @@ class DA(CATHY):
     ):
         """Set the parameters of Archie's law, used to predict the resistivity.
 
-        Each parameter is a list with one value, or with one value per ensemble member. One value per
-        soil is not supported yet: a list is always read as one value per member. The porosity can
-        vary in 3D, since the one of the soil file of each member is used.
+        Each parameter is given as:
+
+        - a number: the same everywhere;
+        - a dict ``{unit: value}``: one value per unit of the :class:`~pyCATHY.soil3d.SoilModel` given
+          to ``update_soil``. Call this method after ``update_soil``;
+        - a list with one value per row (zone, layer) of the soil file, all the layers of zone 1 first;
+        - an array of shape (members, 1) or (members, rows of the soil file), for values that you
+          draw yourself. Otherwise, the differences between members come from the perturbation.
+
+        At the limit between two soils, a mesh node takes the mean of the cells around it, as for the
+        porosity.
 
         Parameters
         ----------
-        porosity : list, optional
-        rFluid_Archie : list, optional
-            Resistivity of the pore water (ohm.m). The default is ``[1.0]``.
-        a_Archie : list, optional
-            Tortuosity factor. The default is ``[1.0]``.
-        m_Archie : list, optional
-            Cementation exponent, usually 1.3 to 2.5 for sandstones. The default is ``[2.0]``.
-        n_Archie : list, optional
-            Saturation exponent. The default is ``[2.0]``.
-        pert_sigma_Archie : list, optional
+        porosity : float or list, optional
+            Not used to predict the resistivity, which takes the porosity of the soil file of each member.
+        rFluid_Archie : float, dict, list or np.ndarray, optional
+            Resistivity of the pore water (ohm.m). The default is 1.
+        a_Archie : float, dict, list or np.ndarray, optional
+            Tortuosity factor. The default is 1.
+        m_Archie : float, dict, list or np.ndarray, optional
+            Cementation exponent, usually 1.3 to 2.5 for sandstones. The default is 2.
+        n_Archie : float, dict, list or np.ndarray, optional
+            Saturation exponent. The default is 2.
+        pert_sigma_Archie : float, dict, list or np.ndarray, optional
             Relative Gaussian noise added to the conductivity (0.05 is 5 %). The default is no noise.
+
+        Examples
+        --------
+        >>> DA.set_Archie_parm(rFluid_Archie=17, m_Archie={"sand": 1.5, "clay": 2.1})
 
         Notes
         -----
@@ -3926,32 +3965,25 @@ class DA(CATHY):
         parameters: fit a straight line to ``log10(S)`` and ``log10(rho)`` by least squares, and use the
         covariance of the fit.
         """
-        if porosity is None:
-            porosity = []
-        if rFluid_Archie is None:
-            rFluid_Archie = [1.0]
-        if a_Archie is None:
-            a_Archie = [1.0]
-        if m_Archie is None:
-            m_Archie = [2.0]
-        if n_Archie is None:
-            n_Archie = [2.0]
-        if pert_sigma_Archie is None:
-            pert_sigma_Archie = [0]
-        if len(porosity) == 0:
+        if porosity is None or np.size(porosity) == 0:
             porosity = self.soil_SPP["SPP"]["POROS"].mean()
-
-        if not isinstance(porosity, list):
-            porosity = [porosity]
-        self.Archie_parms = {
-            "porosity": porosity,
-            "rFluid_Archie": rFluid_Archie,
-            "a_Archie": a_Archie,
-            "m_Archie": m_Archie,
-            "n_Archie": n_Archie,
-            "pert_sigma_Archie": pert_sigma_Archie,
+        given = {
+            "rFluid_Archie": 1.0 if rFluid_Archie is None else rFluid_Archie,
+            "a_Archie": 1.0 if a_Archie is None else a_Archie,
+            "m_Archie": 2.0 if m_Archie is None else m_Archie,
+            "n_Archie": 2.0 if n_Archie is None else n_Archie,
+            "pert_sigma_Archie": 0.0 if pert_sigma_Archie is None else pert_sigma_Archie,
         }
-        pass
+        for name, values in given.items():
+            if isinstance(values, dict):
+                soil = self._soil_model_in_use()
+                if soil is None:
+                    raise ValueError(f"{name}: values by soil unit need update_soil(soil=...) first")
+                given[name] = values_per_soil_row(values, soil, self.zone)
+            elif np.ndim(values) == 0:
+                given[name] = [values]
+        check_archie_parms(given, None, self._n_soil_rows())
+        self.Archie_parms = {"porosity": list(np.atleast_1d(porosity)), **given}
 
     def _performance_assessment_pq(
         self, list_assimilated_obs, data, prediction, t_obs, **kwargs

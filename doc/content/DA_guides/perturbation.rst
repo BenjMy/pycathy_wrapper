@@ -155,9 +155,9 @@ inside the sampler, and ``validate_scenario`` reports it by name before the run.
      - **scalar only**: one nominal for every row, sampled independently per row (a list fails)
    * - ``rFluid_Archie``, ``a_Archie``, ``m_Archie``, ``n_Archie``
      - Archie law parameters used by the ERT observation operator (not written to CATHY files)
-     - none
-     - **scalar only**: one value per member for the whole domain (one value per layer raises an
-       error). Updated by ``DA.update_archie_parameter`` when named in ``listUpdateParm``
+     - none, layers, zone
+     - scalar without control; a list with one entry per layer or zone otherwise. The soils that are not
+       perturbed keep the values of ``DA.set_Archie_parm``. Updated by ``DA.update_archie_parameter`` when named in ``listUpdateParm``
    * - ``VGP``
      - nothing
      - -

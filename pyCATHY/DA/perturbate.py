@@ -796,26 +796,14 @@ def perturbate(simu_DA, scenario, NENS,
                 pert_control_name = scenario['pert_control_name'][index]
                 
             
-            scenario_nom = scenario["per_nom"][index]
-            scenario_mean = scenario["per_mean"][index]
-            scenario_sd = scenario["per_sigma"][index]
-            scenario_per_type = scenario["per_type"][index]
-
-
-
-            if pert_control_name is not None and pert_control_name == 'layers':
-                for nstri in range(nlayers):
-                    # Adjust bounds and retrieve parameters for the current layer
-                    # clip_min, clip_max = check4bounds(scenario, index, clip_min, clip_max)
-                    layer_nom, layer_mean, layer_sd = scenario_nom[nstri], scenario_mean[nstri], scenario_sd[nstri]
-                    # Create porosity entry for this layer and validate distribution
-                    p_archie = create_dict_entry(
-                        p, scenario, index, nstri, layer_nom, layer_mean, layer_sd, 
-                        clip_min, clip_max, NENS,
-                        per_type=scenario_per_type[nstri],
-                    )
-                    check_distribution(p_archie)
-                    list_pert.append(p_archie)
+            if isinstance(scenario["per_nom"][index], (list, tuple)):  # one value per layer or zone
+                entries = process_perturbation_block(
+                    scenario, NENS=NENS, index=index, nlayers=nlayers,
+                    zone_raster=zone_raster, veg_raster=veg_raster,
+                )
+                for entry in entries:
+                    entry["units"] = archie_units[p]
+                list_pert.extend(entries)
             else:
                 # pass
                 index = scenario["per_name"].index(p)

@@ -65,7 +65,7 @@ def _captured_stdout(verbose):
         if text:
             logger.debug("pyGIMLi output:\n%s", text)
 
-# report of the last `create_ERT_survey_pg` call of this process (read by petro_Archie)
+# report of the last `create_ERT_survey_pg` call of this process (read by archie.py)
 _STATE = {"last_report": None}
 
 

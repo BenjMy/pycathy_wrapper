@@ -3,6 +3,23 @@
 Change log
 ==========
 
+Next version
+------------
+
+Changes that affect the results:
+
+* ``DA.set_Archie_parm``: a list now means one value per row (zone, layer) of the soil file. It used to mean one value per ensemble member. For values per member, perturb the parameter or give an array of shape (members, 1)
+
+Enhancements made:
+
+* Archie parameters can differ between soils: ``set_Archie_parm(m_Archie={"sand": 1.5, "clay": 2.1})`` uses the unit names of ``SoilModel``. This works for ERT and EM observations, with the sequential filters and ES-MDA
+* Archie parameters can be perturbed and updated per layer or per zone (``pert_control_name``)
+* ``pyCATHY.ERT.petro_Archie`` is renamed ``pyCATHY.ERT.archie``. The former name still works
+
+Documentation:
+
+* New example: Archie's parameters change the recharge
+
 Version 0.2.0
 -------------
 *NOT yet released*
