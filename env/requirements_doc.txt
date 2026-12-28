@@ -62,3 +62,5 @@ trame
 imageio
 
 emagpy
+pygimli
+gempy>=3

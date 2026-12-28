@@ -65,7 +65,8 @@ def _assign_soil_value(
     (layer ``index``), ``"root_map"`` (the zones of vegetation ``index + 1``,
     from ``veg_map`` and ``zone``), ``"material"`` (every layer of ``layer_groups[index]``, in
     ALL zones), ``"zone_material"`` (``layer_groups[index] = [zone, [layers]]`` or ``[[zones], [layers]]``: those layers of
-    that zone (those zones) ONLY, so a compacted zone keeps its own parameters); anything else, or no
+    that zone (those zones) ONLY, so a compacted zone keeps its own parameters), ``"unit"`` (every row of
+    a unit of a 3D soil: ``layer_groups[index] = [[zone, [layers]], ...]``); anything else, or no
     ``index``: every row.
     """
     if pert_control_name == "zone" and index is not None:
@@ -82,6 +83,11 @@ def _assign_soil_value(
         zone_id, layers = layer_groups[index]
         for z in _as_zone_list(zone_id):  # one zone, or several (e.g. B and C below a compacted band)
             df.loc[(z, list(layers)), update_cols] = value
+    elif pert_control_name == "unit" and index is not None:
+        if layer_groups is None:
+            raise ValueError("the 'unit' control needs layer_groups (scenario 'unit_layers')")
+        for zone_id, layers in layer_groups[index]:
+            df.loc[(int(zone_id), list(layers)), update_cols] = value
     elif pert_control_name == "root_map" and index is not None:
         zones_in_vegi = zone[index + 1 == veg_map]
         df.loc[zones_in_vegi, update_cols] = value

@@ -130,6 +130,8 @@ class SoilModel:
         self.unit_index = np.zeros(self.shape, dtype=int)  #: position in ``units``, per cell
         self._table = {}
         self._fields = {}
+        self.data_values = None  #: values interpolated by ``from_points``
+        self.data_distance = None  #: horizontal distance to the nearest data (m)
 
     def __repr__(self):
         cells = self.count_cells()
@@ -415,6 +417,29 @@ class SoilModel:
                              index=index, columns=list(SOIL_PROPERTIES))
         return zone, table
 
+    def unit_layers(self) -> dict:
+        """
+        Place of every unit in the CATHY soil table, for data assimilation.
+
+        Use it as ``scenario["unit_layers"]`` with ``pert_control_name="unit"``: every unit then
+        has one value per ensemble member, however many zones it covers.
+
+        Returns
+        -------
+        dict
+            ``{unit: [[zone, [layers]], ...]}``, with zones from 1 and layers from 0, as in the other
+            scenario keys. The scenario lists have one entry per unit, in this order.
+        """
+        zone, _ = self.to_cathy()
+        rows, cols = np.nonzero(self.valid)
+        _, first = np.unique(zone[self.valid], return_index=True)
+        units = {u: [] for u in self.units if self.mask(u).any()}
+        for number, cell in enumerate(first, start=1):
+            column = self.unit_index[:, rows[cell], cols[cell]]
+            for i in np.unique(column):
+                units[self.units[i]].append([number, np.flatnonzero(column == i).tolist()])
+        return units
+
     def check_files(self, simu):
         """
         Read the files of the project and compare them with the soil model.
@@ -439,6 +464,306 @@ class SoilModel:
         read = np.moveaxis(table[:, zone[self.valid] - 1], -1, 0)
         if not np.allclose(read, self._checked_fields()[..., self.valid], rtol=1e-3, atol=0):
             raise RuntimeError("the soil read back from the project differs from the soil model")
+
+    # ------------------------------------------------------------------
+    # From data
+    # ------------------------------------------------------------------
+    def interpolate(self, points, column="value", anisotropy=5.0, neighbours=12, power=2.0, log=True):
+        """
+        Interpolate point data to the cells.
+
+        The distances use the depth below the surface, so that the layers follow the terrain. The
+        value of a cell is the mean of its nearest points, weighted by the inverse distance.
+
+        Parameters
+        ----------
+        points : DataFrame
+            Columns ``x``, ``y``, ``z`` (elevation) or ``depth``, and ``column``. See
+            :mod:`pyCATHY.soil_sources`.
+        column : str
+            Column to interpolate. Text (names of units) is taken from the nearest point.
+        anisotropy : float
+            Horizontal distance (m) that counts as much as 1 m in depth. Soils vary faster with
+            depth than sideways: use a value above 1.
+        neighbours : int
+            Number of points per cell.
+        power : float
+            Exponent of the distance. A larger value gives more weight to the nearest points.
+        log : bool
+            Interpolates the logarithm, as usual for resistivity and conductivity.
+
+        Returns
+        -------
+        values : ndarray, shape (layer, row, column)
+            Interpolated values, NaN (or None for text) outside the DEM.
+        distance : ndarray, shape (layer, row, column)
+            Horizontal distance to the nearest point (m).
+        """
+        from scipy.interpolate import RegularGridInterpolator
+        from scipy.spatial import cKDTree
+
+        points = points.reset_index(drop=True)
+        absent = {"x", "y", column} - set(points.columns)
+        if absent or not {"z", "depth"} & set(points.columns):
+            raise ValueError("points needs the columns x, y, z or depth, and " + column)
+        xy = points[["x", "y"]].to_numpy(dtype=float)
+        depth = np.full(len(points), np.nan)
+        if "depth" in points:
+            depth = points["depth"].to_numpy(dtype=float).copy()
+        if "z" in points:  # elevation to depth, with the DEM at the point (nearest cell at the border)
+            ground = np.where(self.valid, self.surface, 0.0)
+            near = cKDTree(np.column_stack([m[self.valid] for m in np.meshgrid(self.x, self.y)]))
+            clipped = np.column_stack([np.clip(xy[:, 0], self.x[0], self.x[-1]),
+                                       np.clip(xy[:, 1], self.y[-1], self.y[0])])
+            grid = (self.y[::-1], self.x)
+            weight = RegularGridInterpolator(grid, self.valid[::-1].astype(float))(clipped[:, ::-1])
+            level = RegularGridInterpolator(grid, ground[::-1])(clipped[:, ::-1])
+            nearest = self.surface[self.valid][near.query(clipped)[1]]
+            level = np.where(weight > 0.999, level, nearest)
+            z = points["z"].to_numpy(dtype=float)
+            depth = np.where(np.isfinite(depth), depth, level - z)
+        text = not pd.api.types.is_numeric_dtype(points[column])
+        data = points[column].to_numpy(dtype=object if text else float)
+        keep = np.isfinite(depth) & np.isfinite(xy).all(axis=1) & ~pd.isna(points[column]).to_numpy()
+        if not keep.any():
+            raise ValueError("points has no usable row")
+        xy, depth, data = xy[keep], depth[keep], data[keep]
+        if log and not text:
+            if (data <= 0).any():
+                raise ValueError("log=True needs values > 0")
+            data = np.log(data)
+
+        inside = np.broadcast_to(self.valid, self.shape)
+        cells = self.cell_centers()[inside.ravel()]
+        target = np.column_stack([cells[:, :2] / anisotropy, self.depth[inside]])
+        tree = cKDTree(np.column_stack([xy / anisotropy, depth]))
+        k = 1 if text else min(neighbours, len(data))
+        dist, near = tree.query(target, k=k)
+        if k == 1:
+            found = data[near]
+        else:
+            weight = 1 / np.maximum(dist, 1e-6) ** power
+            found = (weight * data[near]).sum(axis=1) / weight.sum(axis=1)
+        values = np.full(self.shape, None if text else np.nan, dtype=object if text else float)
+        values[inside] = np.exp(found) if log and not text else found
+        distance = np.full(self.shape, np.nan)
+        distance[inside] = cKDTree(xy).query(cells[:, :2])[0]
+        return values, distance
+
+    def classify(self, values, classes):
+        """
+        Give the cells to units from a value, such as the resistivity.
+
+        Parameters
+        ----------
+        values : ndarray, shape (layer, row, column)
+            Values. Cells with NaN keep their unit.
+        classes : dict or list of str
+            ``{unit: (low, high)}``, with ``low <= value < high``. A list of names asks for groups of
+            similar values instead (k-means on the logarithm), named from the smallest values to the
+            largest.
+
+        Returns
+        -------
+        SoilModel
+            The model itself.
+        """
+        values = np.asarray(values, dtype=float)
+        if values.shape != self.shape:
+            raise ValueError(f"values has shape {values.shape}, the soil model has {self.shape}")
+        usable = np.isfinite(values) & self.valid
+        if not isinstance(classes, Mapping):
+            from sklearn.cluster import KMeans
+
+            names = [str(c) for c in classes]
+            data = np.log(values[usable])[:, None]
+            groups = KMeans(n_clusters=len(names), n_init=10, random_state=0).fit(data)
+            centres = np.sort(groups.cluster_centers_[:, 0])
+            limits = np.concatenate([[-np.inf], (centres[1:] + centres[:-1]) / 2, [np.inf]])
+            limits = np.exp(limits)
+            classes = {n: (limits[i], limits[i + 1]) for i, n in enumerate(names)}
+        self.classes = {str(u): (float(a), float(b)) for u, (a, b) in classes.items()}
+        ranges = sorted(self.classes.values())
+        if any(b > a for (_, b), (a, _) in zip(ranges, ranges[1:], strict=False)):
+            raise ValueError(f"the classes overlap: {self.classes}")
+        with np.errstate(invalid="ignore"):
+            masks = {u: usable & (values >= a) & (values < b) for u, (a, b) in self.classes.items()}
+        if (usable & ~np.any(list(masks.values()), axis=0)).any():
+            raise ValueError(f"the classes {self.classes} do not cover all the values "
+                             f"({values[usable].min():.3g} to {values[usable].max():.3g})")
+        for unit, mask in masks.items():
+            if mask.any():
+                self.set_unit(unit, mask)
+        return self
+
+    @classmethod
+    def from_points(cls, simu, points, classes=None, background="soil", max_distance=None, **interpolation):
+        """
+        Build the soil from point data: ERT, EM, boreholes, or several of them together.
+
+        Parameters
+        ----------
+        simu : CATHY
+            Project that gives the grid.
+        points : DataFrame
+            Columns ``x``, ``y``, ``z`` or ``depth``, and either ``value`` or ``unit`` (names). See
+            :mod:`pyCATHY.soil_sources`.
+        classes : dict or list of str
+            Units for the values (see :meth:`classify`). Not used with ``unit``.
+        background : str
+            Unit of the cells further than ``max_distance`` from the data.
+        max_distance : float, optional
+            Horizontal distance (m) beyond which the data are not used. The default is no limit.
+        **interpolation
+            Options of :meth:`interpolate`, such as ``anisotropy``.
+
+        Returns
+        -------
+        SoilModel
+            Its attributes ``data_values`` and ``data_distance`` hold the interpolated values and the
+            horizontal distance to the nearest data (m), for every cell.
+        """
+        soil = cls(simu, background=background)
+        column = "value" if "value" in points else "unit"
+        if column == "value" and classes is None:
+            raise ValueError("values need classes, for example {'clay': (0, 30), 'sand': (30, 1e6)}")
+        values, distance = soil.interpolate(points, column=column, **interpolation)
+        soil.data_distance, soil.data_values = distance, values
+        far = distance > max_distance if max_distance is not None else np.zeros(soil.shape, dtype=bool)
+        if column == "value":
+            soil.classify(np.where(far, np.nan, values), classes)
+        else:
+            for unit in pd.unique(points["unit"].dropna()):
+                mask = (values == unit) & ~far
+                if mask.any():
+                    soil.set_unit(unit, mask)
+        soil._drop_unused_background()
+        return soil
+
+    def _drop_unused_background(self):
+        """Forget the background unit when the data cover every cell."""
+        if len(self.units) > 1 and not self.mask(self.units[0]).any():
+            self.units = self.units[1:]
+            self.unit_index = np.maximum(self.unit_index - 1, 0)
+
+    @classmethod
+    def from_pygimli(cls, simu, sections, classes, **options):
+        """
+        Build the soil from ERT sections inverted with pyGIMLi.
+
+        Parameters
+        ----------
+        simu : CATHY
+            Project that gives the grid.
+        sections : list of tuple
+            One ``(mesh, resistivity, line)`` per section, see
+            :func:`pyCATHY.soil_sources.pygimli_to_points`. Use ``(mesh, resistivity)`` in 3D.
+        classes : dict or list of str
+            Units for the resistivities (see :meth:`classify`).
+        **options
+            Options of :meth:`from_points`.
+
+        Returns
+        -------
+        SoilModel
+        """
+        from pyCATHY.soil_sources import pygimli_to_points
+
+        points = pd.concat([pygimli_to_points(*s) for s in sections], ignore_index=True)
+        return cls.from_points(simu, points, classes, **options)
+
+    @classmethod
+    def from_emagpy(cls, simu, problem, classes, **options):
+        """
+        Build the soil from EM data inverted with EMagPy.
+
+        Parameters
+        ----------
+        simu : CATHY
+            Project that gives the grid.
+        problem : emagpy.Problem
+            Problem after ``invert``, see :func:`pyCATHY.soil_sources.emagpy_to_points`.
+        classes : dict or list of str
+            Units for the resistivities (see :meth:`classify`).
+        **options
+            Options of :meth:`from_points`.
+
+        Returns
+        -------
+        SoilModel
+        """
+        from pyCATHY.soil_sources import emagpy_to_points
+
+        depths = np.unique(np.nanmean(cls(simu).depth, axis=(1, 2)))
+        return cls.from_points(simu, emagpy_to_points(problem, depths), classes, **options)
+
+    @classmethod
+    def from_mesh(cls, simu, mesh, name, classes=None, **options):
+        """
+        Build the soil from a mesh with values, or with unit numbers.
+
+        Parameters
+        ----------
+        simu : CATHY
+            Project that gives the grid.
+        mesh : pyvista.DataSet or str
+            Mesh, or file that PyVista or meshio can read.
+        name : str
+            Array of the mesh.
+        classes : dict or list of str, optional
+            Units for the values (see :meth:`classify`). Without it, every number of the array is a
+            unit, and the cells take the number of the nearest value.
+        **options
+            Options of :meth:`from_points`.
+
+        Returns
+        -------
+        SoilModel
+        """
+        from pyCATHY.soil_sources import mesh_to_points
+
+        points = mesh_to_points(mesh, name)
+        if classes is None:
+            numbers = points.pop("value")
+            points["unit"] = [f"{n:g}" for n in numbers]
+        return cls.from_points(simu, points, classes, **options)
+
+    @classmethod
+    def from_gempy(cls, simu, geo_model):
+        """
+        Build the soil from a GemPy (version 3 or later) geological model.
+
+        GemPy computes the unit at the centre of every CATHY cell, without interpolation. This
+        replaces the grid and the solution stored in ``geo_model``.
+
+        Parameters
+        ----------
+        simu : CATHY
+            Project that gives the grid.
+        geo_model : gempy.core.data.GeoModel
+            Model in the coordinates of the DEM (z = elevation, m).
+
+        Returns
+        -------
+        SoilModel
+            Units are named after the elements of the GemPy model.
+        """
+        import gempy as gp
+
+        if geo_model.input_transform._is_default_transform:
+            geo_model.update_transform()  # without it, GemPy misses its own contact points
+        soil = cls(simu)
+        inside = np.broadcast_to(soil.valid, soil.shape)
+        at = soil.cell_centers()[inside.ravel()]
+        numbers = np.rint(np.ravel(gp.compute_model_at(geo_model, at=at))).astype(int)
+        elements = geo_model.structural_frame.structural_elements
+        names = {i + 1: e.name for i, e in enumerate(elements)}
+        grid = np.zeros(soil.shape, dtype=int)
+        grid[inside] = numbers
+        for n in np.unique(numbers):
+            soil.set_unit(names[n], grid == n)
+        soil._drop_unused_background()
+        return soil
 
     @classmethod
     def from_zone3d(cls, simu, zone3d, SPP_map):
@@ -500,6 +825,8 @@ class SoilModel:
             field = self.get_field(p)
             if np.isfinite(field).any():
                 data[p] = (dims, field)
+        if self.data_distance is not None:
+            data["data_distance"] = (dims, self.data_distance)
         return xr.Dataset(data, coords={
             "layer": np.arange(1, self.shape[0] + 1), "y": self.y, "x": self.x,
             "depth": (dims, self.depth), "z": (dims, self.z),
@@ -542,6 +869,8 @@ class SoilModel:
             field = self.get_field(p)[inside]
             if np.isfinite(field).all():
                 mesh.cell_data[p] = field
+        if self.data_distance is not None:
+            mesh.cell_data["data_distance"] = self.data_distance[inside]
         return mesh
 
     def plot(self, prop=None, row=None, col=None, ax=None, exaggeration=None):

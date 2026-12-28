@@ -88,6 +88,10 @@ one entry per layer, zone or class, and each entry writes some rows of that tabl
    * - ``root_map``
      - ``Ks0``, ``Ks1``...
      - the zones that contain vegetation class ``k + 1``, in every layer
+   * - ``unit``
+     - ``Ks0``, ``Ks1``...
+     - every zone and layer of soil unit ``k`` of a ``SoilModel`` (needs ``unit_layers``, see
+       *Soil units* below)
 
 .. warning::
    The index ``k`` in a key is **0-based**, but zone and class numbers are **1-based**:
@@ -255,6 +259,25 @@ each class (a Feddes parameter: one list entry per row of the Feddes table):
    transf_type = ["None", "None"]
    pert_control_name = ["root_map", "None"]
    listUpdateParm = ["St. var.", "ZROOT0", "ZROOT1", "ZROOT2"]
+
+**Soil units of a 3D soil.** A :class:`~pyCATHY.soil3d.SoilModel` can need many zones. With the
+``unit`` control, each unit still has one value per member. The lists have one entry per unit, in the
+order of ``unit_layers()``. It works for ``Ks``, ``n_VG``, ``thetar_VG`` and ``SATCELL_VG``:
+
+.. code-block:: python
+
+   scenario = {
+       "per_name": ["Ks"],
+       "per_type": [["None", "None"]],
+       "per_nom": [[2e-5, 2e-9]],            # sand, clay
+       "per_mean": [[2e-5, 2e-9]],
+       "per_sigma": [[0.5, 0.5]],            # standard deviation of ln(Ks)
+       "sampling_type": ["lognormal"],
+       "transf_type": ["log"],
+       "pert_control_name": ["unit"],
+       "unit_layers": soil.unit_layers(),    # {"sand": [[zone, [layers]], ...], "clay": ...}
+       "listUpdateParm": ["St. var.", "Ks0", "Ks1"],
+   }
 
 Updating parameters
 -------------------

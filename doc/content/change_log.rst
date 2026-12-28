@@ -31,6 +31,8 @@ Enhancements made:
 
 * New ``petro.Archie_resistivity``, the inverse of ``Archie_rho2sat``
 * New ``pyCATHY.soil3d.SoilModel`` to build a soil in layers or in 3D, with named units, and ``update_soil(soil=...)`` to write it. It replaces ``zone3d``, which still works
+* ``SoilModel`` can be built from ERT sections (pyGIMLi), EM surveys (EMagPy), GemPy models, boreholes, and PyVista or meshio meshes. See ``pyCATHY.soil_sources``
+* Data assimilation: ``pert_control_name = "unit"`` gives one value per unit of a ``SoilModel``, over all its zones and layers
 * ``SPP_map`` can be a dict with one value per zone, or one value per layer if there is one zone
 * ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations
 * The particle filter can update the state only
@@ -46,6 +48,7 @@ Documentation:
 * Two examples of domain and covariance localisation in data assimilation
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New example: soil layering changes the recharge
+* New examples: 3D soil from ERT lines and an EM grid, and from boreholes with GemPy
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
 
