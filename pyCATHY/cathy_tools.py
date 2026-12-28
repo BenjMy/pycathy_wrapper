@@ -5568,6 +5568,7 @@ class CATHY:
             return df
         elif filename == "wtdepth":
             df = out_CT.read_wtdepth(path)
+            return df
         elif filename == "xyz":
             df = out_CT.read_xyz(path)
             return df
@@ -5811,21 +5812,36 @@ class CATHY:
         pass
 
     def backup_simu(self):
-        """
-        Save a copy of the simulation for reuse within python
+        """Save the simulation object in ``<project>/<project>.pkl``, to use it again in Python.
+
+        The file holds the parameters, the mesh and the soil of the object. The outputs of CATHY are
+        not copied: they stay in the project folder.
 
         Returns
         -------
-        project_filename.pkl
+        str
+            Path of the file.
 
+        Examples
+        --------
+        >>> path = simu.backup_simu()
+        >>> with open(path, "rb") as f:
+        ...     simu = pickle.load(f)
         """
-        with open(
-            os.path.join(self.workdir, self.project_name, self.project_name + ".pkl"),
-            "wb",
-        ) as f:
-            pickle.dump(CATHY, f)
-        f.close()
-        pass
+        path = os.path.join(self.workdir, self.project_name, self.project_name + ".pkl")
+        content = pickle.dumps(self)  # before opening the file: a failure must not leave a partial one
+        with open(path, "wb") as f:
+            f.write(content)
+        return path
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        state.pop("console", None)  # holds a thread lock, which cannot be pickled
+        return state
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
+        self.console = make_console(self.verbose)
 
 
     def backup_results_DA(self, meta_DA=[]):

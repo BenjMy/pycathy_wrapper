@@ -39,10 +39,18 @@ Changes that affect the results:
 * ``update_soil(zone3d=..., SPP_map={...})`` now gives the 3D soil that was asked for. CATHY used to read the properties of the first layer only, which made the soil homogeneous: check earlier runs that used ``zone3d``
 * Data assimilation: each ensemble member keeps its own Feddes parameters. Earlier runs that perturbed soil and root parameters together need repeating (see `#PR48 <https://github.com/BenjMy/pycathy_wrapper/pull/48>`__)
 * Data assimilation: ``sampling_type`` (normal, lognormal, uniform) is respected when a parameter has bounds, and unknown parameter names raise an error (see `#PR42 <https://github.com/BenjMy/pycathy_wrapper/pull/42>`__)
+* ``petro.predict_unsat_soil_hydr_param`` (Rosetta) now returns ``VGPSATCELL`` as 1/alpha (m), as CATHY expects. It returned alpha (1/m) before: runs that used this value need repeating
+* ``read_wtdepth`` names its column ``water table elevation (m)``: CATHY writes the elevation of the water table in the file ``wtdepth``, not its depth. The values do not change
 * Data assimilation of ERT: the noise now differs between all members, and ``seed`` reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for ``pert_sigma_Archie`` and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before
 * ``petro.Archie_rho2sat`` uses the tortuosity factor ``a``, which it used to ignore. ``simulate_ERT.Archie_ERT`` uses its arguments instead of fixed values, with the correct formula
 * Archie parameters: a list that is neither one value nor one value per ensemble member raises an error, and so does a perturbation per layer. The value of another soil used to be taken. One value per soil is not supported yet
 * If an Archie parameter of a member is NaN, only this member keeps its previous value: the update used to be skipped for all members
+
+Bugs corrected:
+
+* ``petro.predict_unsat_soil_hydr_param`` works with the recent versions of ``rosetta-soil``
+* ``read_outputs("wtdepth")`` returns the table, so ``show("wtdepth")`` works, also with several output nodes
+* ``backup_simu`` saves the simulation object, which can be loaded again with ``pickle``. It saved an empty reference before
 
 Enhancements made:
 
@@ -63,6 +71,7 @@ Enhancements made:
 Documentation:
 
 * Two examples of domain and covariance localisation in data assimilation
+* New example: one storm on a sand and on a silt loam, with soil parameters predicted from the texture (Rosetta)
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New example: soil layering changes the recharge
 * New examples: 3D soil from ERT lines and an EM grid, and from boreholes with GemPy

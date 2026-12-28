@@ -450,7 +450,10 @@ def read_xyz(filename, **kwargs):
 
 
 def read_wtdepth(filename, **kwargs):
-    """Read the ``wtdepth`` file (water table depth in time).
+    """Read the ``wtdepth`` file (level of the water table in time).
+
+    Despite the name of the file, CATHY writes the **elevation** of the water table there. The depth
+    is the elevation of the surface minus this value.
 
     Parameters
     ----------
@@ -460,12 +463,17 @@ def read_wtdepth(filename, **kwargs):
     Returns
     -------
     pd.DataFrame
-        Columns ``time (s)`` and ``water table depth (m)``.
+        Columns ``time (s)`` and ``water table elevation (m)``. When several surface nodes are
+        requested (``NODVP`` in the ``parm`` file), there is one column per node, in the order of
+        ``NODVP``: ``water table elevation (m) 1``, ``water table elevation (m) 2``...
     """
 
     # wtdepth_df = pd.read_csv(filename, skiprows=1, header=None, sep='\t')
-    wtdepth = np.loadtxt(filename)
-    wtdepth_df = pd.DataFrame(wtdepth, columns=["time (s)", "water table depth (m)"])
+    wtdepth = np.loadtxt(filename, ndmin=2)
+    name = "water table elevation (m)"
+    nodes = wtdepth.shape[1] - 1
+    names = [name] if nodes == 1 else [f"{name} {i + 1}" for i in range(nodes)]
+    wtdepth_df = pd.DataFrame(wtdepth, columns=["time (s)", *names])
 
     return wtdepth_df
 

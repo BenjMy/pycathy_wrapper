@@ -333,8 +333,14 @@ def show_spatialET(df_fort777,**kwargs):
 
 
 def show_wtdepth(df_wtdepth=[], workdir=[], project_name=[], **kwargs):
-    """
-    plot NET SEEPFACE VOL and NET SEEPFACE FLX over the time t
+    """Plot the elevation of the water table in time, one line per surface node of ``NODVP``.
+
+    Parameters
+    ----------
+    df_wtdepth : pd.DataFrame, optional
+        Output of :func:`pyCATHY.importers.cathy_outputs.read_wtdepth`.
+    **kwargs
+        ``ax``: matplotlib axis to draw on.
     """
     # read hgraph file if df_hgraph not existing
     # ------------------------------------------------------------------------
@@ -349,9 +355,12 @@ def show_wtdepth(df_wtdepth=[], workdir=[], project_name=[], **kwargs):
     else:
         ax = kwargs["ax"]
 
-    ax.plot(df_wtdepth["time (s)"], df_wtdepth["water table depth (m)"])
-    ax.set_title("Water table depth")
-    ax.set(xlabel="Time (s)", ylabel="Water table depth (m)")
+    for column in df_wtdepth.columns[1:]:  # one per surface node of NODVP
+        ax.plot(df_wtdepth["time (s)"], df_wtdepth[column], label=column)
+    if df_wtdepth.shape[1] > 2:
+        ax.legend()
+    ax.set_title("Water table elevation")
+    ax.set(xlabel="Time (s)", ylabel="Water table elevation (m)")
     # ax.legend(["Total flow volume", "nansfdir flow volume"])
 
     pass
