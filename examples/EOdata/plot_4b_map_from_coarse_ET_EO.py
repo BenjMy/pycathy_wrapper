@@ -1,257 +1,133 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
-Mapping atmbc from coarse EO
-============================
+Evapotranspiration from a coarse satellite map
+==============================================
 
-- 1. create a CATHY object 
-- 2. create a CATHY mesh from a catchment DEM from a file .adf containing no values -9999
-- 3. wrap the mesh properties (from hapin file) to an xarray dataset
+The cells of a satellite map are often larger than the cells of the model. This example puts maps of
+evapotranspiration (ET) with cells of 25 m and 50 m on a mesh with cells of 5 m, and shows what is lost.
 
-*Estimated time to run the notebook = 5min*
+**Reference:** the same ET map with cells of 5 m, as fine as the mesh.
 
+*Estimated time to run the example: 1 min*
 """
-
-
-# !! run preprocessor change the DEM shape !
-# dtm_13 does not have the same shape anymore!
-
-import os
-
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import rioxarray
+import xarray as xr
 
 import pyCATHY.meshtools as mt
 from pyCATHY import cathy_tools
-from pyCATHY.importers import cathy_inputs as in_CT
-from pyCATHY.importers import cathy_outputs as out_CT
-from pyCATHY.plotters import cathy_plots as cplt
-
-import rioxarray
-import pyvista as pv
-import xarray as xr
-
-
-
-#%% Init CATHY model
-# ------------------------
-path2prj = "../EOdata/"  # add your local path here
-simu = cathy_tools.CATHY(dirName=path2prj, 
-                         prj_name="mapping_atmbc_from_coarse_EO_dataset"
-                         )
-
-rootpath = os.path.join(simu.workdir + simu.project_name)
-
-
-# Path to the directory containing the .adf file (not the file itself)
-adf_folder = "../../data/dtmplot1/"
-
-# Open the raster (typically named 'hdr.adf', but you only need the folder)
-raster_DEM = rioxarray.open_rasterio(adf_folder, masked=True).isel(band=0)
-
-# Create a mask of valid (non-NaN) data
-valid_mask = ~np.isnan(raster_DEM)
-
-# Apply the mask to get valid coordinates
-valid_x = raster_DEM['x'].where(valid_mask.any(dim='y'), drop=True)
-valid_y = raster_DEM['y'].where(valid_mask.any(dim='x'), drop=True)
-
-# Get min and max valid coordinates
-min_lon, max_lon = float(valid_x.min()), float(valid_x.max())
-min_lat, max_lat = float(valid_y.min()), float(valid_y.max())
-
-raster_DEM_masked = raster_DEM.where(
-    (raster_DEM['x'] >= min_lon) & (raster_DEM['x'] <= max_lon), drop=True
-).where(
-    (raster_DEM['y'] >= min_lat) & (raster_DEM['y'] <= max_lat), drop=True
-)
-       
-raster_DEM_masked = np.where(np.isnan(raster_DEM_masked), -9999, raster_DEM_masked)
-np.shape(raster_DEM_masked)
-np.shape(raster_DEM)
-
-#%% Fetch and show initial DEM
-
-fig, ax = plt.subplots(1)
-img = ax.imshow(raster_DEM_masked)
-plt.colorbar(img)
-
-simu.update_prepo_inputs(
-    DEM=raster_DEM_masked,
-    delta_x=5,
-    delta_y=5,
-    ivert=1,
-)
-
-
 
 #%%
-simu.create_mesh_vtk(verbose=True)
-#%%
-ds_mesh = mt.build_mesh_dataset(simu, 
-                                raster_DEM_masked=raster_DEM_masked, 
-                                plot_grid=True
-                                )
+# Fine and coarse maps
+# --------------------
+# The map is synthetic: a strip of trees evaporates twice as much as the grass around it. ``coarsen``
+# averages it over larger cells, as a satellite with a lower resolution does. The first row of the DEM is the
+# north and the first row of the map is the south.
 
-#%% Define EO ETp (synthetic)
+NODATA, CELL, DAY = -9999, 5.0, 86400  # -, m, s
+raster = rioxarray.open_rasterio("../../data/dtmplot1/", masked=True).isel(band=0)
+raster = raster.dropna("x", how="all").dropna("y", how="all")
+dem = np.where(np.isnan(raster), NODATA, raster)
 
-
-def create_et_dataset(simu, ETa_2D=None, ETp_2D=None, start_date="2026-02-01", n_days=30):
-    """
-    Create a 3D xarray.Dataset of ETa and ETp from a simu.hapin grid.
-
-    Parameters
-    ----------
-    simu : object
-        Simulation object with hapin attributes (delta_x, delta_y, N, M, xllcorner, yllcorner).
-    ETa_2D : 2D numpy array, optional
-        Daily ETa pattern (shape M x N). If None, a synthetic pattern will be generated.
-    ETp_2D : 2D numpy array, optional
-        Daily ETp pattern (shape M x N). If None, a synthetic pattern will be generated.
-    start_date : str, optional
-        Start date for the time axis. Default "2026-02-01".
-    n_days : int, optional
-        Number of days to generate. Default 30.
-
-    Returns
-    -------
-    ds_et : xarray.Dataset
-        Dataset with variables "ETa" and "ETp" (time, y, x).
-    """
-
-    # Use hapin grid
-    hapin = simu.hapin
-    N = hapin["N"]
-    M = hapin["M"]
-    dx = hapin["delta_x"]
-    dy = hapin["delta_y"]
-    x0 = hapin["xllcorner"]
-    y0 = hapin["yllcorner"]
-
-    # Cell centers
-    x = x0 + (np.arange(N) + 0.5) * dx
-    y = y0 + (np.arange(M) + 0.5) * dy
-
-    # Create meshgrid
-    X, Y = np.meshgrid(x, y)
-
-    # Synthetic patterns if none provided
-    if ETa_2D is None:
-        ETa_2D = 3 + 2 * np.sin(np.pi * X / X.max()) * np.cos(np.pi * Y / Y.max())
-    if ETp_2D is None:
-        ETp_2D = 4 + 1.5 * np.sin(np.pi * X / X.max()) * np.cos(np.pi * Y / Y.max())
-
-    # Time axis
-    time = pd.date_range(start_date, periods=n_days, freq="D")
-
-    # Expand 2D arrays to 3D (time, y, x)
-    ETa_3D = np.tile(ETa_2D[None, :, :], (len(time), 1, 1))
-    ETp_3D = np.tile(ETp_2D[None, :, :], (len(time), 1, 1))
-
-    # Create xarray Dataset
-    ds_et = xr.Dataset(
-        data_vars={
-            "ETa": (("time", "y", "x"), ETa_3D),
-            "ETp": (("time", "y", "x"), ETp_3D),
-        },
-        coords={
-            "time": time,
-            "x": x,
-            "y": y,
-        },
-        attrs={
-            "resolution_x": dx,
-            "resolution_y": dy,
-            "xllcorner": x0,
-            "yllcorner": y0,
-        }
-    )
-
-    return ds_et
-
-ds_et = create_et_dataset(simu, start_date="2026-02-01", n_days=30)
-ds_et.rio.resolution()
-# ds_et.rio.crs
-
-#%% Coarsen EO (so its resolution is lower than CATHY mesh resolution)
-
-# Define coarsening factor
-# Example: make resolution 2x coarser in x and y
-factor_x = 5  # combine 2 grid cells along x
-factor_y = 5 # combine 2 grid cells along y
-
-# Coarsen and take mean
-ds_et_coarse = ds_et.coarsen(x=factor_x, y=factor_y, boundary='trim').mean()
-
-# Update attributes to reflect new resolution
-ds_et_coarse.attrs['resolution_x'] = ds_et.attrs['resolution_x'] * factor_x
-ds_et_coarse.attrs['resolution_y'] = ds_et.attrs['resolution_y'] * factor_y
-
-# print(ds_et_coarse)
-
-print(ds_et_coarse.rio.resolution())
+rows, cols = dem.shape
+x = (np.arange(cols) + 0.5) * CELL
+y = (np.arange(rows) + 0.5) * CELL
+trees = np.abs(y[:, None] - (40 + 0.3 * x[None, :])) < 12
+fine = xr.Dataset({"ET": (("y", "x"), np.where(trees, 5.0, 2.5))}, coords={"y": y, "x": x})  # mm/day
+maps = {"5 m": fine,
+        "25 m": fine.coarsen(x=5, y=5, boundary="pad").mean(),
+        "50 m": fine.coarsen(x=10, y=10, boundary="pad").mean()}
 
 #%%
+# On the mesh
+# -----------
+# Every surface node takes the value of the nearest cell. With ``method="linear"``, ``map_grid_to_mesh``
+# interpolates between the cells instead, but gives no value to the nodes beyond the centres of the outer
+# cells.
 
-import xarray as xr
-import numpy as np
 
-# ds_mapped = mt.map_grid_to_mesh(ds_et_coarse, ds_mesh, variables=["ETp", "ETa"])
-ds_mapped = mt.map_grid_to_mesh(ds_et, ds_mesh, variables=["ETp", "ETa"])
-# ds_mapped = map_grid_to_mesh(ds_era5, ds_mesh, method="linear")
-# ds_mapped = map_grid_to_mesh(ds_modis, ds_mesh, variables=["NDVI"],
-#                              x_dim="lon", y_dim="lat")
+def new_project(name):
+    """Project with the mesh of the catchment."""
+    simu = cathy_tools.CATHY(dirName="./", prj_name=f"coarse_EO_{name.replace(' ', '')}")
+    simu.update_prepo_inputs(DEM=dem, delta_x=CELL, delta_y=CELL, ivert=1)
+    simu.create_mesh_vtk()
+    return simu
 
-ds_mesh_surfacenodes = ds_mapped.isel(node=slice(0,int(simu.grid3d['nnod'])))
 
-t0 = ds_mesh_surfacenodes.isel(time=0)['ETp']
+runs = {name: new_project(name) for name in ("5 m", "50 m")}
+n_surface = int(runs["5 m"].grid3d["nnod"])
+nodes = mt.build_mesh_dataset(runs["5 m"]).isel(node=slice(0, n_surface))
+et = {name: mt.map_grid_to_mesh(ds, nodes)["ET"].values for name, ds in maps.items()}
 
-fig,ax= plt.subplots(1,2)
-ds_et_coarse['ETp'].isel(time=0).plot.imshow(ax=ax[0])
-sc = ax[1].scatter(t0.x, t0.y, c=t0.values, cmap='viridis', s=5)
-plt.colorbar(sc, ax=ax[1], label='ETp')
-ax[1].set_title(str(t0.time.values)[:10])
-ax[1].set_xlabel('x'); ax[1].set_ylabel('y')
+fig, axs = plt.subplots(1, 3, figsize=(13, 3.6), sharex=True, sharey=True, layout="constrained")
+for ax, (name, values) in zip(axs, et.items()):
+    image = ax.scatter(nodes.x, nodes.y, c=values, s=5, vmin=2.5, vmax=5)
+    ax.set(title=f"cells of {name}", xlabel="x (m)", aspect="equal")
+axs[0].set_ylabel("y (m)")
+fig.colorbar(image, ax=axs, label="ET (mm/day)")
 plt.show()
 
+#%%
+# Run
+# ---
+# Five days without rain, with the finest and the coarsest map. ``HSPATM=0`` says that there is one value
+# per node.
 
-#%% Update atmbc
+N_DAYS = 5
+times = [float(day * DAY) for day in range(N_DAYS + 1)]
+for name, simu in runs.items():
+    simu.update_atmbc(HSPATM=0, IETO=1, time=times, netValue=np.tile(-et[name] / 1000 / DAY, (len(times), 1)))
+    simu.update_ic(INDP=0, IPOND=0, pressure_head_ini=-1.0)
+    for update_bc in (simu.update_nansfdirbc, simu.update_nansfneubc, simu.update_sfbc):
+        update_bc(time=times, no_flow=True)
+    simu.update_parm(TIMPRTi=times[1:], VTKF=0)
+    simu.run_processor(IPRT1=2, DTMIN=1e-2, DTMAX=3600, DELTAT=60, TRAFLAG=0)
 
-# Convert xarray DataArray to NumPy array
-ETp_nodes = ds_mesh_surfacenodes["ETp"].values  # shape: (time, node)
+surface = {name: simu.read_outputs("sw")[0].iloc[-1, :n_surface].to_numpy() for name, simu in runs.items()}
 
+fig, axs = plt.subplots(1, 3, figsize=(14, 3.6), sharex=True, sharey=True, layout="constrained")
+limits = dict(vmin=min(s.min() for s in surface.values()), vmax=max(s.max() for s in surface.values()))
+for ax, (name, values) in zip(axs, surface.items()):
+    image = ax.scatter(nodes.x, nodes.y, c=values, s=5, cmap="YlGnBu", **limits)
+    ax.set(title=f"cells of {name}")
+fig.colorbar(image, ax=axs[:2], label="saturation of the surface (-)")
+error = surface["50 m"] - surface["5 m"]
+limit = np.abs(error).max()
+image = axs[2].scatter(nodes.x, nodes.y, c=error, s=5, cmap="RdBu", vmin=-limit, vmax=limit)
+axs[2].set_title("50 m minus 5 m")
+fig.colorbar(image, ax=axs[2], label="difference (-)")
+for ax in axs:
+    ax.set(xlabel="x (m)", aspect="equal")
+axs[0].set_ylabel("y (m)")
+plt.show()
 
-len(ETp_nodes)
-# Reference time: first time step
-t0 = ds_et.time[0].values
+#%%
+# Compared with the fine map
+# --------------------------
+# The coarse maps keep the mean ET of the catchment, so the water balance is right. They lose the contrast
+# between the trees and the grass, and the soil dries in the wrong places.
 
-# Convert all times to seconds since t0
-time_sec = (ds_et.time.values - t0) / np.timedelta64(1, 's')  # seconds
+lost = {name: -simu.read_outputs("mbeconv")["CUM.DSTORE"].iloc[-1] for name, simu in runs.items()}
+table = pd.DataFrame({
+    "mean ET (mm/day)": {name: values.mean() for name, values in et.items()},
+    "typical error at a node (mm/day)": {name: np.sqrt(np.mean((v - et["5 m"]) ** 2)) for name, v in et.items()},
+    "correlation with 5 m": {name: np.corrcoef(v, et["5 m"])[0, 1] for name, v in et.items()},
+    "lost by the soil (m3)": lost,
+}).reindex(list(maps))
+print(table.round(2).to_string())
+print(f"saturation of the surface, correlation between the runs: "
+      f"{np.corrcoef(surface['5 m'], surface['50 m'])[0, 1]:.2f}")
 
-# Add as a new coordinate if you want
-ds_et = ds_et.assign_coords(time_sec=("time", time_sec))
+#%%
+# Checks
+# ------
+# The runs must reach their end. The coarse maps must keep the mean ET and the lost water within 5 %, and the
+# error at the nodes must grow with the size of the cells.
 
-
-simu.update_atmbc(HSPATM=0,
-                  IETO=1,
-                  time = ds_et.time_sec,
-                  netValue = -ETp_nodes*0.001 / 86400
-                  )
-
-
-#%% Run processor
-
-
-simu.update_ic(INDP=0,pressure_head_ini=-10)
-
-simu.update_parm(TIMPRTi=ds_et.time_sec.values,
-                 VTKF=2
-                 )
-
-simu.run_processor(IPRT1=2,
-                    DTMIN=1e-2,
-                    DTMAX=1e2,
-                    DELTAT=5,
-                    TRAFLAG=0,
-                    verbose=True)
+for name, simu in runs.items():
+    assert np.isclose(simu.read_outputs("mbeconv")["TIME"].iloc[-1], times[-1]), f"{name}: stopped early"
+assert np.allclose(table["mean ET (mm/day)"], table["mean ET (mm/day)"].iloc[0], rtol=0.05)
+assert np.isclose(lost["50 m"], lost["5 m"], rtol=0.05)
+assert table["typical error at a node (mm/day)"].is_monotonic_increasing
+assert table["typical error at a node (mm/day)"].iloc[1] > 0
