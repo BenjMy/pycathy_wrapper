@@ -363,7 +363,7 @@ def resynchronise_times(data_measure, atmbc_df, time_offset):
 import json
 COMMON_PARAM_VALUES = {
     "ic":       {"nom": -5,    "mean": -5,   "sigma": 1.75, "bounds": 'None', "type": 'None', "sampling": "normal", "transf": 'None', "update": "St. var."},
-    "Ks":       {"nom": 4e-4,  "mean": 1,    "sigma": 0.5,  "bounds": [0,1], "type": "multiplicative", "sampling": "normal", "transf": 'None', "update": "Ks"},
+    "Ks":       {"nom": 4e-4,  "mean": 4e-4, "sigma": 0.5,  "bounds": 'None', "type": 'None', "sampling": "lognormal", "transf": 'None', "update": "Ks"},
     "porosity": {"nom": 0.35,  "mean": 0.35, "sigma": 0.05, "bounds": [0,1], "type": 'None', "sampling": "normal", "transf": 'None', "update": "porosity"}
 }
 

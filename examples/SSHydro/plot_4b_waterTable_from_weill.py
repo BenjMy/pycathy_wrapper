@@ -12,8 +12,6 @@ The hillslope is the one of Weill et al. (2011), https://doi.org/10.1016/j.advwa
 
 *Estimated time to run the example: 1 min*
 """
-import os
-
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -89,7 +87,7 @@ plt.show()
 # ``wtdepth`` has one column for the time and one per chosen node. Despite its name, it holds the elevation
 # of the water table. The depth is the elevation of the surface minus this value.
 
-cathy = np.loadtxt(os.path.join(simu.workdir, simu.project_name, "output/wtdepth"))
+cathy = simu.read_outputs("wtdepth").to_numpy()
 cathy_depth = z[chosen - 1] - cathy[:, 1:]
 
 fig, ax = plt.subplots()

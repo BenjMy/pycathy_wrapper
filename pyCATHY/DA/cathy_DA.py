@@ -2790,12 +2790,15 @@ class DA(CATHY):
                           "(it applies at cycle 0 only; the analysed state is kept)", flush=True)
                 return
 
-            # if match_ic_withLayers:
+            # ic0, ic1, ... hold the draws of layers 0, 1, ..., each with its own mean and sd. The array
+            # ini_<key>_withLayers must not be used: it repeats the law of one layer over all of them.
+            root = re.split(r"(\d+)", key)[0]
+            nlayers = sum(re.fullmatch(rf"{root}\d+", name) is not None for name in dict_parm_pert)
             DApath = os.getcwd()
             saveMeshPath = os.path.join(DApath, "vtk", self.project_name + ".vtk")
-            ic_values_by_layers = dict_parm_pert[key][f"ini_{key}_withLayers"][
-                :, ens_nb
-            ]
+            ic_values_by_layers = np.array(
+                [dict_parm_pert[f"{root}{layer}"]["ini_perturbation"][ens_nb] for layer in range(nlayers)]
+            )
             ic_nodes = self.map_prop_2mesh_markers(
                 "ic",
                 ic_values_by_layers,
