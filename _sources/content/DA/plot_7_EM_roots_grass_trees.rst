@@ -137,7 +137,7 @@ The inputs of the plot are written by ``utils_grass_trees.py``, in the same fold
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
+    🛠  Recompile src files [5s]
     ✅ Executable reused from build cache
     👟 Run processor
     Single value detected for ic ==> assumming it homogeneous
@@ -152,7 +152,7 @@ The inputs of the plot are written by ``utils_grass_trees.py``, in the same fold
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
+    🛠  Recompile src files [5s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -227,14 +227,14 @@ corrects the root depths and the initial water from all the surveys at once, ``N
     👟 Run preprocessor
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     Single value detected for ic ==> assumming it homogeneous
@@ -251,11 +251,11 @@ corrects the root depths and the initial water from all the surveys at once, ``N
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     ╭─ [DA-PARAM] parameter update settings ───────────────────────────────────────────────────────────────────────────────────────────────────╮
     │ out-of-bounds handling after analysis : CLIP                                                                                             │
@@ -334,14 +334,14 @@ corrects the root depths and the initial water from all the surveys at once, ``N
     👟 Run preprocessor
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     Single value detected for ic ==> assumming it homogeneous
@@ -358,11 +358,11 @@ corrects the root depths and the initial water from all the surveys at once, ``N
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     ╭─ [DA-PARAM] parameter update settings ───────────────────────────────────────────────────────────────────────────────────────────────────╮
     │ out-of-bounds handling after analysis : CLIP                                                                                             │
@@ -447,7 +447,7 @@ Both methods must bring each root depth closer to the truth than the prior, and 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (4 minutes 12.536 seconds)
+   **Total running time of the script:** (2 minutes 40.821 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_7_EM_roots_grass_trees.py:

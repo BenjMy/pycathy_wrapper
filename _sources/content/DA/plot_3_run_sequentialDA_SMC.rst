@@ -247,7 +247,7 @@ Run
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
@@ -259,7 +259,7 @@ Run
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     ╭─ [DA-PARAM] parameter update settings ───────────────────────────────────────────────────────────────────────────────────────────────────╮
     │ out-of-bounds handling after analysis : CLIP                                                                                             │
@@ -475,7 +475,7 @@ a factor of two of the truth. Both runs must reach the last day.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 36.793 seconds)
+   **Total running time of the script:** (0 minutes 59.941 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_3_run_sequentialDA_SMC.py:

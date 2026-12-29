@@ -104,7 +104,7 @@ A DEM with no-data cells
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -196,7 +196,7 @@ Run
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     plot pressure
@@ -283,7 +283,7 @@ evaporation computed by hand.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.439 seconds)
+   **Total running time of the script:** (0 minutes 9.006 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3d_spatial_atmbc_from_weill_withnonodes.py:

@@ -1755,7 +1755,7 @@ larger than three standard errors would show a mistake. The draws of two layers 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.140 seconds)
+   **Total running time of the script:** (0 minutes 13.626 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1_DA_NoUni_ic.py:

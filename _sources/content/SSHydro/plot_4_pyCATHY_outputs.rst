@@ -137,7 +137,7 @@ other.
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
@@ -148,7 +148,7 @@ other.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -309,7 +309,7 @@ saturated where its pressure head is positive.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 41.372 seconds)
+   **Total running time of the script:** (0 minutes 27.469 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4_pyCATHY_outputs.py:

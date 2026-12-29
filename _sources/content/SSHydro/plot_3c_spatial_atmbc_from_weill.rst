@@ -114,7 +114,7 @@ their coordinates is safer than by their number.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -204,7 +204,7 @@ per time.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🏁 Initiate CATHY object
@@ -229,7 +229,7 @@ per time.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
@@ -238,7 +238,7 @@ per time.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -320,7 +320,7 @@ must gain most of it.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.501 seconds)
+   **Total running time of the script:** (0 minutes 6.559 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3c_spatial_atmbc_from_weill.py:

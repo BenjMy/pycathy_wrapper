@@ -212,7 +212,7 @@ must leave the ensemble as it was, while the plain one loses a part of the sprea
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.223 seconds)
+   **Total running time of the script:** (0 minutes 0.123 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_4_localisation.py:

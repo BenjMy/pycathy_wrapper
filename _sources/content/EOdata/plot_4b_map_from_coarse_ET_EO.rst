@@ -150,7 +150,7 @@ cells.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🏁 Initiate CATHY object
@@ -173,7 +173,7 @@ cells.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -242,7 +242,7 @@ per node.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [4s]
+    🛠  Recompile src files [5s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update atmbc
@@ -254,7 +254,7 @@ per node.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [12s]
+    🛠  Recompile src files [9s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -329,7 +329,7 @@ error at the nodes must grow with the size of the cells.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 25.442 seconds)
+   **Total running time of the script:** (0 minutes 18.253 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4b_map_from_coarse_ET_EO.py:

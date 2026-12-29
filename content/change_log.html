@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -858,6 +858,9 @@
 <li><p>Data assimilation: the time before the first observation is now simulated without going back to the initial condition. Every time window without observation used to start again from the initial condition, so the rain and the evaporation of the previous windows were lost: earlier runs with several <code class="docutils literal notranslate"><span class="pre">atmbc</span></code> times before the first observation, or without observations, need repeating</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">update_soil(path=...)</span></code> raises an error, use <code class="docutils literal notranslate"><span class="pre">filename=...</span></code>. <code class="docutils literal notranslate"><span class="pre">path</span></code> was ignored and the soil of the project was overwritten, so the sensitivity example compared identical runs</p></li>
 <li><p>The suggested scenario values draw <code class="docutils literal notranslate"><span class="pre">Ks</span></code> from a lognormal law with a median of 4e-4 m/s. The previous bounds kept every draw below this value</p></li>
+<li><p>Data assimilation of soil moisture: the predicted water content uses the porosity at the sensor. It used the one of the first layer of zone 1 everywhere: earlier runs need repeating if the porosity varies in the soil</p></li>
+<li><p>Data assimilation of ERT and EM on a soil with several zones: each mesh node gets the porosity of its zone and layer. It could get the one of another zone or layer: earlier runs need repeating if the porosity varies in the soil</p></li>
+<li><p>Data assimilation of EM: the conductivity of a node holds halfway to its neighbours (the predicted conductivity was 1 to 4 % too low on a soil that is wetter with depth), the predictions follow the rows of the survey, each localisation group gets the data of its own nodes, and no random noise is added to the predictions unless <code class="docutils literal notranslate"><span class="pre">fwdEMnoise</span></code> is given (see <a class="reference external" href="https://github.com/BenjMy/pycathy_wrapper/pull/56">#PR56</a>)</p></li>
 <li><p>Data assimilation of ERT: the noise now differs between all members, and <code class="docutils literal notranslate"><span class="pre">seed</span></code> reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for <code class="docutils literal notranslate"><span class="pre">pert_sigma_Archie</span></code> and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">petro.Archie_rho2sat</span></code> uses the tortuosity factor <code class="docutils literal notranslate"><span class="pre">a</span></code>, which it used to ignore. <code class="docutils literal notranslate"><span class="pre">simulate_ERT.Archie_ERT</span></code> uses its arguments instead of fixed values, with the correct formula</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DA.set_Archie_parm</span></code>: a list now means one value per row (zone, layer) of the soil file, and another length raises an error. It used to be read as one value per ensemble member, so with several soils the value of another soil could be taken. For values per member, perturb the parameter or give an array of shape (members, 1)</p></li>
@@ -881,6 +884,7 @@
 <li><p>Data assimilation: <code class="docutils literal notranslate"><span class="pre">pert_control_name</span> <span class="pre">=</span> <span class="pre">&quot;unit&quot;</span></code> gives one value per unit of a <code class="docutils literal notranslate"><span class="pre">SoilModel</span></code>, over all its zones and layers</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SPP_map</span></code> can be a dict with one value per zone, or one value per layer if there is one zone</p></li>
 <li><p>ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations</p></li>
+<li><p>EM surveys can be assimilated with ES-MDA, and together with other sensors in the sequential filters. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pycathy-wrapper[em]</span></code> installs emagpy</p></li>
 <li><p>The particle filter can update the state only</p></li>
 <li><p>Initial pressure head per group of layers, and separate perturbation of rain and potential evapotranspiration</p></li>
 <li><p>Light runs: <code class="docutils literal notranslate"><span class="pre">CATHY(light=True)</span></code> writes far fewer files with the same results</p></li>
@@ -896,6 +900,7 @@
 <li><p>New API reference: functions grouped by task, one page per function and <code class="docutils literal notranslate"><span class="pre">CATHY</span></code> method, with short examples and links to the gallery</p></li>
 <li><p>New example: soil layering changes the recharge</p></li>
 <li><p>New example: Archie’s parameters change the recharge</p></li>
+<li><p>New example: root depths of grass and trees from EM surveys</p></li>
 <li><p>New examples: 3D soil from ERT lines and an EM grid, and from boreholes with GemPy</p></li>
 <li><p>New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see <a class="reference external" href="https://github.com/BenjMy/pycathy_wrapper/pull/19">#PR19</a>)</p></li>
 <li><p>pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see <a class="reference internal" href="installing.html#installing"><span class="std std-ref">Installing</span></a></p></li>
@@ -1035,7 +1040,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

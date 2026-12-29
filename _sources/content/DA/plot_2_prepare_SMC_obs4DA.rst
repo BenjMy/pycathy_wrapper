@@ -112,7 +112,7 @@ inputs.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🔄 Update ic
@@ -303,7 +303,7 @@ covariance must hold its variance.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.824 seconds)
+   **Total running time of the script:** (0 minutes 10.871 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_2_prepare_SMC_obs4DA.py:

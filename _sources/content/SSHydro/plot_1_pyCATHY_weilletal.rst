@@ -92,7 +92,7 @@ A new project downloads the Fortran sources of CATHY and the input files of the 
     🔄 Update hap.in file
     🔄 Update dem_parameters file 
     🔄 Update dem_parameters file 
-    🛠  Recompile src files [8s]
+    🛠  Recompile src files [4s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -159,7 +159,7 @@ Run the model
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [12s]
+    🛠  Recompile src files [7s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -365,7 +365,7 @@ The run must reach its end, and at most 2 % of the rain may be missing.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 47.898 seconds)
+   **Total running time of the script:** (0 minutes 28.926 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_1_pyCATHY_weilletal.py:

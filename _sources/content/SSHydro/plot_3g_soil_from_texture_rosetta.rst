@@ -422,7 +422,7 @@ given to CATHY, to within 0.001 (-).
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 4.708 seconds)
+   **Total running time of the script:** (0 minutes 39.973 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3g_soil_from_texture_rosetta.py:

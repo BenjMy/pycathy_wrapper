@@ -285,7 +285,7 @@ ensemble does not follow the law. The two parameters must also be independent.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.310 seconds)
+   **Total running time of the script:** (0 minutes 2.149 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_1a_perturbate.py:

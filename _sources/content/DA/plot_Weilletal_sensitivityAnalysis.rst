@@ -106,7 +106,7 @@ without rain. The recharge is the water gained below 0.4 m.
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
@@ -115,7 +115,7 @@ without rain. The recharge is the water gained below 0.4 m.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -349,7 +349,7 @@ All the runs must reach their end, and both methods must give the same ranking.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 6.799 seconds)
+   **Total running time of the script:** (0 minutes 42.284 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_Weilletal_sensitivityAnalysis.py:

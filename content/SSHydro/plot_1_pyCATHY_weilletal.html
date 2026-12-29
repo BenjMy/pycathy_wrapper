@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -884,7 +884,7 @@ is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
 🔄 Update hap.in file
 🔄 Update dem_parameters file
 🔄 Update dem_parameters file
-🛠  Recompile src files [8s]
+🛠  Recompile src files [4s]
 ✅ Compilation successful!
 👟 Run processor
 </pre></div>
@@ -917,7 +917,7 @@ water crosses the sides and the bottom.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.run_processor.html#pyCATHY.cathy_tools.CATHY.run_processor" title="pyCATHY.CATHY.run_processor"><span class="n">simu</span><span class="o">.</span><span class="n">run_processor</span></a><span class="p">(</span><span class="n">IPRT1</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">DTMIN</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span> <span class="n">DTMAX</span><span class="o">=</span><span class="mf">1e2</span><span class="p">,</span> <span class="n">DELTAT</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">TRAFLAG</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>🔄 Update parm file
-🛠  Recompile src files [12s]
+🛠  Recompile src files [7s]
 ✅ Compilation successful!
 👟 Run processor
 </pre></div>
@@ -1032,7 +1032,7 @@ soil drains to the outlet. The balance misses about 1 mm: this water is still on
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.isclose.html#numpy.isclose" title="numpy.isclose"><span class="n">np</span><span class="o">.</span><span class="n">isclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pyCATHY sphx-glr-backref-type-py-method reference internal" href="../api/generated/pyCATHY.cathy_tools.CATHY.read_outputs.html#pyCATHY.cathy_tools.CATHY.read_outputs" title="pyCATHY.CATHY.read_outputs"><span class="n">simu</span><span class="o">.</span><span class="n">read_outputs</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">mbeconv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">TIME</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">T_END</span></a><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">the run stopped early</span><span class="s2">&quot;</span><span class="w">
 </span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-property reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.iloc.html#pandas.Series.iloc" title="pandas.Series.iloc"><span class="n">missing</span><span class="o">.</span><span class="n">iloc</span></a><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.02</span> <span class="o">*</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="http://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">balance</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">rain</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 47.898 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 28.926 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-content-sshydro-plot-1-pycathy-weilletal-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/b83505b5c0c5e063e7533c5929f8f1c8/plot_1_pyCATHY_weilletal.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_1_pyCATHY_weilletal.ipynb</span></code></a></p>
@@ -1153,7 +1153,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

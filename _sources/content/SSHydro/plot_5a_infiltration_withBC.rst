@@ -249,7 +249,7 @@ node.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
 
-    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f506536cc10>
+    <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f93c923ee90>
 
 
 
@@ -276,11 +276,11 @@ Run
  .. code-block:: none
 
     🔄 Update parm file 
-    🛠  Recompile src files [4s]
+    🛠  Recompile src files [5s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update parm file 
-    🛠  Recompile src files [14s]
+    🛠  Recompile src files [9s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -416,7 +416,7 @@ The runs must reach their end, and the soil must store the imposed volume, withi
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 33.797 seconds)
+   **Total running time of the script:** (0 minutes 23.652 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_5a_infiltration_withBC.py:

@@ -216,7 +216,7 @@ drier soil the ET would fall below the map.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [3s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -297,7 +297,7 @@ The run must reach its end, and lose the ET of the map on every day, within 3 %.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 18.213 seconds)
+   **Total running time of the script:** (0 minutes 12.009 seconds)
 
 
 .. _sphx_glr_download_content_EOdata_plot_4_map_from_ET_EO.py:

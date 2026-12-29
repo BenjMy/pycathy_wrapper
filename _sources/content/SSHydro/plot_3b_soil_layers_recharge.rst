@@ -182,14 +182,14 @@ the surface, and the model is 3 m deep with 15 layers of 0.2 m.
     Fortran runtime error: Bad real number in item 1 of list input
 
     Error termination. Backtrace:
-    #0  0x7faaace2a454 in ???
-    #1  0x7faaace2b1f1 in ???
-    #2  0x7faaad13e044 in ???
-    #3  0x7faaad13f39d in ???
-    #4  0x7faaad1402a8 in ???
-    #5  0x557ee992231f in datin_
-    #6  0x557ee98fb55b in MAIN__
-    #7  0x557ee99087ad in main
+    #0  0x7fd6ae02a454 in ???
+    #1  0x7fd6ae02b1f1 in ???
+    #2  0x7fd6ae33e044 in ???
+    #3  0x7fd6ae33f39d in ???
+    #4  0x7fd6ae3402a8 in ???
+    #5  0x55e54ba2c31f in datin_
+    #6  0x55e54ba0555b in MAIN__
+    #7  0x55e54ba127ad in main
 
 
 
@@ -346,7 +346,7 @@ The run must reach its end, the water must balance, and the layering must change
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.522 seconds)
+   **Total running time of the script:** (0 minutes 2.749 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3b_soil_layers_recharge.py:

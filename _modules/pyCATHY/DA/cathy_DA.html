@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -4027,13 +4027,9 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">cathyH</span><span class="p">[</span><span class="s2">"MAXVEG"</span><span class="p">],</span>
         <span class="p">)</span>
-        <span class="n">_</span><span class="p">,</span> <span class="n">POROS_mesh_nodes_ensi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_prop_2mesh_markers</span><span class="p">(</span>
-            <span class="s2">"POROS"</span><span class="p">,</span>
-            <span class="n">SPP_ensi</span><span class="p">[</span><span class="s2">"POROS"</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">(),</span>
-            <span class="n">to_nodes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="n">porosity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_porosity_at_nodes</span><span class="p">(</span><span class="n">SPP_ensi</span><span class="p">)</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"ens nb:"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">ens_nb</span><span class="p">))</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"mean porosity:"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">POROS_mesh_nodes_ensi</span><span class="p">)))</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"mean porosity:"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">porosity</span><span class="p">)))</span>
 
         <span class="c1"># last state of the member</span>
         <span class="n">df_psi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_outputs</span><span class="p">(</span>
@@ -4059,16 +4055,7 @@
             <span class="k">if</span> <span class="s2">"swc"</span> <span class="ow">in</span> <span class="n">obs_key</span><span class="p">:</span>
                 <span class="c1"># sw assimilation (Hx_SW)</span>
                 <span class="n">obs2map_node</span> <span class="o">=</span> <span class="n">obs2map</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">"mesh_nodes"</span><span class="p">]</span>
-                <span class="n">Hx_stacked</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                    <span class="n">mapper</span><span class="o">.</span><span class="n">swc_mapper</span><span class="p">(</span>
-                        <span class="n">state</span><span class="p">,</span>
-                        <span class="n">obs2map_node</span><span class="p">,</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">grid3d</span><span class="p">[</span><span class="s2">"mesh3d_nodes"</span><span class="p">],</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">dem_parameters</span><span class="p">,</span>
-                        <span class="n">SPP_ensi</span><span class="p">,</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="p">,</span>
-                    <span class="p">)</span>
-                <span class="p">)</span>
+                <span class="n">Hx_stacked</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mapper</span><span class="o">.</span><span class="n">swc_mapper</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">obs2map_node</span><span class="p">,</span> <span class="n">porosity</span><span class="p">))</span>
 
             <span class="c1"># Atmact-vf(13) / -v (14) / -r (15) / -d (16): infiltration or</span>
             <span class="c1"># exfiltration at atmospheric BC nodes; discharge: read `hgsfdet`</span>
@@ -4100,6 +4087,15 @@
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Mapped the states to EM apparent conductivities (</span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">obs_key</span><span class="p">)</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ens_valid</span><span class="p">),</span> <span class="n">predictions</span><span class="p">))</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_porosity_at_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df_SPP</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Porosity at the mesh nodes, from a soil table read by ``read_soil``.</span>
+
+<span class="sd">        A node takes the mean of the cells around it. The table is in the order of the soil file, where the</span>
+<span class="sd">        zones vary first, while ``map_prop_2mesh_markers`` takes all the layers of zone 1, then those of zone 2.</span>
+<span class="sd">        """</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">porosity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_prop_2mesh_markers</span><span class="p">(</span><span class="s2">"POROS"</span><span class="p">,</span> <span class="n">df_SPP</span><span class="p">[</span><span class="s2">"POROS"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">porosity</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_ert_ensemble_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Paths and mesh-node porosities of the valid members, for the ERT and EM forward models."""</span>
         <span class="n">ensemble_fwd_paths</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># list of ensemble paths</span>
@@ -4121,10 +4117,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">cathyH</span><span class="p">[</span><span class="s2">"MAXVEG"</span><span class="p">],</span>
             <span class="p">)</span>
             <span class="c1"># porosity of this member, mapped to the mesh nodes</span>
-            <span class="n">_</span><span class="p">,</span> <span class="n">POROS_mesh_nodes_ensi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_prop_2mesh_markers</span><span class="p">(</span>
-                <span class="s2">"POROS"</span><span class="p">,</span> <span class="n">SPP_ensi</span><span class="p">[</span><span class="s2">"POROS"</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">(),</span> <span class="n">to_nodes</span><span class="o">=</span><span class="kc">False</span>
-            <span class="p">)</span>
-            <span class="n">ensemble_porosity_arrays</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">]</span> <span class="o">=</span> <span class="n">POROS_mesh_nodes_ensi</span>
+            <span class="n">ensemble_porosity_arrays</span><span class="p">[</span><span class="n">ens_nb</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_porosity_at_nodes</span><span class="p">(</span><span class="n">SPP_ensi</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_archie_node_weights</span><span class="p">()</span>
 
         <span class="n">first_porosity</span> <span class="o">=</span> <span class="n">ensemble_porosity_arrays</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">ens_valid</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
@@ -4923,7 +4916,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

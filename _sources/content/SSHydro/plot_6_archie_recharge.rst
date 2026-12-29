@@ -289,7 +289,7 @@ the bottom.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -441,7 +441,7 @@ the bottom.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update soil
@@ -456,7 +456,7 @@ the bottom.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🏁 Initiate CATHY object
@@ -640,7 +640,7 @@ rain, and a drier start must give less recharge.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 29.865 seconds)
+   **Total running time of the script:** (0 minutes 24.458 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_6_archie_recharge.py:

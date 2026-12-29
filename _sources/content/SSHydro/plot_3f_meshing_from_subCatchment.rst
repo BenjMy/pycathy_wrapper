@@ -235,7 +235,7 @@ A short run shows that the mesh works. The soil is sandy and starts dry, so it t
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [7s]
+    🛠  Recompile src files [5s]
     ✅ Compilation successful!
     👟 Run processor
     rain 253.6 m3, gained by the soil 253.6 m3
@@ -269,7 +269,7 @@ The mesh must cover the catchment and nothing else, stay close to the DEM, and k
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 34.849 seconds)
+   **Total running time of the script:** (0 minutes 21.433 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3f_meshing_from_subCatchment.py:

@@ -115,7 +115,7 @@ The soil is 3 m deep. The water table starts at the surface in one run, and at 2
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -134,7 +134,7 @@ The soil is 3 m deep. The water table starts at the surface in one run, and at 2
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
-    🛠  Recompile src files [2s]
+    🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
@@ -351,7 +351,7 @@ soil must give more water to the outlet.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 46.439 seconds)
+   **Total running time of the script:** (0 minutes 29.269 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_pyCATHY_outputs.py:

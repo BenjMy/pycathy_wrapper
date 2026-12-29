@@ -288,7 +288,7 @@ localised analysis must not change it.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.226 seconds)
+   **Total running time of the script:** (0 minutes 0.135 seconds)
 
 
 .. _sphx_glr_download_content_DA_plot_4_localisation_domain.py:

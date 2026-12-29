@@ -100,7 +100,7 @@ nodes along the slope, numbered from 1.
     ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
     ['Adjusting TMAX with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update ic
@@ -111,7 +111,7 @@ nodes along the slope, numbered from 1.
     ['Adjusting NPRT with respect to time of interests requested\n']
     ────────────────────────────────────────────────────────────────────────────────
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
 
@@ -245,7 +245,7 @@ The run must reach its end, and the two water tables must agree within a quarter
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 16.321 seconds)
+   **Total running time of the script:** (0 minutes 11.690 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_4b_waterTable_from_weill.py:

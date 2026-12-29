@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -835,18 +835,14 @@
 <h1>swc_mapper<a class="headerlink" href="#swc-mapper" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="pyCATHY.DA.mapper.swc_mapper">
-<span class="sig-prename descclassname"><span class="pre">pyCATHY.DA.mapper.</span></span><span class="sig-name descname"><span class="pre">swc_mapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs2map_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid3d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dem_parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SPP_ensi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">console</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pyCATHY/DA/mapper.html#swc_mapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyCATHY.DA.mapper.swc_mapper" title="Link to this definition">#</a></dt>
-<dd><p>Predict the soil water content: saturation multiplied by the porosity of the layer.</p>
-<p>The porosity is the one of soil zone 1: other zones are not supported.</p>
+<span class="sig-prename descclassname"><span class="pre">pyCATHY.DA.mapper.</span></span><span class="sig-name descname"><span class="pre">swc_mapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs2map_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">porosity</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pyCATHY/DA/mapper.html#swc_mapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyCATHY.DA.mapper.swc_mapper" title="Link to this definition">#</a></dt>
+<dd><p>Predict the soil water content: saturation multiplied by the porosity at the observed nodes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>) – <code class="docutils literal notranslate"><span class="pre">[pressure</span> <span class="pre">head,</span> <span class="pre">saturation]</span></code> at the mesh nodes.</p></li>
 <li><p><strong>obs2map_node</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Observed nodes.</p></li>
-<li><p><strong>grid3d</strong> (<em>np.ndarray</em>) – Coordinates of the mesh nodes.</p></li>
-<li><p><strong>dem_parameters</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – <code class="docutils literal notranslate"><span class="pre">simu.dem_parameters</span></code>.</p></li>
-<li><p><strong>SPP_ensi</strong> (<em>pd.DataFrame</em>) – Soil properties of the member.</p></li>
-<li><p><strong>console</strong> – Not used.</p></li>
+<li><p><strong>porosity</strong> (<em>array-like</em>) – Porosity of the member at the mesh nodes.</p></li>
 </ul>
 </dd>
 </dl>
@@ -954,7 +950,7 @@ By B. Mary
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

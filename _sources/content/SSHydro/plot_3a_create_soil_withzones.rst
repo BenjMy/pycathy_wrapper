@@ -133,7 +133,7 @@ to east. Their conductivity decreases, and the other properties are the same.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 update zone file 
@@ -147,7 +147,7 @@ to east. Their conductivity decreases, and the other properties are the same.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🏁 Initiate CATHY object
@@ -329,7 +329,7 @@ permeable zone must take in less water than the uniform soil.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 42.405 seconds)
+   **Total running time of the script:** (1 minutes 1.285 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3a_create_soil_withzones.py:

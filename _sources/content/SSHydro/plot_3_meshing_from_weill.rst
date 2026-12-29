@@ -218,7 +218,7 @@ Building a mesh
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🔄 Update hap.in file
@@ -233,7 +233,37 @@ Building a mesh
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [5s]
+    🛠  Recompile src files [4s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+    🔄 Update soil
+    🔄 Update parm file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [7s]
+    ✅ Executable reused from build cache
+    👟 Run processor
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    🔄 Update dem_parameters file 
+    🔄 Update soil
+    🔄 Update parm file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [8s]
     ✅ Compilation successful!
     👟 Run processor
     🔄 Update hap.in file
@@ -249,21 +279,6 @@ Building a mesh
     👟 Run preprocessor
     🔄 Update parm file 
     🛠  Recompile src files [10s]
-    ✅ Executable reused from build cache
-    👟 Run processor
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update dem_parameters file 
-    🔄 Update soil
-    🔄 Update parm file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [10s]
     ✅ Compilation successful!
     👟 Run processor
     🔄 Update hap.in file
@@ -278,22 +293,7 @@ Building a mesh
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [15s]
-    ✅ Compilation successful!
-    👟 Run processor
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    🔄 Update dem_parameters file 
-    🔄 Update soil
-    🔄 Update parm file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [19s]
+    🛠  Recompile src files [13s]
     ✅ Executable reused from build cache
     👟 Run processor
     🔄 Update hap.in file
@@ -308,7 +308,7 @@ Building a mesh
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [20s]
+    🛠  Recompile src files [13s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -446,77 +446,7 @@ the surface, where the water enters.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
-    ✅ Compilation successful!
-    👟 Run processor
-    🔄 Update ic
-    Single value detected for ic ==> assumming it homogeneous
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    🔄 Update parm file 
-    🛠  Recompile src files [6s]
-    ✅ Compilation successful!
-    👟 Run processor
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🔄 Update soil
-    homogeneous soil
-    🔄 Update parm file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [3s]
-    ✅ Compilation successful!
-    👟 Run processor
-    🔄 Update ic
-    Single value detected for ic ==> assumming it homogeneous
-    🔄 Update atmbc
-    🔄 Update parm file 
-    🔄 Update parm file 
-    🔄 Update parm file 
-    🛠  Recompile src files [8s]
-    ✅ Compilation successful!
-    👟 Run processor
-    🏁 Initiate CATHY object
-    😟 src files not found
-    working directory 
-    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
-    📥 Fetch cathy src files
-    📥 Fetch cathy prepro src files
-    📥 Fetch cathy input files
-    🔄 Update hap.in file
-    🔄 Update dem_parameters file 
-    🔄 Update dtm_13 file
-    🔄 update zone file 
-    🔄 Update dem_parameters file 
-    🔄 Update parm file 
-    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
-    ['Adjusting TMAX with respect to time of interests requested\n']
-    ────────────────────────────────────────────────────────────────────────────────
-    🔄 Update dem_parameters file 
-    🔄 Update soil
-    homogeneous soil
-    🔄 Update parm file 
-    🍳 Fortran compilation (preprocessor)
-    👟 Run preprocessor
-    🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Compilation successful!
     👟 Run processor
     🔄 Update ic
@@ -551,6 +481,76 @@ the surface, where the water enters.
     🍳 Fortran compilation (preprocessor)
     👟 Run preprocessor
     🔄 Update parm file 
+    🛠  Recompile src files [2s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🔄 Update ic
+    Single value detected for ic ==> assumming it homogeneous
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🛠  Recompile src files [4s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update dem_parameters file 
+    🔄 Update soil
+    homogeneous soil
+    🔄 Update parm file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
+    🛠  Recompile src files [1s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🔄 Update ic
+    Single value detected for ic ==> assumming it homogeneous
+    🔄 Update atmbc
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🔄 Update parm file 
+    🛠  Recompile src files [4s]
+    ✅ Compilation successful!
+    👟 Run processor
+    🏁 Initiate CATHY object
+    😟 src files not found
+    working directory 
+    is:/home/runner/work/pycathy_wrapper/pycathy_wrapper/examples/SSHydro/./
+    📥 Fetch cathy src files
+    📥 Fetch cathy prepro src files
+    📥 Fetch cathy input files
+    🔄 Update hap.in file
+    🔄 Update dem_parameters file 
+    🔄 Update dtm_13 file
+    🔄 update zone file 
+    🔄 Update dem_parameters file 
+    🔄 Update parm file 
+    ────────────────────────── ⚠ warning messages above ⚠ ──────────────────────────
+    ['Adjusting TMAX with respect to time of interests requested\n']
+    ────────────────────────────────────────────────────────────────────────────────
+    🔄 Update dem_parameters file 
+    🔄 Update soil
+    homogeneous soil
+    🔄 Update parm file 
+    🍳 Fortran compilation (preprocessor)
+    👟 Run preprocessor
+    🔄 Update parm file 
     🛠  Recompile src files [1s]
     ✅ Executable reused from build cache
     👟 Run processor
@@ -560,7 +560,7 @@ the surface, where the water enters.
     🔄 Update parm file 
     🔄 Update parm file 
     🔄 Update parm file 
-    🛠  Recompile src files [1s]
+    🛠  Recompile src files [2s]
     ✅ Executable reused from build cache
     👟 Run processor
 
@@ -627,7 +627,7 @@ Every mesh must have the size that was asked for, and a finer mesh must be close
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 29.418 seconds)
+   **Total running time of the script:** (0 minutes 58.280 seconds)
 
 
 .. _sphx_glr_download_content_SSHydro_plot_3_meshing_from_weill.py:
