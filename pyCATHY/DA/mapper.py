@@ -1,7 +1,6 @@
 """Predict the observations from the model states: pressure head, water content,
 evapotranspiration and electrical data.
 """
-import pyCATHY.meshtools as mt
 import contextlib
 import io
 import numpy as np
@@ -47,11 +46,8 @@ def tensio_mapper(state,obs2map_node):
     return Hx_PH
 
 
-def swc_mapper(state,obs2map_node,grid3d,dem_parameters,
-               SPP_ensi,console): 
-    """Predict the soil water content: saturation multiplied by the porosity of the layer.
-
-    The porosity is the one of soil zone 1: other zones are not supported.
+def swc_mapper(state, obs2map_node, porosity):
+    """Predict the soil water content: saturation multiplied by the porosity at the observed nodes.
 
     Parameters
     ----------
@@ -59,33 +55,10 @@ def swc_mapper(state,obs2map_node,grid3d,dem_parameters,
         ``[pressure head, saturation]`` at the mesh nodes.
     obs2map_node : int or list of int
         Observed nodes.
-    grid3d : np.ndarray
-        Coordinates of the mesh nodes.
-    dem_parameters : dict
-        ``simu.dem_parameters``.
-    SPP_ensi : pd.DataFrame
-        Soil properties of the member.
-    console
-        Not used.
+    porosity : array-like
+        Porosity of the member at the mesh nodes.
     """
-    # find porosity associated to mesh node position
-    # ----------------------------------------------
-    # obs2map_node is a single node id (int) or a list of node ids
-    xyz_swc = grid3d[np.atleast_1d(obs2map_node)[0]]
-    ltop, lbot = mt.get_layer_depths(dem_parameters)
-    idlayer_swc = np.where(abs(xyz_swc[2])>ltop)[0]
-    
-    porosity_swc = SPP_ensi.xs((1,idlayer_swc[0]),
-                               level=('zone', 'layer')
-                               )['POROS'].values
-    
-    logger.debug("Transform sat to SWC with porosity=%s", porosity_swc)
-    logger.debug(
-        "swc_mapper: different porosity zones are not supported, "
-        "only the layer porosity of zone 1 is considered"
-    )
-    Hx_SW = state[1][obs2map_node] * porosity_swc
-    return Hx_SW
+    return np.asarray(state[1])[obs2map_node] * np.asarray(porosity)[obs2map_node]
 
 
 def ET_mapper(obs2map_node,

@@ -448,13 +448,12 @@ def _swc_problem(monkeypatch, sensor="swc1"):
         sim.soil_reads += 1
         return "SPP", None
 
-    def fake_swc_mapper(state, nodes, grid3d, dem_parameters, spp, console):
-        # the adapter passes grid3d["mesh3d_nodes"] (as DA._predict_member does): grid3d was loaded
-        assert spp == "SPP" and len(grid3d) > 0
-        return 0.5 * np.asarray(state[1])[nodes]
+    def porosity_at_nodes(spp):
+        assert spp == "SPP" and len(sim.grid3d["mesh3d_nodes"]) > 0  # the mesh was loaded
+        return np.full(3, 0.5)
 
     monkeypatch.setattr(esmda_cathy.in_CT, "read_soil", fake_read_soil)
-    monkeypatch.setattr(esmda_cathy.mapper, "swc_mapper", fake_swc_mapper)
+    sim._porosity_at_nodes = porosity_at_nodes
     monkeypatch.setattr(
         esmda_cathy.out_CT, "read_grid3d",
         lambda path: {"mesh3d_nodes": np.zeros((5, 3)), "path": path},

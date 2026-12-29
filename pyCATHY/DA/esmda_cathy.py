@@ -489,13 +489,14 @@ def predict_member_blocks(sim, ens_nb, plan, times, time_offset=0.0):
     rows_psi = state_rows_at_times(df_psi, rel)
     rows_sw = state_rows_at_times(df_sw, rel)
 
-    SPP_ensi = None
+    porosity = None
     if uses_swc(plan):
         SPP_ensi, _ = in_CT.read_soil(
             os.path.join(path, sim.input_dirname, "soil"),
             sim.dem_parameters,
             sim.cathyH["MAXVEG"],
         )
+        porosity = sim._porosity_at_nodes(SPP_ensi)
 
     blocks = {}
     for i, r_psi, r_sw in zip(items, rows_psi, rows_sw):
@@ -505,16 +506,7 @@ def predict_member_blocks(sim, ens_nb, plan, times, time_offset=0.0):
             if "tensio" in key:
                 blocks[(i, key)] = np.atleast_1d(mapper.tensio_mapper(state, entry["mesh_nodes"]))
             elif "swc" in key:
-                blocks[(i, key)] = np.atleast_1d(
-                    mapper.swc_mapper(
-                        state,
-                        entry["mesh_nodes"],
-                        sim.grid3d["mesh3d_nodes"],
-                        sim.dem_parameters,
-                        SPP_ensi,
-                        sim.console,
-                    )
-                )
+                blocks[(i, key)] = np.atleast_1d(mapper.swc_mapper(state, entry["mesh_nodes"], porosity))
     return blocks
 
 
