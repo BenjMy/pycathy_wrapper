@@ -3241,13 +3241,9 @@ class DA(CATHY):
             self.dem_parameters,
             self.cathyH["MAXVEG"],
         )
-        _, POROS_mesh_nodes_ensi = self.map_prop_2mesh_markers(
-            "POROS",
-            SPP_ensi["POROS"].to_list(),
-            to_nodes=False,
-        )
+        porosity = self._porosity_at_nodes(SPP_ensi)
         logger.debug("ens nb:" + str(ens_nb))
-        logger.debug("mean porosity:" + str(np.mean(POROS_mesh_nodes_ensi)))
+        logger.debug("mean porosity:" + str(np.mean(porosity)))
 
         # last state of the member
         df_psi = self.read_outputs(
@@ -3273,16 +3269,7 @@ class DA(CATHY):
             if "swc" in obs_key:
                 # sw assimilation (Hx_SW)
                 obs2map_node = obs2map[i]["mesh_nodes"]
-                Hx_stacked.append(
-                    mapper.swc_mapper(
-                        state,
-                        obs2map_node,
-                        self.grid3d["mesh3d_nodes"],
-                        self.dem_parameters,
-                        SPP_ensi,
-                        self.console,
-                    )
-                )
+                Hx_stacked.append(mapper.swc_mapper(state, obs2map_node, porosity))
 
             # Atmact-vf(13) / -v (14) / -r (15) / -d (16): infiltration or
             # exfiltration at atmospheric BC nodes; discharge: read `hgsfdet`
@@ -3314,6 +3301,15 @@ class DA(CATHY):
         logger.info("Mapped the states to EM apparent conductivities (%s)", obs_key)
         return dict(zip((int(j) for j in self.ens_valid), predictions))
 
+    def _porosity_at_nodes(self, df_SPP: pd.DataFrame) -> list:
+        """Porosity at the mesh nodes, from a soil table read by ``read_soil``.
+
+        A node takes the mean of the cells around it. The table is in the order of the soil file, where the
+        zones vary first, while ``map_prop_2mesh_markers`` takes all the layers of zone 1, then those of zone 2.
+        """
+        _, porosity = self.map_prop_2mesh_markers("POROS", df_SPP["POROS"].sort_index().to_list())
+        return porosity
+
     def _ert_ensemble_inputs(self) -> Tuple[List[str], np.ndarray]:
         """Paths and mesh-node porosities of the valid members, for the ERT and EM forward models."""
         ensemble_fwd_paths = []  # list of ensemble paths
@@ -3335,10 +3331,7 @@ class DA(CATHY):
                 self.cathyH["MAXVEG"],
             )
             # porosity of this member, mapped to the mesh nodes
-            _, POROS_mesh_nodes_ensi = self.map_prop_2mesh_markers(
-                "POROS", SPP_ensi["POROS"].to_list(), to_nodes=False
-            )
-            ensemble_porosity_arrays[ens_nb] = POROS_mesh_nodes_ensi
+            ensemble_porosity_arrays[ens_nb] = self._porosity_at_nodes(SPP_ensi)
         self._set_archie_node_weights()
 
         first_porosity = ensemble_porosity_arrays[self.ens_valid[0]]

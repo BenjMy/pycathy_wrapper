@@ -28,6 +28,9 @@ Changes that affect the results:
 * Data assimilation: the time before the first observation is now simulated without going back to the initial condition. Every time window without observation used to start again from the initial condition, so the rain and the evaporation of the previous windows were lost: earlier runs with several ``atmbc`` times before the first observation, or without observations, need repeating
 * ``update_soil(path=...)`` raises an error, use ``filename=...``. ``path`` was ignored and the soil of the project was overwritten, so the sensitivity example compared identical runs
 * The suggested scenario values draw ``Ks`` from a lognormal law with a median of 4e-4 m/s. The previous bounds kept every draw below this value
+* Data assimilation of soil moisture: the predicted water content uses the porosity at the sensor. It used the one of the first layer of zone 1 everywhere: earlier runs need repeating if the porosity varies in the soil
+* Data assimilation of ERT and EM on a soil with several zones: each mesh node gets the porosity of its zone and layer. It could get the one of another zone or layer: earlier runs need repeating if the porosity varies in the soil
+* Data assimilation of EM: the conductivity of a node holds halfway to its neighbours (the predicted conductivity was 1 to 4 % too low on a soil that is wetter with depth), the predictions follow the rows of the survey, each localisation group gets the data of its own nodes, and no random noise is added to the predictions unless ``fwdEMnoise`` is given (see `#PR56 <https://github.com/BenjMy/pycathy_wrapper/pull/56>`__)
 * Data assimilation of ERT: the noise now differs between all members, and ``seed`` reproduces it. In parallel runs on Linux, groups of members used to get the same noise, both for ``pert_sigma_Archie`` and for the forward model (5 % by default). Earlier runs can be affected, and the same seed gives other numbers than before
 * ``petro.Archie_rho2sat`` uses the tortuosity factor ``a``, which it used to ignore. ``simulate_ERT.Archie_ERT`` uses its arguments instead of fixed values, with the correct formula
 * ``DA.set_Archie_parm``: a list now means one value per row (zone, layer) of the soil file, and another length raises an error. It used to be read as one value per ensemble member, so with several soils the value of another soil could be taken. For values per member, perturb the parameter or give an array of shape (members, 1)
@@ -51,6 +54,7 @@ Enhancements made:
 * Data assimilation: ``pert_control_name = "unit"`` gives one value per unit of a ``SoilModel``, over all its zones and layers
 * ``SPP_map`` can be a dict with one value per zone, or one value per layer if there is one zone
 * ES-MDA data assimilation, with restart after an interruption, validation on held-out observations and evapotranspiration observations
+* EM surveys can be assimilated with ES-MDA, and together with other sensors in the sequential filters. ``pip install pycathy-wrapper[em]`` installs emagpy
 * The particle filter can update the state only
 * Initial pressure head per group of layers, and separate perturbation of rain and potential evapotranspiration
 * Light runs: ``CATHY(light=True)`` writes far fewer files with the same results
@@ -66,6 +70,7 @@ Documentation:
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New example: soil layering changes the recharge
 * New example: Archie's parameters change the recharge
+* New example: root depths of grass and trees from EM surveys
 * New examples: 3D soil from ERT lines and an EM grid, and from boreholes with GemPy
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
 * pyCATHY now runs natively on Windows (no WSL or virtual machine): new installation instructions, see :ref:`installing`
