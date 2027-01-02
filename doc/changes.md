@@ -6,6 +6,13 @@ Changelog
 Unreleased
 ----------
 
+Water balance (new module ``pyCATHY.water_balance``):
+
+* ``water_balance(simu, time, rain, etp, root_depth)`` gives, for every surface node and output interval, the
+  evapotranspiration, the change of storage in and below the root zone, the drainage, the lateral flow and the closure
+  error, in mm. Rain and irrigation are kept apart.
+* ``sum_periods`` sums it per day, week or any period, ``mean_by_group`` averages it per crop or plant.
+
 EM observations (ECa):
 
 * ES-MDA assimilates EM surveys, alone or with ERT, soil moisture, tension and ET (``run_DA_esmda``).

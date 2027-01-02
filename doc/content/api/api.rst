@@ -51,6 +51,12 @@ each function has its own page with its parameters and the gallery examples that
 
         Rank the parameters with the Morris method (SALib).
 
+    .. grid-item-card:: Water balance
+        :link: api_water_balance
+        :link-type: ref
+
+        Evapotranspiration, storage, drainage and lateral flow per surface node, day or week.
+
     .. grid-item-card:: Utilities
         :link: api_utils
         :link-type: ref
@@ -67,4 +73,5 @@ each function has its own page with its parameters and the gallery examples that
    data_assimilation
    ert_petro
    sensitivity
+   water_balance
    utils
