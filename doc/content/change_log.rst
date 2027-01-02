@@ -70,6 +70,7 @@ Documentation:
 * New API reference: functions grouped by task, one page per function and ``CATHY`` method, with short examples and links to the gallery
 * New example: soil layering changes the recharge
 * New example: Archie's parameters change the recharge
+* New example: spin-up, to start a simulation from a settled initial condition
 * New example: root depths of grass and trees from EM surveys
 * New examples: 3D soil from ERT lines and an EM grid, and from boreholes with GemPy
 * New instruction to install Fortran and the algebra libraries BLAS and LAPACK on Fedora (see `#PR19 <https://github.com/BenjMy/pycathy_wrapper/pull/19>`__)
